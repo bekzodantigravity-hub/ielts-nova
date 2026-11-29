@@ -30,202 +30,42 @@ function cleanJsonString(raw: string): string {
   return trimmed;
 }
 
-const LISTENING_PARSER_PROMPT = `You are an expert IELTS Computer-Delivered (CDI) test digitizer.
-Analyze the attached IELTS Listening PDF thoroughly and extract ALL 4 Parts (Questions 1 to 40) and the Answer Key (if included in the PDF; if not included, leave displayAnswer as "" and accepted as []).
+function buildListeningPrompt(partNumber?: number): string {
+  const scope = partNumber
+    ? `Extract ONLY Listening Part ${partNumber} (Questions ${(partNumber - 1) * 10 + 1} to ${partNumber * 10}) and its 10 answers from the attached IELTS Listening PDF. Put ONLY that 1 part inside the "parts" array (length 1) and ONLY those 10 answers inside "answerKey".`
+    : `Extract ALL 4 Parts (Questions 1 to 40) and their Answer Key from the attached IELTS Listening PDF.`;
 
-Return STRICTLY valid JSON matching this exact TypeScript schema:
+  return `You are an expert IELTS Computer-Delivered (CDI) test digitizer.
+${scope}
+If the Answer Key is not included in the PDF, leave displayAnswer as "" and accepted as [].
+
+Return STRICTLY valid JSON matching this exact schema:
 {
-  "title": "Short test title e.g. Listening Test 1",
+  "title": "Short test title e.g. Listening Test",
   "parts": [
     {
-      "part": 1,
-      "title": "Part 1 Topic Title",
-      "subtitle": "Questions 1-10",
-      "questionRange": [1, 10],
+      "part": ${partNumber || 1},
+      "title": "Part Topic Title",
+      "subtitle": "Questions ${partNumber ? `${(partNumber - 1) * 10 + 1}-${partNumber * 10}` : "1-10"}",
+      "questionRange": [${partNumber ? (partNumber - 1) * 10 + 1 : 1}, ${partNumber ? partNumber * 10 : 10}],
       "sections": [
         // Supported section kinds:
-        // 1) note_box:
-        {
-          "kind": "note_box",
-          "questionRange": [1, 5],
-          "instruction": "Complete the notes below. Write ONE WORD AND/OR A NUMBER for each answer.",
-          "boxTitle": "Box Heading",
-          "groups": [
-            {
-              "heading": "Optional subheading",
-              "lines": [
-                { "label": "Optional left label", "prefix": "Text before blank", "questionNumber": 1, "suffix": "text after blank", "bullet": true }
-              ]
-            }
-          ]
-        },
-        // 2) table (3 columns):
-        {
-          "kind": "table",
-          "questionRange": [6, 10],
-          "instruction": "Complete the table below.",
-          "headers": ["Col 1", "Col 2", "Col 3"],
-          "rows": [
-            {
-              "category": "Row label",
-              "recommendation": { "prefix": "text", "questionNumber": 6, "suffix": "" },
-              "preference": { "prefix": "text" }
-            }
-          ]
-        },
-        // 3) mcq (single choice A/B/C):
-        {
-          "kind": "mcq",
-          "questionRange": [11, 15],
-          "instruction": "Choose the correct letter, A, B or C.",
-          "title": "Optional title",
-          "items": [
-            { "number": 11, "prompt": "Question text", "options": [{ "key": "A", "text": "..." }, { "key": "B", "text": "..." }, { "key": "C", "text": "..." }] }
-          ]
-        },
-        // 4) multi_two (Choose TWO letters A-E for two consecutive question numbers):
-        {
-          "kind": "multi_two",
-          "questionNumbers": [21, 22],
-          "instruction": "Choose TWO letters, A-E.",
-          "prompt": "Which TWO things...",
-          "options": [{ "key": "A", "text": "..." }, { "key": "B", "text": "..." }]
-        },
-        // 5) matching (box of lettered options matched to numbered items):
-        {
-          "kind": "matching",
-          "questionRange": [16, 20],
-          "instruction": "Choose FIVE answers from the box...",
-          "prompt": "Match each item with the correct letter.",
-          "boxTitle": "Options",
-          "options": [{ "key": "A", "text": "..." }],
-          "items": [{ "number": 16, "label": "Item description" }]
-        }
+        // 1) note_box: { "kind": "note_box", "questionRange": [1,5], "instruction": "...", "boxTitle": "...", "groups": [{ "heading": "...", "lines": [{ "label": "optional", "prefix": "text before", "questionNumber": 1, "suffix": "text after", "bullet": true }] }] }
+        // 2) table (3 cols): { "kind": "table", "questionRange": [6,10], "instruction": "...", "headers": ["Col 1","Col 2","Col 3"], "rows": [{ "category": "...", "recommendation": { "prefix": "...", "questionNumber": 6, "suffix": "" }, "preference": { "prefix": "..." } }] }
+        // 3) mcq: { "kind": "mcq", "questionRange": [11,15], "instruction": "Choose the correct letter, A, B or C.", "title": "optional", "items": [{ "number": 11, "prompt": "...", "options": [{ "key": "A", "text": "..." }, { "key": "B", "text": "..." }, { "key": "C", "text": "..." }] }] }
+        // 4) multi_two: { "kind": "multi_two", "questionNumbers": [21,22], "instruction": "Choose TWO letters, A-E.", "prompt": "...", "options": [{ "key": "A", "text": "..." }] }
+        // 5) matching: { "kind": "matching", "questionRange": [16,20], "instruction": "...", "prompt": "...", "boxTitle": "Options", "options": [{ "key": "A", "text": "..." }], "items": [{ "number": 16, "label": "..." }] }
       ]
     }
   ],
   "answerKey": [
     {
-      "number": 1,
-      "part": 1,
-      "partLabel": "Part 1",
+      "number": ${partNumber ? (partNumber - 1) * 10 + 1 : 1},
+      "part": ${partNumber || 1},
+      "partLabel": "Part ${partNumber || 1}",
       "questionType": "Note Completion",
-      "accepted": ["answer1", "alt answer"],
+      "accepted": ["answer1"],
       "displayAnswer": "answer1",
-      "pairGroupId": "optional e.g. L21_22 only for multi_two pairs",
-      "pairAnswers": ["optional", "array"]
-    }
-  ]
-}
-
-RULES:
-- Preserve exact wording, instructions, and question numbering 1-40 from the PDF.
-- For every blank/gap, place the exact integer "questionNumber".
-- Use "mcq" for A/B/C multiple choice, "multi_two" for Choose TWO letters, "matching" for matching boxes, "table" for 3-column tables, and "note_box" for notes/forms/sentences.
-- Output RAW JSON ONLY with no markdown fences or extra text.`;
-
-const READING_PARSER_PROMPT = `You are an expert IELTS Computer-Delivered (CDI) test digitizer.
-Analyze the attached IELTS Academic Reading PDF thoroughly and extract ALL 3 Reading Passages (full verbatim paragraph text + all Questions 1 to 40) and the Answer Key (if included in the PDF; if not included, leave displayAnswer as "" and accepted as []).
-
-Return STRICTLY valid JSON matching this exact TypeScript schema:
-{
-  "title": "Short test title e.g. Reading Test 1",
-  "passages": [
-    {
-      "passage": 1,
-      "title": "Exact Passage Title",
-      "subtitle": "Optional italic subtitle",
-      "timeHint": "You should spend about 20 minutes on Questions 1-13, which are based on Reading Passage 1.",
-      "questionRange": [1, 13],
-      "paragraphs": [
-        { "label": "A", "text": "Full verbatim paragraph text..." }
-      ],
-      "sections": [
-        // Supported section kinds:
-        // 1) note_completion:
-        {
-          "kind": "note_completion",
-          "questionRange": [1, 7],
-          "instruction": "Complete the notes below. Choose ONE WORD ONLY from the passage.",
-          "boxTitle": "Notes Title",
-          "groups": [
-            { "heading": "Optional heading", "lines": [{ "prefix": "Before", "questionNumber": 1, "suffix": "after", "indent": false }] }
-          ]
-        },
-        // 2) tfng (TRUE/FALSE/NOT GIVEN or YES/NO/NOT GIVEN):
-        {
-          "kind": "tfng",
-          "questionRange": [8, 13],
-          "instruction": "Do the following statements agree with the information given in Reading Passage 1? Choose TRUE, FALSE or NOT GIVEN.",
-          "items": [{ "number": 8, "statement": "Exact statement text." }]
-        },
-        // 3) matching_headings:
-        {
-          "kind": "matching_headings",
-          "questionRange": [14, 19],
-          "instruction": "Choose the correct heading for each section...",
-          "boxTitle": "List of Headings",
-          "headings": [{ "key": "i", "text": "Heading text" }],
-          "items": [{ "number": 14, "label": "Section A" }]
-        },
-        // 4) multi_two:
-        {
-          "kind": "multi_two",
-          "questionNumbers": [20, 21],
-          "instruction": "Choose TWO letters, A-E.",
-          "prompt": "Which TWO statements...",
-          "options": [{ "key": "A", "text": "..." }]
-        },
-        // 5) summary_input (fill-in-blank summary paragraph):
-        {
-          "kind": "summary_input",
-          "questionRange": [22, 26],
-          "instruction": "Complete the summary below. Choose ONE WORD ONLY...",
-          "title": "Summary Title",
-          "paragraphs": [
-            [{ "type": "text", "value": "Before blank " }, { "type": "blank", "questionNumber": 22 }, { "type": "text", "value": " after blank." }]
-          ]
-        },
-        // 6) matching_paragraph (Which paragraph contains the following information):
-        {
-          "kind": "matching_paragraph",
-          "questionRange": [27, 32],
-          "instruction": "Which paragraph contains the following information?",
-          "letters": ["A", "B", "C", "D", "E", "F"],
-          "items": [{ "number": 27, "statement": "Statement text" }]
-        },
-        // 7) matching_endings (Complete each sentence with the correct ending A-G):
-        {
-          "kind": "matching_endings",
-          "questionRange": [33, 37],
-          "instruction": "Complete each sentence with the correct ending, A-G.",
-          "items": [{ "number": 33, "stem": "Sentence beginning" }],
-          "endings": [{ "key": "A", "text": "Sentence ending" }]
-        },
-        // 8) summary_box (summary with word list dropdown A-H):
-        {
-          "kind": "summary_box",
-          "questionRange": [38, 40],
-          "instruction": "Complete the summary using the list of words, A-H, below.",
-          "blocks": [
-            {
-              "heading": "Optional heading",
-              "segments": [{ "type": "text", "value": "Text " }, { "type": "blank", "questionNumber": 38 }, { "type": "text", "value": "." }]
-            }
-          ],
-          "wordBox": [{ "key": "A", "text": "word" }]
-        }
-      ]
-    }
-  ],
-  "answerKey": [
-    {
-      "number": 1,
-      "part": 1,
-      "partLabel": "Passage 1",
-      "questionType": "Note Completion",
-      "accepted": ["word"],
-      "displayAnswer": "word",
       "pairGroupId": "optional only for multi_two",
       "pairAnswers": ["optional"]
     }
@@ -233,10 +73,70 @@ Return STRICTLY valid JSON matching this exact TypeScript schema:
 }
 
 RULES:
-- Extract EVERY paragraph of all passages completely without summarizing or omitting sentences.
+- Preserve exact wording, instructions, and integer question numbers from the PDF.
+- For every fill-in blank, set the exact integer "questionNumber".
+- Output RAW JSON ONLY with no markdown fences or extra commentary.`;
+}
+
+function buildReadingPrompt(passageNumber?: number): string {
+  const ranges: Record<number, [number, number]> = {
+    1: [1, 13],
+    2: [14, 26],
+    3: [27, 40],
+  };
+  const r = passageNumber ? ranges[passageNumber] || [1, 13] : [1, 13];
+  const scope = passageNumber
+    ? `Extract ONLY Reading Passage ${passageNumber} (its FULL verbatim paragraph text + its questions around Q${r[0]}-${r[1]} + its answers) from the attached IELTS Reading PDF. Put ONLY that 1 passage inside "passages" (length 1) and ONLY its answers inside "answerKey".`
+    : `Extract ALL 3 Reading Passages (full verbatim paragraph text + all Questions 1-40 + Answer Key) from the attached IELTS Reading PDF.`;
+
+  return `You are an expert IELTS Computer-Delivered (CDI) test digitizer.
+${scope}
+If the Answer Key is not included in the PDF, leave displayAnswer as "" and accepted as [].
+
+Return STRICTLY valid JSON matching this exact schema:
+{
+  "title": "Short test title e.g. Reading Test",
+  "passages": [
+    {
+      "passage": ${passageNumber || 1},
+      "title": "Exact Passage Title",
+      "subtitle": "Optional italic subtitle",
+      "timeHint": "You should spend about 20 minutes on Questions ${r[0]}-${r[1]}, which are based on Reading Passage ${passageNumber || 1}.",
+      "questionRange": [${r[0]}, ${r[1]}],
+      "paragraphs": [
+        { "label": "A", "text": "Full verbatim paragraph text..." }
+      ],
+      "sections": [
+        // Supported kinds:
+        // 1) note_completion: { "kind": "note_completion", "questionRange": [1,7], "instruction": "...", "boxTitle": "...", "groups": [{ "heading": "...", "lines": [{ "prefix": "...", "questionNumber": 1, "suffix": "...", "indent": false }] }] }
+        // 2) tfng: { "kind": "tfng", "questionRange": [8,13], "instruction": "...", "items": [{ "number": 8, "statement": "..." }] }
+        // 3) matching_headings: { "kind": "matching_headings", "questionRange": [14,19], "instruction": "...", "boxTitle": "List of Headings", "headings": [{ "key": "i", "text": "..." }], "items": [{ "number": 14, "label": "Section A" }] }
+        // 4) multi_two: { "kind": "multi_two", "questionNumbers": [20,21], "instruction": "...", "prompt": "...", "options": [{ "key": "A", "text": "..." }] }
+        // 5) summary_input: { "kind": "summary_input", "questionRange": [22,26], "instruction": "...", "title": "...", "paragraphs": [[{ "type": "text", "value": "..." }, { "type": "blank", "questionNumber": 22 }]] }
+        // 6) matching_paragraph: { "kind": "matching_paragraph", "questionRange": [27,32], "instruction": "...", "letters": ["A","B","C","D","E","F"], "items": [{ "number": 27, "statement": "..." }] }
+        // 7) matching_endings: { "kind": "matching_endings", "questionRange": [33,37], "instruction": "...", "items": [{ "number": 33, "stem": "..." }], "endings": [{ "key": "A", "text": "..." }] }
+        // 8) summary_box: { "kind": "summary_box", "questionRange": [38,40], "instruction": "...", "blocks": [{ "heading": "...", "segments": [{ "type": "text", "value": "..." }, { "type": "blank", "questionNumber": 38 }] }], "wordBox": [{ "key": "A", "text": "word" }] }
+      ]
+    }
+  ],
+  "answerKey": [
+    {
+      "number": ${r[0]},
+      "part": ${passageNumber || 1},
+      "partLabel": "Passage ${passageNumber || 1}",
+      "questionType": "Note Completion",
+      "accepted": ["word"],
+      "displayAnswer": "word"
+    }
+  ]
+}
+
+RULES:
+- Extract EVERY paragraph of the passage completely verbatim without summarizing.
 - If a passage has lettered paragraphs (A, B, C...), set "label": "A", etc. Otherwise omit "label".
-- For standard Reading MCQ questions (A/B/C/D), represent them cleanly using "matching_endings" where each item is the question stem and endings are the options, OR "matching_paragraph" if letter-only.
+- For standard Reading MCQ (A/B/C/D), represent cleanly using "matching_endings" with stems and options.
 - Output RAW JSON ONLY with no markdown fences or extra text.`;
+}
 
 const WRITING_PARSER_PROMPT = `Extract the IELTS Writing Task 1 (and Task 2 if present) prompt text verbatim from the attached PDF or image.
 Return STRICTLY valid JSON:
@@ -265,57 +165,90 @@ export async function POST(req: NextRequest) {
     );
   }
 
+  let body: {
+    mode?: "listening" | "reading" | "writing_task1";
+    partNumber?: number;
+    passageNumber?: number;
+    fileUri?: string;
+    mediaId?: string;
+    pdfBase64?: string;
+    mimeType?: string;
+    audioUrls?: string[];
+    cleanupMedia?: boolean;
+    stream?: boolean;
+  };
+
   try {
-    const body = (await req.json()) as {
-      mode?: "listening" | "reading" | "writing_task1";
-      mediaId?: string;
-      pdfBase64?: string;
-      mimeType?: string;
-      audioUrls?: string[];
-      cleanupMedia?: boolean;
-    };
+    body = await req.json();
+  } catch {
+    return NextResponse.json(
+      { error: "So'rov formati noto'g'ri." },
+      { status: 400 }
+    );
+  }
 
-    const mode = body.mode;
-    if (mode !== "listening" && mode !== "reading" && mode !== "writing_task1") {
+  const mode = body.mode;
+  if (mode !== "listening" && mode !== "reading" && mode !== "writing_task1") {
+    return NextResponse.json(
+      { error: "Tahlil rejimi noto'g'ri (listening / reading / writing_task1)." },
+      { status: 400 }
+    );
+  }
+
+  const mimeType = (body.mimeType || "application/pdf").trim();
+  const fileUri = (body.fileUri || "").trim();
+  let base64Data = (body.pdfBase64 || "").trim();
+
+  if (!fileUri && !base64Data && body.mediaId) {
+    const stored = readStoredMedia(body.mediaId);
+    if (!stored) {
       return NextResponse.json(
-        { error: "Tahlil rejimi noto'g'ri (listening / reading / writing_task1)." },
-        { status: 400 }
+        { error: "Yuklangan PDF fayl topilmadi. Qayta yuklang." },
+        { status: 404 }
       );
     }
-
-    let base64Data = (body.pdfBase64 || "").trim();
-    let mimeType = (body.mimeType || "application/pdf").trim();
-
-    if (!base64Data && body.mediaId) {
-      const stored = readStoredMedia(body.mediaId);
-      if (!stored) {
-        return NextResponse.json(
-          { error: "Yuklangan PDF fayl topilmadi. Qayta yuklang." },
-          { status: 404 }
-        );
-      }
-      base64Data = stored.buffer.toString("base64");
-      mimeType = stored.meta.mimeType || "application/pdf";
-      if (body.cleanupMedia) {
-        deleteStoredMedia(body.mediaId);
-      }
+    base64Data = stored.buffer.toString("base64");
+    if (body.cleanupMedia) {
+      deleteStoredMedia(body.mediaId);
     }
+  }
 
-    if (!base64Data) {
-      return NextResponse.json(
-        { error: "PDF fayl yuborilmadi." },
-        { status: 400 }
-      );
-    }
+  if (!fileUri && !base64Data) {
+    return NextResponse.json(
+      { error: "PDF fayl yuborilmadi." },
+      { status: 400 }
+    );
+  }
 
+  const partNumber =
+    mode === "listening" &&
+    typeof body.partNumber === "number" &&
+    body.partNumber >= 1 &&
+    body.partNumber <= 4
+      ? Math.floor(body.partNumber)
+      : undefined;
+
+  const passageNumber =
+    mode === "reading" &&
+    typeof body.passageNumber === "number" &&
+    body.passageNumber >= 1 &&
+    body.passageNumber <= 3
+      ? Math.floor(body.passageNumber)
+      : undefined;
+
+  const prompt =
+    mode === "listening"
+      ? buildListeningPrompt(partNumber)
+      : mode === "reading"
+        ? buildReadingPrompt(passageNumber)
+        : WRITING_PARSER_PROMPT;
+
+  const docPart = fileUri
+    ? { fileData: { fileUri, mimeType } }
+    : { inlineData: { mimeType, data: base64Data } };
+
+  const runGeminiExtraction = async () => {
     const ai = new GoogleGenAI({ apiKey });
-    const prompt =
-      mode === "listening"
-        ? LISTENING_PARSER_PROMPT
-        : mode === "reading"
-          ? READING_PARSER_PROMPT
-          : WRITING_PARSER_PROMPT;
-
     const modelOrder = [
       "gemini-3.5-flash",
       "gemini-3.8-flash",
@@ -332,20 +265,13 @@ export async function POST(req: NextRequest) {
           contents: [
             {
               role: "user",
-              parts: [
-                { text: prompt },
-                {
-                  inlineData: {
-                    mimeType,
-                    data: base64Data,
-                  },
-                },
-              ],
+              parts: [docPart, { text: prompt }],
             },
           ],
           config: {
             responseMimeType: "application/json",
             temperature: 0.1,
+            thinkingConfig: { thinkingBudget: 0 },
           },
         });
         if (res.text && res.text.trim()) {
@@ -359,12 +285,8 @@ export async function POST(req: NextRequest) {
 
     if (!rawText) {
       console.error("PDF parser Gemini error:", lastErr);
-      return NextResponse.json(
-        {
-          error:
-            "AI PDF ni tahlil qila olmadi. PDF tiniq ekanini tekshirib qayta urinib ko'ring.",
-        },
-        { status: 502 }
+      throw new Error(
+        "AI PDF ni tahlil qila olmadi. Qayta urinib ko'ring."
       );
     }
 
@@ -378,27 +300,95 @@ export async function POST(req: NextRequest) {
         parsedJson,
         Array.isArray(body.audioUrls) ? body.audioUrls : []
       );
-      return NextResponse.json({
+      if (partNumber) {
+        const singlePart = normalized.parts[0];
+        const fixedPart = singlePart
+          ? {
+              ...singlePart,
+              part: partNumber,
+              audioUrl:
+                Array.isArray(body.audioUrls) && body.audioUrls.length === 1
+                  ? partNumber === 1
+                    ? body.audioUrls[0]
+                    : ""
+                  : Array.isArray(body.audioUrls)
+                    ? body.audioUrls[partNumber - 1] || ""
+                    : "",
+            }
+          : null;
+        const qStart = (partNumber - 1) * 10 + 1;
+        const qEnd = partNumber * 10;
+        const rawAnswers = Array.isArray(parsedJson.answerKey)
+          ? normalized.answerKey.filter(
+              (a) => a.number >= qStart && a.number <= qEnd
+            )
+          : normalized.answerKey.filter(
+              (a) => a.number >= qStart && a.number <= qEnd
+            );
+        return {
+          ok: true,
+          mode,
+          partNumber,
+          title: normalized.title,
+          part: fixedPart,
+          listeningParts: fixedPart ? [fixedPart] : normalized.parts,
+          answerKey: rawAnswers.map((a) => ({
+            ...a,
+            part: partNumber,
+            partLabel: `Part ${partNumber}`,
+          })),
+        };
+      }
+
+      return {
         ok: true,
         mode,
         title: normalized.title,
         listeningParts: normalized.parts,
         answerKey: normalized.answerKey,
-      });
+      };
     }
 
     if (mode === "reading") {
       const normalized = normalizeParsedReading(parsedJson);
-      return NextResponse.json({
+      if (passageNumber) {
+        const singlePassage = normalized.passages[0];
+        const fixedPassage = singlePassage
+          ? { ...singlePassage, passage: passageNumber }
+          : null;
+        const range = fixedPassage?.questionRange || [
+          passageNumber === 1 ? 1 : passageNumber === 2 ? 14 : 27,
+          passageNumber === 1 ? 13 : passageNumber === 2 ? 26 : 40,
+        ];
+        const filteredKeys = normalized.answerKey
+          .filter((a) => a.number >= range[0] && a.number <= range[1])
+          .map((a) => ({
+            ...a,
+            part: passageNumber,
+            partLabel: `Passage ${passageNumber}`,
+          }));
+
+        return {
+          ok: true,
+          mode,
+          passageNumber,
+          title: normalized.title,
+          passage: fixedPassage,
+          readingPassages: fixedPassage ? [fixedPassage] : normalized.passages,
+          answerKey: filteredKeys,
+        };
+      }
+
+      return {
         ok: true,
         mode,
         title: normalized.title,
         readingPassages: normalized.passages,
         answerKey: normalized.answerKey,
-      });
+      };
     }
 
-    return NextResponse.json({
+    return {
       ok: true,
       mode,
       task1Title:
@@ -417,12 +407,68 @@ export async function POST(req: NextRequest) {
         typeof parsedJson.task2Prompt === "string"
           ? parsedJson.task2Prompt
           : "",
+    };
+  };
+
+  // Streaming NDJSON mode keeps Vercel / proxy connections alive with 3s heartbeats!
+  if (body.stream) {
+    const encoder = new TextEncoder();
+    const readable = new ReadableStream({
+      async start(controller) {
+        const sendLine = (obj: unknown) => {
+          try {
+            controller.enqueue(encoder.encode(`${JSON.stringify(obj)}\n`));
+          } catch {}
+        };
+
+        sendLine({ type: "ping", ts: Date.now() });
+        const heartbeat = setInterval(() => {
+          sendLine({ type: "ping", ts: Date.now() });
+        }, 3000);
+
+        try {
+          const result = await runGeminiExtraction();
+          sendLine({ type: "result", data: result });
+        } catch (err) {
+          sendLine({
+            type: "error",
+            error:
+              err instanceof Error
+                ? err.message
+                : "PDF ni CDI formatga o'tkazishda xatolik yuz berdi.",
+          });
+        } finally {
+          clearInterval(heartbeat);
+          try {
+            controller.close();
+          } catch {}
+        }
+      },
     });
+
+    return new Response(readable, {
+      status: 200,
+      headers: {
+        "Content-Type": "application/x-ndjson; charset=utf-8",
+        "Cache-Control": "no-cache, no-transform",
+        "X-Accel-Buffering": "no",
+      },
+    });
+  }
+
+  try {
+    const result = await runGeminiExtraction();
+    return NextResponse.json(result);
   } catch (err) {
     console.error("Admin parse-pdf error:", err);
     return NextResponse.json(
-      { error: "PDF ni CDI formatga o'tkazishda xatolik yuz berdi." },
-      { status: 500 }
+      {
+        error:
+          err instanceof Error
+            ? err.message
+            : "PDF ni CDI formatga o'tkazishda xatolik yuz berdi.",
+      },
+      { status: 502 }
     );
   }
 }

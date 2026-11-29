@@ -26,7 +26,11 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import { fileToBase64, uploadAdminMediaFile } from "@/lib/client-upload";
+import {
+  parseListeningPdfInParallel,
+  parseReadingPdfInParallel,
+} from "@/lib/client-pdf-parser";
+import { uploadAdminMediaFile } from "@/lib/client-upload";
 import type {
   ExamAnswerItem,
   ExamRoomStatus,
@@ -100,6 +104,7 @@ export function AdminMockExamsTab({ onToast }: AdminMockExamsTabProps) {
     null
   );
   const [parsingListening, setParsingListening] = useState(false);
+  const [listeningStatusText, setListeningStatusText] = useState("");
   const [parsedListeningParts, setParsedListeningParts] = useState<
     ListeningPartData[] | null
   >(null);
@@ -110,6 +115,7 @@ export function AdminMockExamsTab({ onToast }: AdminMockExamsTabProps) {
   // Reading builder inside Mock Modal (PDF ONLY — NO audio!)
   const [newReadingPdf, setNewReadingPdf] = useState<File | null>(null);
   const [parsingReading, setParsingReading] = useState(false);
+  const [readingStatusText, setReadingStatusText] = useState("");
   const [parsedReadingPassages, setParsedReadingPassages] = useState<
     ReadingPassageData[] | null
   >(null);
@@ -435,22 +441,15 @@ export function AdminMockExamsTab({ onToast }: AdminMockExamsTabProps) {
     }
   };
 
-  // Parse Listening PDF inside Mock Builder
+  // Parse Listening PDF inside Mock Builder (Fast Parallel Per-Part!)
   const handleParseMockListeningPdf = async () => {
     if (!newListeningPdf) {
       onToast("err", "Avval Listening PDF faylini tanlang.");
       return;
     }
     setParsingListening(true);
+    setListeningStatusText("Listening PDF yuklanmoqda...");
     try {
-      let mediaId: string | undefined;
-      let pdfBase64: string | undefined;
-      if (newListeningPdf.size > 2.5 * 1024 * 1024) {
-        const up = await uploadAdminMediaFile(newListeningPdf);
-        mediaId = up.id;
-      } else {
-        pdfBase64 = await fileToBase64(newListeningPdf);
-      }
       const activeAudios =
         newAudioMode === "single"
           ? newAudioUrls[0]
@@ -458,89 +457,48 @@ export function AdminMockExamsTab({ onToast }: AdminMockExamsTabProps) {
             : []
           : newAudioUrls;
 
-      const res = await fetch("/api/admin/parse-pdf", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        credentials: "same-origin",
-        body: JSON.stringify({
-          mode: "listening",
-          mediaId,
-          pdfBase64,
-          mimeType: newListeningPdf.type || "application/pdf",
-          audioUrls: activeAudios,
-          cleanupMedia: true,
-        }),
-      });
-      const data = (await res.json()) as {
-        ok?: boolean;
-        listeningParts?: ListeningPartData[];
-        answerKey?: ExamAnswerItem[];
-        error?: string;
-      };
-      if (!res.ok || !data.ok || !Array.isArray(data.listeningParts)) {
-        throw new Error(data.error || "Listening PDF ni o'qib bo'lmadi.");
-      }
-      setParsedListeningParts(data.listeningParts);
-      setParsedListeningKey(data.answerKey || []);
+      const result = await parseListeningPdfInParallel(
+        newListeningPdf,
+        activeAudios,
+        (msg) => setListeningStatusText(msg)
+      );
+      setParsedListeningParts(result.listeningParts);
+      setParsedListeningKey(result.answerKey);
       onToast(
         "ok",
-        `Listening PDF tayyor (${data.listeningParts.length} qism, ${(data.answerKey || []).length} savol)!`
+        `Listening PDF tayyor (${result.listeningParts.length} qism, ${result.answerKey.length} savol)!`
       );
     } catch (err) {
       onToast("err", err instanceof Error ? err.message : "Xatolik.");
     } finally {
       setParsingListening(false);
+      setListeningStatusText("");
     }
   };
 
-  // Parse Reading PDF inside Mock Builder (NO audio asked!)
+  // Parse Reading PDF inside Mock Builder (Fast Parallel Per-Passage, NO audio asked!)
   const handleParseMockReadingPdf = async () => {
     if (!newReadingPdf) {
       onToast("err", "Avval Reading PDF faylini tanlang.");
       return;
     }
     setParsingReading(true);
+    setReadingStatusText("Reading PDF yuklanmoqda...");
     try {
-      let mediaId: string | undefined;
-      let pdfBase64: string | undefined;
-      if (newReadingPdf.size > 2.5 * 1024 * 1024) {
-        const up = await uploadAdminMediaFile(newReadingPdf);
-        mediaId = up.id;
-      } else {
-        pdfBase64 = await fileToBase64(newReadingPdf);
-      }
-
-      const res = await fetch("/api/admin/parse-pdf", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        credentials: "same-origin",
-        body: JSON.stringify({
-          mode: "reading",
-          mediaId,
-          pdfBase64,
-          mimeType: newReadingPdf.type || "application/pdf",
-          cleanupMedia: true,
-        }),
-      });
-      const data = (await res.json()) as {
-        ok?: boolean;
-        readingPassages?: ReadingPassageData[];
-        answerKey?: ExamAnswerItem[];
-        error?: string;
-      };
-      if (!res.ok || !data.ok || !Array.isArray(data.readingPassages)) {
-        throw new Error(data.error || "Reading PDF ni o'qib bo'lmadi.");
-      }
-      setParsedReadingPassages(data.readingPassages);
-      setParsedReadingKey(data.answerKey || []);
+      const result = await parseReadingPdfInParallel(newReadingPdf, (msg) =>
+        setReadingStatusText(msg)
+      );
+      setParsedReadingPassages(result.readingPassages);
+      setParsedReadingKey(result.answerKey);
       onToast(
         "ok",
-        `Reading PDF tayyor (${data.readingPassages.length} passage, ${(data.answerKey || []).length} savol)!`
+        `Reading PDF tayyor (${result.readingPassages.length} passage, ${result.answerKey.length} savol)!`
       );
     } catch (err) {
       onToast("err", err instanceof Error ? err.message : "Xatolik.");
     } finally {
       setParsingReading(false);
+      setReadingStatusText("");
     }
   };
 
@@ -1377,7 +1335,7 @@ export function AdminMockExamsTab({ onToast }: AdminMockExamsTabProps) {
                           {parsingListening ? (
                             <>
                               <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                              <span>O&apos;qilmoqda...</span>
+                              <span>{listeningStatusText || "O'qilmoqda..."}</span>
                             </>
                           ) : (
                             <>
@@ -1718,7 +1676,9 @@ export function AdminMockExamsTab({ onToast }: AdminMockExamsTabProps) {
                         {parsingReading ? (
                           <>
                             <Loader2 className="h-4 w-4 animate-spin" />
-                            <span>Reading PDF tahlil qilinmoqda...</span>
+                            <span>
+                              {readingStatusText || "Reading PDF tahlil qilinmoqda..."}
+                            </span>
                           </>
                         ) : (
                           <>

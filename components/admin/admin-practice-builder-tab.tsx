@@ -17,7 +17,11 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import { fileToBase64, uploadAdminMediaFile } from "@/lib/client-upload";
+import {
+  parseListeningPdfInParallel,
+  parseReadingPdfInParallel,
+} from "@/lib/client-pdf-parser";
+import { uploadAdminMediaFile } from "@/lib/client-upload";
 import type {
   CustomPracticeTest,
   ExamAnswerItem,
@@ -70,6 +74,7 @@ export function AdminPracticeBuilderTab({
 
   // Parsed CDI payload
   const [parsingPdf, setParsingPdf] = useState(false);
+  const [parseStatusText, setParseStatusText] = useState("");
   const [listeningParts, setListeningParts] = useState<ListeningPartData[] | null>(
     null
   );
@@ -231,17 +236,8 @@ export function AdminPracticeBuilderTab({
       return;
     }
     setParsingPdf(true);
+    setParseStatusText("PDF AI serveriga yuklanmoqda...");
     try {
-      let mediaId: string | undefined;
-      let pdfBase64: string | undefined;
-
-      if (pdfFile.size > 2.5 * 1024 * 1024) {
-        const uploaded = await uploadAdminMediaFile(pdfFile);
-        mediaId = uploaded.id;
-      } else {
-        pdfBase64 = await fileToBase64(pdfFile);
-      }
-
       const activeAudioUrls =
         skill === "listening"
           ? audioMode === "single"
@@ -251,52 +247,35 @@ export function AdminPracticeBuilderTab({
             : audioUrls
           : [];
 
-      const res = await fetch("/api/admin/parse-pdf", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        credentials: "same-origin",
-        body: JSON.stringify({
-          mode: skill,
-          mediaId,
-          pdfBase64,
-          mimeType: pdfFile.type || "application/pdf",
-          audioUrls: activeAudioUrls,
-          cleanupMedia: true,
-        }),
-      });
-
-      const data = (await res.json()) as {
-        ok?: boolean;
-        title?: string;
-        listeningParts?: ListeningPartData[];
-        readingPassages?: ReadingPassageData[];
-        answerKey?: ExamAnswerItem[];
-        error?: string;
-      };
-
-      if (!res.ok || !data.ok) {
-        throw new Error(data.error || "PDF ni tahlil qilib bo'lmadi.");
+      if (skill === "listening") {
+        const result = await parseListeningPdfInParallel(
+          pdfFile,
+          activeAudioUrls,
+          (msg) => setParseStatusText(msg)
+        );
+        if (!title.trim() && result.title) {
+          setTitle(result.title);
+        }
+        setListeningParts(result.listeningParts);
+        setAnswerKey(result.answerKey);
+        onToast(
+          "ok",
+          `PDF CDI formatga o'tkazildi (${result.listeningParts.length} qism, 40 savol)!`
+        );
+      } else {
+        const result = await parseReadingPdfInParallel(pdfFile, (msg) =>
+          setParseStatusText(msg)
+        );
+        if (!title.trim() && result.title) {
+          setTitle(result.title);
+        }
+        setReadingPassages(result.readingPassages);
+        setAnswerKey(result.answerKey);
+        onToast(
+          "ok",
+          `PDF CDI formatga o'tkazildi (${result.readingPassages.length} passage, 40 savol)!`
+        );
       }
-
-      if (!title.trim() && data.title) {
-        setTitle(data.title);
-      }
-      if (skill === "listening" && Array.isArray(data.listeningParts)) {
-        setListeningParts(data.listeningParts);
-      }
-      if (skill === "reading" && Array.isArray(data.readingPassages)) {
-        setReadingPassages(data.readingPassages);
-      }
-      if (Array.isArray(data.answerKey)) {
-        setAnswerKey(data.answerKey);
-      }
-
-      onToast(
-        "ok",
-        skill === "listening"
-          ? `PDF CDI formatga o'tkazildi (${data.listeningParts?.length || 0} qism)!`
-          : `PDF CDI formatga o'tkazildi (${data.readingPassages?.length || 0} passage)!`
-      );
     } catch (err) {
       onToast(
         "err",
@@ -304,6 +283,7 @@ export function AdminPracticeBuilderTab({
       );
     } finally {
       setParsingPdf(false);
+      setParseStatusText("");
     }
   };
 
@@ -640,7 +620,9 @@ export function AdminPracticeBuilderTab({
               {parsingPdf ? (
                 <>
                   <Loader2 className="h-4 w-4 animate-spin" />
-                  <span>PDF CDI formatga o&apos;tkazilmoqda...</span>
+                  <span>
+                    {parseStatusText || "PDF CDI formatga o'tkazilmoqda..."}
+                  </span>
                 </>
               ) : (
                 <>
