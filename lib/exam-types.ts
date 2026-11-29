@@ -208,6 +208,7 @@ export interface WritingTask1Config {
   prompt: string;
   minWords: number;
   durationSeconds: number; // 1200 = 20:00
+  imageUrl?: string | null;
   chartTitle: string;
   yMax: number;
   yStep: number;
@@ -316,4 +317,22 @@ export interface TeacherAccount {
   email: string;
   role: "super_admin" | "teacher";
   createdAt: string;
+}
+
+export interface CustomPracticeTest {
+  id: string;
+  skill: "listening" | "reading";
+  title: string;
+  subtitle: string;
+  durationMinutes: number;
+  extraCheckMinutes?: number;
+  questionsCount: number;
+  sectionsCount: number;
+  sectionsSummary: { label: string; title: string; range: string }[];
+  listeningParts?: ListeningPartData[];
+  readingPassages?: ReadingPassageData[];
+  answerKey: ExamAnswerItem[];
+  createdBy: string;
+  createdAt: string;
+  updatedAt: string;
 }

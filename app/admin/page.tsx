@@ -32,6 +32,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { AdminMockExamsTab } from "@/components/admin/admin-mock-exams-tab";
 import { AdminMockResultsTab } from "@/components/admin/admin-mock-results-tab";
+import { AdminPracticeBuilderTab } from "@/components/admin/admin-practice-builder-tab";
 import { BrandLogo } from "@/components/brand";
 import {
   type AdminUserRow,
@@ -85,7 +86,7 @@ export default function AdminPanelPage() {
   const [authenticated, setAuthenticated] = useState(false);
   const [adminEmail, setAdminEmail] = useState("");
   const [activeSection, setActiveSection] = useState<
-    "mock_exams" | "mock_results" | "users"
+    "mock_exams" | "practice_tests" | "mock_results" | "users"
   >("mock_exams");
 
   // Login form state
@@ -749,7 +750,22 @@ export default function AdminPanelPage() {
             )}
           >
             <ClipboardList className="h-3.5 w-3.5" />
-            <span>Mock Exams</span>
+            <span>Mock Exams (/exam)</span>
+          </button>
+
+          <button
+            type="button"
+            data-testid="admin-tab-practice-tests"
+            onClick={() => setActiveSection("practice_tests")}
+            className={cn(
+              "inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-bold transition",
+              activeSection === "practice_tests"
+                ? "bg-white text-zinc-950"
+                : "border border-zinc-800 bg-[#18181b] text-zinc-400 hover:border-zinc-600 hover:text-white"
+            )}
+          >
+            <Sparkles className="h-3.5 w-3.5" />
+            <span>Oddiy Rejim Testlari</span>
           </button>
 
           <button
@@ -788,6 +804,10 @@ export default function AdminPanelPage() {
       <main className="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
         {activeSection === "mock_exams" && (
           <AdminMockExamsTab onToast={showToast} />
+        )}
+
+        {activeSection === "practice_tests" && (
+          <AdminPracticeBuilderTab onToast={showToast} />
         )}
 
         {activeSection === "mock_results" && (

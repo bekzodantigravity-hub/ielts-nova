@@ -9,14 +9,18 @@ import {
 } from "./exam-grading";
 import { createDefaultMock1, DEFAULT_EXAM_PASSWORD, MOCK_1_ID } from "./exam-mock1";
 import type {
+  ExamAnswerItem,
   ExamRoomStatus,
   ExamStartMode,
   ExamSubmissionRecord,
   ExamWritingMode,
+  ListeningPartData,
   LobbyParticipant,
   MockExamConfig,
   MockExamPublicPayload,
+  ReadingPassageData,
   TeacherAccount,
+  WritingTask1Config,
 } from "./exam-types";
 
 interface ExamDatabaseSchema {
@@ -293,6 +297,11 @@ export async function createNewMockExam(input: {
   writingMode?: ExamWritingMode;
   readingDurationSeconds?: number;
   writingDurationSeconds?: number;
+  listeningParts?: ListeningPartData[];
+  listeningKey?: ExamAnswerItem[];
+  readingPassages?: ReadingPassageData[];
+  readingKey?: ExamAnswerItem[];
+  writingTask1?: Partial<WritingTask1Config>;
   writingTask2Prompt?: string;
 }): Promise<MockExamConfig> {
   const template = createDefaultMock1();
@@ -303,6 +312,33 @@ export async function createNewMockExam(input: {
   const writingDurationSeconds =
     input.writingDurationSeconds ?? (writingMode === "task1_and_task2" ? 60 * 60 : 20 * 60);
 
+  const resolvedListeningParts =
+    Array.isArray(input.listeningParts) && input.listeningParts.length > 0
+      ? input.listeningParts
+      : template.listeningParts;
+  const resolvedListeningKey =
+    Array.isArray(input.listeningKey) && input.listeningKey.length > 0
+      ? input.listeningKey
+      : template.listeningKey;
+  const resolvedReadingPassages =
+    Array.isArray(input.readingPassages) && input.readingPassages.length > 0
+      ? input.readingPassages
+      : template.readingPassages;
+  const resolvedReadingKey =
+    Array.isArray(input.readingKey) && input.readingKey.length > 0
+      ? input.readingKey
+      : template.readingKey;
+
+  const resolvedTask1: WritingTask1Config = {
+    ...template.writingTask1,
+    ...(input.writingTask1 || {}),
+    prompt: input.writingTask1?.prompt?.trim() || template.writingTask1.prompt,
+    title: input.writingTask1?.title?.trim() || template.writingTask1.title,
+    chartTitle:
+      input.writingTask1?.chartTitle?.trim() || template.writingTask1.chartTitle,
+    imageUrl: input.writingTask1?.imageUrl ?? null,
+  };
+
   const created: MockExamConfig = {
     ...template,
     id,
@@ -310,15 +346,21 @@ export async function createNewMockExam(input: {
     subtitle:
       input.subtitle?.trim() ||
       (writingMode === "task1_and_task2"
-        ? "Listening (40 Q) · Reading (60:00) · Writing Task 1 + Task 2 (60:00)"
-        : "Listening (40 Q) · Reading (60:00) · Writing Task 1 (20:00)"),
+        ? `Listening (${resolvedListeningKey.length} Q) · Reading (60:00) · Writing Task 1 + Task 2 (60:00)`
+        : `Listening (${resolvedListeningKey.length} Q) · Reading (60:00) · Writing Task 1 (20:00)`),
     password: (input.password || DEFAULT_EXAM_PASSWORD).trim().toLowerCase(),
     startMode: input.startMode === "individual" ? "individual" : "proctor",
     status: "waiting",
     startedAt: null,
+    currentSessionId: null,
     writingMode,
     readingDurationSeconds: input.readingDurationSeconds ?? 60 * 60,
     writingDurationSeconds,
+    listeningParts: resolvedListeningParts,
+    listeningKey: resolvedListeningKey,
+    readingPassages: resolvedReadingPassages,
+    readingKey: resolvedReadingKey,
+    writingTask1: resolvedTask1,
     writingTask2:
       writingMode === "task1_and_task2"
         ? {

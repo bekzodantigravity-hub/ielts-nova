@@ -2,13 +2,18 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { FileSearch } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { StaggerContainer, StaggerItem } from "@/components/motion";
 import { TestCard } from "@/components/test-card";
 import { btnOutline, EmptyState, PageHeader, TabBar } from "@/components/ui";
 import { DICT } from "@/lib/i18n";
+import {
+  type CustomPracticeSummary,
+  customSummaryToOfficialTest,
+  getArchivedPracticeTests,
+} from "@/lib/practice-local-store";
 import { testSummary, useAppState } from "@/lib/store";
-import { OFFICIAL_TESTS } from "@/lib/tests-registry";
+import { OFFICIAL_TESTS, type OfficialTest } from "@/lib/tests-registry";
 
 type FilterTab = "all" | "listening" | "reading" | "in_progress" | "completed";
 type SortOrder = "default" | "listening" | "reading";
@@ -18,8 +23,40 @@ export default function PracticeCatalogPage() {
   const t = DICT[state.lang].practice;
   const [filter, setFilter] = useState<FilterTab>("all");
   const [sort, setSort] = useState<SortOrder>("default");
+  const [customTests, setCustomTests] = useState<OfficialTest[]>([]);
 
-  const catalogTests = OFFICIAL_TESTS.filter((test) => test.skill !== "full");
+  useEffect(() => {
+    let active = true;
+    const localList = getArchivedPracticeTests().map(customSummaryToOfficialTest);
+    if (localList.length > 0) setCustomTests(localList);
+
+    fetch("/api/practice-tests", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((data: { ok?: boolean; tests?: CustomPracticeSummary[] }) => {
+        if (!active || !data.ok || !Array.isArray(data.tests)) return;
+        const byId = new Map<string, OfficialTest>();
+        for (const item of data.tests) {
+          byId.set(item.id, customSummaryToOfficialTest(item));
+        }
+        for (const loc of localList) {
+          if (!byId.has(loc.id)) byId.set(loc.id, loc);
+        }
+        setCustomTests(Array.from(byId.values()));
+      })
+      .catch(() => {});
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const catalogTests = useMemo(
+    () => [
+      ...customTests,
+      ...OFFICIAL_TESTS.filter((test) => test.skill !== "full"),
+    ],
+    [customTests]
+  );
 
   const summaries = Object.fromEntries(
     catalogTests.map((test) => [test.id, testSummary(state, test.id)])

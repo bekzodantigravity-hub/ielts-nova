@@ -2,6 +2,7 @@
 
 import { notFound, useParams, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { CustomCdiPracticeRunner } from "@/components/practice/custom-cdi-runner";
 import {
   actions,
   type ClientAuthUser,
@@ -17,8 +18,10 @@ export default function FullscreenTestRunnerPage() {
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
   const [authorized, setAuthorized] = useState(false);
 
-  const testId = params.testId as TestId;
-  const test = TEST_BY_ID[testId];
+  const rawTestId = String(params.testId || "");
+  const isCustomTest = rawTestId.startsWith("custom-");
+  const testId = rawTestId as TestId;
+  const test = isCustomTest ? undefined : TEST_BY_ID[testId];
 
   useEffect(() => {
     let active = true;
@@ -119,7 +122,7 @@ export default function FullscreenTestRunnerPage() {
     win.postMessage({ type: "IELTS_NOVA_SET_LANG", lang: state.lang }, "*");
   }, [state.theme, state.lang]);
 
-  if (!test) {
+  if (!isCustomTest && !test) {
     notFound();
   }
 
@@ -129,6 +132,19 @@ export default function FullscreenTestRunnerPage() {
         <span className="h-3 w-3 animate-ping rounded-full bg-emerald-500" />
       </div>
     );
+  }
+
+  if (isCustomTest) {
+    return (
+      <CustomCdiPracticeRunner
+        testId={rawTestId}
+        candidateName={state.authUser?.name || state.profile.name || "Candidate"}
+      />
+    );
+  }
+
+  if (!test) {
+    notFound();
   }
 
   const microTopics = test.sections

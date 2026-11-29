@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   Award,
   BookOpen,
@@ -13,11 +13,17 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { DICT } from "@/lib/i18n";
+import {
+  type CustomPracticeSummary,
+  customSummaryToOfficialTest,
+  getArchivedPracticeTests,
+} from "@/lib/practice-local-store";
 import { testSummary, useAppState } from "@/lib/store";
 import {
   ActiveSkill,
   LISTENING_BAND_TABLE,
   OFFICIAL_TESTS,
+  type OfficialTest,
   READING_BAND_TABLE,
   TEST_BY_ID,
   type TestId,
@@ -52,10 +58,50 @@ export function ModuleOverview({
 
   const resolvedInitialTest = TEST_BY_ID[testId] || OFFICIAL_TESTS[0];
   const activeSkill = skill || resolvedInitialTest.skill;
-  const skillTests = OFFICIAL_TESTS.filter((x) => x.skill === activeSkill);
+  const [customTests, setCustomTests] = useState<OfficialTest[]>([]);
+
+  useEffect(() => {
+    if (activeSkill !== "listening" && activeSkill !== "reading") return;
+    let active = true;
+    const localList = getArchivedPracticeTests()
+      .filter((t) => t.skill === activeSkill)
+      .map(customSummaryToOfficialTest);
+    if (localList.length > 0) setCustomTests(localList);
+
+    fetch(`/api/practice-tests?skill=${activeSkill}`, { cache: "no-store" })
+      .then((r) => r.json())
+      .then((data: { ok?: boolean; tests?: CustomPracticeSummary[] }) => {
+        if (!active || !data.ok || !Array.isArray(data.tests)) return;
+        const byId = new Map<string, OfficialTest>();
+        for (const t of data.tests) {
+          byId.set(t.id, customSummaryToOfficialTest(t));
+        }
+        for (const l of localList) {
+          if (!byId.has(l.id)) byId.set(l.id, l);
+        }
+        setCustomTests(Array.from(byId.values()));
+      })
+      .catch(() => {});
+
+    return () => {
+      active = false;
+    };
+  }, [activeSkill]);
+
+  const skillTests = useMemo(
+    () => [
+      ...customTests,
+      ...OFFICIAL_TESTS.filter((x) => x.skill === activeSkill),
+    ],
+    [customTests, activeSkill]
+  );
 
   const [currentId, setCurrentId] = useState<TestId>(testId);
-  const test = TEST_BY_ID[currentId] || skillTests[0] || resolvedInitialTest;
+  const test =
+    skillTests.find((x) => x.id === currentId) ||
+    TEST_BY_ID[currentId] ||
+    skillTests[0] ||
+    resolvedInitialTest;
   const summary = testSummary(state, test.id);
   const Icon = test.skill === "listening" ? Headphones : BookOpen;
   const bandTable =

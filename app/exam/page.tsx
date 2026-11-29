@@ -621,6 +621,7 @@ export default function ClosedCdiExamPage() {
                     Imtihon tanlang
                   </label>
                   <select
+                    data-testid="exam-mock-selector"
                     value={selectedMockId}
                     onChange={(e) => setSelectedMockId(e.target.value)}
                     className="mt-1.5 w-full rounded-lg border border-zinc-800 bg-[#18181b] px-3.5 py-2.5 text-sm font-medium text-white focus:border-zinc-500 focus:outline-none"

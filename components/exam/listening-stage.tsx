@@ -99,15 +99,25 @@ export function ListeningStage({
   const playPartAt = useCallback(
     async (partIdx: number, startSec: number) => {
       const el = audioRef.current;
-      const partObj = parts[partIdx];
-      if (!el || !partObj) return;
+      if (!el) return;
 
-      currentPartIdxRef.current = partIdx;
+      // Support BOTH 4 separate per-part audio files AND 1 single combined audio file (attached to Part 1)
+      let resolvedIdx = partIdx;
+      let partObj = parts[resolvedIdx];
+      if (!partObj || !partObj.audioUrl?.trim()) {
+        const firstPlayable = parts.findIndex((p) => Boolean(p.audioUrl?.trim()));
+        if (firstPlayable < 0) return;
+        resolvedIdx = firstPlayable;
+        partObj = parts[resolvedIdx];
+      }
+
+      currentPartIdxRef.current = resolvedIdx;
       expectedTimeRef.current = startSec;
-      setActivePartIdx(partIdx);
+      setActivePartIdx(resolvedIdx);
 
-      if (!el.src.endsWith(partObj.audioUrl)) {
-        el.src = partObj.audioUrl;
+      const audioSrc = partObj.audioUrl.trim();
+      if (!el.src.endsWith(audioSrc)) {
+        el.src = audioSrc;
         el.load();
       }
       el.volume = volume;
@@ -189,14 +199,21 @@ export function ListeningStage({
   };
 
   const handleAudioEnded = () => {
-    const nextIdx = currentPartIdxRef.current + 1;
-    if (nextIdx < parts.length) {
+    // Find next part with its own audio URL (skips empty URLs when 1 combined audio file is used)
+    let nextIdx = -1;
+    for (let i = currentPartIdxRef.current + 1; i < parts.length; i++) {
+      if (parts[i]?.audioUrl?.trim()) {
+        nextIdx = i;
+        break;
+      }
+    }
+    if (nextIdx >= 0) {
       expectedTimeRef.current = 0;
       setDisplayTime(0);
       void playPartAt(nextIdx, 0);
     } else {
       setIsPlaying(false);
-      // Automatically grant 2:00 minutes to review answers after Part 4 ends
+      // Automatically grant 2:00 minutes to review answers after audio finishes
       onStartTransferTimer();
     }
   };
@@ -237,7 +254,7 @@ export function ListeningStage({
           if (Number.isFinite(dur)) setAudioDuration(dur);
         }}
       />
-      {isPlaying && nextPreloadPart && (
+      {isPlaying && nextPreloadPart?.audioUrl?.trim() && (
         <audio src={nextPreloadPart.audioUrl} preload="auto" className="hidden" />
       )}
 

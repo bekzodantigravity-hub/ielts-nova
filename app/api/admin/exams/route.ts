@@ -15,7 +15,14 @@ import {
   removeTeacherAccount,
   saveMockExam,
 } from "@/lib/exam-db";
-import type { ExamStartMode, ExamWritingMode } from "@/lib/exam-types";
+import type {
+  ExamAnswerItem,
+  ExamStartMode,
+  ExamWritingMode,
+  ListeningPartData,
+  ReadingPassageData,
+  WritingTask1Config,
+} from "@/lib/exam-types";
 
 export const dynamic = "force-dynamic";
 
@@ -88,6 +95,11 @@ export async function POST(req: NextRequest) {
       startMode?: ExamStartMode;
       writingMode?: ExamWritingMode;
       writingDurationSeconds?: number;
+      listeningParts?: ListeningPartData[];
+      listeningKey?: ExamAnswerItem[];
+      readingPassages?: ReadingPassageData[];
+      readingKey?: ExamAnswerItem[];
+      writingTask1?: Partial<WritingTask1Config>;
       writingTask2Prompt?: string;
       teacherName?: string;
       teacherEmail?: string;
@@ -121,6 +133,11 @@ export async function POST(req: NextRequest) {
       startMode: body.startMode,
       writingMode: body.writingMode,
       writingDurationSeconds: body.writingDurationSeconds,
+      listeningParts: body.listeningParts,
+      listeningKey: body.listeningKey,
+      readingPassages: body.readingPassages,
+      readingKey: body.readingKey,
+      writingTask1: body.writingTask1,
       writingTask2Prompt: body.writingTask2Prompt,
     });
 

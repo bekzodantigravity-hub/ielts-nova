@@ -39,6 +39,7 @@ export function WritingStage({
   const isDark = theme === "dark";
   const [activeTask, setActiveTask] = useState<1 | 2>(1);
   const [confirmOpen, setConfirmOpen] = useState(false);
+  const [zoomImageOpen, setZoomImageOpen] = useState(false);
 
   const hasTask2 = writingMode === "task1_and_task2" && Boolean(task2);
   const wordCount1 = countWords(task1Text);
@@ -139,7 +140,44 @@ export function WritingStage({
                 </div>
               </div>
 
-              <Task1Chart config={task1} />
+              {task1.imageUrl ? (
+                <div className="space-y-2">
+                  <div
+                    onClick={() => setZoomImageOpen(true)}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") setZoomImageOpen(true);
+                    }}
+                    className="group relative cursor-zoom-in overflow-hidden rounded border border-zinc-300 bg-white p-2 shadow-xs"
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={task1.imageUrl}
+                      alt={task1.chartTitle || "Writing Task 1 Visual"}
+                      className="mx-auto max-h-[380px] w-full object-contain"
+                    />
+                    <span className="absolute right-2 bottom-2 rounded bg-black/70 px-2 py-1 font-mono text-[10px] font-semibold text-white">
+                      Kattalashtirish uchun bosing
+                    </span>
+                  </div>
+                  {zoomImageOpen && (
+                    <div
+                      onClick={() => setZoomImageOpen(false)}
+                      className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-6 backdrop-blur-xs"
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={task1.imageUrl}
+                        alt={task1.chartTitle || "Writing Task 1 Visual Zoom"}
+                        className="max-h-[90vh] max-w-[92vw] rounded-lg bg-white p-2 object-contain shadow-2xl"
+                      />
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <Task1Chart config={task1} />
+              )}
             </div>
           ) : (
             task2 && (
