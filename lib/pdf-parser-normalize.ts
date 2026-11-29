@@ -24,13 +24,20 @@ function ensureRange(v: unknown, defStart: number, defEnd: number): [number, num
 
 export function normalizeParsedListening(
   raw: Record<string, unknown>,
-  audioUrls: string[]
+  audioUrls: string[],
+  expectedPartNumber?: number
 ): {
   title: string;
   parts: ListeningPartData[];
   answerKey: ExamAnswerItem[];
 } {
-  const rawParts = Array.isArray(raw.parts) ? raw.parts : [];
+  const rawParts = Array.isArray(raw.parts)
+    ? raw.parts
+    : raw.part && typeof raw.part === "object"
+      ? [raw.part]
+      : Array.isArray(raw.sections)
+        ? [raw]
+        : [];
   const defaultRanges: [number, number][] = [
     [1, 10],
     [11, 20],
@@ -40,16 +47,23 @@ export function normalizeParsedListening(
 
   const parts: ListeningPartData[] = rawParts.slice(0, 4).map((rp, idx) => {
     const obj = (rp && typeof rp === "object" ? rp : {}) as Record<string, unknown>;
-    const defRange = defaultRanges[idx] || [idx * 10 + 1, (idx + 1) * 10];
+    const partNum =
+      expectedPartNumber && expectedPartNumber >= 1 && expectedPartNumber <= 4
+        ? expectedPartNumber
+        : Math.min(4, Math.max(1, toNum(obj.part, idx + 1)));
+    const defRange = defaultRanges[partNum - 1] || [
+      (partNum - 1) * 10 + 1,
+      partNum * 10,
+    ];
     const qRange = ensureRange(obj.questionRange, defRange[0], defRange[1]);
 
     // If only 1 combined audio was uploaded, put it on Part 1 and leave Parts 2-4 empty so ListeningStage plays seamlessly
     const resolvedAudio =
       audioUrls.length === 1
-        ? idx === 0
+        ? partNum === 1
           ? audioUrls[0]
           : ""
-        : audioUrls[idx] || "";
+        : audioUrls[partNum - 1] || "";
 
     const rawSections = Array.isArray(obj.sections) ? obj.sections : [];
     const sections: ListeningPartData["sections"] = [];
@@ -260,8 +274,8 @@ export function normalizeParsedListening(
     }
 
     return {
-      part: idx + 1,
-      title: cleanStr(obj.title) || `Part ${idx + 1}`,
+      part: partNum,
+      title: cleanStr(obj.title) || `Part ${partNum}`,
       subtitle: cleanStr(obj.subtitle) || `Questions ${qRange[0]}–${qRange[1]}`,
       audioUrl: resolvedAudio,
       questionRange: qRange,
@@ -269,7 +283,7 @@ export function normalizeParsedListening(
     };
   });
 
-  const answerKey = normalizeAnswerKey(raw.answerKey, "listening", parts.length);
+  const answerKey = normalizeAnswerKey(raw.answerKey, "listening", 4);
 
   return {
     title: cleanStr(raw.title) || "Custom Listening Test",
@@ -278,12 +292,21 @@ export function normalizeParsedListening(
   };
 }
 
-export function normalizeParsedReading(raw: Record<string, unknown>): {
+export function normalizeParsedReading(
+  raw: Record<string, unknown>,
+  expectedPassageNumber?: number
+): {
   title: string;
   passages: ReadingPassageData[];
   answerKey: ExamAnswerItem[];
 } {
-  const rawPassages = Array.isArray(raw.passages) ? raw.passages : [];
+  const rawPassages = Array.isArray(raw.passages)
+    ? raw.passages
+    : raw.passage && typeof raw.passage === "object"
+      ? [raw.passage]
+      : Array.isArray(raw.paragraphs)
+        ? [raw]
+        : [];
   const defaultRanges: [number, number][] = [
     [1, 13],
     [14, 26],
@@ -292,7 +315,13 @@ export function normalizeParsedReading(raw: Record<string, unknown>): {
 
   const passages: ReadingPassageData[] = rawPassages.slice(0, 3).map((rp, idx) => {
     const obj = (rp && typeof rp === "object" ? rp : {}) as Record<string, unknown>;
-    const defRange = defaultRanges[idx] || [1, 13];
+    const passageNum =
+      expectedPassageNumber &&
+      expectedPassageNumber >= 1 &&
+      expectedPassageNumber <= 3
+        ? expectedPassageNumber
+        : Math.min(3, Math.max(1, toNum(obj.passage, idx + 1)));
+    const defRange = defaultRanges[passageNum - 1] || [1, 13];
     const qRange = ensureRange(obj.questionRange, defRange[0], defRange[1]);
 
     const rawParas = Array.isArray(obj.paragraphs) ? obj.paragraphs : [];
@@ -583,12 +612,12 @@ export function normalizeParsedReading(raw: Record<string, unknown>): {
     }
 
     return {
-      passage: idx + 1,
-      title: cleanStr(obj.title) || `Reading Passage ${idx + 1}`,
+      passage: passageNum,
+      title: cleanStr(obj.title) || `Reading Passage ${passageNum}`,
       subtitle: cleanStr(obj.subtitle) || undefined,
       timeHint:
         cleanStr(obj.timeHint) ||
-        `You should spend about 20 minutes on Questions ${qRange[0]}–${qRange[1]}, which are based on Reading Passage ${idx + 1}.`,
+        `You should spend about 20 minutes on Questions ${qRange[0]}–${qRange[1]}, which are based on Reading Passage ${passageNum}.`,
       questionRange: qRange,
       paragraphs:
         paragraphs.length > 0
@@ -598,7 +627,7 @@ export function normalizeParsedReading(raw: Record<string, unknown>): {
     };
   });
 
-  const answerKey = normalizeAnswerKey(raw.answerKey, "reading", passages.length);
+  const answerKey = normalizeAnswerKey(raw.answerKey, "reading", 3);
 
   return {
     title: cleanStr(raw.title) || "Custom Reading Test",

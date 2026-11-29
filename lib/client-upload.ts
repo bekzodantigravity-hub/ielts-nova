@@ -1,5 +1,7 @@
 "use client";
 
+import { cacheUploadedMediaLocally } from "./local-media-cache";
+
 export interface UploadedMediaResult {
   id: string;
   url: string;
@@ -62,6 +64,9 @@ export async function uploadAdminMediaFile(
   if (!finalResult) {
     throw new Error("Yuklash yakunlanmadi. Qayta urinib ko'ring.");
   }
+
+  // Keep a local IndexedDB backup so uploaded audio/images remain playable even across serverless /tmp recycles
+  void cacheUploadedMediaLocally(finalResult.url, file).catch(() => {});
 
   return finalResult;
 }

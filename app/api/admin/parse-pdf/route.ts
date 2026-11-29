@@ -1,4 +1,3 @@
-import { GoogleGenAI } from "@google/genai";
 import { type NextRequest, NextResponse } from "next/server";
 import {
   ADMIN_SESSION_COOKIE_NAME,
@@ -31,13 +30,15 @@ function cleanJsonString(raw: string): string {
 }
 
 function buildListeningPrompt(partNumber?: number): string {
+  const qStart = partNumber ? (partNumber - 1) * 10 + 1 : 1;
+  const qEnd = partNumber ? partNumber * 10 : 10;
   const scope = partNumber
-    ? `Extract ONLY Listening Part ${partNumber} (Questions ${(partNumber - 1) * 10 + 1} to ${partNumber * 10}) and its 10 answers from the attached IELTS Listening PDF. Put ONLY that 1 part inside the "parts" array (length 1) and ONLY those 10 answers inside "answerKey".`
+    ? `Extract ONLY Listening Part ${partNumber} (Questions ${qStart} to ${qEnd}) and its 10 answers from the attached IELTS Listening PDF. Put ONLY that 1 part inside the "parts" array (length 1) and ONLY those 10 answers inside "answerKey".`
     : `Extract ALL 4 Parts (Questions 1 to 40) and their Answer Key from the attached IELTS Listening PDF.`;
 
   return `You are an expert IELTS Computer-Delivered (CDI) test digitizer.
 ${scope}
-If the Answer Key is not included in the PDF, leave displayAnswer as "" and accepted as [].
+If the Answer Key is on the last page(s) of the PDF, extract the exact answers for Questions ${qStart}-${qEnd}. If no Answer Key is in the PDF, leave displayAnswer as "" and accepted as [].
 
 Return STRICTLY valid JSON matching this exact schema:
 {
@@ -46,21 +47,21 @@ Return STRICTLY valid JSON matching this exact schema:
     {
       "part": ${partNumber || 1},
       "title": "Part Topic Title",
-      "subtitle": "Questions ${partNumber ? `${(partNumber - 1) * 10 + 1}-${partNumber * 10}` : "1-10"}",
-      "questionRange": [${partNumber ? (partNumber - 1) * 10 + 1 : 1}, ${partNumber ? partNumber * 10 : 10}],
+      "subtitle": "Questions ${qStart}-${qEnd}",
+      "questionRange": [${qStart}, ${qEnd}],
       "sections": [
         // Supported section kinds:
-        // 1) note_box: { "kind": "note_box", "questionRange": [1,5], "instruction": "...", "boxTitle": "...", "groups": [{ "heading": "...", "lines": [{ "label": "optional", "prefix": "text before", "questionNumber": 1, "suffix": "text after", "bullet": true }] }] }
-        // 2) table (3 cols): { "kind": "table", "questionRange": [6,10], "instruction": "...", "headers": ["Col 1","Col 2","Col 3"], "rows": [{ "category": "...", "recommendation": { "prefix": "...", "questionNumber": 6, "suffix": "" }, "preference": { "prefix": "..." } }] }
-        // 3) mcq: { "kind": "mcq", "questionRange": [11,15], "instruction": "Choose the correct letter, A, B or C.", "title": "optional", "items": [{ "number": 11, "prompt": "...", "options": [{ "key": "A", "text": "..." }, { "key": "B", "text": "..." }, { "key": "C", "text": "..." }] }] }
-        // 4) multi_two: { "kind": "multi_two", "questionNumbers": [21,22], "instruction": "Choose TWO letters, A-E.", "prompt": "...", "options": [{ "key": "A", "text": "..." }] }
-        // 5) matching: { "kind": "matching", "questionRange": [16,20], "instruction": "...", "prompt": "...", "boxTitle": "Options", "options": [{ "key": "A", "text": "..." }], "items": [{ "number": 16, "label": "..." }] }
+        // 1) note_box: { "kind": "note_box", "questionRange": [${qStart},${qStart + 4}], "instruction": "...", "boxTitle": "...", "groups": [{ "heading": "...", "lines": [{ "label": "optional", "prefix": "text before", "questionNumber": ${qStart}, "suffix": "text after", "bullet": true }] }] }
+        // 2) table (3 cols): { "kind": "table", "questionRange": [${qStart + 5},${qEnd}], "instruction": "...", "headers": ["Col 1","Col 2","Col 3"], "rows": [{ "category": "...", "recommendation": { "prefix": "...", "questionNumber": ${qStart + 5}, "suffix": "" }, "preference": { "prefix": "..." } }] }
+        // 3) mcq: { "kind": "mcq", "questionRange": [${qStart},${qStart + 4}], "instruction": "Choose the correct letter, A, B or C.", "title": "optional", "items": [{ "number": ${qStart}, "prompt": "...", "options": [{ "key": "A", "text": "..." }, { "key": "B", "text": "..." }, { "key": "C", "text": "..." }] }] }
+        // 4) multi_two: { "kind": "multi_two", "questionNumbers": [${qStart},${qStart + 1}], "instruction": "Choose TWO letters, A-E.", "prompt": "...", "options": [{ "key": "A", "text": "..." }] }
+        // 5) matching: { "kind": "matching", "questionRange": [${qStart + 5},${qEnd}], "instruction": "...", "prompt": "...", "boxTitle": "Options", "options": [{ "key": "A", "text": "..." }], "items": [{ "number": ${qStart + 5}, "label": "..." }] }
       ]
     }
   ],
   "answerKey": [
     {
-      "number": ${partNumber ? (partNumber - 1) * 10 + 1 : 1},
+      "number": ${qStart},
       "part": ${partNumber || 1},
       "partLabel": "Part ${partNumber || 1}",
       "questionType": "Note Completion",
@@ -73,7 +74,7 @@ Return STRICTLY valid JSON matching this exact schema:
 }
 
 RULES:
-- Preserve exact wording, instructions, and integer question numbers from the PDF.
+- Preserve exact wording, instructions, and integer question numbers (${qStart} to ${qEnd}) from the PDF.
 - For every fill-in blank, set the exact integer "questionNumber".
 - Output RAW JSON ONLY with no markdown fences or extra commentary.`;
 }
@@ -86,12 +87,12 @@ function buildReadingPrompt(passageNumber?: number): string {
   };
   const r = passageNumber ? ranges[passageNumber] || [1, 13] : [1, 13];
   const scope = passageNumber
-    ? `Extract ONLY Reading Passage ${passageNumber} (its FULL verbatim paragraph text + its questions around Q${r[0]}-${r[1]} + its answers) from the attached IELTS Reading PDF. Put ONLY that 1 passage inside "passages" (length 1) and ONLY its answers inside "answerKey".`
+    ? `Extract ONLY Reading Passage ${passageNumber} (its FULL verbatim paragraph text + all its questions around Q${r[0]}-${r[1]} + its answers) from the attached IELTS Reading PDF. Put ONLY that 1 passage inside "passages" (length 1) and ONLY its answers inside "answerKey".`
     : `Extract ALL 3 Reading Passages (full verbatim paragraph text + all Questions 1-40 + Answer Key) from the attached IELTS Reading PDF.`;
 
   return `You are an expert IELTS Computer-Delivered (CDI) test digitizer.
 ${scope}
-If the Answer Key is not included in the PDF, leave displayAnswer as "" and accepted as [].
+If the Answer Key is on the last page(s) of the PDF, extract the exact answers for this passage. If not included, leave displayAnswer as "" and accepted as [].
 
 Return STRICTLY valid JSON matching this exact schema:
 {
@@ -148,6 +149,115 @@ Return STRICTLY valid JSON:
 }
 Output RAW JSON ONLY with no markdown fences.`;
 
+interface GeminiModelSpec {
+  model: string;
+  generationConfig: Record<string, unknown>;
+  timeoutMs: number;
+}
+
+// Benchmarked live on real scanned IELTS PDFs:
+// 1) gemini-3.5-flash-lite (~12s, fastest, separate quota, no thinkingConfig)
+// 2) gemini-3-flash-preview (~17s, high accuracy with minimal thinking)
+// 3) gemini-3.1-flash-lite (~21s, separate quota with minimal thinking)
+// 4) gemini-3.5-flash (backup with thinkingBudget 0)
+const MODEL_SPECS: GeminiModelSpec[] = [
+  {
+    model: "gemini-3.5-flash-lite",
+    generationConfig: {
+      responseMimeType: "application/json",
+      temperature: 0.1,
+    },
+    timeoutMs: 28_000,
+  },
+  {
+    model: "gemini-3-flash-preview",
+    generationConfig: {
+      responseMimeType: "application/json",
+      temperature: 0.1,
+      thinkingConfig: { thinkingLevel: "minimal" },
+    },
+    timeoutMs: 30_000,
+  },
+  {
+    model: "gemini-3.1-flash-lite",
+    generationConfig: {
+      responseMimeType: "application/json",
+      temperature: 0.1,
+      thinkingConfig: { thinkingLevel: "minimal" },
+    },
+    timeoutMs: 28_000,
+  },
+  {
+    model: "gemini-3.5-flash",
+    generationConfig: {
+      responseMimeType: "application/json",
+      temperature: 0.1,
+      thinkingConfig: { thinkingBudget: 0 },
+    },
+    timeoutMs: 25_000,
+  },
+];
+
+async function callGeminiDirect(
+  apiKey: string,
+  spec: GeminiModelSpec,
+  docPart: Record<string, unknown>,
+  prompt: string,
+  timeoutMs: number
+): Promise<string> {
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${spec.model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+  const res = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      contents: [
+        {
+          role: "user",
+          parts: [docPart, { text: prompt }],
+        },
+      ],
+      generationConfig: spec.generationConfig,
+    }),
+    signal: AbortSignal.timeout(timeoutMs),
+  });
+
+  if (!res.ok) {
+    const errTxt = await res.text().catch(() => "");
+    throw new Error(
+      `Gemini ${spec.model} HTTP ${res.status}: ${errTxt.slice(0, 180)}`
+    );
+  }
+
+  const json = (await res.json()) as {
+    candidates?: Array<{
+      content?: { parts?: Array<{ text?: string }> };
+    }>;
+  };
+  const text =
+    json.candidates?.[0]?.content?.parts
+      ?.map((p) => p.text || "")
+      .join("")
+      .trim() || "";
+
+  if (!text) {
+    throw new Error(`Gemini ${spec.model} bo'sh javob qaytardi.`);
+  }
+  return text;
+}
+
+interface ParsedRequestPayload {
+  mode?: "listening" | "reading" | "writing_task1";
+  partNumber?: number;
+  passageNumber?: number;
+  fileUri?: string;
+  mediaId?: string;
+  pdfBase64?: string;
+  mimeType?: string;
+  audioUrls?: string[];
+  cleanupMedia?: boolean;
+  stream?: boolean;
+}
+
 export async function POST(req: NextRequest) {
   const admin = await requireAdmin(req);
   if (!admin) {
@@ -165,21 +275,48 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  let body: {
-    mode?: "listening" | "reading" | "writing_task1";
-    partNumber?: number;
-    passageNumber?: number;
-    fileUri?: string;
-    mediaId?: string;
-    pdfBase64?: string;
-    mimeType?: string;
-    audioUrls?: string[];
-    cleanupMedia?: boolean;
-    stream?: boolean;
-  };
+  let body: ParsedRequestPayload = {};
+  const contentType = (req.headers.get("content-type") || "").toLowerCase();
 
   try {
-    body = await req.json();
+    if (contentType.includes("multipart/form-data")) {
+      const fd = await req.formData();
+      const file = fd.get("file");
+      const rawAudioUrls = String(fd.get("audioUrls") || "").trim();
+      let parsedAudioUrls: string[] = [];
+      if (rawAudioUrls) {
+        try {
+          const arr = JSON.parse(rawAudioUrls);
+          if (Array.isArray(arr)) parsedAudioUrls = arr.map(String);
+        } catch {}
+      }
+
+      const rawPart = Number(fd.get("partNumber") || 0);
+      const rawPassage = Number(fd.get("passageNumber") || 0);
+
+      let pdfBase64 = "";
+      let mimeType = String(fd.get("mimeType") || "").trim() || "application/pdf";
+      if (file && file instanceof Blob) {
+        const buf = Buffer.from(await file.arrayBuffer());
+        pdfBase64 = buf.toString("base64");
+        if (file.type) mimeType = file.type;
+      }
+
+      body = {
+        mode: String(fd.get("mode") || "").trim() as ParsedRequestPayload["mode"],
+        partNumber: Number.isFinite(rawPart) && rawPart > 0 ? rawPart : undefined,
+        passageNumber:
+          Number.isFinite(rawPassage) && rawPassage > 0 ? rawPassage : undefined,
+        pdfBase64,
+        mimeType,
+        audioUrls: parsedAudioUrls,
+        stream:
+          String(fd.get("stream") || "").toLowerCase() === "true" ||
+          String(fd.get("stream") || "") === "1",
+      };
+    } else {
+      body = (await req.json()) as ParsedRequestPayload;
+    }
   } catch {
     return NextResponse.json(
       { error: "So'rov formati noto'g'ri." },
@@ -244,68 +381,67 @@ export async function POST(req: NextRequest) {
         : WRITING_PARSER_PROMPT;
 
   const docPart = fileUri
-    ? { fileData: { fileUri, mimeType } }
-    : { inlineData: { mimeType, data: base64Data } };
+    ? { file_data: { file_uri: fileUri, mime_type: mimeType } }
+    : { inline_data: { mime_type: mimeType, data: base64Data } };
 
   const runGeminiExtraction = async () => {
-    const ai = new GoogleGenAI({ apiKey });
-    const modelOrder = [
-      "gemini-3.5-flash",
-      "gemini-3.8-flash",
-      "gemini-3.1-flash-lite",
-    ];
+    const startedAt = Date.now();
+    const TOTAL_BUDGET_MS = 51_000;
 
-    let rawText = "";
-    let lastErr: unknown = null;
+    let parsedJson: Record<string, unknown> | null = null;
+    const errors: string[] = [];
 
-    for (const model of modelOrder) {
+    for (const spec of MODEL_SPECS) {
+      const elapsed = Date.now() - startedAt;
+      const remaining = TOTAL_BUDGET_MS - elapsed;
+      if (remaining < 8_000) break;
+
+      const attemptTimeout = Math.min(spec.timeoutMs, remaining);
       try {
-        const res = await ai.models.generateContent({
-          model,
-          contents: [
-            {
-              role: "user",
-              parts: [docPart, { text: prompt }],
-            },
-          ],
-          config: {
-            responseMimeType: "application/json",
-            temperature: 0.1,
-            thinkingConfig: { thinkingBudget: 0 },
-          },
-        });
-        if (res.text && res.text.trim()) {
-          rawText = res.text;
+        const rawText = await callGeminiDirect(
+          apiKey,
+          spec,
+          docPart,
+          prompt,
+          attemptTimeout
+        );
+        const candidate = JSON.parse(cleanJsonString(rawText)) as Record<
+          string,
+          unknown
+        >;
+        if (candidate && typeof candidate === "object") {
+          parsedJson = candidate;
           break;
         }
       } catch (err) {
-        lastErr = err;
+        const msg = err instanceof Error ? err.message : String(err);
+        errors.push(`${spec.model}: ${msg}`);
       }
     }
 
-    if (!rawText) {
-      console.error("PDF parser Gemini error:", lastErr);
+    if (!parsedJson) {
+      console.error("PDF parser Gemini all models failed:", errors.join(" | "));
       throw new Error(
-        "AI PDF ni tahlil qila olmadi. Qayta urinib ko'ring."
+        "AI serveri vaqtincha band bo'ldi. Iltimos, 5 soniyadan keyin qayta bosing."
       );
     }
-
-    const parsedJson = JSON.parse(cleanJsonString(rawText)) as Record<
-      string,
-      unknown
-    >;
 
     if (mode === "listening") {
       const normalized = normalizeParsedListening(
         parsedJson,
-        Array.isArray(body.audioUrls) ? body.audioUrls : []
+        Array.isArray(body.audioUrls) ? body.audioUrls : [],
+        partNumber
       );
+
       if (partNumber) {
         const singlePart = normalized.parts[0];
+        const qStart = (partNumber - 1) * 10 + 1;
+        const qEnd = partNumber * 10;
         const fixedPart = singlePart
           ? {
               ...singlePart,
               part: partNumber,
+              questionRange: [qStart, qEnd] as [number, number],
               audioUrl:
                 Array.isArray(body.audioUrls) && body.audioUrls.length === 1
                   ? partNumber === 1
@@ -316,15 +452,15 @@ export async function POST(req: NextRequest) {
                     : "",
             }
           : null;
-        const qStart = (partNumber - 1) * 10 + 1;
-        const qEnd = partNumber * 10;
-        const rawAnswers = Array.isArray(parsedJson.answerKey)
-          ? normalized.answerKey.filter(
-              (a) => a.number >= qStart && a.number <= qEnd
-            )
-          : normalized.answerKey.filter(
-              (a) => a.number >= qStart && a.number <= qEnd
-            );
+
+        const filteredAnswers = normalized.answerKey
+          .filter((a) => a.number >= qStart && a.number <= qEnd)
+          .map((a) => ({
+            ...a,
+            part: partNumber,
+            partLabel: `Part ${partNumber}`,
+          }));
+
         return {
           ok: true,
           mode,
@@ -332,11 +468,7 @@ export async function POST(req: NextRequest) {
           title: normalized.title,
           part: fixedPart,
           listeningParts: fixedPart ? [fixedPart] : normalized.parts,
-          answerKey: rawAnswers.map((a) => ({
-            ...a,
-            part: partNumber,
-            partLabel: `Part ${partNumber}`,
-          })),
+          answerKey: filteredAnswers,
         };
       }
 
@@ -350,7 +482,8 @@ export async function POST(req: NextRequest) {
     }
 
     if (mode === "reading") {
-      const normalized = normalizeParsedReading(parsedJson);
+      const normalized = normalizeParsedReading(parsedJson, passageNumber);
+
       if (passageNumber) {
         const singlePassage = normalized.passages[0];
         const fixedPassage = singlePassage
@@ -410,7 +543,7 @@ export async function POST(req: NextRequest) {
     };
   };
 
-  // Streaming NDJSON mode keeps Vercel / proxy connections alive with 3s heartbeats!
+  // Streaming NDJSON mode keeps Vercel / proxy connections alive with 3s heartbeats
   if (body.stream) {
     const encoder = new TextEncoder();
     const readable = new ReadableStream({

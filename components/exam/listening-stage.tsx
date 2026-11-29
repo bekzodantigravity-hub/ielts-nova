@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ListeningPartData } from "@/lib/exam-types";
+import { getCachedMediaObjectUrl } from "@/lib/local-media-cache";
 import { type ExamTheme, QuestionHighlightArea } from "./question-highlight-area";
 
 interface ListeningStageProps {
@@ -116,12 +117,6 @@ export function ListeningStage({
       setActivePartIdx(resolvedIdx);
 
       const audioSrc = partObj.audioUrl.trim();
-      if (!el.src.endsWith(audioSrc)) {
-        el.src = audioSrc;
-        el.load();
-      }
-      el.volume = volume;
-
       const seekAndPlay = async () => {
         try {
           if (startSec > 0.5) {
@@ -133,23 +128,47 @@ export function ListeningStage({
           await el.play();
           setIsPlaying(true);
           setAutoplayBlocked(false);
-          onAudioProgress(partIdx, startSec, true);
+          onAudioProgress(resolvedIdx, startSec, true);
         } catch {
           setIsPlaying(false);
           setAutoplayBlocked(true);
-          onAudioProgress(partIdx, startSec, true);
+          onAudioProgress(resolvedIdx, startSec, true);
         }
       };
 
-      if (el.readyState >= 1) {
-        await seekAndPlay();
-      } else {
+      const loadAndPlaySrc = async (src: string, allowCacheFallback: boolean) => {
+        if (!el.src.endsWith(src)) {
+          el.src = src;
+          el.load();
+        }
+        el.volume = volume;
+
+        if (el.readyState >= 1) {
+          await seekAndPlay();
+          return;
+        }
+
         const onMeta = () => {
           el.removeEventListener("loadedmetadata", onMeta);
+          el.removeEventListener("error", onErr);
           void seekAndPlay();
         };
+        const onErr = () => {
+          el.removeEventListener("loadedmetadata", onMeta);
+          el.removeEventListener("error", onErr);
+          if (allowCacheFallback && audioSrc.startsWith("/api/media/")) {
+            void getCachedMediaObjectUrl(audioSrc).then((blobUrl) => {
+              if (blobUrl) {
+                void loadAndPlaySrc(blobUrl, false);
+              }
+            });
+          }
+        };
         el.addEventListener("loadedmetadata", onMeta);
-      }
+        el.addEventListener("error", onErr);
+      };
+
+      await loadAndPlaySrc(audioSrc, true);
     },
     [parts, volume, onAudioProgress]
   );
