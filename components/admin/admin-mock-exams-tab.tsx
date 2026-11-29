@@ -121,6 +121,21 @@ export function AdminMockExamsTab({ onToast }: AdminMockExamsTabProps) {
   const [newTask1ImageName, setNewTask1ImageName] = useState("");
   const [uploadingTask1Image, setUploadingTask1Image] = useState(false);
   const [newTask2Prompt, setNewTask2Prompt] = useState("");
+  const [dragTarget, setDragTarget] = useState<string | null>(null);
+
+  // Prevent browser from opening dragged files in a new tab while the Mock Builder modal is open
+  useEffect(() => {
+    if (!createOpen) return;
+    const preventWindowDrop = (e: DragEvent) => {
+      e.preventDefault();
+    };
+    window.addEventListener("dragover", preventWindowDrop);
+    window.addEventListener("drop", preventWindowDrop);
+    return () => {
+      window.removeEventListener("dragover", preventWindowDrop);
+      window.removeEventListener("drop", preventWindowDrop);
+    };
+  }, [createOpen]);
 
   // Add Teacher form
   const [teacherName, setTeacherName] = useState("");
@@ -315,6 +330,70 @@ export function AdminMockExamsTab({ onToast }: AdminMockExamsTabProps) {
     } finally {
       setBusyAction(null);
     }
+  };
+
+  const handleSelectMockPdf = (
+    target: "listening" | "reading",
+    file: File | null
+  ) => {
+    if (!file) return;
+    const isPdf =
+      file.type === "application/pdf" ||
+      file.name.toLowerCase().endsWith(".pdf");
+    if (!isPdf) {
+      onToast("err", "Faqat PDF fayl yuklash mumkin (.pdf).");
+      return;
+    }
+    if (target === "listening") {
+      setNewListeningPdf(file);
+      onToast("ok", `Listening PDF biriktirildi: ${file.name}`);
+    } else {
+      setNewReadingPdf(file);
+      onToast("ok", `Reading PDF biriktirildi: ${file.name}`);
+    }
+  };
+
+  const handleClearMockAudioSlot = (slot: number) => {
+    setNewAudioUrls((prev) => {
+      const next = [...prev];
+      next[slot] = "";
+      return next;
+    });
+    setNewAudioNames((prev) => {
+      const next = [...prev];
+      next[slot] = "";
+      return next;
+    });
+    setParsedListeningParts((prev) => {
+      if (!prev) return prev;
+      return prev.map((part, idx) =>
+        newAudioMode === "single"
+          ? idx === 0
+            ? { ...part, audioUrl: "" }
+            : part
+          : idx === slot
+            ? { ...part, audioUrl: "" }
+            : part
+      );
+    });
+  };
+
+  const handleDropMockAudioFiles = async (
+    slot: number,
+    files: FileList | null
+  ) => {
+    if (!files || files.length === 0) return;
+    const list = Array.from(files);
+    if (newAudioMode === "four_parts" && list.length > 1) {
+      const sorted = [...list].sort((a, b) =>
+        a.name.localeCompare(b.name, undefined, { numeric: true })
+      );
+      for (let i = 0; i < Math.min(4, sorted.length); i++) {
+        await handleUploadMockAudio(i, sorted[i]);
+      }
+      return;
+    }
+    await handleUploadMockAudio(slot, list[0]);
   };
 
   // Upload Listening Audio inside Mock Builder (ANY format)
@@ -1208,24 +1287,83 @@ export function AdminMockExamsTab({ onToast }: AdminMockExamsTabProps) {
                     <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                       {/* Listening PDF */}
                       <div className="rounded-xl border border-zinc-800 bg-[#0d0d10] p-4 space-y-3">
-                        <span className="inline-flex items-center gap-2 text-xs font-bold text-white">
-                          <FileText className="h-4 w-4 text-zinc-400" />
-                          <span>Listening PDF fayli</span>
-                        </span>
-                        <label className="flex cursor-pointer flex-col items-center justify-center rounded-lg border border-dashed border-zinc-700 bg-[#141417] px-3 py-5 text-center hover:border-zinc-500">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="inline-flex items-center gap-2 text-xs font-bold text-white">
+                            <FileText className="h-4 w-4 text-zinc-400" />
+                            <span>Listening PDF fayli</span>
+                          </span>
+                          {newListeningPdf && (
+                            <button
+                              type="button"
+                              onClick={() => setNewListeningPdf(null)}
+                              className="cursor-pointer rounded border border-zinc-700 p-0.5 text-zinc-400 hover:border-red-800 hover:text-red-300"
+                              title="PDF ni olib tashlash"
+                            >
+                              <X className="h-3 w-3" />
+                            </button>
+                          )}
+                        </div>
+                        <label
+                          data-testid="mock-listening-pdf-dropzone"
+                          onDragEnter={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            setDragTarget("mock-l-pdf");
+                          }}
+                          onDragOver={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            e.dataTransfer.dropEffect = "copy";
+                            if (dragTarget !== "mock-l-pdf")
+                              setDragTarget("mock-l-pdf");
+                          }}
+                          onDragLeave={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            if (
+                              !e.currentTarget.contains(
+                                e.relatedTarget as Node | null
+                              )
+                            ) {
+                              setDragTarget((c) =>
+                                c === "mock-l-pdf" ? null : c
+                              );
+                            }
+                          }}
+                          onDrop={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            setDragTarget(null);
+                            handleSelectMockPdf(
+                              "listening",
+                              e.dataTransfer.files?.[0] || null
+                            );
+                          }}
+                          className={`flex cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed px-3 py-5 text-center transition ${
+                            dragTarget === "mock-l-pdf"
+                              ? "border-white bg-zinc-900 text-white"
+                              : "border-zinc-700 bg-[#141417] hover:border-zinc-500"
+                          }`}
+                        >
                           <Upload className="h-5 w-5 text-zinc-400" />
                           <span className="mt-2 text-xs font-semibold text-zinc-200">
-                            {newListeningPdf
-                              ? newListeningPdf.name
-                              : "Listening PDF tanlang"}
+                            {dragTarget === "mock-l-pdf"
+                              ? "Listening PDF ni shu yerga qo'yib yuboring"
+                              : newListeningPdf
+                                ? newListeningPdf.name
+                                : "PDF ni sudrab tashlang yoki tanlang"}
                           </span>
                           <input
                             type="file"
                             data-testid="mock-listening-pdf-input"
                             accept="application/pdf,.pdf"
-                            onChange={(e) =>
-                              setNewListeningPdf(e.target.files?.[0] || null)
-                            }
+                            onChange={(e) => {
+                              handleSelectMockPdf(
+                                "listening",
+                                e.target.files?.[0] || null
+                              );
+                              e.target.value = "";
+                            }}
                             className="hidden"
                           />
                         </label>
@@ -1287,66 +1425,182 @@ export function AdminMockExamsTab({ onToast }: AdminMockExamsTabProps) {
                         </div>
 
                         {newAudioMode === "single" ? (
-                          <label className="flex cursor-pointer flex-col items-center justify-center rounded-lg border border-dashed border-zinc-700 bg-[#141417] px-3 py-5 text-center hover:border-zinc-500">
-                            <FileAudio className="h-5 w-5 text-zinc-400" />
-                            <span className="mt-2 text-xs font-semibold text-zinc-200">
-                              {newAudioNames[0]
-                                ? `Yuklandi: ${newAudioNames[0]}`
-                                : "MP3, WAV, M4A, OGG, AAC, FLAC, WEBM..."}
-                            </span>
-                            {uploadingAudioSlot === 0 && (
-                              <span className="mt-1 font-mono text-[10px] text-amber-300">
-                                {newAudioProgress[0] || 0}%
-                              </span>
-                            )}
-                            <input
-                              type="file"
-                              data-testid="mock-listening-audio-input"
-                              accept={AUDIO_ACCEPT}
-                              onChange={(e) =>
-                                void handleUploadMockAudio(
+                          <div className="relative">
+                            <label
+                              data-testid="mock-listening-audio-dropzone"
+                              onDragEnter={(e) => {
+                                e.preventDefault();
+                                e.stopPropagation();
+                                setDragTarget("mock-audio-0");
+                              }}
+                              onDragOver={(e) => {
+                                e.preventDefault();
+                                e.stopPropagation();
+                                e.dataTransfer.dropEffect = "copy";
+                                if (dragTarget !== "mock-audio-0")
+                                  setDragTarget("mock-audio-0");
+                              }}
+                              onDragLeave={(e) => {
+                                e.preventDefault();
+                                e.stopPropagation();
+                                if (
+                                  !e.currentTarget.contains(
+                                    e.relatedTarget as Node | null
+                                  )
+                                ) {
+                                  setDragTarget((c) =>
+                                    c === "mock-audio-0" ? null : c
+                                  );
+                                }
+                              }}
+                              onDrop={(e) => {
+                                e.preventDefault();
+                                e.stopPropagation();
+                                setDragTarget(null);
+                                void handleDropMockAudioFiles(
                                   0,
-                                  e.target.files?.[0] || null
-                                )
-                              }
-                              className="hidden"
-                            />
-                          </label>
+                                  e.dataTransfer.files
+                                );
+                              }}
+                              className={`flex cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed px-3 py-5 text-center transition ${
+                                dragTarget === "mock-audio-0"
+                                  ? "border-white bg-zinc-900 text-white"
+                                  : "border-zinc-700 bg-[#141417] hover:border-zinc-500"
+                              }`}
+                            >
+                              <FileAudio className="h-5 w-5 text-zinc-400" />
+                              <span className="mt-2 text-xs font-semibold text-zinc-200">
+                                {dragTarget === "mock-audio-0"
+                                  ? "Audioni shu yerga qo'yib yuboring"
+                                  : newAudioNames[0]
+                                    ? `Yuklandi: ${newAudioNames[0]}`
+                                    : "Audioni sudrab tashlang yoki tanlang (MP3, WAV, M4A...)"}
+                              </span>
+                              {uploadingAudioSlot === 0 && (
+                                <span className="mt-1 font-mono text-[10px] text-amber-300">
+                                  {newAudioProgress[0] || 0}%
+                                </span>
+                              )}
+                              <input
+                                type="file"
+                                data-testid="mock-listening-audio-input"
+                                accept={AUDIO_ACCEPT}
+                                onChange={(e) => {
+                                  void handleUploadMockAudio(
+                                    0,
+                                    e.target.files?.[0] || null
+                                  );
+                                  e.target.value = "";
+                                }}
+                                className="hidden"
+                              />
+                            </label>
+                            {newAudioNames[0] && (
+                              <button
+                                type="button"
+                                onClick={() => handleClearMockAudioSlot(0)}
+                                className="absolute top-2 right-2 cursor-pointer rounded border border-zinc-700 bg-[#0d0d10] p-1 text-zinc-400 hover:border-red-800 hover:text-red-300"
+                                title="Audioni olib tashlash"
+                              >
+                                <X className="h-3 w-3" />
+                              </button>
+                            )}
+                          </div>
                         ) : (
                           <div className="grid grid-cols-2 gap-2">
-                            {[0, 1, 2, 3].map((slot) => (
-                              <label
-                                key={slot}
-                                className="flex cursor-pointer items-center justify-between gap-1.5 rounded-lg border border-zinc-800 bg-[#141417] px-2.5 py-2 text-[11px] hover:border-zinc-500"
-                              >
-                                <div className="min-w-0">
-                                  <p className="font-bold text-white">
-                                    Part {slot + 1}
-                                  </p>
-                                  <p className="truncate text-[10px] text-zinc-400">
-                                    {uploadingAudioSlot === slot
-                                      ? `${newAudioProgress[slot] || 0}%`
-                                      : newAudioNames[slot] || "Tanlang..."}
-                                  </p>
+                            {[0, 1, 2, 3].map((slot) => {
+                              const key = `mock-audio-${slot}`;
+                              const isOver = dragTarget === key;
+                              return (
+                                <div key={slot} className="relative">
+                                  <label
+                                    onDragEnter={(e) => {
+                                      e.preventDefault();
+                                      e.stopPropagation();
+                                      setDragTarget(key);
+                                    }}
+                                    onDragOver={(e) => {
+                                      e.preventDefault();
+                                      e.stopPropagation();
+                                      e.dataTransfer.dropEffect = "copy";
+                                      if (dragTarget !== key)
+                                        setDragTarget(key);
+                                    }}
+                                    onDragLeave={(e) => {
+                                      e.preventDefault();
+                                      e.stopPropagation();
+                                      if (
+                                        !e.currentTarget.contains(
+                                          e.relatedTarget as Node | null
+                                        )
+                                      ) {
+                                        setDragTarget((c) =>
+                                          c === key ? null : c
+                                        );
+                                      }
+                                    }}
+                                    onDrop={(e) => {
+                                      e.preventDefault();
+                                      e.stopPropagation();
+                                      setDragTarget(null);
+                                      void handleDropMockAudioFiles(
+                                        slot,
+                                        e.dataTransfer.files
+                                      );
+                                    }}
+                                    className={`flex cursor-pointer items-center justify-between gap-1.5 rounded-lg border-2 border-dashed px-2.5 py-2 text-[11px] transition ${
+                                      isOver
+                                        ? "border-white bg-zinc-900"
+                                        : "border-zinc-800 bg-[#141417] hover:border-zinc-500"
+                                    }`}
+                                  >
+                                    <div className="min-w-0 pr-4">
+                                      <p className="font-bold text-white">
+                                        Part {slot + 1}
+                                      </p>
+                                      <p className="truncate text-[10px] text-zinc-400">
+                                        {isOver
+                                          ? "Tashlang..."
+                                          : uploadingAudioSlot === slot
+                                            ? `${newAudioProgress[slot] || 0}%`
+                                            : newAudioNames[slot] ||
+                                              "Tashlang / tanlang"}
+                                      </p>
+                                    </div>
+                                    {newAudioUrls[slot] ? (
+                                      <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-white" />
+                                    ) : (
+                                      <Upload className="h-3.5 w-3.5 shrink-0 text-zinc-500" />
+                                    )}
+                                    <input
+                                      type="file"
+                                      accept={AUDIO_ACCEPT}
+                                      multiple
+                                      onChange={(e) => {
+                                        void handleDropMockAudioFiles(
+                                          slot,
+                                          e.target.files
+                                        );
+                                        e.target.value = "";
+                                      }}
+                                      className="hidden"
+                                    />
+                                  </label>
+                                  {newAudioUrls[slot] && (
+                                    <button
+                                      type="button"
+                                      onClick={() =>
+                                        handleClearMockAudioSlot(slot)
+                                      }
+                                      className="absolute top-1 right-1 cursor-pointer rounded bg-[#0d0d10] p-0.5 text-zinc-400 hover:text-red-300"
+                                      title="Olib tashlash"
+                                    >
+                                      <X className="h-3 w-3" />
+                                    </button>
+                                  )}
                                 </div>
-                                {newAudioUrls[slot] ? (
-                                  <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-white" />
-                                ) : (
-                                  <Upload className="h-3 w-3 shrink-0 text-zinc-500" />
-                                )}
-                                <input
-                                  type="file"
-                                  accept={AUDIO_ACCEPT}
-                                  onChange={(e) =>
-                                    void handleUploadMockAudio(
-                                      slot,
-                                      e.target.files?.[0] || null
-                                    )
-                                  }
-                                  className="hidden"
-                                />
-                              </label>
-                            ))}
+                              );
+                            })}
                           </div>
                         )}
                       </div>
@@ -1374,24 +1628,83 @@ export function AdminMockExamsTab({ onToast }: AdminMockExamsTabProps) {
                     className="space-y-4"
                   >
                     <div className="rounded-xl border border-zinc-800 bg-[#0d0d10] p-4 space-y-3">
-                      <span className="inline-flex items-center gap-2 text-xs font-bold text-white">
-                        <BookOpen className="h-4 w-4 text-zinc-400" />
-                        <span>Reading PDF fayli (Audio talab qilinmaydi)</span>
-                      </span>
-                      <label className="flex cursor-pointer flex-col items-center justify-center rounded-lg border border-dashed border-zinc-700 bg-[#141417] px-4 py-6 text-center hover:border-zinc-500">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="inline-flex items-center gap-2 text-xs font-bold text-white">
+                          <BookOpen className="h-4 w-4 text-zinc-400" />
+                          <span>Reading PDF fayli (Audio talab qilinmaydi)</span>
+                        </span>
+                        {newReadingPdf && (
+                          <button
+                            type="button"
+                            onClick={() => setNewReadingPdf(null)}
+                            className="cursor-pointer rounded border border-zinc-700 p-0.5 text-zinc-400 hover:border-red-800 hover:text-red-300"
+                            title="PDF ni olib tashlash"
+                          >
+                            <X className="h-3 w-3" />
+                          </button>
+                        )}
+                      </div>
+                      <label
+                        data-testid="mock-reading-pdf-dropzone"
+                        onDragEnter={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          setDragTarget("mock-r-pdf");
+                        }}
+                        onDragOver={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          e.dataTransfer.dropEffect = "copy";
+                          if (dragTarget !== "mock-r-pdf")
+                            setDragTarget("mock-r-pdf");
+                        }}
+                        onDragLeave={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          if (
+                            !e.currentTarget.contains(
+                              e.relatedTarget as Node | null
+                            )
+                          ) {
+                            setDragTarget((c) =>
+                              c === "mock-r-pdf" ? null : c
+                            );
+                          }
+                        }}
+                        onDrop={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          setDragTarget(null);
+                          handleSelectMockPdf(
+                            "reading",
+                            e.dataTransfer.files?.[0] || null
+                          );
+                        }}
+                        className={`flex cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed px-4 py-6 text-center transition ${
+                          dragTarget === "mock-r-pdf"
+                            ? "border-white bg-zinc-900 text-white"
+                            : "border-zinc-700 bg-[#141417] hover:border-zinc-500"
+                        }`}
+                      >
                         <Upload className="h-6 w-6 text-zinc-400" />
                         <span className="mt-2 text-xs font-semibold text-zinc-200">
-                          {newReadingPdf
-                            ? newReadingPdf.name
-                            : "Reading PDF faylni tanlang (3 passage + 40 savol)"}
+                          {dragTarget === "mock-r-pdf"
+                            ? "Reading PDF ni shu yerga qo'yib yuboring"
+                            : newReadingPdf
+                              ? newReadingPdf.name
+                              : "Reading PDF ni sudrab tashlang yoki tanlang (3 passage + 40 savol)"}
                         </span>
                         <input
                           type="file"
                           data-testid="mock-reading-pdf-input"
                           accept="application/pdf,.pdf"
-                          onChange={(e) =>
-                            setNewReadingPdf(e.target.files?.[0] || null)
-                          }
+                          onChange={(e) => {
+                            handleSelectMockPdf(
+                              "reading",
+                              e.target.files?.[0] || null
+                            );
+                            e.target.value = "";
+                          }}
                           className="hidden"
                         />
                       </label>
@@ -1453,25 +1766,84 @@ export function AdminMockExamsTab({ onToast }: AdminMockExamsTabProps) {
                         Writing Task 1 grafik / diagramma rasmi (PNG, JPG, WEBP —
                         ixtiyoriy)
                       </label>
-                      <label className="mt-1.5 flex cursor-pointer items-center justify-between rounded-lg border border-dashed border-zinc-700 bg-[#18181b] px-4 py-3 text-xs hover:border-zinc-500">
+                      <label
+                        data-testid="mock-task1-image-dropzone"
+                        onDragEnter={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          setDragTarget("mock-w-img");
+                        }}
+                        onDragOver={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          e.dataTransfer.dropEffect = "copy";
+                          if (dragTarget !== "mock-w-img")
+                            setDragTarget("mock-w-img");
+                        }}
+                        onDragLeave={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          if (
+                            !e.currentTarget.contains(
+                              e.relatedTarget as Node | null
+                            )
+                          ) {
+                            setDragTarget((c) =>
+                              c === "mock-w-img" ? null : c
+                            );
+                          }
+                        }}
+                        onDrop={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          setDragTarget(null);
+                          void handleUploadTask1Image(
+                            e.dataTransfer.files?.[0] || null
+                          );
+                        }}
+                        className={`mt-1.5 flex cursor-pointer items-center justify-between rounded-lg border-2 border-dashed px-4 py-3 text-xs transition ${
+                          dragTarget === "mock-w-img"
+                            ? "border-white bg-zinc-900 text-white"
+                            : "border-zinc-700 bg-[#18181b] hover:border-zinc-500"
+                        }`}
+                      >
                         <span className="inline-flex items-center gap-2 text-zinc-300">
                           <ImageIcon className="h-4 w-4 text-zinc-400" />
                           <span>
-                            {uploadingTask1Image
-                              ? "Rasm yuklanmoqda..."
-                              : newTask1ImageName ||
-                                "Task 1 grafik rasmini yuklash (ixtiyoriy)"}
+                            {dragTarget === "mock-w-img"
+                              ? "Rasmni shu yerga qo'yib yuboring"
+                              : uploadingTask1Image
+                                ? "Rasm yuklanmoqda..."
+                                : newTask1ImageName ||
+                                  "Task 1 grafik rasmini sudrab tashlang yoki yuklang (ixtiyoriy)"}
                           </span>
                         </span>
-                        <Upload className="h-4 w-4 text-zinc-500" />
+                        <div className="flex items-center gap-2">
+                          {newTask1ImageUrl && (
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.preventDefault();
+                                setNewTask1ImageUrl(null);
+                                setNewTask1ImageName("");
+                              }}
+                              className="cursor-pointer rounded border border-zinc-700 p-0.5 text-zinc-400 hover:border-red-800 hover:text-red-300"
+                              title="Rasmni olib tashlash"
+                            >
+                              <X className="h-3.5 w-3.5" />
+                            </button>
+                          )}
+                          <Upload className="h-4 w-4 text-zinc-500" />
+                        </div>
                         <input
                           type="file"
                           accept="image/*,.png,.jpg,.jpeg,.webp"
-                          onChange={(e) =>
+                          onChange={(e) => {
                             void handleUploadTask1Image(
                               e.target.files?.[0] || null
-                            )
-                          }
+                            );
+                            e.target.value = "";
+                          }}
                           className="hidden"
                         />
                       </label>

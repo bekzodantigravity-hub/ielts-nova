@@ -13,6 +13,7 @@ import {
   Sparkles,
   Trash2,
   Upload,
+  X,
 } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
@@ -52,6 +53,20 @@ export function AdminPracticeBuilderTab({
   const [audioNames, setAudioNames] = useState<string[]>(["", "", "", ""]);
   const [audioProgress, setAudioProgress] = useState<Record<number, number>>({});
   const [uploadingSlot, setUploadingSlot] = useState<number | null>(null);
+  const [dragTarget, setDragTarget] = useState<string | null>(null);
+
+  // Prevent browser from opening dropped PDF/audio in a new tab & ensure smooth drag-and-drop cursor
+  useEffect(() => {
+    const preventWindowDrop = (e: DragEvent) => {
+      e.preventDefault();
+    };
+    window.addEventListener("dragover", preventWindowDrop);
+    window.addEventListener("drop", preventWindowDrop);
+    return () => {
+      window.removeEventListener("dragover", preventWindowDrop);
+      window.removeEventListener("drop", preventWindowDrop);
+    };
+  }, []);
 
   // Parsed CDI payload
   const [parsingPdf, setParsingPdf] = useState(false);
@@ -110,6 +125,59 @@ export function AdminPracticeBuilderTab({
     setListeningParts(null);
     setReadingPassages(null);
     setAnswerKey([]);
+  };
+
+  const handleSelectPdfFile = (file: File | null) => {
+    if (!file) return;
+    const isPdf =
+      file.type === "application/pdf" ||
+      file.name.toLowerCase().endsWith(".pdf");
+    if (!isPdf) {
+      onToast("err", "Faqat PDF fayl yuklash mumkin (.pdf).");
+      return;
+    }
+    setPdfFile(file);
+    onToast("ok", `PDF biriktirildi: ${file.name}`);
+  };
+
+  const handleClearAudioSlot = (slotIdx: number) => {
+    setAudioUrls((prev) => {
+      const next = [...prev];
+      next[slotIdx] = "";
+      return next;
+    });
+    setAudioNames((prev) => {
+      const next = [...prev];
+      next[slotIdx] = "";
+      return next;
+    });
+    setListeningParts((prev) => {
+      if (!prev) return prev;
+      return prev.map((p, idx) =>
+        audioMode === "single"
+          ? idx === 0
+            ? { ...p, audioUrl: "" }
+            : p
+          : idx === slotIdx
+            ? { ...p, audioUrl: "" }
+            : p
+      );
+    });
+  };
+
+  const handleDropAudioFiles = async (slotIdx: number, files: FileList | null) => {
+    if (!files || files.length === 0) return;
+    const list = Array.from(files);
+    if (audioMode === "four_parts" && list.length > 1) {
+      const sorted = [...list].sort((a, b) =>
+        a.name.localeCompare(b.name, undefined, { numeric: true })
+      );
+      for (let i = 0; i < Math.min(4, sorted.length); i++) {
+        await handleUploadAudioSlot(i, sorted[i]);
+      }
+      return;
+    }
+    await handleUploadAudioSlot(slotIdx, list[0]);
   };
 
   const handleUploadAudioSlot = async (slotIdx: number, file: File | null) => {
@@ -482,7 +550,7 @@ export function AdminPracticeBuilderTab({
         >
           {/* PDF Upload Box */}
           <div className="rounded-xl border border-zinc-800 bg-[#0d0d10] p-4 space-y-3">
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-2 text-xs font-bold text-white">
                 <FileText className="h-4 w-4 text-zinc-400" />
                 <span>
@@ -490,25 +558,74 @@ export function AdminPracticeBuilderTab({
                 </span>
               </span>
               {pdfFile && (
-                <span className="font-mono text-[10px] text-zinc-400">
-                  {(pdfFile.size / (1024 * 1024)).toFixed(2)} MB
-                </span>
+                <div className="flex items-center gap-2">
+                  <span className="font-mono text-[10px] text-zinc-400">
+                    {(pdfFile.size / (1024 * 1024)).toFixed(2)} MB
+                  </span>
+                  <button
+                    type="button"
+                    data-testid="practice-clear-pdf-btn"
+                    onClick={() => setPdfFile(null)}
+                    className="cursor-pointer rounded border border-zinc-700 p-0.5 text-zinc-400 hover:border-red-800 hover:text-red-300"
+                    title="PDF ni olib tashlash"
+                  >
+                    <X className="h-3 w-3" />
+                  </button>
+                </div>
               )}
             </div>
 
-            <label className="flex cursor-pointer flex-col items-center justify-center rounded-lg border border-dashed border-zinc-700 bg-[#141417] px-4 py-6 text-center transition hover:border-zinc-500">
+            <label
+              data-testid="practice-pdf-dropzone"
+              onDragEnter={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                setDragTarget("practice-pdf");
+              }}
+              onDragOver={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                e.dataTransfer.dropEffect = "copy";
+                if (dragTarget !== "practice-pdf") setDragTarget("practice-pdf");
+              }}
+              onDragLeave={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+                  setDragTarget((cur) => (cur === "practice-pdf" ? null : cur));
+                }
+              }}
+              onDrop={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                setDragTarget(null);
+                handleSelectPdfFile(e.dataTransfer.files?.[0] || null);
+              }}
+              className={`flex cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed px-4 py-6 text-center transition ${
+                dragTarget === "practice-pdf"
+                  ? "border-white bg-zinc-900 text-white"
+                  : "border-zinc-700 bg-[#141417] hover:border-zinc-500"
+              }`}
+            >
               <Upload className="h-6 w-6 text-zinc-400" />
               <span className="mt-2 text-xs font-semibold text-zinc-200">
-                {pdfFile ? pdfFile.name : "PDF faylni tanlash uchun bosing"}
+                {dragTarget === "practice-pdf"
+                  ? "PDF faylni shu yerga qo'yib yuboring"
+                  : pdfFile
+                    ? pdfFile.name
+                    : "PDF faylni sudrab tashlang yoki tanlash uchun bosing"}
               </span>
               <span className="mt-0.5 text-[11px] text-zinc-500">
-                Matnli yoki skaner qilingan IELTS PDF qabul qilinadi
+                Drag &amp; Drop qo&apos;llab-quvvatlanadi · Matnli yoki skaner PDF
               </span>
               <input
                 type="file"
                 data-testid="practice-builder-pdf-input"
                 accept="application/pdf,.pdf"
-                onChange={(e) => setPdfFile(e.target.files?.[0] || null)}
+                onChange={(e) => {
+                  handleSelectPdfFile(e.target.files?.[0] || null);
+                  e.target.value = "";
+                }}
                 className="hidden"
               />
             </label>
@@ -572,61 +689,160 @@ export function AdminPracticeBuilderTab({
               </div>
 
               {audioMode === "single" ? (
-                <label className="flex cursor-pointer flex-col items-center justify-center rounded-lg border border-dashed border-zinc-700 bg-[#141417] px-4 py-6 text-center transition hover:border-zinc-500">
-                  <FileAudio className="h-6 w-6 text-zinc-400" />
-                  <span className="mt-2 text-xs font-semibold text-zinc-200">
-                    {audioNames[0]
-                      ? `Yuklandi: ${audioNames[0]}`
-                      : "Audio faylni tanlang (MP3, WAV, M4A, OGG, AAC, FLAC, WEBM...)"}
-                  </span>
-                  {uploadingSlot === 0 && (
-                    <span className="mt-1 font-mono text-[11px] text-amber-300">
-                      Yuklanmoqda: {audioProgress[0] || 0}%
+                <div className="relative">
+                  <label
+                    data-testid="practice-audio-dropzone"
+                    onDragEnter={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      setDragTarget("practice-audio-0");
+                    }}
+                    onDragOver={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      e.dataTransfer.dropEffect = "copy";
+                      if (dragTarget !== "practice-audio-0")
+                        setDragTarget("practice-audio-0");
+                    }}
+                    onDragLeave={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+                        setDragTarget((cur) =>
+                          cur === "practice-audio-0" ? null : cur
+                        );
+                      }
+                    }}
+                    onDrop={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      setDragTarget(null);
+                      void handleDropAudioFiles(0, e.dataTransfer.files);
+                    }}
+                    className={`flex cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed px-4 py-6 text-center transition ${
+                      dragTarget === "practice-audio-0"
+                        ? "border-white bg-zinc-900 text-white"
+                        : "border-zinc-700 bg-[#141417] hover:border-zinc-500"
+                    }`}
+                  >
+                    <FileAudio className="h-6 w-6 text-zinc-400" />
+                    <span className="mt-2 text-xs font-semibold text-zinc-200">
+                      {dragTarget === "practice-audio-0"
+                        ? "Audio faylni shu yerga qo'yib yuboring"
+                        : audioNames[0]
+                          ? `Yuklandi: ${audioNames[0]}`
+                          : "Audioni sudrab tashlang yoki tanlang (MP3, WAV, M4A, OGG, AAC, FLAC, WEBM...)"}
                     </span>
+                    {uploadingSlot === 0 && (
+                      <span className="mt-1 font-mono text-[11px] text-amber-300">
+                        Yuklanmoqda: {audioProgress[0] || 0}%
+                      </span>
+                    )}
+                    <input
+                      type="file"
+                      data-testid="practice-builder-audio-input"
+                      accept={AUDIO_ACCEPT}
+                      onChange={(e) => {
+                        void handleUploadAudioSlot(0, e.target.files?.[0] || null);
+                        e.target.value = "";
+                      }}
+                      className="hidden"
+                    />
+                  </label>
+                  {audioNames[0] && (
+                    <button
+                      type="button"
+                      data-testid="practice-clear-audio-btn"
+                      onClick={() => handleClearAudioSlot(0)}
+                      className="absolute top-2.5 right-2.5 cursor-pointer rounded border border-zinc-700 bg-[#0d0d10] p-1 text-zinc-400 hover:border-red-800 hover:text-red-300"
+                      title="Audioni olib tashlash"
+                    >
+                      <X className="h-3.5 w-3.5" />
+                    </button>
                   )}
-                  <input
-                    type="file"
-                    data-testid="practice-builder-audio-input"
-                    accept={AUDIO_ACCEPT}
-                    onChange={(e) =>
-                      void handleUploadAudioSlot(0, e.target.files?.[0] || null)
-                    }
-                    className="hidden"
-                  />
-                </label>
+                </div>
               ) : (
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                  {[0, 1, 2, 3].map((slot) => (
-                    <label
-                      key={slot}
-                      className="flex cursor-pointer items-center justify-between gap-2 rounded-lg border border-zinc-800 bg-[#141417] px-3 py-2.5 text-xs hover:border-zinc-500"
-                    >
-                      <div className="min-w-0">
-                        <p className="font-bold text-white">Part {slot + 1}</p>
-                        <p className="truncate text-[10px] text-zinc-400">
-                          {uploadingSlot === slot
-                            ? `Yuklanmoqda ${audioProgress[slot] || 0}%`
-                            : audioNames[slot] || "Audio tanlang..."}
-                        </p>
+                  {[0, 1, 2, 3].map((slot) => {
+                    const key = `practice-audio-${slot}`;
+                    const isOver = dragTarget === key;
+                    return (
+                      <div key={slot} className="relative">
+                        <label
+                          data-testid={`practice-audio-dropzone-${slot}`}
+                          onDragEnter={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            setDragTarget(key);
+                          }}
+                          onDragOver={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            e.dataTransfer.dropEffect = "copy";
+                            if (dragTarget !== key) setDragTarget(key);
+                          }}
+                          onDragLeave={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            if (
+                              !e.currentTarget.contains(
+                                e.relatedTarget as Node | null
+                              )
+                            ) {
+                              setDragTarget((cur) => (cur === key ? null : cur));
+                            }
+                          }}
+                          onDrop={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            setDragTarget(null);
+                            void handleDropAudioFiles(slot, e.dataTransfer.files);
+                          }}
+                          className={`flex cursor-pointer items-center justify-between gap-2 rounded-lg border-2 border-dashed px-3 py-2.5 text-xs transition ${
+                            isOver
+                              ? "border-white bg-zinc-900"
+                              : "border-zinc-800 bg-[#141417] hover:border-zinc-500"
+                          }`}
+                        >
+                          <div className="min-w-0 pr-5">
+                            <p className="font-bold text-white">Part {slot + 1}</p>
+                            <p className="truncate text-[10px] text-zinc-400">
+                              {isOver
+                                ? "Shu yerga tashlang..."
+                                : uploadingSlot === slot
+                                  ? `Yuklanmoqda ${audioProgress[slot] || 0}%`
+                                  : audioNames[slot] || "Sudrab tashlang yoki tanlang..."}
+                            </p>
+                          </div>
+                          {audioUrls[slot] ? (
+                            <CheckCircle2 className="h-4 w-4 shrink-0 text-white" />
+                          ) : (
+                            <Upload className="h-3.5 w-3.5 shrink-0 text-zinc-500" />
+                          )}
+                          <input
+                            type="file"
+                            accept={AUDIO_ACCEPT}
+                            multiple
+                            onChange={(e) => {
+                              void handleDropAudioFiles(slot, e.target.files);
+                              e.target.value = "";
+                            }}
+                            className="hidden"
+                          />
+                        </label>
+                        {audioUrls[slot] && (
+                          <button
+                            type="button"
+                            onClick={() => handleClearAudioSlot(slot)}
+                            className="absolute top-1.5 right-1.5 cursor-pointer rounded bg-[#0d0d10] p-0.5 text-zinc-400 hover:text-red-300"
+                            title="Olib tashlash"
+                          >
+                            <X className="h-3 w-3" />
+                          </button>
+                        )}
                       </div>
-                      {audioUrls[slot] ? (
-                        <CheckCircle2 className="h-4 w-4 shrink-0 text-white" />
-                      ) : (
-                        <Upload className="h-3.5 w-3.5 shrink-0 text-zinc-500" />
-                      )}
-                      <input
-                        type="file"
-                        accept={AUDIO_ACCEPT}
-                        onChange={(e) =>
-                          void handleUploadAudioSlot(
-                            slot,
-                            e.target.files?.[0] || null
-                          )
-                        }
-                        className="hidden"
-                      />
-                    </label>
-                  ))}
+                    );
+                  })}
                 </div>
               )}
             </div>
