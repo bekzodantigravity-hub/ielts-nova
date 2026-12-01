@@ -3,17 +3,17 @@
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
+  BarChart3,
   BookOpen,
   Calendar,
-  CheckCircle2,
   Headphones,
+  Layers,
   Mic,
   PenTool,
-  Sparkles,
   Target,
 } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   AnimatedNumber,
   SPRING_SNAPPY,
@@ -22,13 +22,20 @@ import {
 } from "@/components/motion";
 import {
   Badge,
+  btnCrimson,
   btnOutline,
+  btnPrimary,
   Card,
   ProgressBar,
 } from "@/components/ui";
 import { DICT, translateGoal } from "@/lib/i18n";
 import {
+  type CustomPracticeSummary,
+  getArchivedPracticeTests,
+} from "@/lib/practice-local-store";
+import {
   actions,
+  computeStreak,
   overallEstimatedBand,
   useAppState,
 } from "@/lib/store";
@@ -44,9 +51,46 @@ export default function DashboardHomePage() {
   const navT = DICT[state.lang].nav;
   const authT = DICT[state.lang].auth;
   const [editingDate, setEditingDate] = useState(false);
+  const [customCounts, setCustomCounts] = useState({ listening: 0, reading: 0 });
+
+  useEffect(() => {
+    let active = true;
+    const localList = getArchivedPracticeTests();
+    const calc = (list: Array<{ id: string; skill: string }>) => {
+      const seen = new Map<string, string>();
+      for (const item of list) seen.set(item.id, item.skill);
+      let l = 0;
+      let r = 0;
+      for (const sk of seen.values()) {
+        if (sk === "listening") l++;
+        else if (sk === "reading") r++;
+      }
+      return { listening: l, reading: r };
+    };
+    if (localList.length > 0) setCustomCounts(calc(localList));
+    fetch("/api/practice-tests", { cache: "no-store" })
+      .then((res) => res.json())
+      .then((data: { ok?: boolean; tests?: CustomPracticeSummary[] }) => {
+        if (!active || !data.ok || !Array.isArray(data.tests)) return;
+        setCustomCounts(calc([...data.tests, ...localList]));
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const listeningTotal =
+    OFFICIAL_TESTS.filter((x) => x.skill === "listening").length +
+    customCounts.listening;
+  const readingTotal =
+    OFFICIAL_TESTS.filter((x) => x.skill === "reading").length +
+    customCounts.reading;
+  const catalogTotal = listeningTotal + readingTotal;
 
   const estBand = overallEstimatedBand(state);
   const daysRemaining = daysUntil(state.profile.examDate);
+  const streak = computeStreak(state.activity);
 
   const candidateDisplayName =
     state.profile.name && state.profile.name !== "Candidate"
@@ -64,85 +108,144 @@ export default function DashboardHomePage() {
     : null;
 
   return (
-    <StaggerContainer className="space-y-7">
+    <StaggerContainer className="space-y-6">
       {/* =====================================================================
-          EXECUTIVE BRAND HERO: IELTS NOVA · CDI SUITE
+          EXECUTIVE ARCHITECTURAL HERO — OFFICIAL IELTS™ NOVA CDI SUITE
           ===================================================================== */}
       <StaggerItem>
-        <div className="relative overflow-hidden rounded-3xl border border-emerald-200/80 bg-gradient-to-br from-emerald-50/90 via-white to-emerald-50/30 p-6 text-slate-900 shadow-sm sm:p-8 dark:border-emerald-500/20 dark:bg-gradient-to-br dark:from-[#0B1519] dark:via-[#0F1E24] dark:to-[#071317] dark:text-white dark:shadow-xl">
-          <div className="relative z-10">
-            <div className="mb-3 flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300/80 bg-emerald-100/70 px-3 py-1 font-mono text-xs font-bold text-emerald-800 dark:border-emerald-500/40 dark:bg-emerald-500/15 dark:text-emerald-300">
-                <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-                RASMIY CAMBRIDGE CDI IMTIHON SIMULYATORI
-              </span>
-              <span className="font-mono text-xs text-slate-500 dark:text-zinc-400">
-                Listening · Reading · 80 Savol
-              </span>
+        <div className="relative overflow-hidden rounded-2xl border border-zinc-200/90 bg-white shadow-2xs dark:border-zinc-800/90 dark:bg-[#111113]">
+          {/* Surgical 2px Official IELTS Crimson Top Hairline */}
+          <div className="h-[2px] w-full bg-[#C8102E]" />
+
+          <div className="bg-grid-pattern grid grid-cols-1 gap-6 p-6 sm:p-8 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-8">
+              <div className="mb-3 flex flex-wrap items-center gap-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-zinc-500 dark:text-zinc-400">
+                <span className="inline-flex items-center gap-1.5 text-zinc-800 dark:text-zinc-200">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#C8102E]" />
+                  CAMBRIDGE CDI SIMULATOR
+                </span>
+                <span className="text-zinc-300 dark:text-zinc-700">/</span>
+                <span>Listening · Reading · Writing</span>
+              </div>
+
+              <h1 className="text-3xl font-bold tracking-[-0.035em] text-zinc-950 sm:text-4xl dark:text-zinc-50">
+                <span className="font-black text-[#C8102E]">IELTS</span>
+                <sup className="ml-0.5 text-xs font-extrabold text-[#C8102E]">
+                  TM
+                </sup>{" "}
+                Nova{" "}
+                <span className="font-normal text-zinc-400 dark:text-zinc-500">
+                  CDI Suite
+                </span>
+              </h1>
+
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-600 sm:text-[15px] dark:text-zinc-400">
+                Haqiqiy Computer-Delivered IELTS (CDI) imtihon standarti:
+                split-screen o&apos;qish muhiti, sinxron audio, matn ajratgich,
+                avtomatik rasmiy Band hisoblash va har bir xato bo&apos;yicha
+                chuqur akademik tahlil.
+              </p>
+
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <Link
+                  href="/dashboard/full-mock"
+                  prefetch={true}
+                  className={cn(btnPrimary, "px-5 py-2.5")}
+                >
+                  <Layers className="h-4 w-4 pointer-events-none" />
+                  <span className="pointer-events-none">
+                    To&apos;liq Full Mock (80 Savol)
+                  </span>
+                  <ArrowRight className="h-4 w-4 pointer-events-none" />
+                </Link>
+                <Link
+                  href="/dashboard/practice"
+                  prefetch={true}
+                  className={cn(btnOutline, "px-5 py-2.5")}
+                >
+                  <BookOpen className="h-4 w-4 text-zinc-500 pointer-events-none" />
+                  <span className="pointer-events-none">
+                    Mock Testlar Markazi ({catalogTotal})
+                  </span>
+                </Link>
+              </div>
             </div>
 
-            <h1 className="text-3xl font-black tracking-tight text-slate-900 sm:text-4xl lg:text-5xl dark:text-white">
-              IELTS Nova <span className="text-emerald-600 dark:text-emerald-400">· CDI Suite</span>
-            </h1>
+            {/* Right Architectural Telemetry Panel */}
+            <div className="grid grid-cols-2 gap-2.5 rounded-xl border border-zinc-200/80 bg-zinc-50/85 p-3.5 backdrop-blur-xs lg:col-span-4 dark:border-zinc-800 dark:bg-zinc-900/70">
+              <div className="rounded-lg border border-zinc-200/80 bg-white p-3 dark:border-zinc-800 dark:bg-[#111113]">
+                <div className="font-mono text-[10px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                  {t.currentEst}
+                </div>
+                <div className="mt-1 font-mono text-2xl font-bold tabular-nums text-zinc-950 dark:text-zinc-50">
+                  {estBand !== null ? (
+                    <AnimatedNumber value={estBand} decimals={1} />
+                  ) : (
+                    "—"
+                  )}
+                </div>
+              </div>
 
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base dark:text-zinc-300">
-              Haqiqiy Computer-Delivered IELTS (CDI) imtihon standarti: split-screen
-              o&apos;qish muhiti, audio sinxronizatsiya, matn ajratgich (highlighter),
-              avtomatik rasmiy Band hisoblash va sun&apos;iy intellekt orqali xatolarni
-              chuqur tushuntirish platformasi.
-            </p>
+              <div className="rounded-lg border border-zinc-200/80 bg-white p-3 dark:border-zinc-800 dark:bg-[#111113]">
+                <div className="font-mono text-[10px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                  {t.targetBand}
+                </div>
+                <div className="mt-1 font-mono text-2xl font-bold tabular-nums text-[#C8102E]">
+                  <AnimatedNumber value={state.profile.targetBand} decimals={1} />
+                </div>
+              </div>
 
-            <div className="mt-6 flex flex-wrap items-center gap-3">
-              <Link
-                href="/dashboard/full-mock"
-                prefetch={true}
-                className="relative z-20 flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-medium cursor-pointer transition-colors"
-              >
-                <Sparkles className="w-5 h-5 pointer-events-none" />
-                <span className="pointer-events-none">To&apos;liq Full Mock (80 Savol)</span>
-              </Link>
-              <Link
-                href="/dashboard/practice"
-                prefetch={true}
-                className="relative z-20 flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-slate-300/80 bg-white/80 text-slate-800 font-medium cursor-pointer transition-colors hover:border-emerald-500/60 hover:bg-white hover:text-emerald-700 dark:border-zinc-700 dark:bg-white/10 dark:text-white dark:hover:border-zinc-500 dark:hover:bg-white/20"
-              >
-                <BookOpen className="w-5 h-5 pointer-events-none" />
-                <span className="pointer-events-none">
-                  Mock Testlar Markazi ({OFFICIAL_TESTS.filter((x) => x.skill !== "full").length} Test)
-                </span>
-              </Link>
+              <div className="rounded-lg border border-zinc-200/80 bg-white p-3 dark:border-zinc-800 dark:bg-[#111113]">
+                <div className="font-mono text-[10px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                  Testlar
+                </div>
+                <div className="mt-1 font-mono text-xl font-semibold tabular-nums text-zinc-950 dark:text-zinc-50">
+                  <AnimatedNumber value={state.attempts.length} />
+                </div>
+              </div>
+
+              <div className="rounded-lg border border-zinc-200/80 bg-white p-3 dark:border-zinc-800 dark:bg-[#111113]">
+                <div className="font-mono text-[10px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                  Streak
+                </div>
+                <div className="mt-1 font-mono text-xl font-semibold tabular-nums text-zinc-950 dark:text-zinc-50">
+                  <AnimatedNumber value={streak.current} />
+                  <span className="ml-1 font-sans text-xs font-normal text-zinc-500">
+                    {navT.days}
+                  </span>
+                </div>
+              </div>
             </div>
           </div>
-
-          {/* Background Decorative Emerald Glow */}
-          <div className="pointer-events-none absolute -top-24 -right-24 h-96 w-96 rounded-full bg-emerald-400/15 blur-3xl dark:bg-emerald-500/10" />
         </div>
       </StaggerItem>
 
-      {/* Candidate Profile Details Pill Strip */}
+      {/* Whisper-Quiet Candidate Profile Strip */}
       {(candidateAge || localizedGoal) && (
         <StaggerItem>
-          <div className="flex flex-wrap items-center gap-2.5 rounded-2xl border border-emerald-600/20 bg-emerald-50/50 p-3 text-xs sm:px-4 dark:border-zinc-800/80 dark:bg-zinc-900/60">
-            <span className="inline-flex items-center gap-1.5 font-mono font-bold text-zinc-900 dark:text-zinc-100">
-              <span className="h-2 w-2 rounded-full bg-emerald-500" />
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border border-zinc-200/90 bg-white px-4 py-2.5 text-xs dark:border-zinc-800/90 dark:bg-[#111113]">
+            <span className="inline-flex items-center gap-2 font-semibold text-zinc-950 dark:text-zinc-100">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#C8102E]" />
               {candidateDisplayName}
             </span>
             {candidateAge && (
-              <span className="font-mono text-zinc-600 dark:text-zinc-400">
-                · {candidateAge} {authT.yearsOld}
-              </span>
+              <>
+                <span className="text-zinc-300 dark:text-zinc-700">·</span>
+                <span className="font-mono text-zinc-500 dark:text-zinc-400">
+                  {candidateAge} {authT.yearsOld}
+                </span>
+              </>
             )}
             {localizedGoal && (
-              <span className="rounded-md border border-emerald-600/20 bg-white/90 px-2.5 py-0.5 font-medium text-emerald-800 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300">
-                {localizedGoal}
-              </span>
+              <>
+                <span className="text-zinc-300 dark:text-zinc-700">·</span>
+                <span className="text-zinc-600 dark:text-zinc-300">
+                  {localizedGoal}
+                </span>
+              </>
             )}
-            <span className="inline-flex items-center gap-1.5 rounded-md border border-sky-200 bg-sky-50 px-2.5 py-0.5 font-mono font-semibold text-sky-700 shadow-xs dark:border-sky-800/60 dark:bg-sky-950/50 dark:text-sky-300">
-              <span className="h-1.5 w-1.5 rounded-full bg-sky-500 animate-pulse" />
-              {t.targetBand}: {state.profile.targetBand.toFixed(1)}
-            </span>
             {state.authUser?.email && (
-              <span className="ml-auto font-mono text-[11px] text-zinc-500 dark:text-zinc-500">
+              <span className="ml-auto font-mono text-[11px] text-zinc-400 dark:text-zinc-500">
                 {state.authUser.email}
               </span>
             )}
@@ -150,17 +253,17 @@ export default function DashboardHomePage() {
         </StaggerItem>
       )}
 
-      {/* 2-Column Row: Exam Countdown + Target Band Score */}
+      {/* 2-Column Row: Exam Countdown + Target Band */}
       <StaggerItem className="grid grid-cols-1 gap-5 md:grid-cols-2">
         {/* Exam Countdown */}
         <Card hoverLift className="flex h-full flex-col justify-between p-5 sm:p-6">
           <div>
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-emerald-600/20 bg-emerald-500/10 text-emerald-600 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-400">
-                  <Calendar className="h-5 w-5" />
+                <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-200 bg-zinc-50 text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
+                  <Calendar className="h-4 w-4" />
                 </span>
-                <h3 className="text-base font-bold text-zinc-950 dark:text-zinc-50">
+                <h3 className="text-sm font-semibold text-zinc-950 dark:text-zinc-50">
                   {t.countdownTitle}
                 </h3>
               </div>
@@ -168,7 +271,7 @@ export default function DashboardHomePage() {
               <button
                 type="button"
                 onClick={() => setEditingDate((v) => !v)}
-                className="text-xs font-semibold text-emerald-600 hover:underline dark:text-emerald-400 cursor-pointer"
+                className="text-xs font-medium text-zinc-600 underline-offset-4 transition-colors hover:text-zinc-950 hover:underline dark:text-zinc-400 dark:hover:text-zinc-100 cursor-pointer"
               >
                 {state.profile.examDate ? t.changeDate : t.setDate}
               </button>
@@ -182,7 +285,7 @@ export default function DashboardHomePage() {
                   exit={{ opacity: 0, height: 0 }}
                   className="overflow-hidden"
                 >
-                  <div className="mt-4 flex items-center gap-2 rounded-lg border border-zinc-200 bg-zinc-50 p-2.5 dark:border-zinc-800 dark:bg-zinc-900">
+                  <div className="mt-4 flex items-center gap-2 rounded-lg border border-zinc-200 bg-zinc-50 p-2 dark:border-zinc-800 dark:bg-zinc-900">
                     <input
                       type="date"
                       value={state.profile.examDate ?? ""}
@@ -190,7 +293,7 @@ export default function DashboardHomePage() {
                         actions.setProfile({ examDate: e.target.value || null });
                         setEditingDate(false);
                       }}
-                      className="flex-1 rounded-md border border-zinc-300 bg-white px-3 py-1.5 font-mono text-xs text-zinc-900 outline-none focus:border-emerald-600 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                      className="flex-1 rounded-md border border-zinc-300 bg-white px-3 py-1.5 font-mono text-xs text-zinc-900 outline-none focus:border-zinc-900 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100 dark:focus:border-zinc-400"
                     />
                   </div>
                 </motion.div>
@@ -205,10 +308,10 @@ export default function DashboardHomePage() {
               ) : daysRemaining > 0 ? (
                 <div>
                   <div className="flex items-baseline gap-2">
-                    <span className="font-mono text-4xl font-extrabold tracking-tight text-zinc-950 dark:text-zinc-50">
+                    <span className="font-mono text-4xl font-bold tracking-tight tabular-nums text-zinc-950 dark:text-zinc-50">
                       <AnimatedNumber value={daysRemaining} />
                     </span>
-                    <span className="text-sm font-semibold text-emerald-600 dark:text-emerald-400">
+                    <span className="text-sm font-medium text-[#C8102E]">
                       {daysRemaining === 1 ? t.dayLeft : t.daysLeft}
                     </span>
                   </div>
@@ -217,7 +320,7 @@ export default function DashboardHomePage() {
                   </p>
                 </div>
               ) : daysRemaining === 0 ? (
-                <div className="font-mono text-xl font-bold text-emerald-600 dark:text-emerald-400">
+                <div className="font-mono text-xl font-bold text-[#C8102E]">
                   {t.examToday}
                 </div>
               ) : (
@@ -235,7 +338,7 @@ export default function DashboardHomePage() {
                 onClick={() => setEditingDate(true)}
                 className={cn(btnOutline, "w-full justify-center py-2 text-xs")}
               >
-                <Calendar className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                <Calendar className="h-3.5 w-3.5 text-zinc-500" />
                 <span>{t.setDate}</span>
               </button>
             </div>
@@ -245,28 +348,26 @@ export default function DashboardHomePage() {
         {/* Target Band Score */}
         <Card hoverLift className="flex h-full flex-col justify-between p-5 sm:p-6">
           <div>
-            <div className="flex items-center justify-between gap-3">
-              <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-emerald-600/20 bg-emerald-500/10 text-emerald-600 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-400">
-                  <Target className="h-5 w-5" />
-                </span>
-                <div>
-                  <h3 className="text-base font-bold text-zinc-950 dark:text-zinc-50">
-                    {t.targetTitle}
-                  </h3>
-                  <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                    {t.targetSubtitle}
-                  </p>
-                </div>
+            <div className="flex items-center gap-3">
+              <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-200 bg-zinc-50 text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
+                <Target className="h-4 w-4" />
+              </span>
+              <div>
+                <h3 className="text-sm font-semibold text-zinc-950 dark:text-zinc-50">
+                  {t.targetTitle}
+                </h3>
+                <p className="text-xs text-zinc-500 dark:text-zinc-400">
+                  {t.targetSubtitle}
+                </p>
               </div>
             </div>
 
             <div className="mt-5 grid grid-cols-2 gap-3">
-              <div className="rounded-xl border border-zinc-200/80 bg-zinc-50 p-3.5 dark:border-zinc-800 dark:bg-zinc-900/60">
-                <div className="text-xs text-zinc-500 dark:text-zinc-400">
+              <div className="rounded-lg border border-zinc-200/80 bg-zinc-50/70 p-3.5 dark:border-zinc-800 dark:bg-zinc-900/50">
+                <div className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
                   {t.currentEst}
                 </div>
-                <div className="mt-1 font-mono text-2xl font-extrabold text-zinc-950 dark:text-zinc-50">
+                <div className="mt-1 font-mono text-2xl font-bold tabular-nums text-zinc-950 dark:text-zinc-50">
                   {estBand !== null ? (
                     <AnimatedNumber value={estBand} decimals={1} />
                   ) : (
@@ -275,11 +376,11 @@ export default function DashboardHomePage() {
                 </div>
               </div>
 
-              <div className="rounded-xl border border-emerald-600/25 bg-emerald-500/8 p-3.5 dark:border-emerald-500/30 dark:bg-emerald-500/12">
-                <div className="text-xs font-medium text-emerald-800 dark:text-emerald-300">
+              <div className="rounded-lg border border-zinc-200/80 bg-zinc-50/70 p-3.5 dark:border-zinc-800 dark:bg-zinc-900/50">
+                <div className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
                   {t.targetBand}
                 </div>
-                <div className="mt-1 font-mono text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">
+                <div className="mt-1 font-mono text-2xl font-bold tabular-nums text-[#C8102E]">
                   <AnimatedNumber value={state.profile.targetBand} decimals={1} />
                 </div>
               </div>
@@ -296,7 +397,7 @@ export default function DashboardHomePage() {
             )}
           </div>
 
-          {/* Quick Target Band Selector with Gliding Pill */}
+          {/* Target Band Segmented Selector */}
           <div className="mt-4 flex flex-wrap items-center gap-1.5 pt-2">
             {TARGET_BANDS.map((b) => {
               const active = state.profile.targetBand === b;
@@ -306,17 +407,17 @@ export default function DashboardHomePage() {
                   type="button"
                   onClick={() => actions.setProfile({ targetBand: b })}
                   className={cn(
-                    "relative rounded-md px-2.5 py-1 font-mono text-xs font-semibold transition-colors duration-150 cursor-pointer",
+                    "relative rounded-md px-2.5 py-1 font-mono text-xs font-medium tabular-nums transition-colors duration-150 cursor-pointer",
                     active
-                      ? "text-white"
-                      : "border border-zinc-200 bg-white text-zinc-600 hover:border-emerald-600/40 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400"
+                      ? "text-white dark:text-zinc-950"
+                      : "border border-zinc-200 bg-white text-zinc-600 hover:border-zinc-300 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:border-zinc-700"
                   )}
                 >
                   {active && (
                     <motion.span
                       layoutId="home-target-band-pill"
                       transition={SPRING_SNAPPY}
-                      className="pointer-events-none absolute inset-0 rounded-md bg-emerald-600 shadow-2xs shadow-emerald-600/25"
+                      className="pointer-events-none absolute inset-0 rounded-md bg-zinc-950 dark:bg-zinc-100"
                     />
                   )}
                   <span className="relative z-10">{b.toFixed(1)}</span>
@@ -327,25 +428,22 @@ export default function DashboardHomePage() {
         </Card>
       </StaggerItem>
 
-      {/* =====================================================================
-          EXECUTIVE 2-PORTAL HUBS: FULL MOCK (80Q) & PRACTICE (20 TESTS)
-          ===================================================================== */}
+      {/* 2-Portal Hubs: Full Mock + Practice Library */}
       <StaggerItem className="grid grid-cols-1 gap-5 md:grid-cols-2">
-        {/* Hub 1: Full Mock */}
         <Card hoverLift className="flex flex-col justify-between p-6">
           <div>
             <div className="flex items-start justify-between gap-3">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-600 text-white shadow-md shadow-emerald-600/25">
-                <Sparkles className="h-6 w-6" />
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-zinc-950 text-white dark:bg-zinc-100 dark:text-zinc-950">
+                <Layers className="h-5 w-5" />
               </div>
-              <Badge tone="emerald" mono>
+              <Badge tone="crimson" mono>
                 80 SAVOL · 100 DAQ
               </Badge>
             </div>
-            <h3 className="mt-4 text-xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
+            <h3 className="mt-4 text-lg font-semibold tracking-[-0.02em] text-zinc-950 dark:text-zinc-50">
               To&apos;liq Full Mock Imtihoni
             </h3>
-            <p className="mt-2 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
+            <p className="mt-1.5 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
               Listening (40 savol, 4 qism) va Reading (40 savol, 3 matn) ketma-ket
               rasmiy Cambridge CDI tartibida o&apos;tkaziladi. Matn belgilash,
               taymer va avtomatik umumiy Band hisoblanadi.
@@ -356,32 +454,32 @@ export default function DashboardHomePage() {
             <Link
               href="/dashboard/full-mock"
               prefetch={true}
-              className="relative z-20 cursor-pointer flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 py-3 text-xs font-bold text-white shadow-sm hover:bg-emerald-500 transition-colors"
+              className={cn(btnCrimson, "w-full py-2.5 text-xs")}
             >
-              <span className="pointer-events-none">Full Mock Sahifasiga o&apos;tish</span>
-              <ArrowRight className="pointer-events-none h-4 w-4" />
+              <span className="pointer-events-none">
+                Full Mock Sahifasiga o&apos;tish
+              </span>
+              <ArrowRight className="pointer-events-none h-3.5 w-3.5" />
             </Link>
           </div>
         </Card>
 
-        {/* Hub 2: Practice 20 Tests */}
         <Card hoverLift className="flex flex-col justify-between p-6">
           <div>
             <div className="flex items-start justify-between gap-3">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-emerald-600/20 bg-emerald-50 text-emerald-700 shadow-xs dark:border-zinc-700 dark:bg-zinc-900 dark:text-emerald-400">
-                <BookOpen className="h-6 w-6" />
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-zinc-200 bg-zinc-50 text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100">
+                <BookOpen className="h-5 w-5" />
               </div>
-              <Badge tone="dark" mono>
-                {OFFICIAL_TESTS.filter((x) => x.skill !== "full").length} TA RASMIY MOCK
+              <Badge tone="neutral" mono>
+                {catalogTotal} TA RASMIY MOCK
               </Badge>
             </div>
-            <h3 className="mt-4 text-xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
+            <h3 className="mt-4 text-lg font-semibold tracking-[-0.02em] text-zinc-950 dark:text-zinc-50">
               Mock Testlar Katalogi
             </h3>
-            <p className="mt-2 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
-              {OFFICIAL_TESTS.filter((x) => x.skill === "listening").length} ta to&apos;liq Listening va{" "}
-              {OFFICIAL_TESTS.filter((x) => x.skill === "reading").length} ta to&apos;liq
-              Academic Reading alohida mashg&apos;ulot rejimi.
+            <p className="mt-1.5 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
+              {listeningTotal} ta to&apos;liq Listening va {readingTotal} ta
+              to&apos;liq Academic Reading alohida mashg&apos;ulot rejimi.
               Xohlagan testingizdan boshlang.
             </p>
           </div>
@@ -390,33 +488,32 @@ export default function DashboardHomePage() {
             <Link
               href="/dashboard/practice"
               prefetch={true}
-              className="relative z-20 cursor-pointer flex w-full items-center justify-center gap-2 rounded-xl border border-zinc-200 bg-white py-3 text-xs font-bold text-zinc-900 shadow-2xs hover:border-emerald-600/40 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:border-zinc-700 transition-colors"
+              className={cn(btnOutline, "w-full py-2.5 text-xs")}
             >
               <span className="pointer-events-none">
-                Barcha {OFFICIAL_TESTS.filter((x) => x.skill !== "full").length} ta Mock Testni ko&apos;rish
+                Barcha {catalogTotal} ta Mock Testni ko&apos;rish
               </span>
-              <ArrowRight className="pointer-events-none h-4 w-4" />
+              <ArrowRight className="pointer-events-none h-3.5 w-3.5 text-zinc-400" />
             </Link>
           </div>
         </Card>
       </StaggerItem>
 
-      {/* =====================================================================
-          DEEP EXPLANATION & RECENT ATTEMPTS BANNER
-          ===================================================================== */}
+      {/* Deep Analysis Banner */}
       <StaggerItem>
         <Card className="p-5 sm:p-6">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-start gap-3.5">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
-                <CheckCircle2 className="h-6 w-6" />
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-zinc-200 bg-zinc-50 text-zinc-800 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200">
+                <BarChart3 className="h-5 w-5" />
               </div>
               <div>
-                <h3 className="text-base font-bold text-zinc-950 dark:text-zinc-50">
+                <h3 className="text-sm font-semibold text-zinc-950 dark:text-zinc-50">
                   Chuqur Savollar Tahlili va Tushuntirishlar
                 </h3>
-                <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
-                  Har bir xato qilgan savolingiz uchun: matndan dalil, nima uchun to&apos;g&apos;riligi, qayerda adashish mumkin bo&apos;lgani va qayta urinib ko&apos;rish imkoniyati.
+                <p className="mt-0.5 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
+                  Har bir xato qilgan savolingiz uchun matndan dalil, to&apos;g&apos;ri
+                  javob izohi va Band dinamikasi statistikasi.
                 </p>
               </div>
             </div>
@@ -424,56 +521,53 @@ export default function DashboardHomePage() {
             <Link
               href="/dashboard/results"
               prefetch={true}
-              className="relative z-20 cursor-pointer inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-bold text-white shadow-xs hover:bg-emerald-700 dark:hover:bg-emerald-500 transition-colors"
+              className={cn(btnPrimary, "shrink-0 px-4 py-2 text-xs")}
             >
-              <span className="pointer-events-none">Natijalar va Tushuntirishlar</span>
+              <span className="pointer-events-none">Natijalar va Tahlil</span>
               <ArrowRight className="pointer-events-none h-3.5 w-3.5" />
             </Link>
           </div>
         </Card>
       </StaggerItem>
 
-      {/* Upcoming Modules */}
+      {/* Modules Row: Writing & Speaking */}
       <StaggerItem className="space-y-3">
-        <h2 className="text-sm font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+        <h2 className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-zinc-500 dark:text-zinc-400">
           {t.upcomingHeading}
         </h2>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Link
             href="/writing"
             prefetch={true}
-            className="group relative z-20 cursor-pointer flex items-center justify-between gap-4 rounded-xl border border-zinc-200/90 bg-white p-4 transition-colors hover:border-emerald-500/40 hover:shadow-sm dark:border-zinc-800/90 dark:bg-[#111113]"
+            className="group relative z-20 cursor-pointer flex items-center justify-between gap-4 rounded-xl border border-zinc-200/90 bg-white p-4 transition-colors hover:border-zinc-300 dark:border-zinc-800/90 dark:bg-[#111113] dark:hover:border-zinc-700"
           >
             <div className="pointer-events-none flex items-center gap-3.5">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-emerald-600/20 bg-emerald-50 text-emerald-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-emerald-400">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-zinc-200 bg-zinc-50 text-zinc-800 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200">
                 <PenTool className="h-4 w-4" />
               </span>
               <div>
-                <div className="flex items-center gap-1.5 text-sm font-bold text-zinc-950 dark:text-zinc-100">
+                <div className="flex items-center gap-2 text-sm font-semibold text-zinc-950 dark:text-zinc-100">
                   <span>{navT.writing}</span>
-                  <span className="rounded-md bg-emerald-500/15 px-1.5 py-0.5 font-mono text-[9px] font-bold text-emerald-700 dark:text-emerald-400">
-                    JONLI
+                  <span className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold uppercase text-[#C8102E]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#C8102E]" />
+                    LIVE
                   </span>
                 </div>
                 <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                  {WRITING_TESTS.length} ta Writing to&apos;plam · Split-screen · Canvas qalam · AI baholash
+                  {WRITING_TESTS.length} ta Writing to&apos;plam · Split-screen · AI baholash
                 </p>
               </div>
             </div>
-            <div className="pointer-events-none">
-              <Badge tone="emerald" mono>
-                Boshlash →
-              </Badge>
-            </div>
+            <ArrowRight className="pointer-events-none h-4 w-4 text-zinc-400 transition-transform group-hover:translate-x-0.5 group-hover:text-zinc-900 dark:group-hover:text-zinc-100" />
           </Link>
 
-          <Card className="flex items-center justify-between gap-4 p-4 opacity-85">
+          <Card className="flex items-center justify-between gap-4 p-4 opacity-75">
             <div className="flex items-center gap-3.5">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-emerald-600/15 bg-emerald-50/50 text-emerald-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-zinc-200 bg-zinc-50 text-zinc-500 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-500">
                 <Mic className="h-4 w-4" />
               </span>
               <div>
-                <div className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
+                <div className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
                   {navT.speaking}
                 </div>
                 <p className="text-xs text-zinc-500 dark:text-zinc-400">
@@ -491,14 +585,14 @@ export default function DashboardHomePage() {
       {/* Recent Examination Attempts */}
       <StaggerItem className="space-y-3">
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
+          <h2 className="text-base font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
             {t.recentHeading}
           </h2>
           {state.attempts.length > 0 && (
             <Link
               href="/dashboard/results"
               prefetch={true}
-              className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-600 hover:underline dark:text-emerald-400"
+              className="inline-flex items-center gap-1 text-xs font-medium text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100"
             >
               <span>{DICT[state.lang].nav.results}</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -530,10 +624,10 @@ export default function DashboardHomePage() {
               return (
                 <div
                   key={att.id}
-                  className="flex flex-wrap items-center justify-between gap-4 px-5 py-3.5 text-sm transition-colors hover:bg-emerald-50/40 dark:hover:bg-zinc-900/40"
+                  className="flex flex-wrap items-center justify-between gap-4 px-5 py-3.5 text-sm transition-colors hover:bg-zinc-50/80 dark:hover:bg-zinc-900/40"
                 >
                   <div className="flex items-center gap-3">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-emerald-600/20 bg-emerald-500/10 text-emerald-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-emerald-400">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-200 bg-zinc-50 text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
                       {att.skill === "listening" ? (
                         <Headphones className="h-4 w-4" />
                       ) : (
@@ -541,20 +635,20 @@ export default function DashboardHomePage() {
                       )}
                     </span>
                     <div>
-                      <div className="font-semibold text-zinc-950 dark:text-zinc-100">
+                      <div className="text-sm font-medium text-zinc-950 dark:text-zinc-100">
                         {meta?.titleEn ?? att.testId}
                       </div>
-                      <div className="font-mono text-xs text-zinc-500 dark:text-zinc-400">
+                      <div className="font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
                         {dt} · {formatDuration(att.timeSpentSec)}
                       </div>
                     </div>
                   </div>
 
                   <div className="flex items-center gap-3">
-                    <span className="font-mono text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                    <span className="font-mono text-xs font-medium tabular-nums text-zinc-600 dark:text-zinc-400">
                       {att.rawScore} / {att.total}
                     </span>
-                    <Badge tone="emerald" mono className="px-2.5 py-1 text-xs">
+                    <Badge tone="crimson" mono className="px-2 py-0.5 text-xs">
                       Band {att.band.toFixed(1)}
                     </Badge>
                   </div>

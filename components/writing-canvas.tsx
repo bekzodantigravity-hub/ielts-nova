@@ -47,7 +47,7 @@ interface Stroke {
 }
 
 const COLORS = [
-  { id: "emerald", value: "#059669", label: "Yashil" },
+  { id: "emerald", value: "#16A34A", label: "Yashil" },
   { id: "red", value: "#dc2626", label: "Qizil" },
   { id: "blue", value: "#2563eb", label: "Ko'k" },
   { id: "amber", value: "#d97706", label: "Sariq" },
@@ -119,7 +119,7 @@ export function WritingCanvas({
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   const [activeTool, setActiveTool] = useState<ToolMode>("pen");
-  const [selectedColor, setSelectedColor] = useState<string>("#059669"); // Default emerald annotation
+  const [selectedColor, setSelectedColor] = useState<string>("#C8102E"); // Default emerald annotation
   const [strokeWidth, setStrokeWidth] = useState<number>(3);
   const [isDrawing, setIsDrawing] = useState(false);
   const [strokes, setStrokes] = useState<Stroke[]>([]);
@@ -332,7 +332,7 @@ export function WritingCanvas({
             className={cn(
               "flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors cursor-pointer",
               activeTool === "pen"
-                ? "bg-emerald-600 text-white shadow-2xs"
+                ? "bg-zinc-950 dark:bg-[#C8102E] text-white shadow-2xs"
                 : "text-zinc-600 hover:bg-zinc-200/60 dark:text-zinc-400 dark:hover:bg-zinc-800"
             )}
           >
@@ -346,7 +346,7 @@ export function WritingCanvas({
             className={cn(
               "flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors cursor-pointer",
               activeTool === "highlighter"
-                ? "bg-emerald-600 text-white shadow-2xs"
+                ? "bg-zinc-950 dark:bg-[#C8102E] text-white shadow-2xs"
                 : "text-zinc-600 hover:bg-zinc-200/60 dark:text-zinc-400 dark:hover:bg-zinc-800"
             )}
           >
@@ -360,7 +360,7 @@ export function WritingCanvas({
             className={cn(
               "flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors cursor-pointer",
               activeTool === "eraser"
-                ? "bg-emerald-600 text-white shadow-2xs"
+                ? "bg-zinc-950 dark:bg-[#C8102E] text-white shadow-2xs"
                 : "text-zinc-600 hover:bg-zinc-200/60 dark:text-zinc-400 dark:hover:bg-zinc-800"
             )}
           >
@@ -381,7 +381,7 @@ export function WritingCanvas({
                 aria-label={col.label}
                 className={cn(
                   "h-4.5 w-4.5 rounded-full transition-transform cursor-pointer",
-                  selectedColor === col.value && "scale-125 ring-2 ring-emerald-500 ring-offset-1 dark:ring-offset-zinc-900"
+                  selectedColor === col.value && "scale-125 ring-2 ring-zinc-300 dark:ring-zinc-700 ring-offset-1 dark:ring-offset-zinc-900"
                 )}
                 style={{ backgroundColor: col.value }}
               />
@@ -433,7 +433,7 @@ export function WritingCanvas({
             type="button"
             onClick={() => setIsLightboxOpen(true)}
             title="HD Kattalashtirib ko'rish (Zoom In / Lightbox)"
-            className="flex items-center gap-1 rounded-lg bg-emerald-600/15 px-2 py-1 text-xs font-semibold text-emerald-700 hover:bg-emerald-600/25 dark:bg-emerald-500/20 dark:text-emerald-300 cursor-pointer"
+            className="flex items-center gap-1 rounded-lg bg-zinc-100 dark:bg-zinc-800/80 px-2 py-1 text-xs font-semibold text-zinc-900 hover:bg-zinc-100 dark:bg-zinc-800/80 dark:text-zinc-200 cursor-pointer"
           >
             <ZoomIn className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">Kattalashtirish</span>
@@ -481,7 +481,7 @@ export function WritingCanvas({
           onClick={() => setIsLightboxOpen(true)}
           className="absolute bottom-2.5 right-2.5 z-10 flex items-center gap-1.5 rounded-xl border border-zinc-200/80 bg-white/90 px-2.5 py-1 text-[11px] font-bold text-zinc-800 shadow-sm backdrop-blur-xs transition-transform hover:scale-105 hover:bg-white dark:border-zinc-700 dark:bg-zinc-900/90 dark:text-zinc-100 cursor-pointer"
         >
-          <ZoomIn className="h-3.5 w-3.5 text-emerald-600" />
+          <ZoomIn className="h-3.5 w-3.5 text-[#C8102E]" />
           <span>HD Ko&apos;rish</span>
         </button>
       </div>
@@ -490,7 +490,7 @@ export function WritingCanvas({
       <div className="rounded-2xl border border-zinc-200/90 bg-white p-3.5 shadow-2xs dark:border-zinc-800 dark:bg-[#111113]">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span className="flex h-6 w-6 items-center justify-center rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+            <span className="flex h-6 w-6 items-center justify-center rounded-md bg-zinc-100 dark:bg-zinc-800/80 text-[#C8102E] dark:text-zinc-100">
               <TableIcon className="h-3.5 w-3.5" />
             </span>
             <span className="text-xs font-bold text-zinc-900 dark:text-zinc-100">
@@ -500,7 +500,7 @@ export function WritingCanvas({
           <button
             type="button"
             onClick={() => setShowDataTable(!showDataTable)}
-            className="font-mono text-[11px] font-semibold text-emerald-600 hover:underline dark:text-emerald-400 cursor-pointer"
+            className="font-mono text-[11px] font-semibold text-[#C8102E] hover:underline dark:text-zinc-100 cursor-pointer"
           >
             {showDataTable ? "Yopish ▲" : "Ko'rsatish ▼"}
           </button>
@@ -529,7 +529,7 @@ export function WritingCanvas({
               <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800/60">
                 {rows.map((row) => (
                   <tr key={row.keyLabel} className="hover:bg-zinc-50 dark:hover:bg-zinc-900/50">
-                    <td className="py-1.5 pr-2 font-black text-emerald-600 dark:text-emerald-400">
+                    <td className="py-1.5 pr-2 font-black text-[#C8102E] dark:text-zinc-100">
                       {row.keyLabel}
                     </td>
                     {row.cells.map((cell, idx) => (
@@ -540,7 +540,7 @@ export function WritingCanvas({
                         <span
                           className={cn(
                             cell.highlight === "emerald" &&
-                              "font-black text-emerald-600 dark:text-emerald-400",
+                              "font-black text-[#C8102E] dark:text-zinc-100",
                             cell.highlight === "red" &&
                               "font-black text-red-500 dark:text-red-400"
                           )}
@@ -568,7 +568,7 @@ export function WritingCanvas({
             {/* Modal Header */}
             <div className="flex items-center justify-between border-b border-zinc-200 px-5 py-3.5 dark:border-zinc-800">
               <div className="flex items-center gap-2">
-                <span className="rounded-lg bg-emerald-500/15 px-2 py-0.5 font-mono text-xs font-bold text-emerald-700 dark:text-emerald-400">
+                <span className="rounded-lg bg-zinc-100 dark:bg-zinc-800/80 px-2 py-0.5 font-mono text-xs font-bold text-zinc-900 dark:text-zinc-100">
                   HD DIAGRAMMA
                 </span>
                 <span className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">

@@ -41,7 +41,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="min-h-screen font-sans antialiased selection:bg-emerald-500/20">
+      <body className="min-h-screen font-sans antialiased selection:bg-zinc-100 dark:bg-zinc-800/80">
         <SplashScreen />
         {children}
       </body>

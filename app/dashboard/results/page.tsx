@@ -90,8 +90,16 @@ function ResultsAnalyticsContent() {
     }
   }, [state.attempts, selectedAttemptId]);
 
-  const listeningBest = testSummary(state, "listening-v5-t09").bestBand;
-  const readingBest = testSummary(state, "reading-v5-t10").bestBand;
+  const listeningAttempts = state.attempts.filter((a) => a.skill === "listening");
+  const readingAttempts = state.attempts.filter((a) => a.skill === "reading");
+  const listeningBest =
+    listeningAttempts.length > 0
+      ? Math.max(...listeningAttempts.map((a) => a.band))
+      : null;
+  const readingBest =
+    readingAttempts.length > 0
+      ? Math.max(...readingAttempts.map((a) => a.band))
+      : null;
 
   const avgBand =
     state.attempts.length > 0
@@ -195,7 +203,7 @@ function ResultsAnalyticsContent() {
                 id="attemptSelect"
                 value={activeAttempt.id}
                 onChange={(e) => setSelectedAttemptId(e.target.value)}
-                className="rounded-lg border border-zinc-200 bg-white px-3 py-2 text-xs font-semibold text-zinc-900 outline-none focus:border-emerald-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+                className="rounded-lg border border-zinc-200 bg-white px-3 py-2 text-xs font-semibold text-zinc-900 outline-none focus:border-zinc-900 dark:focus:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
               >
                 {state.attempts.map((att) => {
                   const m = TEST_BY_ID[att.testId];
@@ -252,7 +260,7 @@ function ResultsAnalyticsContent() {
                       <span className="font-semibold text-zinc-800 dark:text-zinc-200">
                         {secLabel}
                       </span>
-                      <span className="font-mono font-bold text-emerald-600 dark:text-emerald-400">
+                      <span className="font-mono font-bold text-[#C8102E] dark:text-zinc-100">
                         {sc} / {tot}
                       </span>
                     </div>
@@ -309,7 +317,7 @@ function ResultsAnalyticsContent() {
                             className={cn(
                               "flex h-8 w-10 shrink-0 items-center justify-center rounded-md border font-mono text-xs font-bold",
                               item.isCorrect
-                                ? "border-emerald-600/30 bg-emerald-500/10 text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-400"
+                                ? "border-zinc-200 bg-zinc-100 dark:bg-zinc-800/80 text-zinc-900 dark:border-zinc-700 dark:bg-zinc-800/80 dark:text-zinc-100"
                                 : "border-red-500/30 bg-red-500/10 text-red-700 dark:border-red-500/30 dark:bg-red-500/15 dark:text-red-400"
                             )}
                           >
@@ -326,7 +334,7 @@ function ResultsAnalyticsContent() {
                                     empty
                                       ? "italic text-zinc-400 dark:text-zinc-500"
                                       : item.isCorrect
-                                        ? "text-emerald-700 dark:text-emerald-400"
+                                        ? "text-zinc-900 dark:text-zinc-100"
                                         : "text-red-600 dark:text-red-400"
                                   )}
                                 >
@@ -337,7 +345,7 @@ function ResultsAnalyticsContent() {
                               {!item.isCorrect && (
                                 <span className="text-zinc-500 dark:text-zinc-400">
                                   {t.correctAnswer}:{" "}
-                                  <strong className="font-mono text-emerald-700 dark:text-emerald-400">
+                                  <strong className="font-mono text-zinc-900 dark:text-zinc-100">
                                     {item.correctAnswer}
                                   </strong>
                                 </span>
@@ -353,7 +361,7 @@ function ResultsAnalyticsContent() {
 
                             {item.note && (
                               <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
-                                <span className="font-semibold text-emerald-600 dark:text-emerald-400">
+                                <span className="font-semibold text-[#C8102E] dark:text-zinc-100">
                                   {t.noteLabel}
                                 </span>{" "}
                                 {item.note}
@@ -371,8 +379,8 @@ function ResultsAnalyticsContent() {
                             className={cn(
                               "flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-bold transition-all cursor-pointer",
                               isExpanded
-                                ? "bg-emerald-600 text-white shadow-xs"
-                                : "border border-emerald-600/25 bg-emerald-50/70 text-emerald-700 hover:bg-emerald-100/80 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300"
+                                ? "bg-zinc-950 dark:bg-[#C8102E] text-white shadow-xs"
+                                : "border border-zinc-200 bg-zinc-50 text-zinc-900 hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-800/80 dark:text-zinc-200"
                             )}
                           >
                             <Lightbulb className="h-3.5 w-3.5" />
@@ -397,7 +405,7 @@ function ResultsAnalyticsContent() {
                           </button>
 
                           {item.isCorrect ? (
-                            <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+                            <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-zinc-100 dark:bg-zinc-800/80 text-[#C8102E] dark:text-zinc-100">
                               <Check className="h-4 w-4" />
                             </span>
                           ) : (
@@ -416,13 +424,13 @@ function ResultsAnalyticsContent() {
                             animate={{ opacity: 1, height: "auto" }}
                             exit={{ opacity: 0, height: 0 }}
                             transition={{ duration: 0.22 }}
-                            className="overflow-hidden border-t border-zinc-200/70 bg-emerald-500/5 p-4 dark:border-zinc-800 dark:bg-emerald-500/5 sm:p-5"
+                            className="overflow-hidden border-t border-zinc-200/70 bg-zinc-100 dark:bg-zinc-800/80 p-4 dark:border-zinc-800 dark:bg-zinc-800/80 sm:p-5"
                           >
                             <div className="space-y-3">
                               {/* Evidence Quote */}
-                              <div className="rounded-xl border border-emerald-600/25 bg-white/80 p-3 text-xs dark:border-emerald-500/30 dark:bg-zinc-900/80">
-                                <div className="flex items-center gap-1.5 font-bold text-emerald-800 dark:text-emerald-300">
-                                  <Sparkles className="h-3.5 w-3.5 text-emerald-600" />
+                              <div className="rounded-xl border border-zinc-200 bg-white/80 p-3 text-xs dark:border-zinc-700 dark:bg-zinc-900/80">
+                                <div className="flex items-center gap-1.5 font-bold text-zinc-900 dark:text-zinc-200">
+                                  <Sparkles className="h-3.5 w-3.5 text-[#C8102E]" />
                                   <span>
                                     {lang === "uz"
                                       ? "Matndan / Audio transkriptdan dalil:"
@@ -494,8 +502,8 @@ function ResultsAnalyticsContent() {
                               </div>
 
                               {/* Interactive Re-attempt Box */}
-                              <div className="rounded-xl border border-emerald-600/30 bg-emerald-500/10 p-3.5 dark:border-emerald-500/30 dark:bg-emerald-500/15">
-                                <div className="flex items-center gap-2 text-xs font-bold text-emerald-900 dark:text-emerald-200">
+                              <div className="rounded-xl border border-zinc-200 bg-zinc-100 dark:bg-zinc-800/80 p-3.5 dark:border-zinc-700 dark:bg-zinc-800/80">
+                                <div className="flex items-center gap-2 text-xs font-bold text-zinc-950 dark:text-zinc-200">
                                   <RotateCcw className="h-3.5 w-3.5" />
                                   <span>
                                     {lang === "uz"
@@ -505,7 +513,7 @@ function ResultsAnalyticsContent() {
                                         : "Interactive Retry: Reinforce Learning"}
                                   </span>
                                 </div>
-                                <p className="mt-0.5 text-[11px] text-emerald-800/80 dark:text-emerald-300/80">
+                                <p className="mt-0.5 text-[11px] text-zinc-900 dark:text-zinc-200">
                                   {lang === "uz"
                                     ? "Tushuntirishni o'qib, to'g'ri javobni yozing va o'zingizni tekshiring:"
                                     : lang === "ru"
@@ -530,7 +538,7 @@ function ResultsAnalyticsContent() {
                                           ? "Введите правильный ответ..."
                                           : "Type your answer..."
                                     }
-                                    className="flex-1 rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-xs font-bold text-zinc-950 focus:border-emerald-600 focus:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+                                    className="flex-1 rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-xs font-bold text-zinc-950 focus:border-zinc-900 dark:focus:border-zinc-400 focus:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
                                   />
                                   <button
                                     type="button"
@@ -540,7 +548,7 @@ function ResultsAnalyticsContent() {
                                         item.correctAnswer
                                       )
                                     }
-                                    className="btn-sheen shrink-0 rounded-lg bg-emerald-600 px-3.5 py-1.5 text-xs font-bold text-white shadow-xs hover:bg-emerald-700 cursor-pointer"
+                                    className="btn-sheen shrink-0 rounded-lg bg-zinc-950 dark:bg-[#C8102E] px-3.5 py-1.5 text-xs font-bold text-white shadow-xs hover:bg-zinc-800 dark:hover:bg-[#A60D26] cursor-pointer"
                                   >
                                     {lang === "uz"
                                       ? "Tekshirish"
@@ -559,13 +567,13 @@ function ResultsAnalyticsContent() {
                                       className={cn(
                                         "mt-2 flex items-center gap-1.5 rounded-lg p-2 text-xs font-bold",
                                         retryFeedback[item.q]
-                                          ? "bg-emerald-600/20 text-emerald-900 dark:text-emerald-200"
+                                          ? "bg-zinc-100 dark:bg-zinc-800/80 text-zinc-950 dark:text-zinc-200"
                                           : "bg-red-500/20 text-red-900 dark:text-red-200"
                                       )}
                                     >
                                       {retryFeedback[item.q] ? (
                                         <>
-                                          <Check className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+                                          <Check className="h-4 w-4 text-[#C8102E] dark:text-zinc-100" />
                                           <span>
                                             {lang === "uz"
                                               ? "Barakalla! Endi to'g'ri topdingiz. Tushuntirishni to'liq o'zlashtirdingiz!"

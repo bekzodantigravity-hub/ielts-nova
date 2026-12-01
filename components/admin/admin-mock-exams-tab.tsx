@@ -1138,7 +1138,7 @@ export function AdminMockExamsTab({ onToast }: AdminMockExamsTabProps) {
                   >
                     <Icon className="h-3.5 w-3.5" />
                     <span>{t.label}</span>
-                    {t.done && <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />}
+                    {t.done && <CheckCircle2 className="h-3.5 w-3.5 text-[#C8102E]" />}
                   </button>
                 );
               })}

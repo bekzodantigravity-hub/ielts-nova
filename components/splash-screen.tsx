@@ -1,7 +1,6 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 
 interface SplashScreenProps {
@@ -38,7 +37,7 @@ export function SplashScreen({ onComplete }: SplashScreenProps) {
     setVisible(true);
     const timer = setTimeout(() => {
       dismiss();
-    }, 750);
+    }, 680);
 
     return () => clearTimeout(timer);
   }, [dismiss, onComplete]);
@@ -52,33 +51,41 @@ export function SplashScreen({ onComplete }: SplashScreenProps) {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.18, ease: "easeOut" }}
           onClick={dismiss}
-          className="fixed inset-0 z-[120] flex flex-col items-center justify-center bg-[#070D12] px-6 text-white select-none cursor-pointer"
+          className="fixed inset-0 z-[120] flex flex-col items-center justify-center bg-[#09090B] px-6 text-white select-none cursor-pointer"
         >
-          {/* Ambient Midnight Emerald Radial Glow */}
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-emerald-500/10 via-transparent to-transparent" />
-          <div className="pointer-events-none absolute h-80 w-80 rounded-full bg-emerald-500/15 blur-[96px]" />
+          <div className="bg-hero-grid pointer-events-none absolute inset-0 opacity-40" />
 
-          {/* Centered Brand Logo Card (opacity-0 scale-95 -> opacity-100 scale-100 in 180ms) */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
+            initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.18, ease: "easeOut" }}
             className="relative z-10 flex flex-col items-center"
           >
-            <div className="overflow-hidden rounded-2xl border border-emerald-500/30 bg-[#020503] shadow-[0_0_50px_rgba(16,185,129,0.3)]">
-              <Image
-                src="/logo.png"
-                alt="IELTS Nova"
-                width={380}
-                height={214}
-                priority
-                className="h-auto w-[280px] sm:w-[360px] object-contain"
-              />
+            <div className="flex items-center gap-4">
+              <span className="inline-flex items-start font-sans text-5xl font-black tracking-[-0.045em] text-[#D32F2F] sm:text-6xl leading-none">
+                <span>IELTS</span>
+                <span className="ml-0.5 mt-1 text-sm font-extrabold tracking-normal">
+                  TM
+                </span>
+              </span>
+              <span className="h-11 w-px bg-zinc-800" />
+              <div className="flex flex-col leading-none">
+                <span className="text-lg font-bold tracking-[0.24em] text-zinc-50 uppercase sm:text-xl">
+                  NOVA
+                </span>
+                <span className="mt-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-zinc-500">
+                  CDI SUITE
+                </span>
+              </div>
             </div>
 
-            <div className="mt-5 flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.26em] text-emerald-400/90">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              <span>RASMIY CAMBRIDGE CDI SUITE</span>
+            <div className="mt-7 h-[2px] w-40 overflow-hidden rounded-full bg-zinc-800">
+              <motion.div
+                initial={{ x: "-100%" }}
+                animate={{ x: "0%" }}
+                transition={{ duration: 0.62, ease: [0.22, 1, 0.36, 1] }}
+                className="h-full w-full bg-[#C8102E]"
+              />
             </div>
           </motion.div>
         </motion.div>

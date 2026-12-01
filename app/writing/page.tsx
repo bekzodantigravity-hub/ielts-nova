@@ -696,7 +696,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
   // =========================================================================
   if (phase === "landing") {
     return (
-      <div className="min-h-screen bg-[#FAFAFA] text-zinc-950 selection:bg-emerald-500/20 dark:bg-[#09090B] dark:text-zinc-50">
+      <div className="min-h-screen bg-[#FAFAFA] text-zinc-950 selection:bg-zinc-100 dark:bg-zinc-800/80 dark:bg-[#09090B] dark:text-zinc-50">
         {/* Top Minimal Navigation */}
         <header className="border-b border-zinc-200/90 bg-white/95 px-4 py-4 backdrop-blur-md sm:px-8 dark:border-zinc-800/90 dark:bg-[#111113]/95">
           <div className="mx-auto flex max-w-6xl items-center justify-between">
@@ -705,7 +705,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
               <Link
                 href="/dashboard"
                 prefetch={true}
-                className="flex items-center gap-1.5 rounded-xl border border-zinc-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-zinc-700 transition-colors hover:border-emerald-600/40 hover:text-emerald-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
+                className="flex items-center gap-1.5 rounded-xl border border-zinc-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-zinc-700 transition-colors hover:border-zinc-400 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 <span>Kabinetga qaytish</span>
@@ -719,13 +719,13 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
           <div className="space-y-8 animate-fade-in">
             {/* Header Badge & Title */}
             <div className="text-center">
-              <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-1.5 font-mono text-xs font-bold text-emerald-700 dark:text-emerald-400">
+              <span className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-zinc-100 dark:bg-zinc-800/80 px-4 py-1.5 font-mono text-xs font-bold text-zinc-900 dark:text-zinc-100">
                 <ShieldCheck className="h-3.5 w-3.5" />
                 OFFICIAL ASSESSMENT ENGINE · CAMBRIDGE & IDP CALIBRATED
               </span>
               <h1 className="mt-4 text-3xl font-black tracking-tight text-zinc-950 sm:text-5xl dark:text-white">
                 Academic Writing{" "}
-                <span className="text-emerald-600 dark:text-emerald-400">
+                <span className="text-[#C8102E] dark:text-zinc-100">
                   CDI Moduli
                 </span>
               </h1>
@@ -737,9 +737,9 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
 
             {/* Writing Questions Table */}
             <section className="overflow-hidden rounded-2xl border border-zinc-200/90 bg-white shadow-sm dark:border-zinc-800 dark:bg-[#111113]">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200/80 bg-gradient-to-r from-emerald-50/80 via-white to-white px-5 py-4 dark:border-zinc-800/80 dark:from-emerald-950/25 dark:via-[#111113] dark:to-[#111113]">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200/80 bg-gradient-to-r from-zinc-100/70 via-white to-white px-5 py-4 dark:border-zinc-800/80 dark:from-zinc-100/70 dark:via-[#111113] dark:to-[#111113]">
                 <div className="flex items-center gap-2.5">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-emerald-500/25 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-200 bg-zinc-100 dark:bg-zinc-800/80 text-zinc-900 dark:text-zinc-100">
                     <PenTool className="h-4 w-4" />
                   </span>
                   <div>
@@ -747,7 +747,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
                       <h2 className="text-sm font-extrabold tracking-tight text-zinc-950 dark:text-white">
                         Writing Savollar Jadvali
                       </h2>
-                      <span className="rounded-md border border-emerald-500/25 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] font-bold text-emerald-700 dark:text-emerald-400">
+                      <span className="rounded-md border border-zinc-200 bg-zinc-100 dark:bg-zinc-800/80 px-2 py-0.5 font-mono text-[10px] font-bold text-zinc-900 dark:text-zinc-100">
                         {WRITING_TESTS.length} TA TO&apos;PLAM
                       </span>
                     </div>
@@ -782,7 +782,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
                           className={cn(
                             "cursor-pointer transition-colors",
                             isSelected
-                              ? "bg-emerald-50/75 dark:bg-emerald-950/25"
+                              ? "bg-zinc-50 dark:bg-zinc-800/80"
                               : "hover:bg-zinc-50/90 dark:hover:bg-zinc-900/50"
                           )}
                         >
@@ -792,14 +792,14 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
                                 className={cn(
                                   "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg font-mono text-xs font-extrabold transition-colors",
                                   isSelected
-                                    ? "bg-emerald-600 text-white shadow-xs"
+                                    ? "bg-zinc-950 dark:bg-[#C8102E] text-white shadow-xs"
                                     : "border border-zinc-200 bg-zinc-100 text-zinc-700 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
                                 )}
                               >
                                 {item.number}
                               </span>
                               {item.isNew && (
-                                <span className="rounded-md border border-emerald-500/30 bg-emerald-500/15 px-1.5 py-0.5 font-mono text-[10px] font-bold text-emerald-700 dark:text-emerald-400">
+                                <span className="rounded-md border border-zinc-200 bg-zinc-100 dark:bg-zinc-800/80 px-1.5 py-0.5 font-mono text-[10px] font-bold text-zinc-900 dark:text-zinc-100">
                                   YANGI
                                 </span>
                               )}
@@ -826,7 +826,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
 
                           <td className="px-4 py-4 align-top">
                             {savedWords > 0 ? (
-                              <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 font-mono text-[11px] font-bold text-emerald-700 dark:text-emerald-400">
+                              <span className="inline-flex items-center gap-1 rounded-full border border-zinc-200 bg-zinc-100 dark:bg-zinc-800/80 px-2.5 py-1 font-mono text-[11px] font-bold text-zinc-900 dark:text-zinc-100">
                                 Qoralama: {savedWords} so&apos;z
                               </span>
                             ) : (
@@ -847,8 +847,8 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
                               className={cn(
                                 "inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition-colors cursor-pointer",
                                 isSelected
-                                  ? "bg-emerald-600 text-white shadow-sm hover:bg-emerald-500"
-                                  : "border border-emerald-600/30 bg-emerald-500/10 text-emerald-700 hover:bg-emerald-600 hover:text-white dark:border-emerald-500/30 dark:text-emerald-400"
+                                  ? "bg-zinc-950 dark:bg-[#C8102E] text-white shadow-sm hover:bg-zinc-800 dark:hover:bg-[#A60D26]"
+                                  : "border border-zinc-200 bg-zinc-100 dark:bg-zinc-800/80 text-zinc-900 hover:bg-zinc-950 dark:bg-[#C8102E] hover:text-white dark:border-zinc-700 dark:text-zinc-100"
                               )}
                             >
                               <span>Boshlash</span>
@@ -873,7 +873,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
                       onClick={() => handleSelectTest(item.id)}
                       className={cn(
                         "space-y-3 p-4 transition-colors",
-                        isSelected && "bg-emerald-50/70 dark:bg-emerald-950/25"
+                        isSelected && "bg-zinc-50 dark:bg-zinc-800/80"
                       )}
                     >
                       <div className="flex items-center justify-between gap-2">
@@ -882,7 +882,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
                             className={cn(
                               "flex h-7 w-7 items-center justify-center rounded-lg font-mono text-xs font-bold",
                               isSelected
-                                ? "bg-emerald-600 text-white"
+                                ? "bg-zinc-950 dark:bg-[#C8102E] text-white"
                                 : "bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
                             )}
                           >
@@ -892,7 +892,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
                             {item.code}
                           </span>
                           {item.isNew && (
-                            <span className="rounded-md bg-emerald-500/15 px-1.5 py-0.5 font-mono text-[10px] font-bold text-emerald-700 dark:text-emerald-400">
+                            <span className="rounded-md bg-zinc-100 dark:bg-zinc-800/80 px-1.5 py-0.5 font-mono text-[10px] font-bold text-zinc-900 dark:text-zinc-100">
                               YANGI
                             </span>
                           )}
@@ -919,7 +919,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
                           e.stopPropagation();
                           handleStartExam(item.id);
                         }}
-                        className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-emerald-600 py-2.5 text-xs font-bold text-white"
+                        className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-zinc-950 dark:bg-[#C8102E] py-2.5 text-xs font-bold text-white"
                       >
                         <span>Boshlash</span>
                         <ArrowRight className="h-3.5 w-3.5" />
@@ -933,7 +933,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
             {/* Selected Set Detail Cards */}
             <div className="space-y-3">
               <div className="flex items-center justify-between px-1">
-                <span className="font-mono text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+                <span className="font-mono text-xs font-bold uppercase tracking-wider text-zinc-900 dark:text-zinc-100">
                   Tanlangan to&apos;plam tarkibi · {selectedTest.code}
                 </span>
                 <span className="font-mono text-xs text-zinc-500">
@@ -943,9 +943,9 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {/* Task 1 Card */}
-                <div className="rounded-2xl border border-zinc-200/90 bg-white p-6 shadow-sm transition-all hover:border-emerald-500/40 dark:border-zinc-800 dark:bg-[#111113]">
+                <div className="rounded-2xl border border-zinc-200/90 bg-white p-6 shadow-sm transition-all hover:border-zinc-400 dark:border-zinc-800 dark:bg-[#111113]">
                   <div className="flex items-center justify-between">
-                    <span className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500/10 px-2.5 py-1 font-mono text-xs font-bold text-emerald-700 dark:text-emerald-400">
+                    <span className="inline-flex items-center gap-1.5 rounded-lg bg-zinc-100 dark:bg-zinc-800/80 px-2.5 py-1 font-mono text-xs font-bold text-zinc-900 dark:text-zinc-100">
                       <PenTool className="h-3.5 w-3.5" />
                       TASK 1 · 20 DAQIQA
                     </span>
@@ -962,9 +962,9 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
                 </div>
 
                 {/* Task 2 Card */}
-                <div className="rounded-2xl border border-zinc-200/90 bg-white p-6 shadow-sm transition-all hover:border-emerald-500/40 dark:border-zinc-800 dark:bg-[#111113]">
+                <div className="rounded-2xl border border-zinc-200/90 bg-white p-6 shadow-sm transition-all hover:border-zinc-400 dark:border-zinc-800 dark:bg-[#111113]">
                   <div className="flex items-center justify-between">
-                    <span className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500/10 px-2.5 py-1 font-mono text-xs font-bold text-emerald-700 dark:text-emerald-400">
+                    <span className="inline-flex items-center gap-1.5 rounded-lg bg-zinc-100 dark:bg-zinc-800/80 px-2.5 py-1 font-mono text-xs font-bold text-zinc-900 dark:text-zinc-100">
                       <BookOpen className="h-3.5 w-3.5" />
                       TASK 2 · 40 DAQIQA
                     </span>
@@ -983,32 +983,32 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
             </div>
 
             {/* Instructions Strip */}
-            <div className="rounded-2xl border border-emerald-600/20 bg-emerald-50/50 p-5 text-sm dark:border-emerald-500/20 dark:bg-emerald-950/20">
-              <h4 className="flex items-center gap-2 font-bold text-emerald-900 dark:text-emerald-300">
-                <AlertCircle className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+            <div className="rounded-2xl border border-zinc-200 bg-zinc-50 p-5 text-sm dark:border-zinc-700 dark:bg-zinc-800/80">
+              <h4 className="flex items-center gap-2 font-bold text-zinc-950 dark:text-zinc-200">
+                <AlertCircle className="h-4 w-4 text-[#C8102E] dark:text-zinc-100" />
                 Imtihon qoidalari va CDI talablari:
               </h4>
               <ul className="mt-3 space-y-2 text-xs text-zinc-700 dark:text-zinc-300">
                 <li className="flex items-start gap-2">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#C8102E]" />
                   <span>
                     <strong>Umumiy vaqt:</strong> 60 daqiqa to&apos;xtovsiz davom etadi. Taymer tugagach insholar avtomatik baholashga yuboriladi.
                   </span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#C8102E]" />
                   <span>
                     <strong>Adolatli baholash:</strong> Agar bitta task yozilgan bo&apos;lsa, ball tushib ketmaydi — yozilgan task adolatli baholanadi. Ikkalasi yozilsa 1/3 va 2/3 nisbatda hisoblanadi.
                   </span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#C8102E]" />
                   <span>
                     <strong>Imlo tekshirgich (Spellcheck):</strong> Haqiqiy rasmiy CDI imtihoni kabi avtomatik to&apos;g&apos;irlash o&apos;chirilgan.
                   </span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#C8102E]" />
                   <span>
                     <strong>Avtomatik saqlash:</strong> Har bir to&apos;plamdagi qoralama brauzer xotirasida alohida saqlanadi.
                   </span>
@@ -1022,7 +1022,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
                 type="button"
                 id="start-exam-btn"
                 onClick={() => handleStartExam()}
-                className="btn-sheen flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-8 py-4 text-base font-bold text-white shadow-xl shadow-emerald-600/30 transition-all hover:bg-emerald-500 active:translate-y-0.5 sm:w-auto cursor-pointer"
+                className="btn-sheen flex w-full items-center justify-center gap-2 rounded-2xl bg-zinc-950 dark:bg-[#C8102E] px-8 py-4 text-base font-bold text-white shadow-xl shadow-zinc-950/5 transition-all hover:bg-zinc-800 dark:hover:bg-[#A60D26] active:translate-y-0.5 sm:w-auto cursor-pointer"
               >
                 <Clock className="h-5 w-5" />
                 <span>
@@ -1075,15 +1075,15 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
                 setTimerRunning(false);
                 setPhase("landing");
               }}
-              className="inline-flex items-center gap-1 rounded-lg border border-zinc-200 bg-zinc-50 px-2.5 py-1 font-mono text-[11px] font-bold text-zinc-700 transition-colors hover:border-emerald-500/40 hover:text-emerald-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 cursor-pointer"
+              className="inline-flex items-center gap-1 rounded-lg border border-zinc-200 bg-zinc-50 px-2.5 py-1 font-mono text-[11px] font-bold text-zinc-700 transition-colors hover:border-zinc-400 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 cursor-pointer"
               title="Savollar jadvaliga qaytish"
             >
               <ArrowLeft className="h-3 w-3" />
               <span>SET {selectedTest.number}</span>
             </button>
             <div className="hidden items-center gap-2 sm:flex">
-              <span className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-600/25 bg-emerald-500/10 px-2.5 py-1 font-mono text-xs font-bold text-emerald-700 dark:text-emerald-400">
-                <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-zinc-100 dark:bg-zinc-800/80 px-2.5 py-1 font-mono text-xs font-bold text-zinc-900 dark:text-zinc-100">
+                <span className="h-2 w-2 rounded-full bg-[#C8102E] animate-pulse" />
                 {activeTask === "task1" ? "TASK 1 (MIN 150 SO'Z)" : "TASK 2 (MIN 250 SO'Z)"}
               </span>
               {autoSavedTime && (
@@ -1103,7 +1103,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
                   ? "bg-red-500/15 text-red-600 animate-pulse border border-red-500/40 dark:text-red-400"
                   : timerWarning
                     ? "bg-amber-500/15 text-amber-700 border border-amber-500/40 dark:text-amber-400"
-                    : "bg-emerald-500/10 text-emerald-700 border border-emerald-600/30 dark:text-emerald-400"
+                    : "bg-zinc-100 dark:bg-zinc-800/80 text-zinc-900 border border-zinc-200 dark:text-zinc-100"
               )}
             >
               <Clock className="h-4 w-4" />
@@ -1117,7 +1117,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
               type="button"
               onClick={toggleFullscreen}
               title={isFullscreen ? "Kichraytirish" : "To'liq ekran"}
-              className="flex h-9 w-9 items-center justify-center rounded-xl border border-zinc-200 bg-white text-zinc-700 transition-colors hover:border-emerald-500/40 hover:text-emerald-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 cursor-pointer"
+              className="flex h-9 w-9 items-center justify-center rounded-xl border border-zinc-200 bg-white text-zinc-700 transition-colors hover:border-zinc-400 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 cursor-pointer"
             >
               {isFullscreen ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
             </button>
@@ -1125,7 +1125,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
             <button
               type="button"
               onClick={() => setConfirmSubmitOpen(true)}
-              className="btn-sheen inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white shadow-md shadow-emerald-600/25 transition-all hover:bg-emerald-500 active:translate-y-0.5 cursor-pointer"
+              className="btn-sheen inline-flex items-center gap-2 rounded-xl bg-zinc-950 dark:bg-[#C8102E] px-4 py-2 text-xs font-bold text-white shadow-md shadow-zinc-950/5 transition-all hover:bg-zinc-800 dark:hover:bg-[#A60D26] active:translate-y-0.5 cursor-pointer"
             >
               <Send className="h-3.5 w-3.5" />
               <span>Submit Insholarni topshirish</span>
@@ -1143,7 +1143,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
             {activeTask === "task1" ? (
               <div className="space-y-4">
                 <div className="flex items-center justify-between border-b border-zinc-200 pb-3 dark:border-zinc-800">
-                  <span className="font-mono text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                  <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#C8102E] dark:text-zinc-100">
                     Academic Writing · Task 1 ({selectedTest.code})
                   </span>
                   <span className="font-mono text-xs text-zinc-500">
@@ -1171,7 +1171,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
             ) : (
               <div className="space-y-4">
                 <div className="flex items-center justify-between border-b border-zinc-200 pb-3 dark:border-zinc-800">
-                  <span className="font-mono text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                  <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#C8102E] dark:text-zinc-100">
                     Academic Writing · Task 2 ({selectedTest.code})
                   </span>
                   <span className="font-mono text-xs text-zinc-500">
@@ -1179,7 +1179,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
                   </span>
                 </div>
 
-                <div className="rounded-2xl border border-emerald-600/25 bg-emerald-50/50 p-5 text-sm leading-relaxed text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900/70 dark:text-zinc-100">
+                <div className="rounded-2xl border border-zinc-200 bg-zinc-50 p-5 text-sm leading-relaxed text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900/70 dark:text-zinc-100">
                   <p className="whitespace-pre-line font-medium">
                     {selectedTest.task2.question}
                   </p>
@@ -1205,7 +1205,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
           {/* Draggable Divider */}
           <div
             onMouseDown={handleMouseDown}
-            className="group relative z-20 flex w-2 shrink-0 cursor-col-resize items-center justify-center bg-zinc-200 transition-colors hover:bg-emerald-600 dark:bg-zinc-800 dark:hover:bg-emerald-500"
+            className="group relative z-20 flex w-2 shrink-0 cursor-col-resize items-center justify-center bg-zinc-200 transition-colors hover:bg-zinc-950 dark:bg-[#C8102E] dark:bg-zinc-800 dark:hover:bg-[#A60D26]"
             title="Kenglikni o'zgartirish uchun suring"
           >
             <div className="h-8 w-1 rounded-full bg-zinc-400 transition-colors group-hover:bg-white" />
@@ -1219,7 +1219,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
             {/* Sub-header with Word Count Alert */}
             <div className="flex h-11 shrink-0 items-center justify-between border-b border-zinc-200/90 bg-zinc-50/90 px-4 text-xs font-semibold text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900/90 dark:text-zinc-400">
               <span className="flex items-center gap-1.5">
-                <Edit3 className="h-3.5 w-3.5 text-emerald-600" />
+                <Edit3 className="h-3.5 w-3.5 text-[#C8102E]" />
                 Response Area ({activeTask === "task1" ? "Task 1" : "Task 2"})
               </span>
 
@@ -1229,7 +1229,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
                   className={cn(
                     "inline-flex items-center gap-1 font-mono text-xs font-bold",
                     (activeTask === "task1" ? t1Words >= 150 : t2Words >= 250)
-                      ? "text-emerald-600 dark:text-emerald-400"
+                      ? "text-[#C8102E] dark:text-zinc-100"
                       : "text-amber-600 dark:text-amber-400"
                   )}
                 >
@@ -1263,7 +1263,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
                     ? "Type your Task 1 response here... (Minimum 150 words)"
                     : "Type your Task 2 response here... (Minimum 250 words)"
                 }
-                className="h-full w-full resize-none rounded-xl border border-zinc-200 bg-white p-5 font-mono text-sm leading-relaxed text-zinc-900 outline-none transition-colors focus:border-emerald-600 dark:border-zinc-800 dark:bg-[#111113] dark:text-zinc-100 dark:focus:border-emerald-500"
+                className="h-full w-full resize-none rounded-xl border border-zinc-200 bg-white p-5 font-mono text-sm leading-relaxed text-zinc-900 outline-none transition-colors focus:border-zinc-900 dark:focus:border-zinc-400 dark:border-zinc-800 dark:bg-[#111113] dark:text-zinc-100 dark:focus:border-zinc-400 dark:focus:border-zinc-400"
               />
             </div>
           </div>
@@ -1279,7 +1279,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
               className={cn(
                 "flex items-center gap-2 rounded-xl px-4 py-2 font-mono text-xs font-bold transition-all cursor-pointer",
                 activeTask === "task1"
-                  ? "bg-emerald-600 text-white shadow-sm"
+                  ? "bg-zinc-950 dark:bg-[#C8102E] text-white shadow-sm"
                   : "bg-zinc-100 text-zinc-600 hover:bg-zinc-200 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800"
               )}
             >
@@ -1302,7 +1302,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
               className={cn(
                 "flex items-center gap-2 rounded-xl px-4 py-2 font-mono text-xs font-bold transition-all cursor-pointer",
                 activeTask === "task2"
-                  ? "bg-emerald-600 text-white shadow-sm"
+                  ? "bg-zinc-950 dark:bg-[#C8102E] text-white shadow-sm"
                   : "bg-zinc-100 text-zinc-600 hover:bg-zinc-200 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800"
               )}
             >
@@ -1327,7 +1327,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
             <button
               type="button"
               onClick={() => setConfirmSubmitOpen(true)}
-              className="btn-sheen inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2 text-xs font-bold text-white shadow-md shadow-emerald-600/20 transition-all hover:bg-emerald-500 active:translate-y-0.5 cursor-pointer"
+              className="btn-sheen inline-flex items-center gap-2 rounded-xl bg-zinc-950 dark:bg-[#C8102E] px-5 py-2 text-xs font-bold text-white shadow-md shadow-zinc-950/5 transition-all hover:bg-zinc-800 dark:hover:bg-[#A60D26] active:translate-y-0.5 cursor-pointer"
             >
               <Send className="h-3.5 w-3.5" />
               <span>Imtihonni topshirish</span>
@@ -1353,7 +1353,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
                 transition={SPRING_SNAPPY}
                 className="relative z-10 w-full max-w-md rounded-3xl border border-zinc-200 bg-white p-6 shadow-2xl dark:border-zinc-800 dark:bg-[#111113]"
               >
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-600">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-zinc-100 dark:bg-zinc-800/80 text-[#C8102E]">
                   <Send className="h-6 w-6" />
                 </div>
                 <h3 className="mt-4 text-xl font-bold text-zinc-950 dark:text-zinc-100">
@@ -1369,7 +1369,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
                     <span
                       className={cn(
                         "font-bold",
-                        t1Words >= 150 ? "text-emerald-600" : "text-amber-600"
+                        t1Words >= 150 ? "text-[#C8102E]" : "text-amber-600"
                       )}
                     >
                       {t1Words} so&apos;z (min 150)
@@ -1380,7 +1380,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
                     <span
                       className={cn(
                         "font-bold",
-                        t2Words >= 250 ? "text-emerald-600" : "text-amber-600"
+                        t2Words >= 250 ? "text-[#C8102E]" : "text-amber-600"
                       )}
                     >
                       {t2Words} so&apos;z (min 250)
@@ -1399,7 +1399,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
                   <button
                     type="button"
                     onClick={() => void handleFinalSubmit()}
-                    className="btn-sheen flex-1 rounded-xl bg-emerald-600 py-2.5 text-xs font-bold text-white shadow-md shadow-emerald-600/30 hover:bg-emerald-500 cursor-pointer"
+                    className="btn-sheen flex-1 rounded-xl bg-zinc-950 dark:bg-[#C8102E] py-2.5 text-xs font-bold text-white shadow-md shadow-zinc-950/5 hover:bg-zinc-800 dark:hover:bg-[#A60D26] cursor-pointer"
                   >
                     Topshirish va Baholash
                   </button>
@@ -1422,15 +1422,15 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
           initial={{ scale: 0.9, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={SPRING_SNAPPY}
-          className="flex w-full max-w-md flex-col items-center rounded-3xl border border-emerald-600/30 bg-white p-8 text-center shadow-2xl dark:border-zinc-800 dark:bg-[#111113]"
+          className="flex w-full max-w-md flex-col items-center rounded-3xl border border-zinc-200 bg-white p-8 text-center shadow-2xl dark:border-zinc-800 dark:bg-[#111113]"
         >
           <div className="relative flex h-20 w-20 items-center justify-center">
             <motion.div
               animate={{ rotate: 360 }}
               transition={{ repeat: Number.POSITIVE_INFINITY, duration: 2.5, ease: "linear" }}
-              className="absolute inset-0 rounded-2xl border-2 border-dashed border-emerald-500"
+              className="absolute inset-0 rounded-2xl border-2 border-dashed border-zinc-200"
             />
-            <ShieldCheck className="h-8 w-8 text-emerald-600 animate-pulse" />
+            <ShieldCheck className="h-8 w-8 text-[#C8102E] animate-pulse" />
           </div>
 
           <h3 className="mt-6 text-xl font-black text-zinc-950 dark:text-white">
@@ -1440,7 +1440,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
             {evaluatingTask}
           </p>
 
-          <div className="mt-6 flex items-center gap-2 font-mono text-[11px] text-emerald-700 dark:text-emerald-400">
+          <div className="mt-6 flex items-center gap-2 font-mono text-[11px] text-zinc-900 dark:text-zinc-100">
             <Loader2 className="h-3.5 w-3.5 animate-spin" />
             <span>TR · CC · LR · GRA (Cambridge & IDP Calibrated)</span>
           </div>
@@ -1453,7 +1453,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
   // BOSQICH 3: RESULTS DASHBOARD & DIAGNOSTIC REPORT (PHASE 3)
   // =========================================================================
   return (
-    <div className="min-h-screen bg-[#FAFAFA] text-zinc-950 selection:bg-emerald-500/20 dark:bg-[#09090B] dark:text-zinc-50">
+    <div className="min-h-screen bg-[#FAFAFA] text-zinc-950 selection:bg-zinc-100 dark:bg-zinc-800/80 dark:bg-[#09090B] dark:text-zinc-50">
       {/* Top Results Header */}
       <header className="border-b border-zinc-200/90 bg-white px-4 py-4 backdrop-blur-md sm:px-8 dark:border-zinc-800 dark:bg-[#111113]">
         <div className="mx-auto flex max-w-6xl items-center justify-between">
@@ -1463,7 +1463,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
               type="button"
               onClick={handleDownloadPDF}
               disabled={downloadingPdf}
-              className="btn-sheen inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white shadow-md shadow-emerald-600/20 transition-all hover:bg-emerald-500 disabled:opacity-60 cursor-pointer"
+              className="btn-sheen inline-flex items-center gap-2 rounded-xl bg-zinc-950 dark:bg-[#C8102E] px-4 py-2 text-xs font-bold text-white shadow-md shadow-zinc-950/5 transition-all hover:bg-zinc-800 dark:hover:bg-[#A60D26] disabled:opacity-60 cursor-pointer"
             >
               {downloadingPdf ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -1486,10 +1486,10 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
       <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
         <div ref={reportRef} className="space-y-8 rounded-3xl bg-transparent p-2 sm:p-4">
           {/* Executive Band Summary Hero Card */}
-          <div className="relative overflow-hidden rounded-3xl border border-emerald-600/30 bg-gradient-to-br from-emerald-950 via-[#0a1813] to-zinc-950 p-6 text-white shadow-2xl sm:p-8">
+          <div className="relative overflow-hidden rounded-3xl border border-zinc-200 bg-gradient-to-br from-zinc-100/70 via-[#0a1813] to-zinc-950 p-6 text-white shadow-2xl sm:p-8">
             <div className="relative z-10 flex flex-col items-center justify-between gap-6 sm:flex-row">
               <div className="text-center sm:text-left">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/15 px-3 py-1 font-mono text-xs font-bold text-emerald-300">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-zinc-100 dark:bg-zinc-800/80 px-3 py-1 font-mono text-xs font-bold text-zinc-200">
                   <ShieldCheck className="h-3.5 w-3.5" />
                   RASMIY IELTS WRITING BAHOSI
                 </span>
@@ -1502,14 +1502,14 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
               </div>
 
               {/* Band Score Circle */}
-              <div className="flex flex-col items-center rounded-2xl border border-emerald-500/30 bg-white/10 p-5 text-center backdrop-blur-md">
-                <span className="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">
+              <div className="flex flex-col items-center rounded-2xl border border-zinc-200 bg-white/10 p-5 text-center backdrop-blur-md">
+                <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#FF6B7F]">
                   OVERALL BAND
                 </span>
                 <span className="font-mono text-5xl font-black text-white sm:text-6xl">
                   {realOverallBand.toFixed(1)}
                 </span>
-                <span className="mt-1 font-mono text-xs font-bold text-emerald-300">
+                <span className="mt-1 font-mono text-xs font-bold text-zinc-200">
                   {getWritingCefrLabel(realOverallBand)}
                 </span>
               </div>
@@ -1527,8 +1527,8 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
                 </span>
               </div>
               <div className="flex items-center gap-1.5 text-zinc-300">
-                <ShieldCheck className="h-4 w-4 text-emerald-400" />
-                <span className="font-semibold text-emerald-300">
+                <ShieldCheck className="h-4 w-4 text-[#FF6B7F]" />
+                <span className="font-semibold text-zinc-200">
                   Tekshiruvchi: IELTS Nova Official Assessment Engine (Cambridge & IDP Calibrated)
                 </span>
               </div>
@@ -1543,7 +1543,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
               className={cn(
                 "rounded-xl px-4 py-2 font-mono text-xs font-bold transition-all cursor-pointer",
                 activeTask === "task1"
-                  ? "bg-emerald-600 text-white shadow-sm"
+                  ? "bg-zinc-950 dark:bg-[#C8102E] text-white shadow-sm"
                   : "bg-white text-zinc-600 hover:bg-zinc-100 dark:bg-zinc-900 dark:text-zinc-400"
               )}
             >
@@ -1555,7 +1555,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
               className={cn(
                 "rounded-xl px-4 py-2 font-mono text-xs font-bold transition-all cursor-pointer",
                 activeTask === "task2"
-                  ? "bg-emerald-600 text-white shadow-sm"
+                  ? "bg-zinc-950 dark:bg-[#C8102E] text-white shadow-sm"
                   : "bg-white text-zinc-600 hover:bg-zinc-100 dark:bg-zinc-900 dark:text-zinc-400"
               )}
             >
@@ -1571,7 +1571,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
               className={cn(
                 "flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all cursor-pointer",
                 resultsSubTab === "criteria"
-                  ? "bg-emerald-600 text-white shadow-sm"
+                  ? "bg-zinc-950 dark:bg-[#C8102E] text-white shadow-sm"
                   : "border border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
               )}
             >
@@ -1585,13 +1585,13 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
               className={cn(
                 "flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all cursor-pointer",
                 resultsSubTab === "exercises"
-                  ? "bg-emerald-600 text-white shadow-sm"
+                  ? "bg-zinc-950 dark:bg-[#C8102E] text-white shadow-sm"
                   : "border border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
               )}
             >
               <Zap className="h-4 w-4 text-amber-500" />
               <span>AI Mashqlar (Micro-Exercises)</span>
-              <span className="rounded-full bg-emerald-500/20 px-1.5 py-0.2 font-mono text-[10px] text-emerald-700 dark:text-emerald-300">
+              <span className="rounded-full bg-zinc-100 dark:bg-zinc-800/80 px-1.5 py-0.2 font-mono text-[10px] text-zinc-900 dark:text-zinc-200">
                 {activeEval?.practiceTasks?.length || 4} ta
               </span>
             </button>
@@ -1602,13 +1602,13 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
               className={cn(
                 "flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all cursor-pointer",
                 resultsSubTab === "ask_examiner"
-                  ? "bg-emerald-600 text-white shadow-sm"
+                  ? "bg-zinc-950 dark:bg-[#C8102E] text-white shadow-sm"
                   : "border border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
               )}
             >
-              <MessageSquare className="h-4 w-4 text-emerald-500" />
+              <MessageSquare className="h-4 w-4 text-[#C8102E]" />
               <span>AI Ustoz: Jonli Savol-Javob</span>
-              <span className="rounded-full bg-emerald-600 px-1.5 py-0.2 font-mono text-[10px] text-white">
+              <span className="rounded-full bg-zinc-950 dark:bg-[#C8102E] px-1.5 py-0.2 font-mono text-[10px] text-white">
                 LIVE
               </span>
             </button>
@@ -1623,14 +1623,14 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
                   {Object.entries(activeEval.criteria).map(([key, val]) => (
                     <div
                       key={key}
-                      className="flex flex-col justify-between rounded-2xl border border-zinc-200/90 bg-white p-5 shadow-xs transition-all hover:border-emerald-500/40 dark:border-zinc-800 dark:bg-[#111113]"
+                      className="flex flex-col justify-between rounded-2xl border border-zinc-200/90 bg-white p-5 shadow-xs transition-all hover:border-zinc-400 dark:border-zinc-800 dark:bg-[#111113]"
                     >
                       <div>
                         <div className="flex items-center justify-between">
                           <span className="text-sm font-bold text-zinc-950 dark:text-zinc-100">
                             {val.title}
                           </span>
-                          <span className="rounded-lg bg-emerald-500/10 px-2.5 py-1 font-mono text-xs font-bold text-emerald-700 dark:text-emerald-400">
+                          <span className="rounded-lg bg-zinc-100 dark:bg-zinc-800/80 px-2.5 py-1 font-mono text-xs font-bold text-zinc-900 dark:text-zinc-100">
                             Band {val.band?.toFixed(1)}
                           </span>
                         </div>
@@ -1638,7 +1638,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
                         {/* Progress bar (0 - 9 Band) */}
                         <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800">
                           <div
-                            className="h-full rounded-full bg-emerald-600 transition-all duration-700"
+                            className="h-full rounded-full bg-zinc-950 dark:bg-[#C8102E] transition-all duration-700"
                             style={{ width: `${(val.band / 9) * 100}%` }}
                           />
                         </div>
@@ -1661,8 +1661,8 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
                           </div>
                         )}
                         {val.howToReachNextBand && (
-                          <div className="rounded-lg bg-emerald-50/70 p-2.5 dark:bg-emerald-950/20">
-                            <span className="font-bold text-emerald-800 dark:text-emerald-300">
+                          <div className="rounded-lg bg-zinc-50 p-2.5 dark:bg-zinc-800/80">
+                            <span className="font-bold text-zinc-900 dark:text-zinc-200">
                               Keyingi ballga chiqish:
                             </span>{" "}
                             <span className="text-zinc-700 dark:text-zinc-300">
@@ -1680,7 +1680,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
               {activeEval?.mistakes && activeEval.mistakes.length > 0 && (
                 <div className="rounded-3xl border border-zinc-200/90 bg-white p-6 shadow-xs dark:border-zinc-800 dark:bg-[#111113]">
                   <h3 className="flex items-center gap-2 text-base font-bold text-zinc-950 dark:text-zinc-100">
-                    <AlertCircle className="h-4 w-4 text-emerald-600" />
+                    <AlertCircle className="h-4 w-4 text-[#C8102E]" />
                     Aniqlangan Xatolar va Band 9.0 Darajasidagi Muqobillar:
                   </h3>
                   <div className="mt-4 space-y-3.5">
@@ -1700,21 +1700,21 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
                           </div>
 
                           <div className="flex items-start gap-2">
-                            <span className="rounded bg-emerald-100 px-1.5 py-0.5 font-mono text-[10px] font-bold text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300 shrink-0">
+                            <span className="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-[10px] font-bold text-zinc-900 dark:bg-zinc-800/80 dark:text-zinc-200 shrink-0">
                               TO&apos;G&apos;RILANGAN
                             </span>
-                            <span className="font-mono text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+                            <span className="font-mono text-xs font-semibold text-zinc-900 dark:text-zinc-100">
                               &ldquo;{m.correction}&rdquo;
                             </span>
                           </div>
 
                           {m.band9Upgrade && (
-                            <div className="flex items-start gap-2 rounded-xl border border-emerald-500/20 bg-emerald-50/70 p-2 dark:border-emerald-500/10 dark:bg-emerald-950/20">
-                              <span className="flex items-center gap-1 rounded bg-emerald-600 px-1.5 py-0.5 font-mono text-[10px] font-bold text-white shrink-0">
+                            <div className="flex items-start gap-2 rounded-xl border border-zinc-200 bg-zinc-50 p-2 dark:border-zinc-700 dark:bg-zinc-800/80">
+                              <span className="flex items-center gap-1 rounded bg-zinc-950 dark:bg-[#C8102E] px-1.5 py-0.5 font-mono text-[10px] font-bold text-white shrink-0">
                                 <Sparkles className="h-3 w-3" />
                                 BAND 9.0 UPGRADE
                               </span>
-                              <span className="font-mono text-xs font-bold text-emerald-950 dark:text-emerald-200">
+                              <span className="font-mono text-xs font-bold text-zinc-950 dark:text-zinc-200">
                                 &ldquo;{m.band9Upgrade}&rdquo;
                               </span>
                             </div>
@@ -1733,7 +1733,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
               {activeEval?.vocabularyUpgrades && activeEval.vocabularyUpgrades.length > 0 && (
                 <div className="rounded-3xl border border-zinc-200/90 bg-white p-6 shadow-xs dark:border-zinc-800 dark:bg-[#111113]">
                   <h3 className="flex items-center gap-2 text-base font-bold text-zinc-950 dark:text-zinc-100">
-                    <Sparkles className="h-4 w-4 text-emerald-600" />
+                    <Sparkles className="h-4 w-4 text-[#C8102E]" />
                     Leksikani Boyitish: C1/C2 Akademik Sinonimlar:
                   </h3>
                   <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -1752,7 +1752,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
                           {item.upgrades.map((u, i) => (
                             <span
                               key={i}
-                              className="rounded-lg bg-emerald-500/10 px-2 py-0.5 font-mono text-[11px] font-bold text-emerald-700 dark:text-emerald-300"
+                              className="rounded-lg bg-zinc-100 dark:bg-zinc-800/80 px-2 py-0.5 font-mono text-[11px] font-bold text-zinc-900 dark:text-zinc-200"
                             >
                               {u}
                             </span>
@@ -1771,9 +1771,9 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
 
               {/* Senior Examiner Advice Card */}
               {activeEval?.examinerAdvice && (
-                <div className="rounded-3xl border border-emerald-600/25 bg-emerald-50/60 p-6 dark:border-emerald-500/20 dark:bg-emerald-950/20">
-                  <h4 className="flex items-center gap-2 font-bold text-emerald-900 dark:text-emerald-300">
-                    <ShieldCheck className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+                <div className="rounded-3xl border border-zinc-200 bg-zinc-50 p-6 dark:border-zinc-700 dark:bg-zinc-800/80">
+                  <h4 className="flex items-center gap-2 font-bold text-zinc-950 dark:text-zinc-200">
+                    <ShieldCheck className="h-4 w-4 text-[#C8102E] dark:text-zinc-100" />
                     IELTS Examiner Xulosasi va 8.5+ Band uchun Strategiya:
                   </h4>
                   <p className="mt-2 text-xs leading-relaxed text-zinc-700 dark:text-zinc-300">
@@ -1787,9 +1787,9 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
           {/* TAB 2: INTERACTIVE MICRO-EXERCISES (XATOLAR USTIDA ISHLASH) */}
           {resultsSubTab === "exercises" && (
             <div className="space-y-6">
-              <div className="rounded-3xl border border-emerald-600/20 bg-emerald-50/40 p-5 dark:border-emerald-500/20 dark:bg-emerald-950/20">
+              <div className="rounded-3xl border border-zinc-200 bg-zinc-50 p-5 dark:border-zinc-700 dark:bg-zinc-800/80">
                 <div className="flex items-start gap-3">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-emerald-600 text-white">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-zinc-950 dark:bg-[#C8102E] text-white">
                     <Zap className="h-5 w-5" />
                   </div>
                   <div>
@@ -1820,7 +1820,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
                     >
                       {/* Exercise Header */}
                       <div className="flex items-center justify-between">
-                        <span className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500/10 px-2.5 py-1 font-mono text-xs font-bold text-emerald-700 dark:text-emerald-400">
+                        <span className="inline-flex items-center gap-1.5 rounded-lg bg-zinc-100 dark:bg-zinc-800/80 px-2.5 py-1 font-mono text-xs font-bold text-zinc-900 dark:text-zinc-100">
                           MASHQ #{idx + 1} · {task.type.toUpperCase()}
                         </span>
                         <button
@@ -1831,7 +1831,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
                               [task.id]: { ...state, showHint: !state.showHint },
                             }))
                           }
-                          className="flex items-center gap-1 text-xs font-semibold text-emerald-600 hover:underline dark:text-emerald-400 cursor-pointer"
+                          className="flex items-center gap-1 text-xs font-semibold text-[#C8102E] hover:underline dark:text-zinc-100 cursor-pointer"
                         >
                           <Lightbulb className="h-3.5 w-3.5" />
                           <span>{state.showHint ? "Maslahatni yopish" : "Maslahat (Hint)"}</span>
@@ -1867,7 +1867,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
                           }
                           placeholder="To'g'rilangan variantingizni shu yerga yozing..."
                           rows={2}
-                          className="w-full rounded-xl border border-zinc-200 bg-zinc-50 p-3 font-mono text-xs text-zinc-900 outline-none transition-colors focus:border-emerald-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:focus:border-emerald-500"
+                          className="w-full rounded-xl border border-zinc-200 bg-zinc-50 p-3 font-mono text-xs text-zinc-900 outline-none transition-colors focus:border-zinc-900 dark:focus:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:focus:border-zinc-400 dark:focus:border-zinc-400"
                         />
                       </div>
 
@@ -1877,7 +1877,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
                           type="button"
                           onClick={() => void handleCheckPractice(task)}
                           disabled={state.loading || !state.userAnswer.trim()}
-                          className="btn-sheen inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-emerald-500 disabled:opacity-50 cursor-pointer"
+                          className="btn-sheen inline-flex items-center gap-1.5 rounded-xl bg-zinc-950 dark:bg-[#C8102E] px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-zinc-800 dark:hover:bg-[#A60D26] disabled:opacity-50 cursor-pointer"
                         >
                           {state.loading ? (
                             <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -1896,16 +1896,16 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
                           className={cn(
                             "mt-4 rounded-2xl border p-4 text-xs",
                             state.isCorrect
-                              ? "border-emerald-500/30 bg-emerald-50/80 dark:border-emerald-500/20 dark:bg-emerald-950/30"
+                              ? "border-zinc-200 bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-800/80"
                               : "border-amber-500/30 bg-amber-50/80 dark:border-amber-500/20 dark:bg-amber-950/30"
                           )}
                         >
                           <div className="flex items-center justify-between">
-                            <span className="flex items-center gap-1.5 font-bold text-emerald-800 dark:text-emerald-300">
-                              <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+                            <span className="flex items-center gap-1.5 font-bold text-zinc-900 dark:text-zinc-200">
+                              <CheckCircle2 className="h-4 w-4 text-[#C8102E]" />
                               {state.feedback}
                             </span>
-                            <span className="font-mono text-xs font-bold text-emerald-700 dark:text-emerald-400">
+                            <span className="font-mono text-xs font-bold text-zinc-900 dark:text-zinc-100">
                               {state.bandEstimate || "Band 8.5"} ({state.scorePercentage}%)
                             </span>
                           </div>
@@ -1935,13 +1935,13 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
             <div className="rounded-3xl border border-zinc-200/90 bg-white p-5 shadow-sm sm:p-6 dark:border-zinc-800 dark:bg-[#111113]">
               <div className="flex items-center justify-between border-b border-zinc-200 pb-4 dark:border-zinc-800">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-emerald-600 text-white shadow-md shadow-emerald-600/20">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-zinc-950 dark:bg-[#C8102E] text-white shadow-md shadow-zinc-950/5">
                     <ShieldCheck className="h-5 w-5" />
                   </div>
                   <div>
                     <h3 className="text-base font-bold text-zinc-950 dark:text-zinc-100 flex items-center gap-2">
                       <span>IELTS Nova Senior Examiner Chat</span>
-                      <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 font-mono text-[10px] font-bold text-emerald-700 dark:text-emerald-400">
+                      <span className="rounded-full bg-zinc-100 dark:bg-zinc-800/80 px-2 py-0.5 font-mono text-[10px] font-bold text-zinc-900 dark:text-zinc-100">
                         ONLINE
                       </span>
                     </h3>
@@ -1969,8 +1969,8 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
                       className={cn(
                         "flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold",
                         msg.role === "user"
-                          ? "bg-zinc-800 text-white dark:bg-zinc-200 dark:text-zinc-900"
-                          : "bg-emerald-600 text-white"
+                          ? "bg-zinc-800 text-white dark:bg-zinc-200 dark:text-zinc-100"
+                          : "bg-zinc-950 dark:bg-[#C8102E] text-white"
                       )}
                     >
                       {msg.role === "user" ? <User className="h-4 w-4" /> : <Bot className="h-4 w-4" />}
@@ -1980,7 +1980,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
                       className={cn(
                         "max-w-[85%] rounded-2xl p-4 text-xs leading-relaxed sm:max-w-[75%]",
                         msg.role === "user"
-                          ? "bg-emerald-600 text-white rounded-tr-xs"
+                          ? "bg-zinc-950 dark:bg-[#C8102E] text-white rounded-tr-xs"
                           : "border border-zinc-200/90 bg-zinc-50 text-zinc-900 rounded-tl-xs dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
                       )}
                     >
@@ -1998,7 +1998,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
                                 key={ci}
                                 type="button"
                                 onClick={() => void handleSendChatMessage(chip)}
-                                className="rounded-lg border border-emerald-600/30 bg-emerald-500/10 px-2.5 py-1 text-left font-mono text-[10px] font-semibold text-emerald-800 transition-colors hover:bg-emerald-600 hover:text-white dark:text-emerald-300 dark:hover:bg-emerald-600 dark:hover:text-white cursor-pointer"
+                                className="rounded-lg border border-zinc-200 bg-zinc-100 dark:bg-zinc-800/80 px-2.5 py-1 text-left font-mono text-[10px] font-semibold text-zinc-900 transition-colors hover:bg-zinc-950 dark:bg-[#C8102E] hover:text-white dark:text-zinc-200 dark:hover:bg-zinc-950 dark:bg-[#C8102E] dark:hover:text-white cursor-pointer"
                               >
                                 {chip}
                               </button>
@@ -2012,7 +2012,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
 
                 {chatLoading && (
                   <div className="flex items-center gap-2 text-xs font-mono text-zinc-500">
-                    <Loader2 className="h-3.5 w-3.5 animate-spin text-emerald-600" />
+                    <Loader2 className="h-3.5 w-3.5 animate-spin text-[#C8102E]" />
                     <span>Examiner yozmoqda...</span>
                   </div>
                 )}
@@ -2030,13 +2030,13 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
                     }
                   }}
                   placeholder="Insho bo'yicha savolingizni yozing (masalan: Kirish qismini qanday yaxshilash mumkin?)..."
-                  className="flex-1 rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-2.5 text-xs text-zinc-900 outline-none transition-colors focus:border-emerald-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:focus:border-emerald-500"
+                  className="flex-1 rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-2.5 text-xs text-zinc-900 outline-none transition-colors focus:border-zinc-900 dark:focus:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:focus:border-zinc-400 dark:focus:border-zinc-400"
                 />
                 <button
                   type="button"
                   onClick={() => void handleSendChatMessage()}
                   disabled={chatLoading || !chatInput.trim()}
-                  className="btn-sheen flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm hover:bg-emerald-500 disabled:opacity-50 cursor-pointer"
+                  className="btn-sheen flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-zinc-950 dark:bg-[#C8102E] text-white shadow-sm hover:bg-zinc-800 dark:hover:bg-[#A60D26] disabled:opacity-50 cursor-pointer"
                 >
                   <Send className="h-4 w-4" />
                 </button>
@@ -2051,7 +2051,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
                 setPhase("landing");
                 setTimeLeft(3600);
               }}
-              className="inline-flex items-center gap-2 rounded-2xl bg-zinc-900 px-6 py-3.5 text-xs font-bold text-white transition-all hover:bg-zinc-800 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-200 cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-2xl bg-zinc-900 px-6 py-3.5 text-xs font-bold text-white transition-all hover:bg-zinc-800 dark:bg-white dark:text-zinc-100 dark:hover:bg-zinc-200 cursor-pointer"
             >
               <RotateCcw className="h-4 w-4" />
               <span>Qayta topshirish (Retake Writing Test)</span>

@@ -2,35 +2,32 @@
 
 import {
   AnimatePresence,
-  type HTMLMotionProps,
   motion,
   useScroll,
   useSpring,
   useTransform,
 } from "framer-motion";
 import { CheckCircle2 } from "lucide-react";
-import Image from "next/image";
 import {
   type MouseEvent,
   type ReactNode,
   useEffect,
   useRef,
-  useState,
 } from "react";
 import { cn } from "@/lib/utils";
 
 export const SPRING_SNAPPY = {
   type: "spring" as const,
-  stiffness: 340,
-  damping: 27,
-  mass: 0.82,
+  stiffness: 360,
+  damping: 28,
+  mass: 0.8,
 };
 
 export const SPRING_FLUID = {
   type: "spring" as const,
-  stiffness: 230,
-  damping: 25,
-  mass: 0.88,
+  stiffness: 240,
+  damping: 26,
+  mass: 0.86,
 };
 
 export const SPRING_TACTILE = {
@@ -41,13 +38,13 @@ export const SPRING_TACTILE = {
 };
 
 /**
- * Top fixed scroll progress indicator (smooth spring-coupled emerald trace)
+ * Top fixed scroll progress indicator (surgical 2px official IELTS crimson line)
  */
 export function ScrollProgressBar({ className }: { className?: string }) {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
-    stiffness: 200,
-    damping: 30,
+    stiffness: 220,
+    damping: 32,
     restDelta: 0.001,
   });
 
@@ -56,7 +53,7 @@ export function ScrollProgressBar({ className }: { className?: string }) {
       aria-hidden="true"
       style={{ scaleX, transformOrigin: "0% 50%" }}
       className={cn(
-        "pointer-events-none fixed top-0 right-0 left-0 z-50 h-[2.5px] bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-400",
+        "pointer-events-none fixed top-0 right-0 left-0 z-50 h-[2px] bg-[#C8102E]",
         className
       )}
     />
@@ -64,7 +61,7 @@ export function ScrollProgressBar({ className }: { className?: string }) {
 }
 
 /**
- * Masked word-by-word spring entrance for executive headlines
+ * Masked word-by-word entrance for executive headlines
  */
 export function AnimatedWords({
   text,
@@ -101,7 +98,7 @@ export function AnimatedWords({
 }
 
 /**
- * Tactile interactive button with iOS/Stripe spring press
+ * Tactile interactive button with subtle spring press
  */
 export function TactileButton({
   children,
@@ -134,9 +131,9 @@ export function PageRouteTransition({
   return (
     <motion.div
       key={routeKey}
-      initial={{ opacity: 0, filter: "blur(5px)" }}
-      animate={{ opacity: 1, filter: "blur(0px)" }}
-      transition={{ duration: 0.15, ease: "easeOut" }}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.14, ease: "easeOut" }}
       className="w-full"
     >
       {children}
@@ -153,11 +150,7 @@ export function StaggerContainer({
   delayChildren?: number;
   staggerChildren?: number;
 }) {
-  return (
-    <div className={className}>
-      {children}
-    </div>
-  );
+  return <div className={className}>{children}</div>;
 }
 
 export function StaggerItem({
@@ -167,11 +160,7 @@ export function StaggerItem({
   children: ReactNode;
   className?: string;
 }) {
-  return (
-    <div className={className}>
-      {children}
-    </div>
-  );
+  return <div className={className}>{children}</div>;
 }
 
 export function ScrollReveal({
@@ -187,11 +176,11 @@ export function ScrollReveal({
 }) {
   return (
     <motion.div
-      initial={{ opacity: 0, filter: "blur(4px)" }}
-      whileInView={{ opacity: 1, filter: "blur(0px)" }}
+      initial={{ opacity: 0, y: 8 }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.1 }}
       transition={{
-        duration: 0.15,
+        duration: 0.2,
         ease: "easeOut",
         delay,
       }}
@@ -202,13 +191,10 @@ export function ScrollReveal({
   );
 }
 
-/**
- * Smooth scroll-linked vertical parallax float for feature showcase panels
- */
 export function ParallaxShowcase({
   children,
   className,
-  offset = 22,
+  offset = 18,
 }: {
   children: ReactNode;
   className?: string;
@@ -240,10 +226,6 @@ export function SpotlightSurface({
 }) {
   const ref = useRef<HTMLDivElement | null>(null);
 
-  // The spotlight glow follows the cursor via CSS variables only (no React state,
-  // no re-render). The old 3D mouse-tilt was removed on purpose: it kept moving the
-  // card underneath the pointer, so the button inside could shift between
-  // mousedown and mouseup and the click was lost.
   const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
     const el = ref.current;
     if (!el) return;
@@ -257,8 +239,9 @@ export function SpotlightSurface({
       ref={ref}
       onMouseMove={handleMouseMove}
       className={cn(
-        "nova-spotlight rounded-xl border border-zinc-200/90 bg-white transition-[border-color,box-shadow,transform] duration-200 hover:border-emerald-600/35 dark:border-zinc-800/90 dark:bg-[#111113] dark:hover:border-emerald-500/35",
-        hoverLift && "hover:shadow-lg hover:shadow-emerald-950/6 dark:hover:shadow-black/40",
+        "nova-spotlight rounded-xl border border-zinc-200/90 bg-white transition-[border-color,box-shadow] duration-150 dark:border-zinc-800/90 dark:bg-[#111113]",
+        hoverLift &&
+          "hover:border-zinc-300 hover:shadow-[0_6px_24px_-8px_rgba(9,9,11,0.08)] dark:hover:border-zinc-700 dark:hover:shadow-[0_8px_28px_-8px_rgba(0,0,0,0.55)]",
         className
       )}
     >
@@ -296,7 +279,7 @@ export function AnimatedNumber({
       return;
     }
     const startTime = performance.now();
-    const duration = 300;
+    const duration = 260;
     let rafId: number;
 
     const step = (now: number) => {
@@ -346,67 +329,51 @@ export function PortalTransitionOverlay({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.24 }}
-          className="fixed inset-0 z-100 flex flex-col items-center justify-center bg-[#FAFAFA]/96 px-6 backdrop-blur-xl dark:bg-[#09090B]/96"
+          transition={{ duration: 0.2 }}
+          className="fixed inset-0 z-100 flex flex-col items-center justify-center bg-[#F8F8F9]/96 px-6 backdrop-blur-xl dark:bg-[#09090B]/96"
         >
           <div className="bg-hero-grid pointer-events-none absolute inset-0" />
 
           <motion.div
-            initial={{ scale: 0.88, opacity: 0, y: 18 }}
+            initial={{ scale: 0.94, opacity: 0, y: 12 }}
             animate={{ scale: 1, opacity: 1, y: 0 }}
             transition={SPRING_SNAPPY}
-            className="relative z-10 flex w-full max-w-md flex-col items-center rounded-2xl border border-emerald-600/20 bg-white p-8 text-center shadow-2xl shadow-emerald-950/10 dark:border-zinc-800 dark:bg-[#111113]"
+            className="relative z-10 flex w-full max-w-md flex-col items-center rounded-2xl border border-zinc-200 bg-white p-8 text-center shadow-2xl shadow-zinc-950/10 dark:border-zinc-800 dark:bg-[#111113]"
           >
-            {/* Rotating precision ring + Star-N emblem */}
-            <div className="relative flex h-20 w-20 items-center justify-center">
-              <motion.div
-                animate={{ rotate: 360 }}
-                transition={{
-                  repeat: Number.POSITIVE_INFINITY,
-                  duration: 2.8,
-                  ease: "linear",
-                }}
-                className="absolute inset-0 rounded-2xl border-2 border-dashed border-emerald-500/45"
-              />
-              <motion.div
-                initial={{ scale: 0.72 }}
-                animate={{ scale: [0.95, 1.05, 1] }}
-                transition={{ duration: 0.55, ease: "easeOut" }}
-                className="flex h-14 w-14 items-center justify-center overflow-hidden rounded-xl border border-emerald-500/30 bg-[#020503] p-1.5 shadow-md"
-              >
-                <Image
-                  src="/logo-mark.png"
-                  alt="IELTS Nova"
-                  width={56}
-                  height={56}
-                  priority
-                  className="h-full w-full object-contain"
-                />
-              </motion.div>
+            {/* Clean Official IELTS™ Nova Monograph */}
+            <div className="flex items-center gap-2.5">
+              <span className="inline-flex items-start font-sans text-3xl font-black tracking-[-0.04em] text-[#C8102E] leading-none">
+                <span>IELTS</span>
+                <span className="ml-0.5 text-[10px] font-extrabold">TM</span>
+              </span>
+              <span className="h-6 w-px bg-zinc-200 dark:bg-zinc-800" />
+              <span className="text-sm font-bold tracking-[0.18em] text-zinc-950 uppercase dark:text-zinc-50">
+                NOVA
+              </span>
             </div>
 
-            <div className="mt-5 inline-flex items-center gap-1.5 rounded-full border border-emerald-600/25 bg-emerald-500/10 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
-              <CheckCircle2 className="h-3.5 w-3.5" />
+            <div className="mt-5 inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-zinc-100 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
+              <CheckCircle2 className="h-3.5 w-3.5 text-[#C8102E]" />
               {verifiedLabel}
             </div>
 
             {userName && (
-              <div className="mt-4 flex items-center gap-3 rounded-xl border border-zinc-200/90 bg-zinc-50 px-4 py-2.5 dark:border-zinc-800 dark:bg-zinc-900">
+              <div className="mt-4 flex items-center gap-3 rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-2.5 dark:border-zinc-800 dark:bg-zinc-900">
                 {userPicture ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
                     src={userPicture}
                     alt={userName}
                     referrerPolicy="no-referrer"
-                    className="h-9 w-9 rounded-full border border-emerald-500/40 object-cover"
+                    className="h-9 w-9 rounded-full border border-zinc-200 object-cover dark:border-zinc-700"
                   />
                 ) : (
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-600 font-mono text-xs font-bold text-white shadow-xs shadow-emerald-600/25">
-                    {userName[0]?.toUpperCase() ?? "G"}
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-zinc-950 font-mono text-xs font-bold text-white dark:bg-zinc-100 dark:text-zinc-950">
+                    {userName[0]?.toUpperCase() ?? "C"}
                   </span>
                 )}
                 <div className="text-left">
-                  <div className="text-sm font-bold text-zinc-950 dark:text-zinc-100">
+                  <div className="text-sm font-semibold text-zinc-950 dark:text-zinc-100">
                     {userName}
                   </div>
                   {userEmail && (
@@ -422,13 +389,12 @@ export function PortalTransitionOverlay({
               {launchingLabel}
             </p>
 
-            {/* Sweeping Emerald Progress Bar */}
-            <div className="mt-5 h-1.5 w-full overflow-hidden rounded-full bg-emerald-100 dark:bg-zinc-800">
+            <div className="mt-5 h-1 w-full overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-800">
               <motion.div
                 initial={{ width: "8%" }}
                 animate={{ width: "100%" }}
-                transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
-                className="h-full rounded-full bg-emerald-600 dark:bg-emerald-500"
+                transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+                className="h-full rounded-full bg-zinc-950 dark:bg-zinc-100"
               />
             </div>
           </motion.div>

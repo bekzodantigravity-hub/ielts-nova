@@ -3,7 +3,7 @@ export default function StreakLoading() {
     <div className="space-y-7 animate-pulse">
       {/* Header Skeleton */}
       <div className="space-y-2">
-        <div className="h-4 w-36 rounded-full bg-emerald-500/15" />
+        <div className="h-4 w-36 rounded-full bg-zinc-100 dark:bg-zinc-800/80" />
         <div className="h-9 w-72 rounded-xl bg-zinc-200 dark:bg-zinc-800" />
         <div className="h-4 w-96 max-w-full rounded-md bg-zinc-100 dark:bg-zinc-800/70" />
       </div>
@@ -13,7 +13,7 @@ export default function StreakLoading() {
         <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
           <div className="space-y-3">
             <div className="flex items-center gap-2">
-              <div className="h-6 w-24 rounded-full bg-emerald-500/20" />
+              <div className="h-6 w-24 rounded-full bg-zinc-100 dark:bg-zinc-800/80" />
               <div className="h-6 w-32 rounded-full bg-zinc-200 dark:bg-zinc-800" />
             </div>
             <div className="h-10 w-64 rounded-xl bg-zinc-200 dark:bg-zinc-800" />

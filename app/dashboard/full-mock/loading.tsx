@@ -3,7 +3,7 @@ export default function FullMockLoading() {
     <div className="space-y-7 animate-pulse">
       {/* Header Skeleton */}
       <div className="space-y-2">
-        <div className="h-4 w-44 rounded-full bg-emerald-500/15" />
+        <div className="h-4 w-44 rounded-full bg-zinc-100 dark:bg-zinc-800/80" />
         <div className="h-9 w-80 rounded-xl bg-zinc-200 dark:bg-zinc-800" />
         <div className="h-4 w-96 max-w-full rounded-md bg-zinc-100 dark:bg-zinc-800/70" />
       </div>
@@ -13,7 +13,7 @@ export default function FullMockLoading() {
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
           <div className="max-w-2xl space-y-3">
             <div className="flex items-center gap-2">
-              <div className="h-6 w-32 rounded-full bg-emerald-500/20" />
+              <div className="h-6 w-32 rounded-full bg-zinc-100 dark:bg-zinc-800/80" />
               <div className="h-6 w-36 rounded-full bg-zinc-200 dark:bg-zinc-800" />
             </div>
             <div className="h-9 w-96 max-w-full rounded-xl bg-zinc-200 dark:bg-zinc-800" />
@@ -24,7 +24,7 @@ export default function FullMockLoading() {
               <div className="h-7 w-32 rounded-xl bg-zinc-200/80 dark:bg-zinc-800/80" />
             </div>
           </div>
-          <div className="h-14 w-52 rounded-2xl bg-emerald-600/30" />
+          <div className="h-14 w-52 rounded-2xl bg-zinc-100 dark:bg-zinc-800/80" />
         </div>
       </div>
 

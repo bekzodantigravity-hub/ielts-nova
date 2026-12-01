@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
@@ -7,6 +6,7 @@ interface BrandLogoProps {
   href?: string;
   subtitle?: string;
   className?: string;
+  size?: "sm" | "md" | "lg";
 }
 
 export function BrandLogo({
@@ -14,7 +14,15 @@ export function BrandLogo({
   href = "/dashboard",
   subtitle,
   className,
+  size = "md",
 }: BrandLogoProps) {
+  const wordSize =
+    size === "lg"
+      ? "text-[26px]"
+      : size === "sm"
+        ? "text-[17px]"
+        : "text-[20px]";
+
   const content = (
     <span
       className={cn(
@@ -23,40 +31,40 @@ export function BrandLogo({
       )}
     >
       {compact ? (
-        <span className="pointer-events-none relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-emerald-500/35 bg-[#020503] shadow-[0_0_16px_rgba(16,185,129,0.22)]">
-          <Image
-            src="/logo-mark.png"
-            alt="IELTS Nova"
-            width={40}
-            height={40}
-            priority
-            className="pointer-events-none h-full w-full object-contain"
-          />
+        <span className="pointer-events-none relative flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-zinc-200 bg-white shadow-2xs dark:border-zinc-800 dark:bg-zinc-950">
+          <span className="font-sans text-[15px] font-black tracking-tighter text-[#C8102E] leading-none">
+            IE
+          </span>
+          <span className="absolute right-2 bottom-1 left-2 h-[2px] rounded-full bg-[#C8102E]" />
         </span>
       ) : (
-        <>
-          <span className="pointer-events-none relative flex h-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-emerald-500/35 bg-[#020503] shadow-[0_0_18px_rgba(16,185,129,0.2)]">
-            <Image
-              src="/logo.png"
-              alt="IELTS Nova"
-              width={196}
-              height={110}
-              priority
-              className="pointer-events-none h-11 w-auto object-contain"
-            />
+        <span className="pointer-events-none inline-flex items-center gap-2.5">
+          {/* Official-inspired crisp crimson IELTS™ wordmark */}
+          <span
+            className={cn(
+              "inline-flex items-start font-sans font-black tracking-[-0.04em] text-[#C8102E] leading-none",
+              wordSize
+            )}
+          >
+            <span>IELTS</span>
+            <span className="ml-[1px] mt-[1px] text-[8px] font-extrabold tracking-normal text-[#C8102E]">
+              TM
+            </span>
           </span>
-          <span className="pointer-events-none flex flex-col leading-none">
-            <span className="text-[15px] font-extrabold tracking-tight text-zinc-950 transition-colors group-hover:text-emerald-700 dark:text-zinc-50 dark:group-hover:text-emerald-400">
-              IELTS{" "}
-              <span className="text-emerald-600 dark:text-emerald-400">Nova</span>
+
+          <span className="h-5 w-px bg-zinc-200 dark:bg-zinc-800" />
+
+          <span className="flex flex-col leading-none">
+            <span className="text-[12px] font-bold tracking-[0.16em] text-zinc-950 uppercase dark:text-zinc-50">
+              NOVA
             </span>
             {subtitle && (
-              <span className="mt-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-700/80 dark:text-zinc-400">
+              <span className="mt-0.5 font-mono text-[9px] font-medium uppercase tracking-[0.14em] text-zinc-500 dark:text-zinc-400">
                 {subtitle}
               </span>
             )}
           </span>
-        </>
+        </span>
       )}
     </span>
   );

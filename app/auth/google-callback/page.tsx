@@ -118,7 +118,7 @@ export default function GoogleOAuthCallbackPage() {
           </div>
         ) : (
           <div className="flex flex-col items-center gap-3 py-6">
-            <Loader2 className="h-6 w-6 animate-spin text-emerald-600 dark:text-emerald-400" />
+            <Loader2 className="h-6 w-6 animate-spin text-[#C8102E] dark:text-zinc-100" />
             <p className="text-sm font-medium text-zinc-600 dark:text-zinc-400">
               {t.verifyingGoogle}
             </p>

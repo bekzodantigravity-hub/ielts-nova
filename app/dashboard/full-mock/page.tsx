@@ -2,41 +2,30 @@
 
 import { motion } from "framer-motion";
 import {
-  AlertCircle,
   ArrowRight,
   Award,
   BookOpen,
   CheckCircle2,
   Clock,
   Headphones,
-  HelpCircle,
   Layers,
-  Play,
-  RotateCcw,
   ShieldCheck,
-  Sparkles,
 } from "lucide-react";
 import Link from "next/link";
 import { Suspense } from "react";
 import FullMockLoading from "./loading";
-import {
-  SPRING_SNAPPY,
-  SPRING_TACTILE,
-  StaggerContainer,
-  StaggerItem,
-} from "@/components/motion";
-import { Badge, Card, PageHeader } from "@/components/ui";
-import { DICT } from "@/lib/i18n";
+import { StaggerContainer, StaggerItem } from "@/components/motion";
+import { Badge, btnCrimson, Card, PageHeader } from "@/components/ui";
 import { useAppState } from "@/lib/store";
-import { FULL_MOCK_TEST } from "@/lib/tests-registry";
+import { cn } from "@/lib/utils";
 
 export default function FullMockPage() {
   return (
     <Suspense fallback={<FullMockLoading />}>
       <motion.div
-        initial={{ opacity: 0, filter: "blur(5px)" }}
-        animate={{ opacity: 1, filter: "blur(0px)" }}
-        transition={{ duration: 0.15, ease: "easeOut" }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.14, ease: "easeOut" }}
       >
         <FullMockContent />
       </motion.div>
@@ -46,105 +35,99 @@ export default function FullMockPage() {
 
 function FullMockContent() {
   const state = useAppState();
-  const lang = state.lang;
-  const t = DICT[lang];
-
-  // Find any previous attempts for full-mock-1
   const fullMockAttempts = state.attempts.filter((a) => a.testId === "full-mock-1");
   const latestAttempt = fullMockAttempts[0] || null;
 
   return (
-    <StaggerContainer className="space-y-7">
+    <StaggerContainer className="space-y-6">
       <PageHeader
-        eyebrow="RASMIY COMPUTER-DELIVERED IELTS"
+        eyebrow="OFFICIAL COMPUTER-DELIVERED IELTS"
         title="IELTS To'liq Full Mock (80 Savol)"
-        subtitle="Listening (40 savol) va Academic Reading (40 savol) birgalikda — rasmiy Cambridge CDI tizimi asosidagi to'liq 100 daqiqalik simulyator."
+        subtitle="Listening (40 savol) va Academic Reading (40 savol) ketma-ket — rasmiy Cambridge CDI tizimi asosidagi to'liq 100 daqiqalik simulyator."
       />
 
-      {/* Main Full Mock Hero Banner */}
+      {/* Executive Obsidian Examination Banner */}
       <StaggerItem>
-        <div className="relative overflow-hidden rounded-3xl border border-emerald-600/30 bg-gradient-to-br from-emerald-950 via-[#0c1813] to-zinc-950 p-6 text-white shadow-xl shadow-emerald-950/20 sm:p-8">
-          <div className="relative z-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+        <div className="relative overflow-hidden rounded-2xl border border-zinc-800 bg-[#0C0C0E] text-white shadow-sm">
+          <div className="h-[2px] w-full bg-[#C8102E]" />
+          <div className="flex flex-col justify-between gap-6 p-6 sm:p-8 lg:flex-row lg:items-center">
             <div className="max-w-2xl space-y-3">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/40 bg-emerald-500/15 px-3 py-1 font-mono text-xs font-bold text-emerald-300">
-                  <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-                  TO&apos;LIQ RASMIY FORMAT
+              <div className="flex flex-wrap items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.12em] text-zinc-400">
+                <span className="inline-flex items-center gap-1.5 text-white">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#C8102E]" />
+                  FULL CDI EXAMINATION
                 </span>
-                <span className="font-mono text-xs text-zinc-400">
-                  80 Savol · 100 Daqiqa · 2 Modul
-                </span>
+                <span>/</span>
+                <span>80 Savol · 100 Daqiqa · 2 Modul</span>
               </div>
 
-              <h2 className="text-2xl font-black tracking-tight text-white sm:text-3xl lg:text-4xl">
+              <h2 className="text-2xl font-bold tracking-[-0.03em] text-white sm:text-3xl">
                 Cambridge CDI Full Mock — Week 03 Edition
               </h2>
 
-              <p className="text-sm leading-relaxed text-zinc-300 sm:text-base">
-                Haqiqiy imtihon kabi: avval 4 qismdan iborat Listening (40 savol), so&apos;ng 60 daqiqalik 3 ta akademik matndan iborat Reading (40 savol). Imtihon yakunida umumiy va alohida Band ballar hisoblanadi.
+              <p className="text-sm leading-relaxed text-zinc-400">
+                Haqiqiy imtihon tartibida: avval 4 qismdan iborat Listening (40 savol),
+                so&apos;ng 60 daqiqalik 3 ta akademik matndan iborat Reading (40 savol).
+                Yakunida umumiy va modul kesimida rasmiy 9.0 Band ballar hisoblanadi.
               </p>
 
-              {/* 4 Feature Badges */}
               <div className="flex flex-wrap items-center gap-2 pt-2">
-                <span className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-700 bg-zinc-900/60 px-3 py-1.5 text-xs font-semibold text-zinc-200">
-                  <Headphones className="h-3.5 w-3.5 text-emerald-400" />
-                  40 ta Listening savoli
-                </span>
-                <span className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-700 bg-zinc-900/60 px-3 py-1.5 text-xs font-semibold text-zinc-200">
-                  <BookOpen className="h-3.5 w-3.5 text-emerald-400" />
-                  40 ta Reading savoli
-                </span>
-                <span className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-700 bg-zinc-900/60 px-3 py-1.5 text-xs font-semibold text-zinc-200">
-                  <Clock className="h-3.5 w-3.5 text-emerald-400" />
-                  Real imtihon taymeri
-                </span>
-                <span className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-700 bg-zinc-900/60 px-3 py-1.5 text-xs font-semibold text-zinc-200">
-                  <Award className="h-3.5 w-3.5 text-emerald-400" />
-                  Rasmiy 9.0 Band shkalasi
-                </span>
+                {[
+                  { icon: Headphones, text: "40 ta Listening savoli" },
+                  { icon: BookOpen, text: "40 ta Reading savoli" },
+                  { icon: Clock, text: "Real imtihon taymeri" },
+                  { icon: Award, text: "Rasmiy 9.0 Band shkalasi" },
+                ].map(({ icon: Icon, text }) => (
+                  <span
+                    key={text}
+                    className="inline-flex items-center gap-1.5 rounded-md border border-zinc-800 bg-zinc-900/90 px-2.5 py-1 text-xs font-medium text-zinc-300"
+                  >
+                    <Icon className="h-3.5 w-3.5 text-zinc-400" />
+                    {text}
+                  </span>
+                ))}
               </div>
             </div>
 
-            {/* Launch Button */}
-            <div className="flex shrink-0 flex-col gap-3">
+            {/* Launch CTA */}
+            <div className="flex shrink-0 flex-col gap-2.5">
               <Link
                 href="/test/full-mock-1"
                 prefetch={true}
-                className="btn-sheen relative z-20 cursor-pointer inline-flex items-center justify-center gap-3 rounded-2xl bg-emerald-600 px-6 py-4 text-base font-bold text-white shadow-xl shadow-emerald-600/35 transition-colors hover:bg-emerald-500"
+                className={cn(btnCrimson, "px-6 py-3.5 text-sm font-semibold")}
               >
-                <Sparkles className="pointer-events-none h-5 w-5" />
-                <span className="pointer-events-none">Full Mockni Boshlash ✦</span>
-                <ArrowRight className="pointer-events-none h-5 w-5" />
+                <Layers className="pointer-events-none h-4 w-4" />
+                <span className="pointer-events-none">Full Mockni Boshlash</span>
+                <ArrowRight className="pointer-events-none h-4 w-4" />
               </Link>
 
               {latestAttempt && (
                 <Link
                   href="/dashboard/results"
                   prefetch={true}
-                  className="relative z-20 cursor-pointer inline-flex items-center justify-center gap-2 rounded-xl border border-zinc-700 bg-zinc-900/80 px-4 py-2 text-xs font-semibold text-zinc-300 transition-colors hover:border-emerald-500/50 hover:text-white"
+                  className="relative z-20 cursor-pointer inline-flex items-center justify-center gap-2 rounded-lg border border-zinc-800 bg-zinc-900 px-4 py-2 text-xs font-medium text-zinc-300 transition-colors hover:border-zinc-700 hover:text-white"
                 >
-                  <CheckCircle2 className="pointer-events-none h-3.5 w-3.5 text-emerald-400" />
-                  <span className="pointer-events-none">Avvalgi natija: Band {latestAttempt.band.toFixed(1)}</span>
+                  <CheckCircle2 className="pointer-events-none h-3.5 w-3.5 text-[#C8102E]" />
+                  <span className="pointer-events-none">
+                    Avvalgi natija: Band {latestAttempt.band.toFixed(1)}
+                  </span>
                 </Link>
               )}
             </div>
           </div>
-
-          <div className="pointer-events-none absolute -bottom-20 -right-20 h-80 w-80 rounded-full bg-emerald-500/15 blur-3xl" />
         </div>
       </StaggerItem>
 
-      {/* Structure Overview: 2 Panels (Listening + Reading) */}
+      {/* Structure Overview: 2 Panels */}
       <StaggerItem className="grid grid-cols-1 gap-5 md:grid-cols-2">
-        {/* Module 1: Listening */}
         <Card className="p-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-xs">
-                <Headphones className="h-5 w-5" />
+              <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-zinc-950 text-white dark:bg-zinc-100 dark:text-zinc-950">
+                <Headphones className="h-4 w-4" />
               </span>
               <div>
-                <h3 className="text-base font-bold text-zinc-950 dark:text-zinc-50">
+                <h3 className="text-sm font-semibold text-zinc-950 dark:text-zinc-50">
                   1-Modul: Listening
                 </h3>
                 <p className="text-xs text-zinc-500 dark:text-zinc-400">
@@ -152,12 +135,12 @@ function FullMockContent() {
                 </p>
               </div>
             </div>
-            <Badge tone="emerald" mono>
+            <Badge tone="crimson" mono>
               Part 1–4
             </Badge>
           </div>
 
-          <div className="mt-5 space-y-2.5">
+          <div className="mt-5 space-y-2">
             {[
               {
                 part: "Part 1 (Q1–10)",
@@ -182,17 +165,17 @@ function FullMockContent() {
             ].map((p) => (
               <div
                 key={p.part}
-                className="flex items-start justify-between gap-3 rounded-xl border border-zinc-200/80 bg-zinc-50/70 p-3 text-xs dark:border-zinc-800 dark:bg-zinc-900/50"
+                className="flex items-start justify-between gap-3 rounded-lg border border-zinc-200/80 bg-zinc-50/70 p-3 text-xs dark:border-zinc-800 dark:bg-zinc-900/50"
               >
                 <div>
-                  <div className="font-bold text-zinc-900 dark:text-zinc-100">
+                  <div className="font-semibold text-zinc-900 dark:text-zinc-100">
                     {p.part}: {p.title}
                   </div>
-                  <div className="text-[11px] text-zinc-500 dark:text-zinc-400">
+                  <div className="mt-0.5 text-[11px] text-zinc-500 dark:text-zinc-400">
                     {p.type}
                   </div>
                 </div>
-                <span className="shrink-0 font-mono text-[10px] text-emerald-600 dark:text-emerald-400">
+                <span className="shrink-0 font-mono text-[10px] font-medium text-zinc-500 dark:text-zinc-400">
                   10 savol
                 </span>
               </div>
@@ -200,15 +183,14 @@ function FullMockContent() {
           </div>
         </Card>
 
-        {/* Module 2: Reading */}
         <Card className="p-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-emerald-600/20 bg-emerald-50 text-emerald-700 shadow-xs dark:border-zinc-700 dark:bg-zinc-900 dark:text-emerald-400">
-                <BookOpen className="h-5 w-5" />
+              <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-zinc-200 bg-zinc-50 text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100">
+                <BookOpen className="h-4 w-4" />
               </span>
               <div>
-                <h3 className="text-base font-bold text-zinc-950 dark:text-zinc-50">
+                <h3 className="text-sm font-semibold text-zinc-950 dark:text-zinc-50">
                   2-Modul: Academic Reading
                 </h3>
                 <p className="text-xs text-zinc-500 dark:text-zinc-400">
@@ -216,12 +198,12 @@ function FullMockContent() {
                 </p>
               </div>
             </div>
-            <Badge tone="dark" mono>
+            <Badge tone="neutral" mono>
               Passage 1–3
             </Badge>
           </div>
 
-          <div className="mt-5 space-y-2.5">
+          <div className="mt-5 space-y-2">
             {[
               {
                 part: "Passage 1 (Q1–13)",
@@ -244,17 +226,17 @@ function FullMockContent() {
             ].map((p) => (
               <div
                 key={p.part}
-                className="flex items-start justify-between gap-3 rounded-xl border border-zinc-200/80 bg-zinc-50/70 p-3 text-xs dark:border-zinc-800 dark:bg-zinc-900/50"
+                className="flex items-start justify-between gap-3 rounded-lg border border-zinc-200/80 bg-zinc-50/70 p-3 text-xs dark:border-zinc-800 dark:bg-zinc-900/50"
               >
                 <div>
-                  <div className="font-bold text-zinc-900 dark:text-zinc-100">
+                  <div className="font-semibold text-zinc-900 dark:text-zinc-100">
                     {p.part}: {p.title}
                   </div>
-                  <div className="text-[11px] text-zinc-500 dark:text-zinc-400">
+                  <div className="mt-0.5 text-[11px] text-zinc-500 dark:text-zinc-400">
                     {p.type}
                   </div>
                 </div>
-                <span className="shrink-0 font-mono text-[10px] text-emerald-600 dark:text-emerald-400">
+                <span className="shrink-0 font-mono text-[10px] font-medium text-zinc-500 dark:text-zinc-400">
                   {p.count} savol
                 </span>
               </div>
@@ -263,43 +245,43 @@ function FullMockContent() {
         </Card>
       </StaggerItem>
 
-      {/* Real CDI Exam Tips & Guidelines */}
+      {/* CDI Guidelines */}
       <StaggerItem>
         <Card className="p-6">
-          <div className="flex items-center gap-3 mb-4">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
-              <ShieldCheck className="h-5 w-5" />
+          <div className="mb-4 flex items-center gap-3">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-200 bg-zinc-50 text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
+              <ShieldCheck className="h-4 w-4" />
             </span>
-            <h3 className="text-base font-bold text-zinc-950 dark:text-zinc-50">
-              CDI Imtihon Standart Qoidalari va Tavsiyalar
+            <h3 className="text-sm font-semibold text-zinc-950 dark:text-zinc-50">
+              CDI Imtihon Standart Qoidalari
             </h3>
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 text-xs">
-            <div className="rounded-xl border border-zinc-200/80 bg-zinc-50/60 p-3.5 dark:border-zinc-800 dark:bg-zinc-900/50">
-              <div className="font-bold text-zinc-900 dark:text-zinc-100">
+            <div className="rounded-lg border border-zinc-200/80 bg-zinc-50/60 p-3.5 dark:border-zinc-800 dark:bg-zinc-900/50">
+              <div className="font-semibold text-zinc-900 dark:text-zinc-100">
                 1. Qat&apos;iy vaqt nazorati
               </div>
-              <p className="mt-1 text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              <p className="mt-1 leading-relaxed text-zinc-500 dark:text-zinc-400">
                 Listening audio tezligida davom etadi. Reading qismida aniq 60 daqiqalik teskari hisoblagich ishlaydi.
               </p>
             </div>
 
-            <div className="rounded-xl border border-zinc-200/80 bg-zinc-50/60 p-3.5 dark:border-zinc-800 dark:bg-zinc-900/50">
-              <div className="font-bold text-zinc-900 dark:text-zinc-100">
+            <div className="rounded-lg border border-zinc-200/80 bg-zinc-50/60 p-3.5 dark:border-zinc-800 dark:bg-zinc-900/50">
+              <div className="font-semibold text-zinc-900 dark:text-zinc-100">
                 2. Matn ajratgich (Highlight)
               </div>
-              <p className="mt-1 text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                Reading matnlarida kerakli jumlalarni sichqoncha bilan belgilab, &quot;Highlight&quot; yoki &quot;Note&quot; orqali eslatma qo&apos;yishingiz mumkin.
+              <p className="mt-1 leading-relaxed text-zinc-500 dark:text-zinc-400">
+                Reading matnlarida kerakli jumlalarni sichqoncha bilan belgilab, &quot;Highlight&quot; yoki &quot;Note&quot; qo&apos;shishingiz mumkin.
               </p>
             </div>
 
-            <div className="rounded-xl border border-zinc-200/80 bg-zinc-50/60 p-3.5 dark:border-zinc-800 dark:bg-zinc-900/50">
-              <div className="font-bold text-zinc-900 dark:text-zinc-100">
+            <div className="rounded-lg border border-zinc-200/80 bg-zinc-50/60 p-3.5 dark:border-zinc-800 dark:bg-zinc-900/50">
+              <div className="font-semibold text-zinc-900 dark:text-zinc-100">
                 3. Xatolar chuqur tahlili
               </div>
-              <p className="mt-1 text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                Imtihon topshirilgach, har bir savol bo&apos;yicha nima uchun xato qilganingiz va matndagi isboti batafsil ko&apos;rsatiladi.
+              <p className="mt-1 leading-relaxed text-zinc-500 dark:text-zinc-400">
+                Imtihon topshirilgach, har bir savol bo&apos;yicha xato sababi va matndagi dalil batafsil ko&apos;rsatiladi.
               </p>
             </div>
           </div>
