@@ -355,16 +355,17 @@ export function LandingPage() {
                   title={`${sessionUser.name} (${sessionUser.email})`}
                   className="flex items-center gap-2 rounded-full border border-zinc-200 bg-zinc-50 px-2.5 py-1 transition-all hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900/90 dark:hover:border-zinc-400"
                 >
-                  {sessionUser.picture ? (
+                  {sessionUser.picture &&
+                  !sessionUser.picture.includes("backgroundColor=059669") ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
                       src={sessionUser.picture}
                       alt={sessionUser.name}
                       referrerPolicy="no-referrer"
-                      className="h-6 w-6 rounded-full border border-zinc-200 object-cover"
+                      className="h-6 w-6 rounded-full border border-zinc-200 object-cover dark:border-zinc-700"
                     />
                   ) : (
-                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-zinc-950 dark:bg-[#C8102E] font-mono text-[11px] font-bold text-white shadow-2xs">
+                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-zinc-950 font-mono text-[10px] font-bold text-white dark:bg-zinc-100 dark:text-zinc-950">
                       {userInitials}
                     </span>
                   )}

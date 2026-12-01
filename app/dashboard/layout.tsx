@@ -246,7 +246,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
               onClick={() => actions.toggleTheme()}
               title={state.theme === "dark" ? t.lightMode : t.darkMode}
               aria-label={state.theme === "dark" ? t.lightMode : t.darkMode}
-              className="flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-200/90 bg-white text-zinc-600 transition-colors hover:border-zinc-300 hover:bg-zinc-50 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:text-zinc-50 cursor-pointer"
+              className="flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-200/90 bg-white text-zinc-600 transition-colors hover:border-zinc-300 hover:bg-zinc-50 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:bg-zinc-800 dark:hover:text-zinc-50 cursor-pointer"
             >
               {state.theme === "dark" ? (
                 <Sun className="h-4 w-4 pointer-events-none" />
@@ -259,9 +259,10 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
               href="/dashboard/settings"
               prefetch={true}
               title={state.authUser?.email || displayName}
-              className="relative z-20 cursor-pointer inline-flex items-center gap-2 rounded-lg border border-zinc-200/90 bg-white px-2.5 py-1 transition-colors hover:border-zinc-300 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700"
+              className="relative z-20 cursor-pointer inline-flex items-center gap-2 rounded-lg border border-zinc-200/90 bg-white px-2.5 py-1 transition-colors hover:border-zinc-300 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700 dark:hover:bg-zinc-800"
             >
-              {state.authUser?.picture ? (
+              {state.authUser?.picture &&
+              !state.authUser.picture.includes("backgroundColor=059669") ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
                   src={state.authUser.picture}
@@ -284,7 +285,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
               onClick={handleSignOut}
               title={t.signOut}
               aria-label={t.signOut}
-              className="flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-200/90 bg-white text-zinc-500 transition-colors hover:border-red-300 hover:bg-red-50/50 hover:text-red-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:border-red-900 dark:hover:text-red-400 cursor-pointer"
+              className="flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-200/90 bg-white text-zinc-500 transition-colors hover:border-red-300 hover:bg-red-50/50 hover:text-red-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:border-red-900 dark:hover:bg-red-950/40 dark:hover:text-red-400 cursor-pointer"
             >
               <LogOut className="h-4 w-4 pointer-events-none" />
             </button>
