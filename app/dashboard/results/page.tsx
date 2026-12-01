@@ -203,7 +203,7 @@ function ResultsAnalyticsContent() {
                 id="attemptSelect"
                 value={activeAttempt.id}
                 onChange={(e) => setSelectedAttemptId(e.target.value)}
-                className="rounded-lg border border-slate-200/80 bg-white px-3 py-2 text-xs font-semibold text-slate-900 outline-none focus:border-blue-500 dark:focus:border-blue-400 dark:border-white/[0.08] dark:bg-[#16161A] dark:text-slate-100"
+                className="rounded-lg border border-slate-200/80 bg-white px-3 py-2 text-xs font-semibold text-slate-900 outline-none focus:border-[#1F1E1C] dark:focus:border-[#EFECE6] dark:border-white/[0.08] dark:bg-[#232220] dark:text-slate-100"
               >
                 {state.attempts.map((att) => {
                   const m = TEST_BY_ID[att.testId];
@@ -254,13 +254,13 @@ function ResultsAnalyticsContent() {
                 return (
                   <div
                     key={sec.index}
-                    className="rounded-xl border border-slate-200/80 bg-slate-50/80 p-3.5 dark:border-white/[0.08] dark:bg-[#16161A]"
+                    className="rounded-xl border border-slate-200/80 bg-slate-50/80 p-3.5 dark:border-white/[0.08] dark:bg-[#232220]"
                   >
                     <div className="flex items-center justify-between text-xs">
                       <span className="font-semibold text-zinc-800 dark:text-slate-200">
                         {secLabel}
                       </span>
-                      <span className="tabular-nums font-bold text-blue-600 dark:text-blue-400">
+                      <span className="tabular-nums font-bold text-[#B91C1C] dark:text-[#E05263]">
                         {sc} / {tot}
                       </span>
                     </div>
@@ -361,7 +361,7 @@ function ResultsAnalyticsContent() {
 
                             {item.note && (
                               <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                                <span className="font-semibold text-blue-600 dark:text-blue-400">
+                                <span className="font-semibold text-[#B91C1C] dark:text-[#E05263]">
                                   {t.noteLabel}
                                 </span>{" "}
                                 {item.note}
@@ -379,7 +379,7 @@ function ResultsAnalyticsContent() {
                             className={cn(
                               "flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-bold transition-all cursor-pointer",
                               isExpanded
-                                ? "bg-blue-600 text-white shadow-xs"
+                                ? "bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715] text-white shadow-xs"
                                 : "border border-slate-200/80 bg-slate-50/80 text-slate-900 hover:bg-slate-100/80 dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-200"
                             )}
                           >
@@ -405,7 +405,7 @@ function ResultsAnalyticsContent() {
                           </button>
 
                           {item.isCorrect ? (
-                            <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-slate-100/80 dark:bg-white/[0.06] text-blue-600 dark:text-blue-400">
+                            <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-slate-100/80 dark:bg-white/[0.06] text-[#B91C1C] dark:text-[#E05263]">
                               <Check className="h-4 w-4" />
                             </span>
                           ) : (
@@ -428,9 +428,9 @@ function ResultsAnalyticsContent() {
                           >
                             <div className="space-y-3">
                               {/* Evidence Quote */}
-                              <div className="rounded-xl border border-slate-200/80 bg-white/80 p-3 text-xs dark:border-white/10 dark:bg-[#16161A]">
+                              <div className="rounded-xl border border-slate-200/80 bg-white/80 p-3 text-xs dark:border-white/10 dark:bg-[#232220]">
                                 <div className="flex items-center gap-1.5 font-bold text-slate-900 dark:text-slate-200">
-                                  <Sparkles className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
+                                  <Sparkles className="h-3.5 w-3.5 text-[#B91C1C] dark:text-[#E05263]" />
                                   <span>
                                     {lang === "uz"
                                       ? "Matndan / Audio transkriptdan dalil:"
@@ -445,7 +445,7 @@ function ResultsAnalyticsContent() {
                               </div>
 
                               {/* Why this answer is correct */}
-                              <div className="rounded-xl border border-slate-200/80 bg-white/70 p-3 text-xs dark:border-white/[0.08] dark:bg-[#16161A]">
+                              <div className="rounded-xl border border-slate-200/80 bg-white/70 p-3 text-xs dark:border-white/[0.08] dark:bg-[#232220]">
                                 <div className="font-bold text-slate-900 dark:text-slate-100">
                                   💡{" "}
                                   {lang === "uz"
@@ -483,7 +483,7 @@ function ResultsAnalyticsContent() {
                               </div>
 
                               {/* Strategy Tip */}
-                              <div className="rounded-xl border border-slate-200/80 bg-slate-50/80 p-3 text-xs dark:border-white/[0.08] dark:bg-[#16161A]">
+                              <div className="rounded-xl border border-slate-200/80 bg-slate-50/80 p-3 text-xs dark:border-white/[0.08] dark:bg-[#232220]">
                                 <div className="font-bold text-slate-900 dark:text-slate-200">
                                   🎯{" "}
                                   {lang === "uz"
@@ -538,7 +538,7 @@ function ResultsAnalyticsContent() {
                                           ? "Введите правильный ответ..."
                                           : "Type your answer..."
                                     }
-                                    className="flex-1 rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-900 focus:border-blue-500 dark:focus:border-blue-400 focus:outline-none dark:border-white/10 dark:bg-[#16161A] dark:text-slate-100"
+                                    className="flex-1 rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-900 focus:border-[#1F1E1C] dark:focus:border-[#EFECE6] focus:outline-none dark:border-white/10 dark:bg-[#232220] dark:text-slate-100"
                                   />
                                   <button
                                     type="button"
@@ -548,7 +548,7 @@ function ResultsAnalyticsContent() {
                                         item.correctAnswer
                                       )
                                     }
-                                    className="btn-sheen shrink-0 rounded-lg bg-blue-600 px-3.5 py-1.5 text-xs font-bold text-white shadow-xs hover:bg-blue-700 dark:hover:bg-blue-500 cursor-pointer"
+                                    className="btn-sheen shrink-0 rounded-lg bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715] px-3.5 py-1.5 text-xs font-bold text-white shadow-xs hover:bg-[#33312E] dark:hover:bg-white cursor-pointer"
                                   >
                                     {lang === "uz"
                                       ? "Tekshirish"
@@ -573,7 +573,7 @@ function ResultsAnalyticsContent() {
                                     >
                                       {retryFeedback[item.q] ? (
                                         <>
-                                          <Check className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+                                          <Check className="h-4 w-4 text-[#B91C1C] dark:text-[#E05263]" />
                                           <span>
                                             {lang === "uz"
                                               ? "Barakalla! Endi to'g'ri topdingiz. Tushuntirishni to'liq o'zlashtirdingiz!"

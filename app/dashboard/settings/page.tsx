@@ -263,8 +263,8 @@ export default function SettingsPage() {
               className={cn(
                 "inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition-colors cursor-pointer",
                 isDirty
-                  ? "bg-blue-600 text-white hover:bg-blue-700 dark:bg-blue-600 dark:hover:bg-blue-500"
-                  : "border border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50 dark:border-white/[0.08] dark:bg-[#1C1C21] dark:text-zinc-200 dark:hover:bg-[#25252C]"
+                  ? "bg-[#1F1E1C] text-[#FAF9F6] hover:bg-[#33312E] dark:bg-[#EFECE6] dark:text-[#181715] dark:hover:bg-white"
+                  : "border border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50 dark:border-white/[0.08] dark:bg-[#2B2A27] dark:text-zinc-200 dark:hover:bg-[#25252C]"
               )}
             >
               {isSaving ? (
@@ -290,7 +290,7 @@ export default function SettingsPage() {
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="flex items-center gap-4">
                 <div className="relative shrink-0">
-                  <div className="flex h-16 w-16 items-center justify-center overflow-hidden rounded-full border border-zinc-200 bg-zinc-100 ring-2 ring-white/10 dark:border-white/[0.1] dark:bg-[#1C1C21]">
+                  <div className="flex h-16 w-16 items-center justify-center overflow-hidden rounded-full border border-zinc-200 bg-zinc-100 ring-2 ring-white/10 dark:border-white/[0.1] dark:bg-[#2B2A27]">
                     {resolvedAvatar ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
@@ -300,7 +300,7 @@ export default function SettingsPage() {
                         className="h-full w-full object-cover object-center"
                       />
                     ) : (
-                      <span className="flex h-full w-full items-center justify-center bg-blue-600 text-lg font-semibold text-white">
+                      <span className="flex h-full w-full items-center justify-center bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715] text-lg font-semibold text-white">
                         {state.authUser.name[0]?.toUpperCase() ?? "C"}
                       </span>
                     )}
@@ -311,7 +311,7 @@ export default function SettingsPage() {
                     disabled={avatarBusy}
                     onClick={() => avatarInputRef.current?.click()}
                     title="Profil rasmini yuklash"
-                    className="absolute -right-0.5 -bottom-0.5 flex h-7 w-7 items-center justify-center rounded-full border border-white bg-blue-600 text-white shadow-sm transition-colors hover:bg-blue-500 dark:border-[#16161A] cursor-pointer"
+                    className="absolute -right-0.5 -bottom-0.5 flex h-7 w-7 items-center justify-center rounded-full border border-white bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715] text-white shadow-sm transition-colors hover:bg-[#33312E] dark:border-[#232220] cursor-pointer"
                   >
                     <Camera className="h-3.5 w-3.5" />
                   </button>
@@ -328,7 +328,7 @@ export default function SettingsPage() {
                 </div>
 
                 <div>
-                  <div className="inline-flex items-center gap-1.5 text-[11px] font-medium text-blue-600 dark:text-blue-400">
+                  <div className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#B91C1C] dark:text-[#E05263]">
                     <ShieldCheck className="h-3.5 w-3.5" />
                     <span>{t.accountSection}</span>
                   </div>
@@ -349,7 +349,7 @@ export default function SettingsPage() {
                       type="button"
                       disabled={avatarBusy}
                       onClick={() => avatarInputRef.current?.click()}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-2.5 py-1 text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-50 dark:border-white/[0.08] dark:bg-[#1C1C21] dark:text-zinc-200 dark:hover:bg-[#25252C] cursor-pointer"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-2.5 py-1 text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-50 dark:border-white/[0.08] dark:bg-[#2B2A27] dark:text-zinc-200 dark:hover:bg-[#25252C] cursor-pointer"
                     >
                       <Camera className="h-3.5 w-3.5" />
                       <span>
@@ -392,7 +392,7 @@ export default function SettingsPage() {
         <Card className="p-5 sm:p-6">
           <div className="flex items-center justify-between border-b border-slate-200/80 pb-4 dark:border-white/[0.08]">
             <div className="flex items-center gap-2.5">
-              <User className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+              <User className="h-4 w-4 text-[#B91C1C] dark:text-[#E05263]" />
               <h2 className="text-base font-bold text-slate-900 dark:text-slate-50">
                 {t.profileSection}
               </h2>
@@ -412,7 +412,7 @@ export default function SettingsPage() {
                 htmlFor="candidateName"
                 className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
               >
-                {t.nameLabel} <span className="text-blue-600 dark:text-blue-400">*</span>
+                {t.nameLabel} <span className="text-[#B91C1C] dark:text-[#E05263]">*</span>
               </label>
               <div className="mt-1.5 flex flex-wrap items-center gap-3">
                 <input
@@ -423,14 +423,14 @@ export default function SettingsPage() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Jasur Karimov"
-                  className="w-full max-w-md rounded-xl border border-slate-200/80 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 outline-none transition-all focus:border-blue-500 dark:focus:border-blue-400 focus:ring-2 focus:ring-zinc-900/15 dark:focus:ring-zinc-400/20 dark:border-white/[0.08] dark:bg-[#16161A] dark:text-slate-100"
+                  className="w-full max-w-md rounded-xl border border-slate-200/80 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 outline-none transition-all focus:border-[#1F1E1C] dark:focus:border-[#EFECE6] focus:ring-2 focus:ring-zinc-900/15 dark:focus:ring-zinc-400/20 dark:border-white/[0.08] dark:bg-[#232220] dark:text-slate-100"
                 />
                 <button
                   type="button"
                   data-testid="inline-save-profile-btn"
                   disabled={isSaving}
                   onClick={() => void handleSaveProfile()}
-                  className="btn-sheen inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm shadow-zinc-950/5 hover:bg-blue-700 dark:hover:bg-blue-500 transition-colors cursor-pointer dark:bg-blue-600 dark:hover:bg-blue-500"
+                  className="btn-sheen inline-flex items-center gap-2 rounded-xl bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715] px-4 py-2.5 text-xs font-bold text-white shadow-sm shadow-zinc-950/5 hover:bg-[#33312E] dark:hover:bg-white transition-colors cursor-pointer dark:bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715] dark:hover:bg-white"
                 >
                   {isSaving ? (
                     <>
@@ -470,7 +470,7 @@ export default function SettingsPage() {
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="+998 90 123 45 67"
-                className="mt-1.5 w-full max-w-md rounded-xl border border-slate-200/80 bg-white px-3.5 py-2.5 tabular-nums text-sm font-semibold text-slate-900 outline-none transition-all focus:border-blue-500 dark:focus:border-blue-400 focus:ring-2 focus:ring-zinc-900/15 dark:focus:ring-zinc-400/20 dark:border-white/[0.08] dark:bg-[#16161A] dark:text-slate-100"
+                className="mt-1.5 w-full max-w-md rounded-xl border border-slate-200/80 bg-white px-3.5 py-2.5 tabular-nums text-sm font-semibold text-slate-900 outline-none transition-all focus:border-[#1F1E1C] dark:focus:border-[#EFECE6] focus:ring-2 focus:ring-zinc-900/15 dark:focus:ring-zinc-400/20 dark:border-white/[0.08] dark:bg-[#232220] dark:text-slate-100"
               />
             </div>
 
@@ -490,9 +490,9 @@ export default function SettingsPage() {
                   max={new Date().getFullYear() - 10}
                   value={birthYear}
                   onChange={(e) => setBirthYear(Number(e.target.value))}
-                  className="w-32 rounded-xl border border-slate-200/80 bg-white px-3.5 py-2.5 tabular-nums text-sm font-bold text-slate-900 outline-none transition-all focus:border-blue-500 dark:focus:border-blue-400 focus:ring-2 focus:ring-zinc-900/15 dark:focus:ring-zinc-400/20 dark:border-white/[0.08] dark:bg-[#16161A] dark:text-slate-100"
+                  className="w-32 rounded-xl border border-slate-200/80 bg-white px-3.5 py-2.5 tabular-nums text-sm font-bold text-slate-900 outline-none transition-all focus:border-[#1F1E1C] dark:focus:border-[#EFECE6] focus:ring-2 focus:ring-zinc-900/15 dark:focus:ring-zinc-400/20 dark:border-white/[0.08] dark:bg-[#232220] dark:text-slate-100"
                 />
-                <span className="tabular-nums text-xs font-bold text-blue-600 dark:text-blue-400">
+                <span className="tabular-nums text-xs font-bold text-[#B91C1C] dark:text-[#E05263]">
                   {calculatedAge} {authT.yearsOld}
                 </span>
               </div>
@@ -512,7 +512,7 @@ export default function SettingsPage() {
                 value={goal}
                 onChange={(e) => setGoal(e.target.value)}
                 placeholder="Chet elda ta'lim (Bakalavr / Magistratura)"
-                className="mt-1.5 w-full rounded-xl border border-slate-200/80 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-900 outline-none transition-all focus:border-blue-500 dark:focus:border-blue-400 focus:ring-2 focus:ring-zinc-900/15 dark:focus:ring-zinc-400/20 dark:border-white/[0.08] dark:bg-[#16161A] dark:text-slate-100"
+                className="mt-1.5 w-full rounded-xl border border-slate-200/80 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-900 outline-none transition-all focus:border-[#1F1E1C] dark:focus:border-[#EFECE6] focus:ring-2 focus:ring-zinc-900/15 dark:focus:ring-zinc-400/20 dark:border-white/[0.08] dark:bg-[#232220] dark:text-slate-100"
               />
             </div>
 
@@ -533,14 +533,14 @@ export default function SettingsPage() {
                         "relative rounded-lg px-3 py-1.5 tabular-nums text-xs font-bold transition-colors cursor-pointer",
                         active
                           ? "text-white"
-                          : "border border-slate-200/80 bg-white text-slate-700 hover:border-zinc-400 dark:border-white/[0.08] dark:bg-[#16161A] dark:text-slate-300"
+                          : "border border-slate-200/80 bg-white text-slate-700 hover:border-zinc-400 dark:border-white/[0.08] dark:bg-[#232220] dark:text-slate-300"
                       )}
                     >
                       {active && (
                         <motion.span
                           layoutId="settings-band-pill"
                           transition={SPRING_SNAPPY}
-                          className="absolute inset-0 rounded-lg bg-blue-600 shadow-xs shadow-zinc-950/5"
+                          className="absolute inset-0 rounded-lg bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715] shadow-xs shadow-zinc-950/5"
                         />
                       )}
                       <span className="relative z-10">{b.toFixed(1)}</span>
@@ -563,7 +563,7 @@ export default function SettingsPage() {
                 type="date"
                 value={examDate}
                 onChange={(e) => setExamDate(e.target.value)}
-                className="mt-2 rounded-xl border border-slate-200/80 bg-white px-3.5 py-2 tabular-nums text-xs text-slate-900 outline-none transition-all focus:border-blue-500 dark:focus:border-blue-400 focus:ring-2 focus:ring-zinc-900/15 dark:focus:ring-zinc-400/20 dark:border-white/[0.08] dark:bg-[#16161A] dark:text-slate-100"
+                className="mt-2 rounded-xl border border-slate-200/80 bg-white px-3.5 py-2 tabular-nums text-xs text-slate-900 outline-none transition-all focus:border-[#1F1E1C] dark:focus:border-[#EFECE6] focus:ring-2 focus:ring-zinc-900/15 dark:focus:ring-zinc-400/20 dark:border-white/[0.08] dark:bg-[#232220] dark:text-slate-100"
               />
             </div>
 
@@ -584,14 +584,14 @@ export default function SettingsPage() {
                         "relative rounded-lg px-3.5 py-1.5 tabular-nums text-xs font-bold transition-colors cursor-pointer",
                         active
                           ? "text-white"
-                          : "border border-slate-200/80 bg-white text-slate-700 hover:border-zinc-400 dark:border-white/[0.08] dark:bg-[#16161A] dark:text-slate-300"
+                          : "border border-slate-200/80 bg-white text-slate-700 hover:border-zinc-400 dark:border-white/[0.08] dark:bg-[#232220] dark:text-slate-300"
                       )}
                     >
                       {active && (
                         <motion.span
                           layoutId="settings-goal-pill"
                           transition={SPRING_SNAPPY}
-                          className="absolute inset-0 rounded-lg bg-blue-600 shadow-2xs shadow-zinc-950/5"
+                          className="absolute inset-0 rounded-lg bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715] shadow-2xs shadow-zinc-950/5"
                         />
                       )}
                       <span className="relative z-10">{g}</span>
@@ -603,7 +603,7 @@ export default function SettingsPage() {
           </div>
 
           {/* Explicit Save Action Banner & Button */}
-          <div className="mt-7 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200/80 bg-slate-50/80 p-4 dark:border-white/[0.08] dark:bg-[#16161A]">
+          <div className="mt-7 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200/80 bg-slate-50/80 p-4 dark:border-white/[0.08] dark:bg-[#232220]">
             <div>
               <div className="text-sm font-bold text-slate-900 dark:text-slate-100">
                 {isDirty ? t.unsavedChanges : t.allSaved}
@@ -625,8 +625,8 @@ export default function SettingsPage() {
               className={cn(
                 "btn-sheen inline-flex items-center justify-center gap-2 rounded-xl px-6 py-2.5 text-sm font-bold text-white shadow-md transition-colors cursor-pointer",
                 isDirty
-                  ? "bg-blue-600 shadow-zinc-950/5 hover:bg-blue-700 dark:hover:bg-blue-500 dark:bg-blue-600 dark:hover:bg-blue-500"
-                  : "bg-slate-100/80 dark:bg-white/[0.06] hover:bg-blue-600 dark:bg-white/[0.06]"
+                  ? "bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715] shadow-zinc-950/5 hover:bg-[#33312E] dark:hover:bg-white dark:bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715] dark:hover:bg-white"
+                  : "bg-slate-100/80 dark:bg-white/[0.06] hover:bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715] dark:bg-white/[0.06]"
               )}
             >
               {isSaving ? (
@@ -654,7 +654,7 @@ export default function SettingsPage() {
       <StaggerItem>
         <Card className="p-5 sm:p-6">
           <div className="flex items-center gap-2.5 border-b border-slate-200/80 pb-4 dark:border-white/[0.08]">
-            <Globe className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+            <Globe className="h-4 w-4 text-[#B91C1C] dark:text-[#E05263]" />
             <h2 className="text-base font-bold text-slate-900 dark:text-slate-50">
               {t.appearanceSection}
             </h2>
@@ -673,7 +673,7 @@ export default function SettingsPage() {
                     "flex items-center justify-between rounded-xl border p-4 text-left transition-all cursor-pointer",
                     state.theme === "light"
                       ? "border-slate-200/80 bg-slate-100/80 dark:bg-white/[0.06] dark:bg-white/[0.06]"
-                      : "border-slate-200/80 bg-white hover:border-zinc-300 dark:border-white/[0.08] dark:bg-[#16161A]"
+                      : "border-slate-200/80 bg-white hover:border-zinc-300 dark:border-white/[0.08] dark:bg-[#232220]"
                   )}
                 >
                   <span className="flex items-center gap-3">
@@ -685,7 +685,7 @@ export default function SettingsPage() {
                     </span>
                   </span>
                   {state.theme === "light" && (
-                    <Check className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+                    <Check className="h-4 w-4 text-[#B91C1C] dark:text-[#E05263]" />
                   )}
                 </button>
 
@@ -696,11 +696,11 @@ export default function SettingsPage() {
                     "flex items-center justify-between rounded-xl border p-4 text-left transition-all cursor-pointer",
                     state.theme === "dark"
                       ? "border-slate-200/80 bg-slate-100/80 dark:bg-white/[0.06]"
-                      : "border-slate-200/80 bg-white hover:border-zinc-300 dark:border-white/[0.08] dark:bg-[#16161A]"
+                      : "border-slate-200/80 bg-white hover:border-zinc-300 dark:border-white/[0.08] dark:bg-[#232220]"
                   )}
                 >
                   <span className="flex items-center gap-3">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-800 bg-zinc-950 text-blue-400">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-800 bg-zinc-950 text-[#E05263]">
                       <Moon className="h-4 w-4" />
                     </span>
                     <span className="text-sm font-semibold text-slate-900 dark:text-slate-100">
@@ -708,7 +708,7 @@ export default function SettingsPage() {
                     </span>
                   </span>
                   {state.theme === "dark" && (
-                    <Check className="h-4 w-4 text-blue-400" />
+                    <Check className="h-4 w-4 text-[#E05263]" />
                   )}
                 </button>
               </div>
@@ -720,7 +720,7 @@ export default function SettingsPage() {
               </div>
               <div className="flex items-center justify-between rounded-xl border border-slate-200/80 bg-slate-100/80 dark:bg-white/[0.06] p-4 dark:border-white/10 dark:bg-white/[0.06]">
                 <div className="flex items-center gap-3">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-600 tabular-nums text-xs font-bold text-white shadow-xs">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715] tabular-nums text-xs font-bold text-white shadow-xs">
                     UZ
                   </span>
                   <div>
@@ -732,7 +732,7 @@ export default function SettingsPage() {
                     </div>
                   </div>
                 </div>
-                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-blue-600 text-white">
+                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715] text-white">
                   <Check className="h-3.5 w-3.5" />
                 </span>
               </div>

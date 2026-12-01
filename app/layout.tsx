@@ -36,13 +36,10 @@ const themeInitScript = `
         if (parsed && parsed.theme) t = parsed.theme;
       }
     }
-    var isDark = t !== "light";
+    var isDark = t === "dark";
     document.documentElement.classList.toggle("dark", isDark);
     document.documentElement.style.colorScheme = isDark ? "dark" : "light";
-  } catch (e) {
-    document.documentElement.classList.add("dark");
-    document.documentElement.style.colorScheme = "dark";
-  }
+  } catch (e) {}
 })();
 `;
 
@@ -50,13 +47,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="uz"
-      className={`${plusJakartaSans.variable} dark`}
+      className={plusJakartaSans.variable}
       suppressHydrationWarning
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="min-h-screen bg-[#F8F9FB] font-sans text-zinc-950 antialiased selection:bg-blue-600/20 dark:bg-[#09090B] dark:text-zinc-50 dark:selection:bg-blue-500/25">
+      <body className="min-h-screen bg-[#F4F3EF] font-sans text-[#181715] antialiased selection:bg-[#B91C1C]/12 dark:bg-[#161615] dark:text-[#F5F4F0] dark:selection:bg-[#E05263]/20">
         <SplashScreen />
         {children}
       </body>

@@ -35,7 +35,7 @@ export function SplashScreen({ onComplete }: SplashScreenProps) {
     setVisible(true);
     const timer = setTimeout(() => {
       dismiss();
-    }, 640);
+    }, 620);
 
     return () => clearTimeout(timer);
   }, [dismiss, onComplete]);
@@ -49,38 +49,29 @@ export function SplashScreen({ onComplete }: SplashScreenProps) {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.18, ease: "easeOut" }}
           onClick={dismiss}
-          className="fixed inset-0 z-[120] flex flex-col items-center justify-center bg-[#09090B] px-6 text-slate-50 select-none cursor-pointer"
+          className="fixed inset-0 z-[120] flex flex-col items-center justify-center bg-[#F4F3EF] px-6 text-[#181715] dark:bg-[#161615] dark:text-[#F5F4F0] select-none cursor-pointer"
         >
-          <div className="bg-hero-grid pointer-events-none absolute inset-0 opacity-60" />
-
           <motion.div
             initial={{ opacity: 0, scale: 0.97 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.18, ease: "easeOut" }}
             className="relative z-10 flex flex-col items-center"
           >
-            <div className="flex items-center gap-3.5">
-              <span className="inline-flex items-start font-sans text-4xl font-extrabold tracking-[-0.04em] text-[#E11D48] sm:text-5xl leading-none">
-                <span>IELTS</span>
-                
+            <div className="flex items-baseline gap-2.5">
+              <span className="font-sans text-4xl font-extrabold tracking-[-0.04em] text-[#B91C1C] dark:text-[#E05263] sm:text-5xl leading-none">
+                IELTS
               </span>
-              <span className="h-9 w-px bg-slate-700" />
-              <div className="flex flex-col leading-none">
-                <span className="text-xl font-bold tracking-[-0.02em] text-white sm:text-2xl">
-                  Nova
-                </span>
-                <span className="mt-1 text-[11px] font-medium text-slate-400">
-                  CDI Examination Suite
-                </span>
-              </div>
+              <span className="font-sans text-4xl font-semibold tracking-[-0.02em] text-[#181715] dark:text-[#F5F4F0] sm:text-5xl leading-none">
+                Nova
+              </span>
             </div>
 
-            <div className="mt-7 h-1 w-40 overflow-hidden rounded-full bg-slate-800">
+            <div className="mt-6 h-[2px] w-32 overflow-hidden rounded-full bg-[#E2DFD8] dark:bg-[#2E2D2A]">
               <motion.div
                 initial={{ x: "-100%" }}
                 animate={{ x: "0%" }}
-                transition={{ duration: 0.58, ease: [0.22, 1, 0.36, 1] }}
-                className="h-full w-full rounded-full bg-blue-500"
+                transition={{ duration: 0.56, ease: [0.22, 1, 0.36, 1] }}
+                className="h-full w-full bg-[#1F1E1C] dark:bg-[#EFECE6]"
               />
             </div>
           </motion.div>

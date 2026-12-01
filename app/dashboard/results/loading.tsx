@@ -13,7 +13,7 @@ export default function ResultsLoading() {
         {Array.from({ length: 4 }).map((_, i) => (
           <div
             key={i}
-            className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs dark:border-white/[0.08] dark:bg-[#111114]"
+            className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs dark:border-white/[0.08] dark:bg-[#1C1C1A]"
           >
             <div className="flex items-center justify-between">
               <div className="h-3 w-20 rounded bg-zinc-200 dark:bg-white/[0.06]" />
@@ -35,7 +35,7 @@ export default function ResultsLoading() {
       </div>
 
       {/* Question Analysis List Skeleton */}
-      <div className="space-y-3 rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xs dark:border-white/[0.08] dark:bg-[#111114]">
+      <div className="space-y-3 rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xs dark:border-white/[0.08] dark:bg-[#1C1C1A]">
         <div className="h-6 w-48 rounded-lg bg-zinc-200 dark:bg-white/[0.06]" />
         <div className="divide-y divide-zinc-100 dark:divide-white/[0.06]">
           {Array.from({ length: 5 }).map((_, i) => (

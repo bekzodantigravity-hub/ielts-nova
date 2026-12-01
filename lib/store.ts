@@ -84,7 +84,7 @@ export const STORAGE_KEY = "ielts-nova:v2";
 export const THEME_KEY = "ielts-nova:theme";
 
 export const DEFAULT_STATE: AppState = {
-  theme: "dark",
+  theme: "light",
   lang: "uz",
   authUser: null,
   profile: {

@@ -696,16 +696,16 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
   // =========================================================================
   if (phase === "landing") {
     return (
-      <div className="min-h-screen bg-[#F8F9FB] text-slate-900 selection:bg-slate-100/80 dark:bg-white/[0.06] dark:bg-[#09090B] dark:text-slate-50">
+      <div className="min-h-screen bg-[#F4F3EF] text-slate-900 selection:bg-slate-100/80 dark:bg-white/[0.06] dark:bg-[#161615] dark:text-slate-50">
         {/* Top Minimal Navigation */}
-        <header className="border-b border-slate-200/80 bg-white/95 px-4 py-4 backdrop-blur-md sm:px-8 dark:border-white/[0.08] dark:bg-[#111114]/95">
+        <header className="border-b border-slate-200/80 bg-white/95 px-4 py-4 backdrop-blur-md sm:px-8 dark:border-white/[0.08] dark:bg-[#1C1C1A]/95">
           <div className="mx-auto flex max-w-6xl items-center justify-between">
             <BrandLogo href="/dashboard" subtitle="ACADEMIC WRITING" />
             <div className="flex items-center gap-3">
               <Link
                 href="/dashboard"
                 prefetch={true}
-                className="flex items-center gap-1.5 rounded-xl border border-slate-200/80 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-zinc-400 hover:text-slate-900 dark:border-white/[0.08] dark:bg-[#16161A] dark:text-slate-300"
+                className="flex items-center gap-1.5 rounded-xl border border-slate-200/80 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-zinc-400 hover:text-slate-900 dark:border-white/[0.08] dark:bg-[#232220] dark:text-slate-300"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 <span>Kabinetga qaytish</span>
@@ -725,7 +725,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
               </span>
               <h1 className="mt-4 text-3xl font-black tracking-tight text-slate-900 sm:text-5xl dark:text-white">
                 Academic Writing{" "}
-                <span className="text-blue-600 dark:text-blue-400">
+                <span className="text-[#B91C1C] dark:text-[#E05263]">
                   CDI Moduli
                 </span>
               </h1>
@@ -736,8 +736,8 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
             </div>
 
             {/* Writing Questions Table */}
-            <section className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm dark:border-white/[0.08] dark:bg-[#111114]">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/80 bg-gradient-to-r from-zinc-100/70 via-white to-white px-5 py-4 dark:border-white/[0.08] dark:from-zinc-100/70 dark:via-[#111114] dark:to-[#111114]">
+            <section className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm dark:border-white/[0.08] dark:bg-[#1C1C1A]">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/80 bg-gradient-to-r from-zinc-100/70 via-white to-white px-5 py-4 dark:border-white/[0.08] dark:from-zinc-100/70 dark:via-[#1C1C1A] dark:to-[#1C1C1A]">
                 <div className="flex items-center gap-2.5">
                   <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200/80 bg-slate-100/80 dark:bg-white/[0.06] text-slate-900 dark:text-slate-100">
                     <PenTool className="h-4 w-4" />
@@ -762,7 +762,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
               <div className="hidden overflow-x-auto md:block">
                 <table className="w-full border-collapse text-left">
                   <thead>
-                    <tr className="border-b border-slate-200/80 bg-slate-50/80 font-mono text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:border-white/[0.08] dark:bg-[#16161A] dark:text-slate-400">
+                    <tr className="border-b border-slate-200/80 bg-slate-50/80 font-mono text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:border-white/[0.08] dark:bg-[#232220] dark:text-slate-400">
                       <th className="py-3 pr-3 pl-5">№</th>
                       <th className="px-4 py-3">Task 1 · Diagramma (20 daq)</th>
                       <th className="px-4 py-3">Task 2 · Esse (40 daq)</th>
@@ -792,7 +792,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
                                 className={cn(
                                   "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg font-mono text-xs font-extrabold transition-colors",
                                   isSelected
-                                    ? "bg-blue-600 text-white shadow-xs"
+                                    ? "bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715] text-white shadow-xs"
                                     : "border border-slate-200/80 bg-slate-100/80 text-slate-700 dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-300"
                                 )}
                               >
@@ -847,8 +847,8 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
                               className={cn(
                                 "inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition-colors cursor-pointer",
                                 isSelected
-                                  ? "bg-blue-600 text-white shadow-sm hover:bg-blue-700 dark:hover:bg-blue-500"
-                                  : "border border-slate-200/80 bg-slate-100/80 dark:bg-white/[0.06] text-slate-900 hover:bg-blue-600 hover:text-white dark:border-white/10 dark:text-slate-100"
+                                  ? "bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715] text-white shadow-sm hover:bg-[#33312E] dark:hover:bg-white"
+                                  : "border border-slate-200/80 bg-slate-100/80 dark:bg-white/[0.06] text-slate-900 hover:bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715] hover:text-white dark:border-white/10 dark:text-slate-100"
                               )}
                             >
                               <span>Boshlash</span>
@@ -882,7 +882,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
                             className={cn(
                               "flex h-7 w-7 items-center justify-center rounded-lg font-mono text-xs font-bold",
                               isSelected
-                                ? "bg-blue-600 text-white"
+                                ? "bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715] text-white"
                                 : "bg-slate-100/80 text-slate-700 dark:bg-white/[0.06] dark:text-slate-300"
                             )}
                           >
@@ -919,7 +919,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
                           e.stopPropagation();
                           handleStartExam(item.id);
                         }}
-                        className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-blue-600 py-2.5 text-xs font-bold text-white"
+                        className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715] py-2.5 text-xs font-bold text-white"
                       >
                         <span>Boshlash</span>
                         <ArrowRight className="h-3.5 w-3.5" />
@@ -943,7 +943,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {/* Task 1 Card */}
-                <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm transition-all hover:border-zinc-400 dark:border-white/[0.08] dark:bg-[#111114]">
+                <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm transition-all hover:border-zinc-400 dark:border-white/[0.08] dark:bg-[#1C1C1A]">
                   <div className="flex items-center justify-between">
                     <span className="inline-flex items-center gap-1.5 rounded-lg bg-slate-100/80 dark:bg-white/[0.06] px-2.5 py-1 font-mono text-xs font-bold text-slate-900 dark:text-slate-100">
                       <PenTool className="h-3.5 w-3.5" />
@@ -962,7 +962,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
                 </div>
 
                 {/* Task 2 Card */}
-                <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm transition-all hover:border-zinc-400 dark:border-white/[0.08] dark:bg-[#111114]">
+                <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm transition-all hover:border-zinc-400 dark:border-white/[0.08] dark:bg-[#1C1C1A]">
                   <div className="flex items-center justify-between">
                     <span className="inline-flex items-center gap-1.5 rounded-lg bg-slate-100/80 dark:bg-white/[0.06] px-2.5 py-1 font-mono text-xs font-bold text-slate-900 dark:text-slate-100">
                       <BookOpen className="h-3.5 w-3.5" />
@@ -985,30 +985,30 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
             {/* Instructions Strip */}
             <div className="rounded-2xl border border-slate-200/80 bg-slate-50/80 p-5 text-sm dark:border-white/10 dark:bg-white/[0.06]">
               <h4 className="flex items-center gap-2 font-bold text-slate-900 dark:text-slate-200">
-                <AlertCircle className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+                <AlertCircle className="h-4 w-4 text-[#B91C1C] dark:text-[#E05263]" />
                 Imtihon qoidalari va CDI talablari:
               </h4>
               <ul className="mt-3 space-y-2 text-xs text-slate-700 dark:text-slate-300">
                 <li className="flex items-start gap-2">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-blue-600 dark:text-blue-400" />
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#B91C1C] dark:text-[#E05263]" />
                   <span>
                     <strong>Umumiy vaqt:</strong> 60 daqiqa to&apos;xtovsiz davom etadi. Taymer tugagach insholar avtomatik baholashga yuboriladi.
                   </span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-blue-600 dark:text-blue-400" />
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#B91C1C] dark:text-[#E05263]" />
                   <span>
                     <strong>Adolatli baholash:</strong> Agar bitta task yozilgan bo&apos;lsa, ball tushib ketmaydi — yozilgan task adolatli baholanadi. Ikkalasi yozilsa 1/3 va 2/3 nisbatda hisoblanadi.
                   </span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-blue-600 dark:text-blue-400" />
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#B91C1C] dark:text-[#E05263]" />
                   <span>
                     <strong>Imlo tekshirgich (Spellcheck):</strong> Haqiqiy rasmiy CDI imtihoni kabi avtomatik to&apos;g&apos;irlash o&apos;chirilgan.
                   </span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-blue-600 dark:text-blue-400" />
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#B91C1C] dark:text-[#E05263]" />
                   <span>
                     <strong>Avtomatik saqlash:</strong> Har bir to&apos;plamdagi qoralama brauzer xotirasida alohida saqlanadi.
                   </span>
@@ -1022,7 +1022,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
                 type="button"
                 id="start-exam-btn"
                 onClick={() => handleStartExam()}
-                className="btn-sheen flex w-full items-center justify-center gap-2 rounded-2xl bg-blue-600 px-8 py-4 text-base font-bold text-white shadow-xl shadow-zinc-950/5 transition-all hover:bg-blue-700 dark:hover:bg-blue-500 active:translate-y-0.5 sm:w-auto cursor-pointer"
+                className="btn-sheen flex w-full items-center justify-center gap-2 rounded-2xl bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715] px-8 py-4 text-base font-bold text-white shadow-xl shadow-zinc-950/5 transition-all hover:bg-[#33312E] dark:hover:bg-white active:translate-y-0.5 sm:w-auto cursor-pointer"
               >
                 <Clock className="h-5 w-5" />
                 <span>
@@ -1046,7 +1046,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
                     }
                     refreshDraftCounts();
                   }}
-                  className="rounded-2xl border border-zinc-300 bg-white px-5 py-4 text-sm font-semibold text-slate-600 transition-colors hover:bg-slate-100/80 dark:border-white/[0.08] dark:bg-[#16161A] dark:text-slate-400 dark:hover:bg-zinc-800 cursor-pointer"
+                  className="rounded-2xl border border-zinc-300 bg-white px-5 py-4 text-sm font-semibold text-slate-600 transition-colors hover:bg-slate-100/80 dark:border-white/[0.08] dark:bg-[#232220] dark:text-slate-400 dark:hover:bg-zinc-800 cursor-pointer"
                 >
                   Qoralamani tozalash
                 </button>
@@ -1063,9 +1063,9 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
   // =========================================================================
   if (phase === "test") {
     return (
-      <div className="flex h-screen flex-col overflow-hidden bg-[#F8F9FB] text-slate-900 select-none dark:bg-[#09090B] dark:text-slate-50">
+      <div className="flex h-screen flex-col overflow-hidden bg-[#F4F3EF] text-slate-900 select-none dark:bg-[#161615] dark:text-slate-50">
         {/* Sticky Executive Topbar */}
-        <header className="flex h-16 shrink-0 items-center justify-between border-b border-slate-200/80 bg-white px-4 backdrop-blur-md dark:border-white/[0.08] dark:bg-[#111114]">
+        <header className="flex h-16 shrink-0 items-center justify-between border-b border-slate-200/80 bg-white px-4 backdrop-blur-md dark:border-white/[0.08] dark:bg-[#1C1C1A]">
           {/* Left: Brand + Active Set & Task Pill */}
           <div className="flex items-center gap-2.5 sm:gap-3">
             <BrandLogo compact href="/dashboard" subtitle="CDI WRITING" />
@@ -1075,7 +1075,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
                 setTimerRunning(false);
                 setPhase("landing");
               }}
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-200/80 bg-slate-50/80 px-2.5 py-1 font-mono text-[11px] font-bold text-slate-700 transition-colors hover:border-zinc-400 hover:text-slate-900 dark:border-white/[0.08] dark:bg-[#16161A] dark:text-slate-300 cursor-pointer"
+              className="inline-flex items-center gap-1 rounded-lg border border-slate-200/80 bg-slate-50/80 px-2.5 py-1 font-mono text-[11px] font-bold text-slate-700 transition-colors hover:border-zinc-400 hover:text-slate-900 dark:border-white/[0.08] dark:bg-[#232220] dark:text-slate-300 cursor-pointer"
               title="Savollar jadvaliga qaytish"
             >
               <ArrowLeft className="h-3 w-3" />
@@ -1083,7 +1083,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
             </button>
             <div className="hidden items-center gap-2 sm:flex">
               <span className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200/80 bg-slate-100/80 dark:bg-white/[0.06] px-2.5 py-1 font-mono text-xs font-bold text-slate-900 dark:text-slate-100">
-                <span className="h-2 w-2 rounded-full bg-blue-600 animate-pulse" />
+                <span className="h-2 w-2 rounded-full bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715] animate-pulse" />
                 {activeTask === "task1" ? "TASK 1 (MIN 150 SO'Z)" : "TASK 2 (MIN 250 SO'Z)"}
               </span>
               {autoSavedTime && (
@@ -1117,7 +1117,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
               type="button"
               onClick={toggleFullscreen}
               title={isFullscreen ? "Kichraytirish" : "To'liq ekran"}
-              className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200/80 bg-white text-slate-700 transition-colors hover:border-zinc-400 hover:text-slate-900 dark:border-white/[0.08] dark:bg-[#16161A] dark:text-slate-300 cursor-pointer"
+              className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200/80 bg-white text-slate-700 transition-colors hover:border-zinc-400 hover:text-slate-900 dark:border-white/[0.08] dark:bg-[#232220] dark:text-slate-300 cursor-pointer"
             >
               {isFullscreen ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
             </button>
@@ -1125,7 +1125,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
             <button
               type="button"
               onClick={() => setConfirmSubmitOpen(true)}
-              className="btn-sheen inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2 text-xs font-bold text-white shadow-md shadow-zinc-950/5 transition-all hover:bg-blue-700 dark:hover:bg-blue-500 active:translate-y-0.5 cursor-pointer"
+              className="btn-sheen inline-flex items-center gap-2 rounded-xl bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715] px-4 py-2 text-xs font-bold text-white shadow-md shadow-zinc-950/5 transition-all hover:bg-[#33312E] dark:hover:bg-white active:translate-y-0.5 cursor-pointer"
             >
               <Send className="h-3.5 w-3.5" />
               <span>Submit Insholarni topshirish</span>
@@ -1138,12 +1138,12 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
           {/* Left Panel: Questions, Instructions, HD Canvas & Table */}
           <div
             style={{ width: `${splitWidth}%` }}
-            className="flex flex-col overflow-y-auto border-r border-slate-200/80 bg-white p-5 sm:p-6 dark:border-white/[0.08] dark:bg-[#111114] scrollbar-thin select-text"
+            className="flex flex-col overflow-y-auto border-r border-slate-200/80 bg-white p-5 sm:p-6 dark:border-white/[0.08] dark:bg-[#1C1C1A] scrollbar-thin select-text"
           >
             {activeTask === "task1" ? (
               <div className="space-y-4">
                 <div className="flex items-center justify-between border-b border-slate-200/80 pb-3 dark:border-white/[0.08]">
-                  <span className="font-mono text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
+                  <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#B91C1C] dark:text-[#E05263]">
                     Academic Writing · Task 1 ({selectedTest.code})
                   </span>
                   <span className="font-mono text-xs text-slate-500">
@@ -1151,7 +1151,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
                   </span>
                 </div>
 
-                <div className="rounded-xl border border-slate-200/80 bg-slate-50/80 p-4 text-xs font-medium leading-relaxed text-zinc-800 dark:border-white/[0.08] dark:bg-[#16161A] dark:text-slate-200">
+                <div className="rounded-xl border border-slate-200/80 bg-slate-50/80 p-4 text-xs font-medium leading-relaxed text-zinc-800 dark:border-white/[0.08] dark:bg-[#232220] dark:text-slate-200">
                   <p className="whitespace-pre-line">{selectedTest.task1.question}</p>
                 </div>
 
@@ -1171,7 +1171,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
             ) : (
               <div className="space-y-4">
                 <div className="flex items-center justify-between border-b border-slate-200/80 pb-3 dark:border-white/[0.08]">
-                  <span className="font-mono text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
+                  <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#B91C1C] dark:text-[#E05263]">
                     Academic Writing · Task 2 ({selectedTest.code})
                   </span>
                   <span className="font-mono text-xs text-slate-500">
@@ -1179,13 +1179,13 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
                   </span>
                 </div>
 
-                <div className="rounded-2xl border border-slate-200/80 bg-slate-50/80 p-5 text-sm leading-relaxed text-slate-900 dark:border-white/[0.08] dark:bg-[#16161A] dark:text-slate-100">
+                <div className="rounded-2xl border border-slate-200/80 bg-slate-50/80 p-5 text-sm leading-relaxed text-slate-900 dark:border-white/[0.08] dark:bg-[#232220] dark:text-slate-100">
                   <p className="whitespace-pre-line font-medium">
                     {selectedTest.task2.question}
                   </p>
                 </div>
 
-                <div className="space-y-2 rounded-xl border border-slate-200/80 bg-slate-50/80 p-4 text-xs dark:border-white/[0.08] dark:bg-[#16161A]">
+                <div className="space-y-2 rounded-xl border border-slate-200/80 bg-slate-50/80 p-4 text-xs dark:border-white/[0.08] dark:bg-[#232220]">
                   <h5 className="font-bold text-slate-900 dark:text-slate-100">
                     💡 Standart 4-Paragraf Strukturasi:
                   </h5>
@@ -1205,7 +1205,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
           {/* Draggable Divider */}
           <div
             onMouseDown={handleMouseDown}
-            className="group relative z-20 flex w-2 shrink-0 cursor-col-resize items-center justify-center bg-zinc-200 transition-colors hover:bg-blue-600 dark:bg-white/[0.06] dark:hover:bg-blue-500"
+            className="group relative z-20 flex w-2 shrink-0 cursor-col-resize items-center justify-center bg-zinc-200 transition-colors hover:bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715] dark:bg-white/[0.06] dark:hover:bg-white"
             title="Kenglikni o'zgartirish uchun suring"
           >
             <div className="h-8 w-1 rounded-full bg-zinc-400 transition-colors group-hover:bg-white" />
@@ -1214,12 +1214,12 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
           {/* Right Panel: Official Candidate Response Area */}
           <div
             style={{ width: `${100 - splitWidth}%` }}
-            className="flex flex-1 flex-col bg-[#F8F9FB] dark:bg-[#09090B]"
+            className="flex flex-1 flex-col bg-[#F4F3EF] dark:bg-[#161615]"
           >
             {/* Sub-header with Word Count Alert */}
-            <div className="flex h-11 shrink-0 items-center justify-between border-b border-slate-200/80 bg-slate-50/80 px-4 text-xs font-semibold text-slate-600 dark:border-white/[0.08] dark:bg-[#16161A] dark:text-slate-400">
+            <div className="flex h-11 shrink-0 items-center justify-between border-b border-slate-200/80 bg-slate-50/80 px-4 text-xs font-semibold text-slate-600 dark:border-white/[0.08] dark:bg-[#232220] dark:text-slate-400">
               <span className="flex items-center gap-1.5">
-                <Edit3 className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
+                <Edit3 className="h-3.5 w-3.5 text-[#B91C1C] dark:text-[#E05263]" />
                 Response Area ({activeTask === "task1" ? "Task 1" : "Task 2"})
               </span>
 
@@ -1229,7 +1229,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
                   className={cn(
                     "inline-flex items-center gap-1 font-mono text-xs font-bold",
                     (activeTask === "task1" ? t1Words >= 150 : t2Words >= 250)
-                      ? "text-blue-600 dark:text-blue-400"
+                      ? "text-[#B91C1C] dark:text-[#E05263]"
                       : "text-amber-600 dark:text-amber-400"
                   )}
                 >
@@ -1263,14 +1263,14 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
                     ? "Type your Task 1 response here... (Minimum 150 words)"
                     : "Type your Task 2 response here... (Minimum 250 words)"
                 }
-                className="h-full w-full resize-none rounded-xl border border-slate-200/80 bg-white p-5 font-mono text-sm leading-relaxed text-slate-900 outline-none transition-colors focus:border-blue-500 dark:focus:border-blue-400 dark:border-white/[0.08] dark:bg-[#111114] dark:text-slate-100 dark:focus:border-blue-400 dark:focus:border-blue-400"
+                className="h-full w-full resize-none rounded-xl border border-slate-200/80 bg-white p-5 font-mono text-sm leading-relaxed text-slate-900 outline-none transition-colors focus:border-[#1F1E1C] dark:focus:border-[#EFECE6] dark:border-white/[0.08] dark:bg-[#1C1C1A] dark:text-slate-100 dark:focus:border-[#EFECE6] dark:focus:border-[#EFECE6]"
               />
             </div>
           </div>
         </div>
 
         {/* Footer: Task Switcher Tabs & Status */}
-        <footer className="flex h-14 shrink-0 items-center justify-between border-t border-slate-200/80 bg-white px-4 sm:px-6 dark:border-white/[0.08] dark:bg-[#111114]">
+        <footer className="flex h-14 shrink-0 items-center justify-between border-t border-slate-200/80 bg-white px-4 sm:px-6 dark:border-white/[0.08] dark:bg-[#1C1C1A]">
           {/* Task Switching Segmented Tabs */}
           <div className="flex items-center gap-2">
             <button
@@ -1279,8 +1279,8 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
               className={cn(
                 "flex items-center gap-2 rounded-xl px-4 py-2 font-mono text-xs font-bold transition-all cursor-pointer",
                 activeTask === "task1"
-                  ? "bg-blue-600 text-white shadow-sm"
-                  : "bg-slate-100/80 text-slate-600 hover:bg-zinc-200 dark:bg-[#16161A] dark:text-slate-400 dark:hover:bg-zinc-800"
+                  ? "bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715] text-white shadow-sm"
+                  : "bg-slate-100/80 text-slate-600 hover:bg-zinc-200 dark:bg-[#232220] dark:text-slate-400 dark:hover:bg-zinc-800"
               )}
             >
               <span>Task 1</span>
@@ -1302,8 +1302,8 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
               className={cn(
                 "flex items-center gap-2 rounded-xl px-4 py-2 font-mono text-xs font-bold transition-all cursor-pointer",
                 activeTask === "task2"
-                  ? "bg-blue-600 text-white shadow-sm"
-                  : "bg-slate-100/80 text-slate-600 hover:bg-zinc-200 dark:bg-[#16161A] dark:text-slate-400 dark:hover:bg-zinc-800"
+                  ? "bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715] text-white shadow-sm"
+                  : "bg-slate-100/80 text-slate-600 hover:bg-zinc-200 dark:bg-[#232220] dark:text-slate-400 dark:hover:bg-zinc-800"
               )}
             >
               <span>Task 2</span>
@@ -1327,7 +1327,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
             <button
               type="button"
               onClick={() => setConfirmSubmitOpen(true)}
-              className="btn-sheen inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2 text-xs font-bold text-white shadow-md shadow-zinc-950/5 transition-all hover:bg-blue-700 dark:hover:bg-blue-500 active:translate-y-0.5 cursor-pointer"
+              className="btn-sheen inline-flex items-center gap-2 rounded-xl bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715] px-5 py-2 text-xs font-bold text-white shadow-md shadow-zinc-950/5 transition-all hover:bg-[#33312E] dark:hover:bg-white active:translate-y-0.5 cursor-pointer"
             >
               <Send className="h-3.5 w-3.5" />
               <span>Imtihonni topshirish</span>
@@ -1351,9 +1351,9 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
                 animate={{ scale: 1, opacity: 1, y: 0 }}
                 exit={{ scale: 0.94, opacity: 0, y: 14 }}
                 transition={SPRING_SNAPPY}
-                className="relative z-10 w-full max-w-md rounded-3xl border border-slate-200/80 bg-white p-6 shadow-2xl dark:border-white/[0.08] dark:bg-[#111114]"
+                className="relative z-10 w-full max-w-md rounded-3xl border border-slate-200/80 bg-white p-6 shadow-2xl dark:border-white/[0.08] dark:bg-[#1C1C1A]"
               >
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100/80 dark:bg-white/[0.06] text-blue-600 dark:text-blue-400">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100/80 dark:bg-white/[0.06] text-[#B91C1C] dark:text-[#E05263]">
                   <Send className="h-6 w-6" />
                 </div>
                 <h3 className="mt-4 text-xl font-bold text-slate-900 dark:text-slate-100">
@@ -1363,13 +1363,13 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
                   Yuborishdan so&apos;ng javoblarni o&apos;zgartirib bo&apos;lmaydi. Rasmiy Cambridge & IDP mezonlariga asosan har ikki vazifa tahlil qilinadi.
                 </p>
 
-                <div className="mt-4 space-y-2 rounded-2xl border border-slate-200/80 bg-slate-50/80 p-3.5 text-xs font-mono dark:border-white/[0.08] dark:bg-[#16161A]">
+                <div className="mt-4 space-y-2 rounded-2xl border border-slate-200/80 bg-slate-50/80 p-3.5 text-xs font-mono dark:border-white/[0.08] dark:bg-[#232220]">
                   <div className="flex justify-between">
                     <span className="text-slate-500">Task 1:</span>
                     <span
                       className={cn(
                         "font-bold",
-                        t1Words >= 150 ? "text-blue-600 dark:text-blue-400" : "text-amber-600"
+                        t1Words >= 150 ? "text-[#B91C1C] dark:text-[#E05263]" : "text-amber-600"
                       )}
                     >
                       {t1Words} so&apos;z (min 150)
@@ -1380,7 +1380,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
                     <span
                       className={cn(
                         "font-bold",
-                        t2Words >= 250 ? "text-blue-600 dark:text-blue-400" : "text-amber-600"
+                        t2Words >= 250 ? "text-[#B91C1C] dark:text-[#E05263]" : "text-amber-600"
                       )}
                     >
                       {t2Words} so&apos;z (min 250)
@@ -1392,14 +1392,14 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
                   <button
                     type="button"
                     onClick={() => setConfirmSubmitOpen(false)}
-                    className="flex-1 rounded-xl border border-slate-200/80 bg-white py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50/80 dark:border-white/[0.08] dark:bg-[#16161A] dark:text-slate-300 cursor-pointer"
+                    className="flex-1 rounded-xl border border-slate-200/80 bg-white py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50/80 dark:border-white/[0.08] dark:bg-[#232220] dark:text-slate-300 cursor-pointer"
                   >
                     Davom ettirish
                   </button>
                   <button
                     type="button"
                     onClick={() => void handleFinalSubmit()}
-                    className="btn-sheen flex-1 rounded-xl bg-blue-600 py-2.5 text-xs font-bold text-white shadow-md shadow-zinc-950/5 hover:bg-blue-700 dark:hover:bg-blue-500 cursor-pointer"
+                    className="btn-sheen flex-1 rounded-xl bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715] py-2.5 text-xs font-bold text-white shadow-md shadow-zinc-950/5 hover:bg-[#33312E] dark:hover:bg-white cursor-pointer"
                   >
                     Topshirish va Baholash
                   </button>
@@ -1417,12 +1417,12 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
   // =========================================================================
   if (phase === "evaluating") {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-[#F8F9FB] p-6 text-slate-900 dark:bg-[#09090B] dark:text-slate-50">
+      <div className="flex min-h-screen flex-col items-center justify-center bg-[#F4F3EF] p-6 text-slate-900 dark:bg-[#161615] dark:text-slate-50">
         <motion.div
           initial={{ scale: 0.9, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={SPRING_SNAPPY}
-          className="flex w-full max-w-md flex-col items-center rounded-3xl border border-slate-200/80 bg-white p-8 text-center shadow-2xl dark:border-white/[0.08] dark:bg-[#111114]"
+          className="flex w-full max-w-md flex-col items-center rounded-3xl border border-slate-200/80 bg-white p-8 text-center shadow-2xl dark:border-white/[0.08] dark:bg-[#1C1C1A]"
         >
           <div className="relative flex h-20 w-20 items-center justify-center">
             <motion.div
@@ -1430,7 +1430,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
               transition={{ repeat: Number.POSITIVE_INFINITY, duration: 2.5, ease: "linear" }}
               className="absolute inset-0 rounded-2xl border-2 border-dashed border-slate-200/80"
             />
-            <ShieldCheck className="h-8 w-8 text-blue-600 dark:text-blue-400 animate-pulse" />
+            <ShieldCheck className="h-8 w-8 text-[#B91C1C] dark:text-[#E05263] animate-pulse" />
           </div>
 
           <h3 className="mt-6 text-xl font-black text-slate-900 dark:text-white">
@@ -1453,9 +1453,9 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
   // BOSQICH 3: RESULTS DASHBOARD & DIAGNOSTIC REPORT (PHASE 3)
   // =========================================================================
   return (
-    <div className="min-h-screen bg-[#F8F9FB] text-slate-900 selection:bg-slate-100/80 dark:bg-white/[0.06] dark:bg-[#09090B] dark:text-slate-50">
+    <div className="min-h-screen bg-[#F4F3EF] text-slate-900 selection:bg-slate-100/80 dark:bg-white/[0.06] dark:bg-[#161615] dark:text-slate-50">
       {/* Top Results Header */}
-      <header className="border-b border-slate-200/80 bg-white px-4 py-4 backdrop-blur-md sm:px-8 dark:border-white/[0.08] dark:bg-[#111114]">
+      <header className="border-b border-slate-200/80 bg-white px-4 py-4 backdrop-blur-md sm:px-8 dark:border-white/[0.08] dark:bg-[#1C1C1A]">
         <div className="mx-auto flex max-w-6xl items-center justify-between">
           <BrandLogo href="/dashboard" subtitle="WRITING RESULTS" />
           <div className="flex items-center gap-2.5">
@@ -1463,7 +1463,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
               type="button"
               onClick={handleDownloadPDF}
               disabled={downloadingPdf}
-              className="btn-sheen inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2 text-xs font-bold text-white shadow-md shadow-zinc-950/5 transition-all hover:bg-blue-700 dark:hover:bg-blue-500 disabled:opacity-60 cursor-pointer"
+              className="btn-sheen inline-flex items-center gap-2 rounded-xl bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715] px-4 py-2 text-xs font-bold text-white shadow-md shadow-zinc-950/5 transition-all hover:bg-[#33312E] dark:hover:bg-white disabled:opacity-60 cursor-pointer"
             >
               {downloadingPdf ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -1474,7 +1474,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
             </button>
             <Link
               href="/dashboard"
-              className="rounded-xl border border-slate-200/80 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-50/80 dark:border-white/[0.08] dark:bg-[#16161A] dark:text-slate-300"
+              className="rounded-xl border border-slate-200/80 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-50/80 dark:border-white/[0.08] dark:bg-[#232220] dark:text-slate-300"
             >
               Kabinetga qaytish
             </Link>
@@ -1503,7 +1503,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
 
               {/* Band Score Circle */}
               <div className="flex flex-col items-center rounded-2xl border border-slate-200/80 bg-white/10 p-5 text-center backdrop-blur-md">
-                <span className="font-mono text-xs font-semibold uppercase tracking-wider text-blue-400">
+                <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#E05263]">
                   OVERALL BAND
                 </span>
                 <span className="font-mono text-5xl font-black text-white sm:text-6xl">
@@ -1527,7 +1527,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
                 </span>
               </div>
               <div className="flex items-center gap-1.5 text-zinc-300">
-                <ShieldCheck className="h-4 w-4 text-blue-400" />
+                <ShieldCheck className="h-4 w-4 text-[#E05263]" />
                 <span className="font-semibold text-zinc-200">
                   Tekshiruvchi: IELTS Nova Official Assessment Engine (Cambridge & IDP Calibrated)
                 </span>
@@ -1543,8 +1543,8 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
               className={cn(
                 "rounded-xl px-4 py-2 font-mono text-xs font-bold transition-all cursor-pointer",
                 activeTask === "task1"
-                  ? "bg-blue-600 text-white shadow-sm"
-                  : "bg-white text-slate-600 hover:bg-slate-100/80 dark:bg-[#16161A] dark:text-slate-400"
+                  ? "bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715] text-white shadow-sm"
+                  : "bg-white text-slate-600 hover:bg-slate-100/80 dark:bg-[#232220] dark:text-slate-400"
               )}
             >
               Task 1 Tahlili (Band {resolvedTask1Band.toFixed(1)})
@@ -1555,8 +1555,8 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
               className={cn(
                 "rounded-xl px-4 py-2 font-mono text-xs font-bold transition-all cursor-pointer",
                 activeTask === "task2"
-                  ? "bg-blue-600 text-white shadow-sm"
-                  : "bg-white text-slate-600 hover:bg-slate-100/80 dark:bg-[#16161A] dark:text-slate-400"
+                  ? "bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715] text-white shadow-sm"
+                  : "bg-white text-slate-600 hover:bg-slate-100/80 dark:bg-[#232220] dark:text-slate-400"
               )}
             >
               Task 2 Tahlili (Band {resolvedTask2Band.toFixed(1)})
@@ -1571,8 +1571,8 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
               className={cn(
                 "flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all cursor-pointer",
                 resultsSubTab === "criteria"
-                  ? "bg-blue-600 text-white shadow-sm"
-                  : "border border-slate-200/80 bg-white text-slate-700 hover:bg-slate-100/80 dark:border-white/[0.08] dark:bg-[#16161A] dark:text-slate-300"
+                  ? "bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715] text-white shadow-sm"
+                  : "border border-slate-200/80 bg-white text-slate-700 hover:bg-slate-100/80 dark:border-white/[0.08] dark:bg-[#232220] dark:text-slate-300"
               )}
             >
               <Award className="h-4 w-4" />
@@ -1585,8 +1585,8 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
               className={cn(
                 "flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all cursor-pointer",
                 resultsSubTab === "exercises"
-                  ? "bg-blue-600 text-white shadow-sm"
-                  : "border border-slate-200/80 bg-white text-slate-700 hover:bg-slate-100/80 dark:border-white/[0.08] dark:bg-[#16161A] dark:text-slate-300"
+                  ? "bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715] text-white shadow-sm"
+                  : "border border-slate-200/80 bg-white text-slate-700 hover:bg-slate-100/80 dark:border-white/[0.08] dark:bg-[#232220] dark:text-slate-300"
               )}
             >
               <Zap className="h-4 w-4 text-amber-500" />
@@ -1602,13 +1602,13 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
               className={cn(
                 "flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all cursor-pointer",
                 resultsSubTab === "ask_examiner"
-                  ? "bg-blue-600 text-white shadow-sm"
-                  : "border border-slate-200/80 bg-white text-slate-700 hover:bg-slate-100/80 dark:border-white/[0.08] dark:bg-[#16161A] dark:text-slate-300"
+                  ? "bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715] text-white shadow-sm"
+                  : "border border-slate-200/80 bg-white text-slate-700 hover:bg-slate-100/80 dark:border-white/[0.08] dark:bg-[#232220] dark:text-slate-300"
               )}
             >
-              <MessageSquare className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+              <MessageSquare className="h-4 w-4 text-[#B91C1C] dark:text-[#E05263]" />
               <span>AI Ustoz: Jonli Savol-Javob</span>
-              <span className="rounded-full bg-blue-600 px-1.5 py-0.2 font-mono text-[10px] text-white">
+              <span className="rounded-full bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715] px-1.5 py-0.2 font-mono text-[10px] text-white">
                 LIVE
               </span>
             </button>
@@ -1623,7 +1623,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
                   {Object.entries(activeEval.criteria).map(([key, val]) => (
                     <div
                       key={key}
-                      className="flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs transition-all hover:border-zinc-400 dark:border-white/[0.08] dark:bg-[#111114]"
+                      className="flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs transition-all hover:border-zinc-400 dark:border-white/[0.08] dark:bg-[#1C1C1A]"
                     >
                       <div>
                         <div className="flex items-center justify-between">
@@ -1638,7 +1638,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
                         {/* Progress bar (0 - 9 Band) */}
                         <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-slate-100/80 dark:bg-white/[0.06]">
                           <div
-                            className="h-full rounded-full bg-blue-600 transition-all duration-700"
+                            className="h-full rounded-full bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715] transition-all duration-700"
                             style={{ width: `${(val.band / 9) * 100}%` }}
                           />
                         </div>
@@ -1651,7 +1651,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
                       {/* Detailed Pedagogical Breakdown */}
                       <div className="mt-4 space-y-2 border-t border-zinc-100 pt-3 text-[11px] dark:border-white/[0.08]">
                         {val.whyThisScore && (
-                          <div className="rounded-lg bg-slate-50/80 p-2.5 dark:bg-[#16161A]">
+                          <div className="rounded-lg bg-slate-50/80 p-2.5 dark:bg-[#232220]">
                             <span className="font-bold text-slate-900 dark:text-slate-100">
                               Nega aynan shu ball:
                             </span>{" "}
@@ -1678,16 +1678,16 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
 
               {/* Identified Mistakes, Corrections & Band 9.0 Upgrades */}
               {activeEval?.mistakes && activeEval.mistakes.length > 0 && (
-                <div className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xs dark:border-white/[0.08] dark:bg-[#111114]">
+                <div className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xs dark:border-white/[0.08] dark:bg-[#1C1C1A]">
                   <h3 className="flex items-center gap-2 text-base font-bold text-slate-900 dark:text-slate-100">
-                    <AlertCircle className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+                    <AlertCircle className="h-4 w-4 text-[#B91C1C] dark:text-[#E05263]" />
                     Aniqlangan Xatolar va Band 9.0 Darajasidagi Muqobillar:
                   </h3>
                   <div className="mt-4 space-y-3.5">
                     {activeEval.mistakes.map((m, idx) => (
                       <div
                         key={idx}
-                        className="rounded-2xl border border-slate-200/80/70 bg-slate-50/80 p-4 text-xs dark:border-white/[0.08] dark:bg-[#16161A]"
+                        className="rounded-2xl border border-slate-200/80/70 bg-slate-50/80 p-4 text-xs dark:border-white/[0.08] dark:bg-[#232220]"
                       >
                         <div className="space-y-1.5">
                           <div className="flex items-start gap-2">
@@ -1710,7 +1710,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
 
                           {m.band9Upgrade && (
                             <div className="flex items-start gap-2 rounded-xl border border-slate-200/80 bg-slate-50/80 p-2 dark:border-white/10 dark:bg-white/[0.06]">
-                              <span className="flex items-center gap-1 rounded bg-blue-600 px-1.5 py-0.5 font-mono text-[10px] font-bold text-white shrink-0">
+                              <span className="flex items-center gap-1 rounded bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715] px-1.5 py-0.5 font-mono text-[10px] font-bold text-white shrink-0">
                                 <Sparkles className="h-3 w-3" />
                                 BAND 9.0 UPGRADE
                               </span>
@@ -1731,16 +1731,16 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
 
               {/* Vocabulary Upgrades Grid */}
               {activeEval?.vocabularyUpgrades && activeEval.vocabularyUpgrades.length > 0 && (
-                <div className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xs dark:border-white/[0.08] dark:bg-[#111114]">
+                <div className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xs dark:border-white/[0.08] dark:bg-[#1C1C1A]">
                   <h3 className="flex items-center gap-2 text-base font-bold text-slate-900 dark:text-slate-100">
-                    <Sparkles className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+                    <Sparkles className="h-4 w-4 text-[#B91C1C] dark:text-[#E05263]" />
                     Leksikani Boyitish: C1/C2 Akademik Sinonimlar:
                   </h3>
                   <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
                     {activeEval.vocabularyUpgrades.map((item, idx) => (
                       <div
                         key={idx}
-                        className="rounded-xl border border-slate-200/80 bg-slate-50/80 p-3.5 text-xs dark:border-white/[0.08] dark:bg-[#16161A]"
+                        className="rounded-xl border border-slate-200/80 bg-slate-50/80 p-3.5 text-xs dark:border-white/[0.08] dark:bg-[#232220]"
                       >
                         <div className="flex items-center justify-between">
                           <span className="font-mono text-xs font-bold text-red-600 dark:text-red-400">
@@ -1773,7 +1773,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
               {activeEval?.examinerAdvice && (
                 <div className="rounded-3xl border border-slate-200/80 bg-slate-50/80 p-6 dark:border-white/10 dark:bg-white/[0.06]">
                   <h4 className="flex items-center gap-2 font-bold text-slate-900 dark:text-slate-200">
-                    <ShieldCheck className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+                    <ShieldCheck className="h-4 w-4 text-[#B91C1C] dark:text-[#E05263]" />
                     IELTS Examiner Xulosasi va 8.5+ Band uchun Strategiya:
                   </h4>
                   <p className="mt-2 text-xs leading-relaxed text-slate-700 dark:text-slate-300">
@@ -1789,7 +1789,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
             <div className="space-y-6">
               <div className="rounded-3xl border border-slate-200/80 bg-slate-50/80 p-5 dark:border-white/10 dark:bg-white/[0.06]">
                 <div className="flex items-start gap-3">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-blue-600 text-white">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715] text-white">
                     <Zap className="h-5 w-5" />
                   </div>
                   <div>
@@ -1816,7 +1816,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
                   return (
                     <div
                       key={task.id || idx}
-                      className="rounded-3xl border border-slate-200/80 bg-white p-5 shadow-xs sm:p-6 dark:border-white/[0.08] dark:bg-[#111114]"
+                      className="rounded-3xl border border-slate-200/80 bg-white p-5 shadow-xs sm:p-6 dark:border-white/[0.08] dark:bg-[#1C1C1A]"
                     >
                       {/* Exercise Header */}
                       <div className="flex items-center justify-between">
@@ -1831,7 +1831,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
                               [task.id]: { ...state, showHint: !state.showHint },
                             }))
                           }
-                          className="flex items-center gap-1 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline dark:text-slate-100 cursor-pointer"
+                          className="flex items-center gap-1 text-xs font-semibold text-[#B91C1C] dark:text-[#E05263] hover:underline dark:text-slate-100 cursor-pointer"
                         >
                           <Lightbulb className="h-3.5 w-3.5" />
                           <span>{state.showHint ? "Maslahatni yopish" : "Maslahat (Hint)"}</span>
@@ -1867,7 +1867,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
                           }
                           placeholder="To'g'rilangan variantingizni shu yerga yozing..."
                           rows={2}
-                          className="w-full rounded-xl border border-slate-200/80 bg-slate-50/80 p-3 font-mono text-xs text-slate-900 outline-none transition-colors focus:border-blue-500 dark:focus:border-blue-400 dark:border-white/[0.08] dark:bg-[#16161A] dark:text-slate-100 dark:focus:border-blue-400 dark:focus:border-blue-400"
+                          className="w-full rounded-xl border border-slate-200/80 bg-slate-50/80 p-3 font-mono text-xs text-slate-900 outline-none transition-colors focus:border-[#1F1E1C] dark:focus:border-[#EFECE6] dark:border-white/[0.08] dark:bg-[#232220] dark:text-slate-100 dark:focus:border-[#EFECE6] dark:focus:border-[#EFECE6]"
                         />
                       </div>
 
@@ -1877,7 +1877,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
                           type="button"
                           onClick={() => void handleCheckPractice(task)}
                           disabled={state.loading || !state.userAnswer.trim()}
-                          className="btn-sheen inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-blue-700 dark:hover:bg-blue-500 disabled:opacity-50 cursor-pointer"
+                          className="btn-sheen inline-flex items-center gap-1.5 rounded-xl bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715] px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-[#33312E] dark:hover:bg-white disabled:opacity-50 cursor-pointer"
                         >
                           {state.loading ? (
                             <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -1902,7 +1902,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
                         >
                           <div className="flex items-center justify-between">
                             <span className="flex items-center gap-1.5 font-bold text-slate-900 dark:text-slate-200">
-                              <CheckCircle2 className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+                              <CheckCircle2 className="h-4 w-4 text-[#B91C1C] dark:text-[#E05263]" />
                               {state.feedback}
                             </span>
                             <span className="font-mono text-xs font-bold text-slate-900 dark:text-slate-100">
@@ -1911,7 +1911,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
                           </div>
 
                           {state.improvedVersion && (
-                            <div className="mt-2.5 rounded-xl bg-white/80 p-2.5 font-mono text-[11px] text-zinc-800 dark:bg-[#16161A] dark:text-slate-200">
+                            <div className="mt-2.5 rounded-xl bg-white/80 p-2.5 font-mono text-[11px] text-zinc-800 dark:bg-[#232220] dark:text-slate-200">
                               <strong>Band 9.0 Ideal Namuna:</strong> &ldquo;{state.improvedVersion}&rdquo;
                             </div>
                           )}
@@ -1932,10 +1932,10 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
 
           {/* TAB 3: JONLI SAVOL-JAVOB (ASK YOUR EXAMINER LIVE CHAT) */}
           {resultsSubTab === "ask_examiner" && (
-            <div className="rounded-3xl border border-slate-200/80 bg-white p-5 shadow-sm sm:p-6 dark:border-white/[0.08] dark:bg-[#111114]">
+            <div className="rounded-3xl border border-slate-200/80 bg-white p-5 shadow-sm sm:p-6 dark:border-white/[0.08] dark:bg-[#1C1C1A]">
               <div className="flex items-center justify-between border-b border-slate-200/80 pb-4 dark:border-white/[0.08]">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-blue-600 text-white shadow-md shadow-zinc-950/5">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715] text-white shadow-md shadow-zinc-950/5">
                     <ShieldCheck className="h-5 w-5" />
                   </div>
                   <div>
@@ -1970,7 +1970,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
                         "flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold",
                         msg.role === "user"
                           ? "bg-zinc-800 text-white dark:bg-zinc-200 dark:text-slate-100"
-                          : "bg-blue-600 text-white"
+                          : "bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715] text-white"
                       )}
                     >
                       {msg.role === "user" ? <User className="h-4 w-4" /> : <Bot className="h-4 w-4" />}
@@ -1980,8 +1980,8 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
                       className={cn(
                         "max-w-[85%] rounded-2xl p-4 text-xs leading-relaxed sm:max-w-[75%]",
                         msg.role === "user"
-                          ? "bg-blue-600 text-white rounded-tr-xs"
-                          : "border border-slate-200/80 bg-slate-50/80 text-slate-900 rounded-tl-xs dark:border-white/[0.08] dark:bg-[#16161A] dark:text-slate-100"
+                          ? "bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715] text-white rounded-tr-xs"
+                          : "border border-slate-200/80 bg-slate-50/80 text-slate-900 rounded-tl-xs dark:border-white/[0.08] dark:bg-[#232220] dark:text-slate-100"
                       )}
                     >
                       <p className="whitespace-pre-line">{msg.content}</p>
@@ -1998,7 +1998,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
                                 key={ci}
                                 type="button"
                                 onClick={() => void handleSendChatMessage(chip)}
-                                className="rounded-lg border border-slate-200/80 bg-slate-100/80 dark:bg-white/[0.06] px-2.5 py-1 text-left font-mono text-[10px] font-semibold text-slate-900 transition-colors hover:bg-blue-600 hover:text-white dark:text-slate-200 dark:hover:bg-blue-600 dark:hover:text-white cursor-pointer"
+                                className="rounded-lg border border-slate-200/80 bg-slate-100/80 dark:bg-white/[0.06] px-2.5 py-1 text-left font-mono text-[10px] font-semibold text-slate-900 transition-colors hover:bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715] hover:text-white dark:text-slate-200 dark:hover:bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715] dark:hover:text-white cursor-pointer"
                               >
                                 {chip}
                               </button>
@@ -2012,7 +2012,7 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
 
                 {chatLoading && (
                   <div className="flex items-center gap-2 text-xs font-mono text-slate-500">
-                    <Loader2 className="h-3.5 w-3.5 animate-spin text-blue-600 dark:text-blue-400" />
+                    <Loader2 className="h-3.5 w-3.5 animate-spin text-[#B91C1C] dark:text-[#E05263]" />
                     <span>Examiner yozmoqda...</span>
                   </div>
                 )}
@@ -2030,13 +2030,13 @@ Xatolar ustida ishlash bo'yicha yoki keyingi Band 8.5–9.0 ga chiqish strategiy
                     }
                   }}
                   placeholder="Insho bo'yicha savolingizni yozing (masalan: Kirish qismini qanday yaxshilash mumkin?)..."
-                  className="flex-1 rounded-xl border border-slate-200/80 bg-slate-50/80 px-4 py-2.5 text-xs text-slate-900 outline-none transition-colors focus:border-blue-500 dark:focus:border-blue-400 dark:border-white/[0.08] dark:bg-[#16161A] dark:text-slate-100 dark:focus:border-blue-400 dark:focus:border-blue-400"
+                  className="flex-1 rounded-xl border border-slate-200/80 bg-slate-50/80 px-4 py-2.5 text-xs text-slate-900 outline-none transition-colors focus:border-[#1F1E1C] dark:focus:border-[#EFECE6] dark:border-white/[0.08] dark:bg-[#232220] dark:text-slate-100 dark:focus:border-[#EFECE6] dark:focus:border-[#EFECE6]"
                 />
                 <button
                   type="button"
                   onClick={() => void handleSendChatMessage()}
                   disabled={chatLoading || !chatInput.trim()}
-                  className="btn-sheen flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-white shadow-sm hover:bg-blue-700 dark:hover:bg-blue-500 disabled:opacity-50 cursor-pointer"
+                  className="btn-sheen flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715] text-white shadow-sm hover:bg-[#33312E] dark:hover:bg-white disabled:opacity-50 cursor-pointer"
                 >
                   <Send className="h-4 w-4" />
                 </button>

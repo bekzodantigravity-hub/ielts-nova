@@ -37,20 +37,23 @@ export function BrandLogo({
           className={cn(
             "pointer-events-none flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border",
             onDark
-              ? "border-white/10 bg-[#141417]"
-              : "border-zinc-200 bg-white dark:border-white/10 dark:bg-[#141417]"
+              ? "border-[#2E2D2A] bg-[#232220]"
+              : "border-[#E5E2DC] bg-white dark:border-[#2E2D2A] dark:bg-[#232220]"
           )}
         >
-          <span className="font-sans text-[13px] font-extrabold tracking-tighter text-[#E11D48] leading-none">
+          <span className="font-sans text-[13px] font-extrabold tracking-tighter text-[#B91C1C] dark:text-[#E05263] leading-none">
             IN
           </span>
         </span>
       ) : (
         <span className="pointer-events-none inline-flex items-baseline gap-1.5">
-          {/* Clean red IELTS (NO ™ symbol) + crisp white/ink Nova */}
+          {/* Warm Academic Crimson IELTS (NO ™) + Editorial Espresso/Ivory Nova */}
           <span
             className={cn(
-              "font-sans font-extrabold tracking-[-0.04em] text-[#E11D48] leading-none",
+              "font-sans font-extrabold tracking-[-0.04em] leading-none",
+              onDark
+                ? "text-[#E05263]"
+                : "text-[#B91C1C] dark:text-[#E05263]",
               wordSize
             )}
           >
@@ -60,7 +63,7 @@ export function BrandLogo({
             className={cn(
               "font-sans font-semibold tracking-[-0.02em] leading-none",
               wordSize,
-              onDark ? "text-white" : "text-zinc-950 dark:text-white"
+              onDark ? "text-[#F5F4F0]" : "text-[#181715] dark:text-[#F5F4F0]"
             )}
           >
             Nova
@@ -69,7 +72,9 @@ export function BrandLogo({
             <span
               className={cn(
                 "ml-1 text-[11px] font-medium",
-                onDark ? "text-zinc-500" : "text-zinc-400 dark:text-zinc-500"
+                onDark
+                  ? "text-[#8A867E]"
+                  : "text-[#7D7970] dark:text-[#8A867E]"
               )}
             >
               {subtitle}

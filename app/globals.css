@@ -17,11 +17,11 @@
   }
 
   body {
-    @apply bg-[#F8F9FB] text-zinc-950 dark:bg-[#09090B] dark:text-zinc-50 transition-colors duration-200;
+    @apply bg-[#F4F3EF] text-[#181715] dark:bg-[#161615] dark:text-[#F5F4F0] transition-colors duration-200;
   }
 
   ::selection {
-    background-color: rgba(37, 99, 235, 0.2);
+    background-color: rgba(185, 28, 28, 0.14);
     color: inherit;
   }
 }
@@ -29,28 +29,28 @@
 .bg-grid-pattern {
   background-size: 28px 28px;
   background-image:
-    linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+    linear-gradient(to right, rgba(24, 23, 21, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(24, 23, 21, 0.03) 1px, transparent 1px);
 }
 
 .dark .bg-grid-pattern {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    linear-gradient(to right, rgba(245, 244, 240, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 244, 240, 0.03) 1px, transparent 1px);
 }
 
 .bg-hero-grid {
   background-size: 48px 48px;
   background-image:
-    linear-gradient(to right, rgba(37, 99, 235, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(37, 99, 235, 0.04) 1px, transparent 1px);
+    linear-gradient(to right, rgba(24, 23, 21, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(24, 23, 21, 0.035) 1px, transparent 1px);
   mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, #000 35%, transparent 100%);
 }
 
 .dark .bg-hero-grid {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    linear-gradient(to right, rgba(245, 244, 240, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 244, 240, 0.035) 1px, transparent 1px);
 }
 
 .nova-spotlight {
@@ -67,7 +67,7 @@
   transition: opacity 0.22s ease;
   background: radial-gradient(
     380px circle at var(--spot-x, 50%) var(--spot-y, 50%),
-    rgba(37, 99, 235, 0.04),
+    rgba(24, 23, 21, 0.025),
     transparent 65%
   );
 }
@@ -75,7 +75,7 @@
 .dark .nova-spotlight::before {
   background: radial-gradient(
     380px circle at var(--spot-x, 50%) var(--spot-y, 50%),
-    rgba(255, 255, 255, 0.035),
+    rgba(245, 244, 240, 0.035),
     transparent 65%
   );
 }
@@ -101,7 +101,7 @@
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(255, 255, 255, 0.14),
+    rgba(255, 255, 255, 0.12),
     transparent
   );
   transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1);
@@ -116,13 +116,13 @@ input[type="range"].nova-slider {
   appearance: none;
   height: 5px;
   border-radius: 9999px;
-  background: #e4e4e7;
+  background: #e2dfd8;
   outline: none;
   transition: background 0.18s ease;
 }
 
 .dark input[type="range"].nova-slider {
-  background: #27272a;
+  background: #32312d;
 }
 
 input[type="range"].nova-slider::-webkit-slider-thumb {
@@ -131,35 +131,35 @@ input[type="range"].nova-slider::-webkit-slider-thumb {
   width: 18px;
   height: 18px;
   border-radius: 9999px;
-  background: #2563eb;
+  background: #1f1e1c;
   border: 2.5px solid #ffffff;
-  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.35);
+  box-shadow: 0 2px 6px rgba(24, 23, 21, 0.25);
   cursor: pointer;
   transition: transform 0.15s ease, background-color 0.15s ease;
 }
 
 .dark input[type="range"].nova-slider::-webkit-slider-thumb {
-  background: #3b82f6;
-  border-color: #111114;
+  background: #efece6;
+  border-color: #1c1c1a;
 }
 
 input[type="range"].nova-slider::-webkit-slider-thumb:hover {
   transform: scale(1.12);
-  background: #1d4ed8;
+  background: #b91c1c;
 }
 
 input[type="range"].nova-slider::-moz-range-thumb {
   width: 18px;
   height: 18px;
   border-radius: 9999px;
-  background: #2563eb;
+  background: #1f1e1c;
   border: 2.5px solid #ffffff;
   cursor: pointer;
 }
 
 .dark input[type="range"].nova-slider::-moz-range-thumb {
-  background: #3b82f6;
-  border-color: #111114;
+  background: #efece6;
+  border-color: #1c1c1a;
 }
 
 @keyframes fadeUp {
@@ -187,12 +187,12 @@ input[type="range"].nova-slider::-moz-range-thumb {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(161, 161, 170, 0.25);
+  background: rgba(120, 116, 108, 0.28);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(161, 161, 170, 0.42);
+  background: rgba(120, 116, 108, 0.48);
 }
 
 a,

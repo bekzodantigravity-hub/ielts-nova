@@ -102,7 +102,7 @@ export default function GoogleOAuthCallbackPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#F8F9FB] p-6 dark:bg-[#09090B]">
+    <div className="flex min-h-screen items-center justify-center bg-[#F4F3EF] p-6 dark:bg-[#161615]">
       <Card className="w-full max-w-md p-6 text-center">
         {error ? (
           <div className="space-y-4">
@@ -118,7 +118,7 @@ export default function GoogleOAuthCallbackPage() {
           </div>
         ) : (
           <div className="flex flex-col items-center gap-3 py-6">
-            <Loader2 className="h-6 w-6 animate-spin text-blue-600 dark:text-blue-400" />
+            <Loader2 className="h-6 w-6 animate-spin text-[#B91C1C] dark:text-[#E05263]" />
             <p className="text-sm font-medium text-slate-600 dark:text-slate-400">
               {t.verifyingGoogle}
             </p>

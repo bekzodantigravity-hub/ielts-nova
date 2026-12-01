@@ -222,7 +222,7 @@ function DailyStreakContent() {
   return (
     <div className="relative z-10 space-y-8 pb-16">
       {/* 1. Executive Header & Greeting */}
-      <div className="rounded-2xl border border-slate-200/90 bg-gradient-to-br from-white via-slate-50/80 to-zinc-50/40 p-6 shadow-sm dark:border-slate-800/80 dark:bg-gradient-to-br dark:from-[#09090B] dark:via-[#111114] dark:to-[#09090B] dark:shadow-xl sm:p-8">
+      <div className="rounded-2xl border border-slate-200/90 bg-gradient-to-br from-white via-slate-50/80 to-zinc-50/40 p-6 shadow-sm dark:border-slate-800/80 dark:bg-gradient-to-br dark:from-[#161615] dark:via-[#1C1C1A] dark:to-[#161615] dark:shadow-xl sm:p-8">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
           <div className="space-y-2">
             <div className="inline-flex items-center gap-2 rounded-md border border-slate-200/80 bg-slate-100/80 dark:bg-white/[0.06] px-3 py-1 tabular-nums text-xs font-semibold text-slate-900 dark:border-white/10 dark:text-slate-100">
@@ -241,7 +241,7 @@ function DailyStreakContent() {
 
           {/* Quick countdown clock */}
           <div className="flex shrink-0 items-center gap-3 rounded-xl border border-slate-200/80 bg-white/80 px-4 py-3 shadow-2xs dark:border-slate-800 dark:bg-slate-900/80">
-            <Clock className="h-5 w-5 text-blue-600 dark:text-blue-400" />
+            <Clock className="h-5 w-5 text-[#B91C1C] dark:text-[#E05263]" />
             <div>
               <div className="tabular-nums text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 KUNLIK RESETGACHA
@@ -262,7 +262,7 @@ function DailyStreakContent() {
                 className={cn(
                   "h-4 w-4",
                   streak.activeToday
-                    ? "text-blue-600 dark:text-blue-400"
+                    ? "text-[#B91C1C] dark:text-[#E05263]"
                     : "text-slate-400 dark:text-slate-600"
                 )}
               />
@@ -276,7 +276,7 @@ function DailyStreakContent() {
               </span>
             </div>
             <div className="mt-2 flex items-center gap-1.5 tabular-nums text-[11px] text-slate-900 dark:text-slate-100">
-              <span className="h-1.5 w-1.5 rounded-full bg-blue-600" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715]" />
               <span>
                 {streak.activeToday
                   ? "Bugungi norma bajarildi"
@@ -288,7 +288,7 @@ function DailyStreakContent() {
           <div className="rounded-xl border border-slate-200/80 bg-white/70 p-4 transition-all hover:border-zinc-400 dark:border-slate-800/80 dark:bg-[#0E1A22]">
             <div className="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
               <span>Shaxsiy Rekord</span>
-              <Trophy className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+              <Trophy className="h-4 w-4 text-[#B91C1C] dark:text-[#E05263]" />
             </div>
             <div className="mt-2 flex items-baseline gap-1.5">
               <span className="tabular-nums text-2xl font-extrabold text-slate-900 dark:text-white">
@@ -306,7 +306,7 @@ function DailyStreakContent() {
           <div className="rounded-xl border border-slate-200/80 bg-white/70 p-4 transition-all hover:border-zinc-400 dark:border-slate-800/80 dark:bg-[#0E1A22]">
             <div className="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
               <span>Roadmap Grafigi</span>
-              <Calendar className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+              <Calendar className="h-4 w-4 text-[#B91C1C] dark:text-[#E05263]" />
             </div>
             <div className="mt-2 flex items-baseline gap-1.5">
               <span className="tabular-nums text-2xl font-extrabold text-slate-900 dark:text-white">
@@ -321,7 +321,7 @@ function DailyStreakContent() {
             </div>
             <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
               <div
-                className="h-full rounded-full bg-blue-600 transition-all duration-500"
+                className="h-full rounded-full bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715] transition-all duration-500"
                 style={{ width: `${roadmapCompletionPct}%` }}
               />
             </div>
@@ -330,7 +330,7 @@ function DailyStreakContent() {
           <div className="rounded-xl border border-slate-200/80 bg-white/70 p-4 transition-all hover:border-zinc-400 dark:border-slate-800/80 dark:bg-[#0E1A22]">
             <div className="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
               <span>Bugungi Savollar</span>
-              <Activity className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+              <Activity className="h-4 w-4 text-[#B91C1C] dark:text-[#E05263]" />
             </div>
             <div className="mt-2 flex items-baseline gap-1.5">
               <span className="tabular-nums text-2xl font-extrabold text-slate-900 dark:text-white">
@@ -365,7 +365,7 @@ function DailyStreakContent() {
           {/* Legend indicators */}
           <div className="flex flex-wrap items-center gap-3 text-xs text-slate-600 dark:text-slate-400">
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-sm bg-blue-600" />
+              <span className="h-2.5 w-2.5 rounded-sm bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715]" />
               <span>Yakunlangan</span>
             </span>
             <span className="inline-flex items-center gap-1.5">
@@ -407,11 +407,11 @@ function DailyStreakContent() {
                     DAY {item.dayNumber.toString().padStart(2, "0")}
                   </span>
                   {isCompleted ? (
-                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-blue-600 text-white shadow-xs">
+                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715] text-white shadow-xs">
                       <Check className="h-3 w-3 stroke-[3]" />
                     </span>
                   ) : isToday ? (
-                    <span className="flex h-2.5 w-2.5 rounded-full bg-blue-600 animate-pulse ring-4 ring-zinc-300 dark:ring-zinc-700" />
+                    <span className="flex h-2.5 w-2.5 rounded-full bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715] animate-pulse ring-4 ring-zinc-300 dark:ring-zinc-700" />
                   ) : (
                     <span className="tabular-nums text-[10px] text-slate-400 dark:text-slate-600">
                       —
@@ -446,7 +446,7 @@ function DailyStreakContent() {
                     className={cn(
                       "flex h-5 w-5 items-center justify-center rounded tabular-nums text-[10px] font-bold transition-colors",
                       item.readingDone
-                        ? "bg-blue-600 text-white shadow-xs dark:bg-blue-600"
+                        ? "bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715] text-white shadow-xs dark:bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715]"
                         : "bg-slate-100 text-slate-400 dark:bg-slate-800/70 dark:text-slate-600"
                     )}
                   >
@@ -461,7 +461,7 @@ function DailyStreakContent() {
                     className={cn(
                       "flex h-5 w-5 items-center justify-center rounded tabular-nums text-[10px] font-bold transition-colors",
                       item.listeningDone
-                        ? "bg-blue-600 text-white shadow-xs dark:bg-blue-600"
+                        ? "bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715] text-white shadow-xs dark:bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715]"
                         : "bg-slate-100 text-slate-400 dark:bg-slate-800/70 dark:text-slate-600"
                     )}
                   >
@@ -476,7 +476,7 @@ function DailyStreakContent() {
                     className={cn(
                       "flex h-5 w-5 items-center justify-center rounded tabular-nums text-[10px] font-bold transition-colors",
                       item.writingDone
-                        ? "bg-blue-600 text-white shadow-xs dark:bg-blue-600"
+                        ? "bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715] text-white shadow-xs dark:bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715]"
                         : "bg-slate-100 text-slate-400 dark:bg-slate-800/70 dark:text-slate-600"
                     )}
                   >
@@ -600,7 +600,7 @@ function DailyStreakContent() {
                       className={cn(
                         "flex h-9 w-9 items-center justify-center rounded-lg border",
                         selectedDay.readingDone
-                          ? "border-slate-200/80 bg-slate-100/80 dark:bg-white/[0.06] text-blue-600 dark:text-blue-400"
+                          ? "border-slate-200/80 bg-slate-100/80 dark:bg-white/[0.06] text-[#B91C1C] dark:text-[#E05263]"
                           : "border-slate-300 bg-slate-200/50 text-slate-400 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-500"
                       )}
                     >
@@ -645,7 +645,7 @@ function DailyStreakContent() {
                       className={cn(
                         "flex h-9 w-9 items-center justify-center rounded-lg border",
                         selectedDay.listeningDone
-                          ? "border-slate-200/80 bg-slate-100/80 dark:bg-white/[0.06] text-blue-600 dark:text-blue-400"
+                          ? "border-slate-200/80 bg-slate-100/80 dark:bg-white/[0.06] text-[#B91C1C] dark:text-[#E05263]"
                           : "border-slate-300 bg-slate-200/50 text-slate-400 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-500"
                       )}
                     >
@@ -690,7 +690,7 @@ function DailyStreakContent() {
                       className={cn(
                         "flex h-9 w-9 items-center justify-center rounded-lg border",
                         selectedDay.writingDone
-                          ? "border-slate-200/80 bg-slate-100/80 dark:bg-white/[0.06] text-blue-600 dark:text-blue-400"
+                          ? "border-slate-200/80 bg-slate-100/80 dark:bg-white/[0.06] text-[#B91C1C] dark:text-[#E05263]"
                           : "border-slate-300 bg-slate-200/50 text-slate-400 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-500"
                       )}
                     >
@@ -759,7 +759,7 @@ function DailyStreakContent() {
                     href="/dashboard/listening"
                     prefetch={true}
                     onClick={() => setSelectedDay(null)}
-                    className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-xs font-semibold text-white shadow-sm hover:bg-blue-700 dark:hover:bg-blue-500 transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-2 rounded-xl bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715] px-5 py-2.5 text-xs font-semibold text-white shadow-sm hover:bg-[#33312E] dark:hover:bg-white transition-colors cursor-pointer"
                   >
                     <span>Topshiriqni boshlash</span>
                     <ArrowRight className="h-3.5 w-3.5" />

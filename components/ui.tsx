@@ -6,23 +6,24 @@ import { type ReactNode, useId } from "react";
 import { cn } from "@/lib/utils";
 import { AnimatedNumber, SPRING_SNAPPY, SpotlightSurface } from "./motion";
 
-// Primary CTA: Crisp Blue (#2563EB)
+// Primary CTA: Editorial Warm Espresso Ink (Light) / Soft Warm Sand-Ivory (Dark)
 export const btnPrimary =
-  "btn-sheen relative z-20 inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-medium text-white transition-colors duration-150 hover:bg-blue-700 disabled:pointer-events-none disabled:opacity-45 dark:bg-blue-600 dark:hover:bg-blue-500 cursor-pointer select-none";
+  "btn-sheen relative z-20 inline-flex items-center justify-center gap-2 rounded-xl bg-[#1F1E1C] px-4 py-2.5 text-sm font-medium text-[#FAF9F6] transition-colors duration-150 hover:bg-[#33312E] disabled:pointer-events-none disabled:opacity-45 dark:bg-[#EFECE6] dark:text-[#181715] dark:hover:bg-white cursor-pointer select-none";
 
-// High-Contrast White CTA (for dark obsidian hero/primary highlights)
-export const btnWhite =
-  "relative z-20 inline-flex items-center justify-center gap-2 rounded-xl bg-zinc-950 px-4 py-2.5 text-sm font-medium text-white transition-colors duration-150 hover:bg-zinc-800 disabled:pointer-events-none disabled:opacity-45 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200 cursor-pointer select-none";
+// Quiet Card Action Button (warm stone surface — never glaring white bars on dark cards!)
+export const btnSoft =
+  "relative z-20 inline-flex items-center justify-center gap-2 rounded-xl border border-[#E5E2DC] bg-white px-4 py-2.5 text-sm font-medium text-[#181715] transition-colors duration-150 hover:border-[#CFCBC2] hover:bg-[#F4F3EF] disabled:pointer-events-none disabled:opacity-45 dark:border-[#383631] dark:bg-[#2B2A27] dark:text-[#F5F4F0] dark:hover:border-[#4A4740] dark:hover:bg-[#34322E] cursor-pointer select-none";
 
+export const btnWhite = btnPrimary;
 export const btnCrimson = btnPrimary;
-export const btnContrast = btnWhite;
+export const btnContrast = btnPrimary;
 
 // Secondary Outline CTA
 export const btnOutline =
-  "relative z-20 inline-flex items-center justify-center gap-2 rounded-xl border border-zinc-200 bg-white px-4 py-2.5 text-sm font-medium text-zinc-700 transition-colors duration-150 hover:border-zinc-300 hover:bg-zinc-50 hover:text-zinc-950 disabled:pointer-events-none disabled:opacity-45 dark:border-white/[0.08] dark:bg-[#1C1C21] dark:text-zinc-200 dark:hover:border-white/[0.16] dark:hover:bg-[#232329] dark:hover:text-white cursor-pointer select-none";
+  "relative z-20 inline-flex items-center justify-center gap-2 rounded-xl border border-[#E5E2DC] bg-white px-4 py-2.5 text-sm font-medium text-[#47443E] transition-colors duration-150 hover:border-[#CFCBC2] hover:bg-[#FAF9F6] hover:text-[#181715] disabled:pointer-events-none disabled:opacity-45 dark:border-[#32312D] dark:bg-[#232220] dark:text-[#D1CDC4] dark:hover:border-[#44423C] dark:hover:bg-[#2C2B28] dark:hover:text-[#F5F4F0] cursor-pointer select-none";
 
 export const btnGhost =
-  "relative z-20 inline-flex items-center justify-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-zinc-600 transition-colors duration-150 hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-white/[0.06] dark:hover:text-white cursor-pointer select-none";
+  "relative z-20 inline-flex items-center justify-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-[#615E57] transition-colors duration-150 hover:bg-[#F4F3EF] hover:text-[#181715] dark:text-[#A8A49B] dark:hover:bg-white/[0.06] dark:hover:text-[#F5F4F0] cursor-pointer select-none";
 
 export function Card({
   children,
@@ -53,19 +54,19 @@ export function Badge({
 }) {
   const tones = {
     neutral:
-      "border-zinc-200/80 bg-zinc-100 text-zinc-600 dark:border-white/[0.08] dark:bg-white/[0.06] dark:text-zinc-300",
+      "border-[#E5E2DC] bg-[#F4F3EF] text-[#5C5952] dark:border-[#34322E] dark:bg-[#2B2A27] dark:text-[#C4C0B7]",
     blue:
-      "border-blue-200/80 bg-blue-50 text-blue-700 dark:border-blue-500/20 dark:bg-blue-500/15 dark:text-blue-400",
+      "border-[#E5E2DC] bg-[#F4F3EF] text-[#181715] dark:border-[#3A3833] dark:bg-[#2E2D29] dark:text-[#EFECE6]",
     emerald:
-      "border-blue-200/80 bg-blue-50 text-blue-700 dark:border-blue-500/20 dark:bg-blue-500/15 dark:text-blue-400",
+      "border-[#E5E2DC] bg-[#F4F3EF] text-[#181715] dark:border-[#3A3833] dark:bg-[#2E2D29] dark:text-[#EFECE6]",
     crimson:
-      "border-blue-200/80 bg-blue-50 text-blue-700 dark:border-blue-500/20 dark:bg-blue-500/15 dark:text-blue-400",
+      "border-[#B91C1C]/20 bg-[#B91C1C]/[0.06] text-[#991B1B] dark:border-[#E05263]/25 dark:bg-[#E05263]/12 dark:text-[#F28B97]",
     dark:
-      "border-zinc-200 bg-zinc-900 text-white dark:border-white/[0.08] dark:bg-[#232329] dark:text-zinc-100",
+      "border-[#1F1E1C] bg-[#1F1E1C] text-[#FAF9F6] dark:border-[#3A3833] dark:bg-[#32312D] dark:text-[#F5F4F0]",
     danger:
-      "border-rose-200 bg-rose-50 text-rose-700 dark:border-rose-500/25 dark:bg-rose-500/15 dark:text-rose-400",
+      "border-[#B91C1C]/20 bg-[#B91C1C]/[0.06] text-[#991B1B] dark:border-[#E05263]/25 dark:bg-[#E05263]/12 dark:text-[#F28B97]",
     sky:
-      "border-sky-200 bg-sky-50 text-sky-700 dark:border-sky-500/25 dark:bg-sky-500/15 dark:text-sky-400",
+      "border-[#E5E2DC] bg-white text-[#5C5952] dark:border-[#34322E] dark:bg-[#2B2A27] dark:text-[#C4C0B7]",
   };
   return (
     <span
@@ -101,16 +102,16 @@ export function PageHeader({
     >
       <div className="space-y-1">
         {eyebrow && (
-          <div className="inline-flex items-center gap-1.5 text-xs font-medium text-blue-600 dark:text-blue-400">
-            <span className="h-1.5 w-1.5 rounded-full bg-blue-600 dark:bg-blue-400" />
+          <div className="inline-flex items-center gap-1.5 text-xs font-medium text-[#7D7970] dark:text-[#9E9A90]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#B91C1C] dark:bg-[#E05263]" />
             {eyebrow}
           </div>
         )}
-        <h1 className="text-2xl font-semibold tracking-[-0.025em] text-zinc-950 sm:text-[26px] dark:text-white">
+        <h1 className="text-2xl font-semibold tracking-[-0.025em] text-[#181715] sm:text-[26px] dark:text-[#F5F4F0]">
           {title}
         </h1>
         {subtitle && (
-          <p className="max-w-2xl text-sm leading-relaxed text-zinc-500 dark:text-zinc-400">
+          <p className="max-w-2xl text-sm leading-relaxed text-[#615E57] dark:text-[#A8A49B]">
             {subtitle}
           </p>
         )}
@@ -133,7 +134,7 @@ export function ProgressBar({
   return (
     <div
       className={cn(
-        "relative h-1.5 w-full overflow-hidden rounded-full bg-zinc-200/80 dark:bg-zinc-800",
+        "relative h-1.5 w-full overflow-hidden rounded-full bg-[#E7E5DF] dark:bg-[#32312D]",
         className
       )}
     >
@@ -141,7 +142,7 @@ export function ProgressBar({
         initial={{ width: 0 }}
         animate={{ width: `${pct}%` }}
         transition={{ type: "spring", stiffness: 120, damping: 22 }}
-        className="relative h-full overflow-hidden rounded-full bg-blue-600 dark:bg-blue-500"
+        className="relative h-full overflow-hidden rounded-full bg-[#1F1E1C] dark:bg-[#EFECE6]"
       />
     </div>
   );
@@ -163,25 +164,25 @@ export function StatCard({
   return (
     <Card hoverLift className="group p-5">
       <div className="flex items-start justify-between gap-3">
-        <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+        <span className="text-xs font-medium text-[#7D7970] dark:text-[#9E9A90]">
           {label}
         </span>
         <span
           className={cn(
             "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors duration-150",
             accent
-              ? "bg-blue-50 text-blue-600 dark:bg-blue-500/15 dark:text-blue-400"
-              : "bg-zinc-100 text-zinc-600 dark:bg-white/[0.06] dark:text-zinc-300"
+              ? "bg-[#B91C1C]/[0.08] text-[#B91C1C] dark:bg-[#E05263]/15 dark:text-[#E05263]"
+              : "bg-[#F4F3EF] text-[#5C5952] dark:bg-[#2C2B28] dark:text-[#C4C0B7]"
           )}
         >
           <Icon className="h-4 w-4" />
         </span>
       </div>
-      <div className="mt-3 text-2xl font-semibold tracking-tight tabular-nums text-zinc-950 dark:text-white">
+      <div className="mt-3 text-2xl font-semibold tracking-tight tabular-nums text-[#181715] dark:text-[#F5F4F0]">
         {typeof value === "number" ? <AnimatedNumber value={value} /> : value}
       </div>
       {hint && (
-        <div className="mt-1.5 text-xs text-zinc-500 dark:text-zinc-400">{hint}</div>
+        <div className="mt-1.5 text-xs text-[#7D7970] dark:text-[#8A867E]">{hint}</div>
       )}
     </Card>
   );
@@ -198,7 +199,7 @@ export function TabBar<T extends string>({
 }) {
   const uid = useId();
   return (
-    <div className="inline-flex flex-wrap items-center gap-1 rounded-xl border border-zinc-200/80 bg-zinc-100/80 p-1 dark:border-white/[0.07] dark:bg-[#16161A]">
+    <div className="inline-flex flex-wrap items-center gap-1 rounded-xl border border-[#E7E5DF] bg-[#F4F3EF] p-1 dark:border-[#32312D] dark:bg-[#232220]">
       {tabs.map((tab) => {
         const isActive = tab.id === active;
         return (
@@ -209,15 +210,15 @@ export function TabBar<T extends string>({
             className={cn(
               "relative inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors duration-150 cursor-pointer",
               isActive
-                ? "text-white"
-                : "text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white"
+                ? "text-[#181715] dark:text-[#181715]"
+                : "text-[#615E57] hover:text-[#181715] dark:text-[#A8A49B] dark:hover:text-[#F5F4F0]"
             )}
           >
             {isActive && (
               <motion.span
                 layoutId={`tab-pill-${uid}`}
                 transition={SPRING_SNAPPY}
-                className="pointer-events-none absolute inset-0 rounded-lg bg-blue-600"
+                className="pointer-events-none absolute inset-0 rounded-lg bg-white shadow-[0_1px_2px_rgba(24,23,21,0.08)] dark:bg-[#EFECE6]"
               />
             )}
             <span className="relative z-10">{tab.label}</span>
@@ -226,8 +227,8 @@ export function TabBar<T extends string>({
                 className={cn(
                   "relative z-10 rounded-md px-1.5 py-0.5 text-[11px] font-medium tabular-nums",
                   isActive
-                    ? "bg-white/20 text-white"
-                    : "bg-zinc-200/80 text-zinc-600 dark:bg-white/[0.06] dark:text-zinc-400"
+                    ? "bg-[#F4F3EF] text-[#181715] dark:bg-black/10 dark:text-[#181715]"
+                    : "bg-black/[0.05] text-[#615E57] dark:bg-white/[0.06] dark:text-[#9E9A90]"
                 )}
               >
                 {tab.count}
@@ -258,13 +259,13 @@ export function EmptyState({
       transition={SPRING_SNAPPY}
     >
       <Card className="flex flex-col items-center justify-center px-6 py-14 text-center">
-        <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-500/15 dark:text-blue-400">
+        <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F4F3EF] text-[#5C5952] dark:bg-[#2C2B28] dark:text-[#C4C0B7]">
           <Icon className="h-5 w-5" />
         </div>
-        <h3 className="mt-4 text-base font-semibold text-zinc-950 dark:text-white">
+        <h3 className="mt-4 text-base font-semibold text-[#181715] dark:text-[#F5F4F0]">
           {title}
         </h3>
-        <p className="mt-1.5 max-w-md text-sm leading-relaxed text-zinc-500 dark:text-zinc-400">
+        <p className="mt-1.5 max-w-md text-sm leading-relaxed text-[#615E57] dark:text-[#A8A49B]">
           {description}
         </p>
         {action && <div className="mt-5">{action}</div>}

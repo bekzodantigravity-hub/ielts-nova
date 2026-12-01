@@ -50,7 +50,7 @@ export function ScrollProgressBar({ className }: { className?: string }) {
       aria-hidden="true"
       style={{ scaleX, transformOrigin: "0% 50%" }}
       className={cn(
-        "pointer-events-none fixed top-0 right-0 left-0 z-50 h-[2px] bg-blue-600 dark:bg-blue-500",
+        "pointer-events-none fixed top-0 right-0 left-0 z-50 h-[2px] bg-[#B91C1C] dark:bg-[#E05263]",
         className
       )}
     />
@@ -230,9 +230,9 @@ export function SpotlightSurface({
       ref={ref}
       onMouseMove={handleMouseMove}
       className={cn(
-        "nova-spotlight rounded-xl border border-zinc-200/80 bg-[#FAFAFA] transition-colors duration-150 dark:border-white/[0.07] dark:bg-[#16161A]",
+        "nova-spotlight rounded-xl border border-[#E7E5DF] bg-[#FAF9F6] transition-colors duration-150 dark:border-[#32312D] dark:bg-[#232220]",
         hoverLift &&
-          "hover:border-zinc-300 hover:bg-zinc-50 dark:hover:border-white/[0.13] dark:hover:bg-[#1C1C21]",
+          "hover:border-[#D4D0C8] hover:bg-[#F5F4F0] dark:hover:border-[#42403A] dark:hover:bg-[#2A2926]",
         className
       )}
     >
@@ -321,30 +321,30 @@ export function PortalTransitionOverlay({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-          className="fixed inset-0 z-100 flex flex-col items-center justify-center bg-[#09090B]/95 px-6 backdrop-blur-xl"
+          className="fixed inset-0 z-100 flex flex-col items-center justify-center bg-[#F4F3EF]/96 px-6 backdrop-blur-xl dark:bg-[#161615]/96"
         >
           <motion.div
             initial={{ scale: 0.95, opacity: 0, y: 10 }}
             animate={{ scale: 1, opacity: 1, y: 0 }}
             transition={SPRING_SNAPPY}
-            className="relative z-10 flex w-full max-w-md flex-col items-center rounded-2xl border border-white/[0.08] bg-[#16161A] p-8 text-center text-white shadow-2xl"
+            className="relative z-10 flex w-full max-w-md flex-col items-center rounded-2xl border border-[#E7E5DF] bg-white p-8 text-center text-[#181715] shadow-xl dark:border-[#32312D] dark:bg-[#232220] dark:text-[#F5F4F0]"
           >
             <div className="flex items-baseline gap-1.5">
-              <span className="text-2xl font-extrabold tracking-[-0.04em] text-[#E11D48]">
+              <span className="text-2xl font-extrabold tracking-[-0.04em] text-[#B91C1C] dark:text-[#E05263]">
                 IELTS
               </span>
-              <span className="text-2xl font-semibold tracking-[-0.02em] text-white">
+              <span className="text-2xl font-semibold tracking-[-0.02em]">
                 Nova
               </span>
             </div>
 
-            <div className="mt-5 inline-flex items-center gap-1.5 rounded-full bg-blue-500/15 px-3 py-1 text-xs font-medium text-blue-400">
-              <CheckCircle2 className="h-3.5 w-3.5" />
+            <div className="mt-5 inline-flex items-center gap-1.5 rounded-full bg-[#F4F3EF] px-3 py-1 text-xs font-medium text-[#5C5952] dark:bg-[#2C2B28] dark:text-[#D1CDC4]">
+              <CheckCircle2 className="h-3.5 w-3.5 text-[#B91C1C] dark:text-[#E05263]" />
               {verifiedLabel}
             </div>
 
             {userName && (
-              <div className="mt-4 flex items-center gap-3 rounded-xl border border-white/[0.07] bg-[#111114] px-4 py-2.5">
+              <div className="mt-4 flex items-center gap-3 rounded-xl border border-[#E7E5DF] bg-[#FAF9F6] px-4 py-2.5 dark:border-[#32312D] dark:bg-[#1C1C1A]">
                 {userPicture &&
                 !userPicture.includes("backgroundColor=059669") ? (
                   // eslint-disable-next-line @next/next/no-img-element
@@ -355,29 +355,31 @@ export function PortalTransitionOverlay({
                     className="h-9 w-9 rounded-full object-cover"
                   />
                 ) : (
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-600 text-xs font-semibold text-white">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#1F1E1C] text-xs font-semibold text-[#FAF9F6] dark:bg-[#EFECE6] dark:text-[#181715]">
                     {userName[0]?.toUpperCase() ?? "C"}
                   </span>
                 )}
                 <div className="text-left">
-                  <div className="text-sm font-semibold text-white">
-                    {userName}
-                  </div>
+                  <div className="text-sm font-semibold">{userName}</div>
                   {userEmail && (
-                    <div className="text-xs text-zinc-400">{userEmail}</div>
+                    <div className="text-xs text-[#7D7970] dark:text-[#8A867E]">
+                      {userEmail}
+                    </div>
                   )}
                 </div>
               </div>
             )}
 
-            <p className="mt-4 text-sm text-zinc-400">{launchingLabel}</p>
+            <p className="mt-4 text-sm text-[#615E57] dark:text-[#A8A49B]">
+              {launchingLabel}
+            </p>
 
-            <div className="mt-5 h-1.5 w-full overflow-hidden rounded-full bg-zinc-800">
+            <div className="mt-5 h-1 w-full overflow-hidden rounded-full bg-[#E7E5DF] dark:bg-[#32312D]">
               <motion.div
                 initial={{ width: "8%" }}
                 animate={{ width: "100%" }}
                 transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-                className="h-full rounded-full bg-blue-500"
+                className="h-full rounded-full bg-[#1F1E1C] dark:bg-[#EFECE6]"
               />
             </div>
           </motion.div>

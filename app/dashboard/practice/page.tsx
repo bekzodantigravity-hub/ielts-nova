@@ -116,7 +116,7 @@ export default function PracticeCatalogPage() {
             value={sort}
             onChange={(e) => setSort(e.target.value as SortOrder)}
             aria-label="Sort tests"
-            className="h-9 rounded-xl border border-zinc-200/80 bg-white px-3 text-xs font-medium text-zinc-700 outline-none focus:border-blue-500 dark:border-white/[0.08] dark:bg-[#16161A] dark:text-zinc-200 dark:focus:border-blue-400"
+            className="h-9 rounded-xl border border-[#E5E2DC] bg-white px-3 text-xs font-medium text-[#47443E] outline-none focus:border-[#1F1E1C] dark:border-[#32312D] dark:bg-[#232220] dark:text-[#D1CDC4] dark:focus:border-[#EFECE6]"
           >
             <option value="default">{t.sortNewest}</option>
             <option value="listening">{t.sortListening}</option>
