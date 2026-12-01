@@ -195,7 +195,7 @@ function ResultsAnalyticsContent() {
             <div className="flex flex-wrap items-center gap-3">
               <label
                 htmlFor="attemptSelect"
-                className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400"
+                className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400"
               >
                 {t.selectAttempt}
               </label>
@@ -203,7 +203,7 @@ function ResultsAnalyticsContent() {
                 id="attemptSelect"
                 value={activeAttempt.id}
                 onChange={(e) => setSelectedAttemptId(e.target.value)}
-                className="rounded-lg border border-zinc-200 bg-white px-3 py-2 text-xs font-semibold text-zinc-900 outline-none focus:border-zinc-900 dark:focus:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+                className="rounded-lg border border-slate-200/80 bg-white px-3 py-2 text-xs font-semibold text-slate-900 outline-none focus:border-blue-500 dark:focus:border-blue-400 dark:border-white/[0.08] dark:bg-[#151F32] dark:text-slate-100"
               >
                 {state.attempts.map((att) => {
                   const m = TEST_BY_ID[att.testId];
@@ -233,7 +233,7 @@ function ResultsAnalyticsContent() {
               <Badge tone="emerald" mono className="px-2.5 py-1 text-xs">
                 Band {activeAttempt.band.toFixed(1)}
               </Badge>
-              <span className="font-mono text-xs text-zinc-500 dark:text-zinc-400">
+              <span className="tabular-nums text-xs text-slate-500 dark:text-slate-400">
                 {formatDuration(activeAttempt.timeSpentSec)}
               </span>
             </div>
@@ -254,17 +254,17 @@ function ResultsAnalyticsContent() {
                 return (
                   <div
                     key={sec.index}
-                    className="rounded-xl border border-zinc-200/80 bg-zinc-50/70 p-3.5 dark:border-zinc-800 dark:bg-zinc-900/50"
+                    className="rounded-xl border border-slate-200/80 bg-slate-50/80 p-3.5 dark:border-white/[0.08] dark:bg-[#151F32]"
                   >
                     <div className="flex items-center justify-between text-xs">
-                      <span className="font-semibold text-zinc-800 dark:text-zinc-200">
+                      <span className="font-semibold text-zinc-800 dark:text-slate-200">
                         {secLabel}
                       </span>
-                      <span className="font-mono font-bold text-[#C8102E] dark:text-zinc-100">
+                      <span className="tabular-nums font-bold text-blue-600 dark:text-blue-400">
                         {sc} / {tot}
                       </span>
                     </div>
-                    <div className="mt-0.5 truncate text-[11px] text-zinc-500 dark:text-zinc-400">
+                    <div className="mt-0.5 truncate text-[11px] text-slate-500 dark:text-slate-400">
                       {sec.title}
                     </div>
                     <ProgressBar value={sc} max={tot} className="mt-2 h-1.5" />
@@ -298,7 +298,7 @@ function ResultsAnalyticsContent() {
             transition={{ duration: 0.15, ease: "easeOut" }}
           >
             <Card className="overflow-hidden">
-              <div className="divide-y divide-zinc-200/80 dark:divide-zinc-800/80">
+              <div className="divide-y divide-slate-100 dark:divide-white/[0.06]">
                 {filteredQuestions.map((item) => {
                   const empty = item.userAnswer.trim() === "";
                   const isExpanded = expandedQ === item.q;
@@ -311,13 +311,13 @@ function ResultsAnalyticsContent() {
 
                   return (
                     <div key={item.q} className="transition-colors">
-                      <div className="flex flex-col gap-2 px-5 py-3.5 hover:bg-zinc-50/70 sm:flex-row sm:items-center sm:justify-between dark:hover:bg-zinc-900/40">
+                      <div className="flex flex-col gap-2 px-5 py-3.5 hover:bg-slate-50/80 sm:flex-row sm:items-center sm:justify-between dark:hover:bg-zinc-900/40">
                         <div className="flex items-center gap-3">
                           <span
                             className={cn(
-                              "flex h-8 w-10 shrink-0 items-center justify-center rounded-md border font-mono text-xs font-bold",
+                              "flex h-8 w-10 shrink-0 items-center justify-center rounded-md border tabular-nums text-xs font-bold",
                               item.isCorrect
-                                ? "border-zinc-200 bg-zinc-100 dark:bg-zinc-800/80 text-zinc-900 dark:border-zinc-700 dark:bg-zinc-800/80 dark:text-zinc-100"
+                                ? "border-slate-200/80 bg-slate-100/80 dark:bg-white/[0.06] text-slate-900 dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-100"
                                 : "border-red-500/30 bg-red-500/10 text-red-700 dark:border-red-500/30 dark:bg-red-500/15 dark:text-red-400"
                             )}
                           >
@@ -326,15 +326,15 @@ function ResultsAnalyticsContent() {
 
                           <div>
                             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
-                              <span className="text-zinc-500 dark:text-zinc-400">
+                              <span className="text-slate-500 dark:text-slate-400">
                                 {t.yourAnswer}:{" "}
                                 <strong
                                   className={cn(
-                                    "font-mono",
+                                    "tabular-nums",
                                     empty
-                                      ? "italic text-zinc-400 dark:text-zinc-500"
+                                      ? "italic text-slate-400 dark:text-slate-500"
                                       : item.isCorrect
-                                        ? "text-zinc-900 dark:text-zinc-100"
+                                        ? "text-slate-900 dark:text-slate-100"
                                         : "text-red-600 dark:text-red-400"
                                   )}
                                 >
@@ -343,16 +343,16 @@ function ResultsAnalyticsContent() {
                               </span>
 
                               {!item.isCorrect && (
-                                <span className="text-zinc-500 dark:text-zinc-400">
+                                <span className="text-slate-500 dark:text-slate-400">
                                   {t.correctAnswer}:{" "}
-                                  <strong className="font-mono text-zinc-900 dark:text-zinc-100">
+                                  <strong className="tabular-nums text-slate-900 dark:text-slate-100">
                                     {item.correctAnswer}
                                   </strong>
                                 </span>
                               )}
 
                               {item.flagged && (
-                                <span className="inline-flex items-center gap-1 font-mono text-[10px] text-sky-600 dark:text-sky-400">
+                                <span className="inline-flex items-center gap-1 tabular-nums text-[10px] text-sky-600 dark:text-sky-400">
                                   <Flag className="h-3 w-3" />
                                   Flagged
                                 </span>
@@ -360,8 +360,8 @@ function ResultsAnalyticsContent() {
                             </div>
 
                             {item.note && (
-                              <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
-                                <span className="font-semibold text-[#C8102E] dark:text-zinc-100">
+                              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                                <span className="font-semibold text-blue-600 dark:text-blue-400">
                                   {t.noteLabel}
                                 </span>{" "}
                                 {item.note}
@@ -379,8 +379,8 @@ function ResultsAnalyticsContent() {
                             className={cn(
                               "flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-bold transition-all cursor-pointer",
                               isExpanded
-                                ? "bg-zinc-950 dark:bg-[#C8102E] text-white shadow-xs"
-                                : "border border-zinc-200 bg-zinc-50 text-zinc-900 hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-800/80 dark:text-zinc-200"
+                                ? "bg-blue-600 text-white shadow-xs"
+                                : "border border-slate-200/80 bg-slate-50/80 text-slate-900 hover:bg-slate-100/80 dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-200"
                             )}
                           >
                             <Lightbulb className="h-3.5 w-3.5" />
@@ -405,7 +405,7 @@ function ResultsAnalyticsContent() {
                           </button>
 
                           {item.isCorrect ? (
-                            <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-zinc-100 dark:bg-zinc-800/80 text-[#C8102E] dark:text-zinc-100">
+                            <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-slate-100/80 dark:bg-white/[0.06] text-blue-600 dark:text-blue-400">
                               <Check className="h-4 w-4" />
                             </span>
                           ) : (
@@ -424,13 +424,13 @@ function ResultsAnalyticsContent() {
                             animate={{ opacity: 1, height: "auto" }}
                             exit={{ opacity: 0, height: 0 }}
                             transition={{ duration: 0.22 }}
-                            className="overflow-hidden border-t border-zinc-200/70 bg-zinc-100 dark:bg-zinc-800/80 p-4 dark:border-zinc-800 dark:bg-zinc-800/80 sm:p-5"
+                            className="overflow-hidden border-t border-slate-200/80/70 bg-slate-100/80 dark:bg-white/[0.06] p-4 dark:border-white/[0.08] dark:bg-white/[0.06] sm:p-5"
                           >
                             <div className="space-y-3">
                               {/* Evidence Quote */}
-                              <div className="rounded-xl border border-zinc-200 bg-white/80 p-3 text-xs dark:border-zinc-700 dark:bg-zinc-900/80">
-                                <div className="flex items-center gap-1.5 font-bold text-zinc-900 dark:text-zinc-200">
-                                  <Sparkles className="h-3.5 w-3.5 text-[#C8102E]" />
+                              <div className="rounded-xl border border-slate-200/80 bg-white/80 p-3 text-xs dark:border-white/10 dark:bg-[#151F32]">
+                                <div className="flex items-center gap-1.5 font-bold text-slate-900 dark:text-slate-200">
+                                  <Sparkles className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
                                   <span>
                                     {lang === "uz"
                                       ? "Matndan / Audio transkriptdan dalil:"
@@ -439,14 +439,14 @@ function ResultsAnalyticsContent() {
                                         : "Contextual Evidence Quote:"}
                                   </span>
                                 </div>
-                                <p className="mt-1 font-serif italic text-zinc-700 dark:text-zinc-300">
+                                <p className="mt-1 font-serif italic text-slate-700 dark:text-slate-300">
                                   {exp.evidence}
                                 </p>
                               </div>
 
                               {/* Why this answer is correct */}
-                              <div className="rounded-xl border border-zinc-200/80 bg-white/70 p-3 text-xs dark:border-zinc-800 dark:bg-zinc-900/60">
-                                <div className="font-bold text-zinc-950 dark:text-zinc-100">
+                              <div className="rounded-xl border border-slate-200/80 bg-white/70 p-3 text-xs dark:border-white/[0.08] dark:bg-[#151F32]">
+                                <div className="font-bold text-slate-900 dark:text-slate-100">
                                   💡{" "}
                                   {lang === "uz"
                                     ? "Nima uchun bu javob to'g'ri?"
@@ -454,7 +454,7 @@ function ResultsAnalyticsContent() {
                                       ? "Почему этот ответ правильный?"
                                       : "Why is this answer correct?"}
                                 </div>
-                                <p className="mt-1 leading-relaxed text-zinc-600 dark:text-zinc-400">
+                                <p className="mt-1 leading-relaxed text-slate-600 dark:text-slate-400">
                                   {lang === "uz"
                                     ? exp.whyCorrectUz
                                     : lang === "ru"
@@ -483,8 +483,8 @@ function ResultsAnalyticsContent() {
                               </div>
 
                               {/* Strategy Tip */}
-                              <div className="rounded-xl border border-zinc-200/80 bg-zinc-50/80 p-3 text-xs dark:border-zinc-800 dark:bg-zinc-900/40">
-                                <div className="font-bold text-zinc-900 dark:text-zinc-200">
+                              <div className="rounded-xl border border-slate-200/80 bg-slate-50/80 p-3 text-xs dark:border-white/[0.08] dark:bg-[#151F32]">
+                                <div className="font-bold text-slate-900 dark:text-slate-200">
                                   🎯{" "}
                                   {lang === "uz"
                                     ? "IELTS imtihon ko'nikmasi:"
@@ -492,7 +492,7 @@ function ResultsAnalyticsContent() {
                                       ? "Стратегический совет IELTS:"
                                       : "Exam Strategy Tip:"}
                                 </div>
-                                <p className="mt-1 text-zinc-600 dark:text-zinc-400">
+                                <p className="mt-1 text-slate-600 dark:text-slate-400">
                                   {lang === "uz"
                                     ? exp.skillTipUz
                                     : lang === "ru"
@@ -502,8 +502,8 @@ function ResultsAnalyticsContent() {
                               </div>
 
                               {/* Interactive Re-attempt Box */}
-                              <div className="rounded-xl border border-zinc-200 bg-zinc-100 dark:bg-zinc-800/80 p-3.5 dark:border-zinc-700 dark:bg-zinc-800/80">
-                                <div className="flex items-center gap-2 text-xs font-bold text-zinc-950 dark:text-zinc-200">
+                              <div className="rounded-xl border border-slate-200/80 bg-slate-100/80 dark:bg-white/[0.06] p-3.5 dark:border-white/10 dark:bg-white/[0.06]">
+                                <div className="flex items-center gap-2 text-xs font-bold text-slate-900 dark:text-slate-200">
                                   <RotateCcw className="h-3.5 w-3.5" />
                                   <span>
                                     {lang === "uz"
@@ -513,7 +513,7 @@ function ResultsAnalyticsContent() {
                                         : "Interactive Retry: Reinforce Learning"}
                                   </span>
                                 </div>
-                                <p className="mt-0.5 text-[11px] text-zinc-900 dark:text-zinc-200">
+                                <p className="mt-0.5 text-[11px] text-slate-900 dark:text-slate-200">
                                   {lang === "uz"
                                     ? "Tushuntirishni o'qib, to'g'ri javobni yozing va o'zingizni tekshiring:"
                                     : lang === "ru"
@@ -538,7 +538,7 @@ function ResultsAnalyticsContent() {
                                           ? "Введите правильный ответ..."
                                           : "Type your answer..."
                                     }
-                                    className="flex-1 rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-xs font-bold text-zinc-950 focus:border-zinc-900 dark:focus:border-zinc-400 focus:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+                                    className="flex-1 rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-900 focus:border-blue-500 dark:focus:border-blue-400 focus:outline-none dark:border-white/10 dark:bg-[#151F32] dark:text-slate-100"
                                   />
                                   <button
                                     type="button"
@@ -548,7 +548,7 @@ function ResultsAnalyticsContent() {
                                         item.correctAnswer
                                       )
                                     }
-                                    className="btn-sheen shrink-0 rounded-lg bg-zinc-950 dark:bg-[#C8102E] px-3.5 py-1.5 text-xs font-bold text-white shadow-xs hover:bg-zinc-800 dark:hover:bg-[#A60D26] cursor-pointer"
+                                    className="btn-sheen shrink-0 rounded-lg bg-blue-600 px-3.5 py-1.5 text-xs font-bold text-white shadow-xs hover:bg-blue-700 dark:hover:bg-blue-500 cursor-pointer"
                                   >
                                     {lang === "uz"
                                       ? "Tekshirish"
@@ -567,13 +567,13 @@ function ResultsAnalyticsContent() {
                                       className={cn(
                                         "mt-2 flex items-center gap-1.5 rounded-lg p-2 text-xs font-bold",
                                         retryFeedback[item.q]
-                                          ? "bg-zinc-100 dark:bg-zinc-800/80 text-zinc-950 dark:text-zinc-200"
+                                          ? "bg-slate-100/80 dark:bg-white/[0.06] text-slate-900 dark:text-slate-200"
                                           : "bg-red-500/20 text-red-900 dark:text-red-200"
                                       )}
                                     >
                                       {retryFeedback[item.q] ? (
                                         <>
-                                          <Check className="h-4 w-4 text-[#C8102E] dark:text-zinc-100" />
+                                          <Check className="h-4 w-4 text-blue-600 dark:text-blue-400" />
                                           <span>
                                             {lang === "uz"
                                               ? "Barakalla! Endi to'g'ri topdingiz. Tushuntirishni to'liq o'zlashtirdingiz!"

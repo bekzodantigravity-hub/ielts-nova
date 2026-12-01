@@ -195,8 +195,8 @@ export default function SettingsPage() {
               className={cn(
                 "inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-colors cursor-pointer",
                 isDirty
-                  ? "bg-zinc-950 dark:bg-[#C8102E] text-white shadow-sm shadow-zinc-950/5 hover:bg-zinc-800 dark:hover:bg-[#A60D26] dark:bg-[#C8102E] dark:hover:bg-[#A60D26]"
-                  : "bg-zinc-100 dark:bg-zinc-800/80 text-white hover:bg-zinc-950 dark:bg-[#C8102E] dark:bg-zinc-800/80"
+                  ? "bg-blue-600 text-white shadow-sm shadow-zinc-950/5 hover:bg-blue-700 dark:hover:bg-blue-500 dark:bg-blue-600 dark:hover:bg-blue-500"
+                  : "bg-slate-100/80 dark:bg-white/[0.06] text-white hover:bg-blue-600 dark:bg-white/[0.06]"
               )}
             >
               {isSaving ? (
@@ -227,25 +227,25 @@ export default function SettingsPage() {
                     src={state.authUser.picture}
                     alt={state.authUser.name}
                     referrerPolicy="no-referrer"
-                    className="h-12 w-12 rounded-xl border border-zinc-200 object-cover"
+                    className="h-12 w-12 rounded-xl border border-slate-200/80 object-cover"
                   />
                 ) : (
-                  <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-zinc-950 dark:bg-[#C8102E] font-mono text-base font-bold text-white shadow-sm shadow-zinc-950/5">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-600 tabular-nums text-base font-bold text-white shadow-sm shadow-zinc-950/5">
                     {state.authUser.name[0]?.toUpperCase() ?? "G"}
                   </span>
                 )}
                 <div>
-                  <div className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#C8102E] dark:text-zinc-100">
+                  <div className="inline-flex items-center gap-1.5 tabular-nums text-[10px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
                     <ShieldCheck className="h-3.5 w-3.5" />
                     <span>{t.accountSection}</span>
                   </div>
-                  <div className="mt-0.5 flex flex-wrap items-center gap-2 text-base font-bold text-zinc-950 dark:text-zinc-50">
+                  <div className="mt-0.5 flex flex-wrap items-center gap-2 text-base font-bold text-slate-900 dark:text-slate-50">
                     <span>{state.authUser.name}</span>
                     <Badge tone="emerald" mono>
                       Paket: {(state.authUser.plan || state.profile.plan || "free").toUpperCase()}
                     </Badge>
                   </div>
-                  <div className="font-mono text-xs text-zinc-500 dark:text-zinc-400">
+                  <div className="tabular-nums text-xs text-slate-500 dark:text-slate-400">
                     {state.authUser.email}
                     {(state.authUser.phone || state.profile.phone) &&
                       ` · ${state.authUser.phone || state.profile.phone}`}
@@ -269,15 +269,15 @@ export default function SettingsPage() {
       {/* Candidate Profile Card */}
       <StaggerItem>
         <Card className="p-5 sm:p-6">
-          <div className="flex items-center justify-between border-b border-zinc-200/80 pb-4 dark:border-zinc-800/80">
+          <div className="flex items-center justify-between border-b border-slate-200/80 pb-4 dark:border-white/[0.08]">
             <div className="flex items-center gap-2.5">
-              <User className="h-4 w-4 text-[#C8102E] dark:text-zinc-100" />
-              <h2 className="text-base font-bold text-zinc-950 dark:text-zinc-50">
+              <User className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+              <h2 className="text-base font-bold text-slate-900 dark:text-slate-50">
                 {t.profileSection}
               </h2>
             </div>
             {isDirty && (
-              <span className="inline-flex items-center gap-1 rounded-md border border-sky-200 bg-sky-50 px-2 py-0.5 font-mono text-[11px] font-semibold text-sky-700 dark:border-sky-800/60 dark:bg-sky-950/50 dark:text-sky-300">
+              <span className="inline-flex items-center gap-1 rounded-md border border-sky-200 bg-sky-50 px-2 py-0.5 tabular-nums text-[11px] font-semibold text-sky-700 dark:border-sky-800/60 dark:bg-sky-950/50 dark:text-sky-300">
                 <AlertCircle className="h-3 w-3" />
                 {t.unsavedChanges}
               </span>
@@ -289,9 +289,9 @@ export default function SettingsPage() {
             <div className="sm:col-span-2">
               <label
                 htmlFor="candidateName"
-                className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300"
+                className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
               >
-                {t.nameLabel} <span className="text-[#C8102E]">*</span>
+                {t.nameLabel} <span className="text-blue-600 dark:text-blue-400">*</span>
               </label>
               <div className="mt-1.5 flex flex-wrap items-center gap-3">
                 <input
@@ -302,14 +302,14 @@ export default function SettingsPage() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Jasur Karimov"
-                  className="w-full max-w-md rounded-xl border border-zinc-200 bg-white px-3.5 py-2.5 text-sm font-semibold text-zinc-950 outline-none transition-all focus:border-zinc-900 dark:focus:border-zinc-400 focus:ring-2 focus:ring-zinc-900/15 dark:focus:ring-zinc-400/20 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+                  className="w-full max-w-md rounded-xl border border-slate-200/80 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 outline-none transition-all focus:border-blue-500 dark:focus:border-blue-400 focus:ring-2 focus:ring-zinc-900/15 dark:focus:ring-zinc-400/20 dark:border-white/[0.08] dark:bg-[#151F32] dark:text-slate-100"
                 />
                 <button
                   type="button"
                   data-testid="inline-save-profile-btn"
                   disabled={isSaving}
                   onClick={() => void handleSaveProfile()}
-                  className="btn-sheen inline-flex items-center gap-2 rounded-xl bg-zinc-950 dark:bg-[#C8102E] px-4 py-2.5 text-xs font-bold text-white shadow-sm shadow-zinc-950/5 hover:bg-zinc-800 dark:hover:bg-[#A60D26] transition-colors cursor-pointer dark:bg-[#C8102E] dark:hover:bg-[#A60D26]"
+                  className="btn-sheen inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm shadow-zinc-950/5 hover:bg-blue-700 dark:hover:bg-blue-500 transition-colors cursor-pointer dark:bg-blue-600 dark:hover:bg-blue-500"
                 >
                   {isSaving ? (
                     <>
@@ -329,7 +329,7 @@ export default function SettingsPage() {
                   )}
                 </button>
               </div>
-              <p className="mt-1.5 text-xs text-zinc-500 dark:text-zinc-400">
+              <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400">
                 {t.nameHint}
               </p>
             </div>
@@ -338,7 +338,7 @@ export default function SettingsPage() {
             <div className="sm:col-span-2">
               <label
                 htmlFor="candidatePhone"
-                className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300"
+                className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
               >
                 Telefon raqam
               </label>
@@ -349,7 +349,7 @@ export default function SettingsPage() {
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="+998 90 123 45 67"
-                className="mt-1.5 w-full max-w-md rounded-xl border border-zinc-200 bg-white px-3.5 py-2.5 font-mono text-sm font-semibold text-zinc-950 outline-none transition-all focus:border-zinc-900 dark:focus:border-zinc-400 focus:ring-2 focus:ring-zinc-900/15 dark:focus:ring-zinc-400/20 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+                className="mt-1.5 w-full max-w-md rounded-xl border border-slate-200/80 bg-white px-3.5 py-2.5 tabular-nums text-sm font-semibold text-slate-900 outline-none transition-all focus:border-blue-500 dark:focus:border-blue-400 focus:ring-2 focus:ring-zinc-900/15 dark:focus:ring-zinc-400/20 dark:border-white/[0.08] dark:bg-[#151F32] dark:text-slate-100"
               />
             </div>
 
@@ -357,7 +357,7 @@ export default function SettingsPage() {
             <div>
               <label
                 htmlFor="candidateBirthYear"
-                className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300"
+                className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
               >
                 {authT.birthYearLabel}
               </label>
@@ -369,9 +369,9 @@ export default function SettingsPage() {
                   max={new Date().getFullYear() - 10}
                   value={birthYear}
                   onChange={(e) => setBirthYear(Number(e.target.value))}
-                  className="w-32 rounded-xl border border-zinc-200 bg-white px-3.5 py-2.5 font-mono text-sm font-bold text-zinc-950 outline-none transition-all focus:border-zinc-900 dark:focus:border-zinc-400 focus:ring-2 focus:ring-zinc-900/15 dark:focus:ring-zinc-400/20 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+                  className="w-32 rounded-xl border border-slate-200/80 bg-white px-3.5 py-2.5 tabular-nums text-sm font-bold text-slate-900 outline-none transition-all focus:border-blue-500 dark:focus:border-blue-400 focus:ring-2 focus:ring-zinc-900/15 dark:focus:ring-zinc-400/20 dark:border-white/[0.08] dark:bg-[#151F32] dark:text-slate-100"
                 />
-                <span className="font-mono text-xs font-bold text-[#C8102E] dark:text-zinc-100">
+                <span className="tabular-nums text-xs font-bold text-blue-600 dark:text-blue-400">
                   {calculatedAge} {authT.yearsOld}
                 </span>
               </div>
@@ -381,7 +381,7 @@ export default function SettingsPage() {
             <div>
               <label
                 htmlFor="candidateGoal"
-                className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300"
+                className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
               >
                 {authT.goalLabel}
               </label>
@@ -391,13 +391,13 @@ export default function SettingsPage() {
                 value={goal}
                 onChange={(e) => setGoal(e.target.value)}
                 placeholder="Chet elda ta'lim (Bakalavr / Magistratura)"
-                className="mt-1.5 w-full rounded-xl border border-zinc-200 bg-white px-3.5 py-2.5 text-sm font-medium text-zinc-950 outline-none transition-all focus:border-zinc-900 dark:focus:border-zinc-400 focus:ring-2 focus:ring-zinc-900/15 dark:focus:ring-zinc-400/20 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+                className="mt-1.5 w-full rounded-xl border border-slate-200/80 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-900 outline-none transition-all focus:border-blue-500 dark:focus:border-blue-400 focus:ring-2 focus:ring-zinc-900/15 dark:focus:ring-zinc-400/20 dark:border-white/[0.08] dark:bg-[#151F32] dark:text-slate-100"
               />
             </div>
 
             {/* IELTS Target Band Selection */}
             <div>
-              <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
                 {t.targetLabel}
               </label>
               <div className="mt-2 flex flex-wrap gap-1.5">
@@ -409,17 +409,17 @@ export default function SettingsPage() {
                       type="button"
                       onClick={() => setTargetBand(b)}
                       className={cn(
-                        "relative rounded-lg px-3 py-1.5 font-mono text-xs font-bold transition-colors cursor-pointer",
+                        "relative rounded-lg px-3 py-1.5 tabular-nums text-xs font-bold transition-colors cursor-pointer",
                         active
                           ? "text-white"
-                          : "border border-zinc-200 bg-white text-zinc-700 hover:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
+                          : "border border-slate-200/80 bg-white text-slate-700 hover:border-zinc-400 dark:border-white/[0.08] dark:bg-[#151F32] dark:text-slate-300"
                       )}
                     >
                       {active && (
                         <motion.span
                           layoutId="settings-band-pill"
                           transition={SPRING_SNAPPY}
-                          className="absolute inset-0 rounded-lg bg-zinc-950 dark:bg-[#C8102E] shadow-xs shadow-zinc-950/5"
+                          className="absolute inset-0 rounded-lg bg-blue-600 shadow-xs shadow-zinc-950/5"
                         />
                       )}
                       <span className="relative z-10">{b.toFixed(1)}</span>
@@ -433,7 +433,7 @@ export default function SettingsPage() {
             <div>
               <label
                 htmlFor="examDateField"
-                className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300"
+                className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
               >
                 {t.examDateLabel}
               </label>
@@ -442,13 +442,13 @@ export default function SettingsPage() {
                 type="date"
                 value={examDate}
                 onChange={(e) => setExamDate(e.target.value)}
-                className="mt-2 rounded-xl border border-zinc-200 bg-white px-3.5 py-2 font-mono text-xs text-zinc-900 outline-none transition-all focus:border-zinc-900 dark:focus:border-zinc-400 focus:ring-2 focus:ring-zinc-900/15 dark:focus:ring-zinc-400/20 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+                className="mt-2 rounded-xl border border-slate-200/80 bg-white px-3.5 py-2 tabular-nums text-xs text-slate-900 outline-none transition-all focus:border-blue-500 dark:focus:border-blue-400 focus:ring-2 focus:ring-zinc-900/15 dark:focus:ring-zinc-400/20 dark:border-white/[0.08] dark:bg-[#151F32] dark:text-slate-100"
               />
             </div>
 
             {/* Daily Questions Goal */}
             <div>
-              <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
                 {t.dailyGoalLabel}
               </label>
               <div className="mt-2 flex gap-2">
@@ -460,17 +460,17 @@ export default function SettingsPage() {
                       type="button"
                       onClick={() => setDailyGoal(g)}
                       className={cn(
-                        "relative rounded-lg px-3.5 py-1.5 font-mono text-xs font-bold transition-colors cursor-pointer",
+                        "relative rounded-lg px-3.5 py-1.5 tabular-nums text-xs font-bold transition-colors cursor-pointer",
                         active
                           ? "text-white"
-                          : "border border-zinc-200 bg-white text-zinc-700 hover:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
+                          : "border border-slate-200/80 bg-white text-slate-700 hover:border-zinc-400 dark:border-white/[0.08] dark:bg-[#151F32] dark:text-slate-300"
                       )}
                     >
                       {active && (
                         <motion.span
                           layoutId="settings-goal-pill"
                           transition={SPRING_SNAPPY}
-                          className="absolute inset-0 rounded-lg bg-zinc-950 dark:bg-[#C8102E] shadow-2xs shadow-zinc-950/5"
+                          className="absolute inset-0 rounded-lg bg-blue-600 shadow-2xs shadow-zinc-950/5"
                         />
                       )}
                       <span className="relative z-10">{g}</span>
@@ -482,12 +482,12 @@ export default function SettingsPage() {
           </div>
 
           {/* Explicit Save Action Banner & Button */}
-          <div className="mt-7 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-zinc-200 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-zinc-900/60">
+          <div className="mt-7 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200/80 bg-slate-50/80 p-4 dark:border-white/[0.08] dark:bg-[#151F32]">
             <div>
-              <div className="text-sm font-bold text-zinc-950 dark:text-zinc-100">
+              <div className="text-sm font-bold text-slate-900 dark:text-slate-100">
                 {isDirty ? t.unsavedChanges : t.allSaved}
               </div>
-              <p className="text-xs text-zinc-500 dark:text-zinc-400">
+              <p className="text-xs text-slate-500 dark:text-slate-400">
                 {statusMessage
                   ? statusMessage
                   : isDirty
@@ -504,8 +504,8 @@ export default function SettingsPage() {
               className={cn(
                 "btn-sheen inline-flex items-center justify-center gap-2 rounded-xl px-6 py-2.5 text-sm font-bold text-white shadow-md transition-colors cursor-pointer",
                 isDirty
-                  ? "bg-zinc-950 dark:bg-[#C8102E] shadow-zinc-950/5 hover:bg-zinc-800 dark:hover:bg-[#A60D26] dark:bg-[#C8102E] dark:hover:bg-[#A60D26]"
-                  : "bg-zinc-100 dark:bg-zinc-800/80 hover:bg-zinc-950 dark:bg-[#C8102E] dark:bg-zinc-800/80"
+                  ? "bg-blue-600 shadow-zinc-950/5 hover:bg-blue-700 dark:hover:bg-blue-500 dark:bg-blue-600 dark:hover:bg-blue-500"
+                  : "bg-slate-100/80 dark:bg-white/[0.06] hover:bg-blue-600 dark:bg-white/[0.06]"
               )}
             >
               {isSaving ? (
@@ -532,16 +532,16 @@ export default function SettingsPage() {
       {/* Appearance & 3-Language Switcher */}
       <StaggerItem>
         <Card className="p-5 sm:p-6">
-          <div className="flex items-center gap-2.5 border-b border-zinc-200/80 pb-4 dark:border-zinc-800/80">
-            <Globe className="h-4 w-4 text-[#C8102E] dark:text-zinc-100" />
-            <h2 className="text-base font-bold text-zinc-950 dark:text-zinc-50">
+          <div className="flex items-center gap-2.5 border-b border-slate-200/80 pb-4 dark:border-white/[0.08]">
+            <Globe className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+            <h2 className="text-base font-bold text-slate-900 dark:text-slate-50">
               {t.appearanceSection}
             </h2>
           </div>
 
           <div className="mt-5 space-y-5">
             <div>
-              <div className="mb-2 text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+              <div className="mb-2 text-xs font-semibold text-slate-700 dark:text-slate-300">
                 {t.themeLabel}
               </div>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -551,20 +551,20 @@ export default function SettingsPage() {
                   className={cn(
                     "flex items-center justify-between rounded-xl border p-4 text-left transition-all cursor-pointer",
                     state.theme === "light"
-                      ? "border-zinc-200 bg-zinc-100 dark:bg-zinc-800/80 dark:bg-zinc-800/80"
-                      : "border-zinc-200 bg-white hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900"
+                      ? "border-slate-200/80 bg-slate-100/80 dark:bg-white/[0.06] dark:bg-white/[0.06]"
+                      : "border-slate-200/80 bg-white hover:border-zinc-300 dark:border-white/[0.08] dark:bg-[#151F32]"
                   )}
                 >
                   <span className="flex items-center gap-3">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-900">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200/80 bg-white text-slate-900">
                       <Sun className="h-4 w-4" />
                     </span>
-                    <span className="text-sm font-semibold text-zinc-950 dark:text-zinc-100">
+                    <span className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                       {t.light}
                     </span>
                   </span>
                   {state.theme === "light" && (
-                    <Check className="h-4 w-4 text-[#C8102E]" />
+                    <Check className="h-4 w-4 text-blue-600 dark:text-blue-400" />
                   )}
                 </button>
 
@@ -574,44 +574,44 @@ export default function SettingsPage() {
                   className={cn(
                     "flex items-center justify-between rounded-xl border p-4 text-left transition-all cursor-pointer",
                     state.theme === "dark"
-                      ? "border-zinc-200 bg-zinc-100 dark:bg-zinc-800/80"
-                      : "border-zinc-200 bg-white hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900"
+                      ? "border-slate-200/80 bg-slate-100/80 dark:bg-white/[0.06]"
+                      : "border-slate-200/80 bg-white hover:border-zinc-300 dark:border-white/[0.08] dark:bg-[#151F32]"
                   )}
                 >
                   <span className="flex items-center gap-3">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-800 bg-zinc-950 text-[#FF6B7F]">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-800 bg-zinc-950 text-blue-400">
                       <Moon className="h-4 w-4" />
                     </span>
-                    <span className="text-sm font-semibold text-zinc-950 dark:text-zinc-100">
+                    <span className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                       {t.dark}
                     </span>
                   </span>
                   {state.theme === "dark" && (
-                    <Check className="h-4 w-4 text-[#FF6B7F]" />
+                    <Check className="h-4 w-4 text-blue-400" />
                   )}
                 </button>
               </div>
             </div>
 
             <div>
-              <div className="mb-2 text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+              <div className="mb-2 text-xs font-semibold text-slate-700 dark:text-slate-300">
                 {t.langLabel || "Tizim tili"}
               </div>
-              <div className="flex items-center justify-between rounded-xl border border-zinc-200 bg-zinc-100 dark:bg-zinc-800/80 p-4 dark:border-zinc-700 dark:bg-zinc-800/80">
+              <div className="flex items-center justify-between rounded-xl border border-slate-200/80 bg-slate-100/80 dark:bg-white/[0.06] p-4 dark:border-white/10 dark:bg-white/[0.06]">
                 <div className="flex items-center gap-3">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-zinc-950 dark:bg-[#C8102E] font-mono text-xs font-bold text-white shadow-xs">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-600 tabular-nums text-xs font-bold text-white shadow-xs">
                     UZ
                   </span>
                   <div>
-                    <div className="font-mono text-xs font-bold text-zinc-900 dark:text-zinc-200">
+                    <div className="tabular-nums text-xs font-bold text-slate-900 dark:text-slate-200">
                       O&apos;zbek tili (Lotin yozuvi)
                     </div>
-                    <div className="text-xs text-zinc-600 dark:text-zinc-400">
+                    <div className="text-xs text-slate-600 dark:text-slate-400">
                       Rasmiy Cambridge CDI standartiga to&apos;liq moslashtirilgan interfeys
                     </div>
                   </div>
                 </div>
-                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-zinc-950 dark:bg-[#C8102E] text-white">
+                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-blue-600 text-white">
                   <Check className="h-3.5 w-3.5" />
                 </span>
               </div>
@@ -623,10 +623,10 @@ export default function SettingsPage() {
       {/* Danger / Reset Local Data */}
       <StaggerItem>
         <Card className="p-5 sm:p-6">
-          <h2 className="text-base font-bold text-zinc-950 dark:text-zinc-50">
+          <h2 className="text-base font-bold text-slate-900 dark:text-slate-50">
             {t.dangerSection}
           </h2>
-          <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
             {t.dangerDesc}
           </p>
 

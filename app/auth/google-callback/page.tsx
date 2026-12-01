@@ -102,14 +102,14 @@ export default function GoogleOAuthCallbackPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#FAFAFA] p-6 dark:bg-[#09090B]">
+    <div className="flex min-h-screen items-center justify-center bg-[#F8F9FB] p-6 dark:bg-[#0B1120]">
       <Card className="w-full max-w-md p-6 text-center">
         {error ? (
           <div className="space-y-4">
             <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-red-500/10 text-red-600 dark:text-red-400">
               <AlertCircle className="h-6 w-6" />
             </div>
-            <p className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
+            <p className="text-sm font-medium text-slate-700 dark:text-slate-300">
               {error}
             </p>
             <Link href="/?auth=required" className={btnPrimary}>
@@ -118,8 +118,8 @@ export default function GoogleOAuthCallbackPage() {
           </div>
         ) : (
           <div className="flex flex-col items-center gap-3 py-6">
-            <Loader2 className="h-6 w-6 animate-spin text-[#C8102E] dark:text-zinc-100" />
-            <p className="text-sm font-medium text-zinc-600 dark:text-zinc-400">
+            <Loader2 className="h-6 w-6 animate-spin text-blue-600 dark:text-blue-400" />
+            <p className="text-sm font-medium text-slate-600 dark:text-slate-400">
               {t.verifyingGoogle}
             </p>
           </div>

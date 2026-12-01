@@ -224,29 +224,29 @@ export function AuthScreen({ mode }: AuthScreenProps) {
   return (
     <div className="relative min-h-screen w-full overflow-hidden bg-[#070D12] text-slate-100">
       <div className="pointer-events-none fixed inset-0 bg-gradient-to-b from-zinc-100/70 via-transparent to-transparent" />
-      <div className="pointer-events-none fixed -top-40 left-1/2 h-96 w-[640px] -translate-x-1/2 rounded-full bg-zinc-500/5 blur-3xl" />
+      <div className="pointer-events-none fixed -top-40 left-1/2 h-96 w-[640px] -translate-x-1/2 rounded-full bg-blue-500/5 blur-3xl" />
 
       <div className="relative z-10 mx-auto flex min-h-screen max-w-md flex-col justify-center px-4 py-10 sm:px-6">
         <div className="mb-5 flex items-center justify-between">
           <Link
             href="/"
             prefetch={true}
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/70 px-3 py-1.5 text-xs font-semibold text-slate-300 transition-colors hover:border-zinc-400 hover:text-zinc-950"
+            className="inline-flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/70 px-3 py-1.5 text-xs font-semibold text-slate-300 transition-colors hover:border-zinc-400 hover:text-slate-900"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Bosh sahifaga</span>
           </Link>
 
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-800 bg-zinc-900/80 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-zinc-200">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-800 bg-zinc-900/80 px-3 py-1 tabular-nums text-[10px] font-bold uppercase tracking-widest text-zinc-200">
             <ShieldCheck className="h-3.5 w-3.5" />
             CDI Portal
           </span>
         </div>
 
-        <div className="overflow-hidden rounded-3xl border border-zinc-200 bg-slate-950/90 shadow-[0_24px_80px_rgba(0,0,0,0.65)] backdrop-blur-xl">
+        <div className="overflow-hidden rounded-3xl border border-slate-200/80 bg-slate-950/90 shadow-[0_24px_80px_rgba(0,0,0,0.65)] backdrop-blur-xl">
           <div className="bg-gradient-to-b from-zinc-100/70 via-transparent to-transparent px-6 pt-8 pb-5 text-center sm:px-8">
             <div className="mx-auto inline-flex flex-col items-center">
-              <div className="relative overflow-hidden rounded-2xl border border-zinc-200 bg-[#09090B] p-1 shadow-[0_0_50px_rgba(16,185,129,0.28)]">
+              <div className="relative overflow-hidden rounded-2xl border border-slate-200/80 bg-[#0B1120] p-1 shadow-[0_0_50px_rgba(16,185,129,0.28)]">
                 <Image
                   src="/logo.png"
                   alt="IELTS Nova"
@@ -256,7 +256,7 @@ export function AuthScreen({ mode }: AuthScreenProps) {
                   className="h-auto w-56 sm:w-64 object-contain rounded-xl"
                 />
               </div>
-              <p className="mt-3 text-[11px] font-bold tracking-[0.28em] text-[#FF6B7F] uppercase">
+              <p className="mt-3 text-[11px] font-bold tracking-[0.28em] text-blue-400 uppercase">
                 LEARN • PRACTICE • SUCCEED
               </p>
             </div>
@@ -282,7 +282,7 @@ export function AuthScreen({ mode }: AuthScreenProps) {
                 className={cn(
                   "rounded-lg py-2 text-center text-xs font-semibold transition-colors",
                   !isRegister
-                    ? "bg-zinc-950 dark:bg-[#C8102E] text-white shadow-sm"
+                    ? "bg-blue-600 text-white shadow-sm"
                     : "text-slate-400 hover:text-slate-200"
                 )}
               >
@@ -294,7 +294,7 @@ export function AuthScreen({ mode }: AuthScreenProps) {
                 className={cn(
                   "rounded-lg py-2 text-center text-xs font-semibold transition-colors",
                   isRegister
-                    ? "bg-zinc-950 dark:bg-[#C8102E] text-white shadow-sm"
+                    ? "bg-blue-600 text-white shadow-sm"
                     : "text-slate-400 hover:text-slate-200"
                 )}
               >
@@ -307,34 +307,34 @@ export function AuthScreen({ mode }: AuthScreenProps) {
                 <>
                   <div>
                     <label className="block text-xs font-semibold text-slate-300">
-                      Ism va familiya <span className="text-[#FF6B7F]">*</span>
+                      Ism va familiya <span className="text-blue-400">*</span>
                     </label>
                     <div className="relative mt-1.5">
-                      <User className="pointer-events-none absolute top-3.5 left-3.5 h-4 w-4 text-[#FF6B7F]" />
+                      <User className="pointer-events-none absolute top-3.5 left-3.5 h-4 w-4 text-blue-400" />
                       <input
                         type="text"
                         required
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
                         placeholder="Masalan, Sardor Alimov"
-                        className="w-full rounded-xl border border-slate-800 bg-slate-900/90 py-2.5 pr-4 pl-10 text-sm text-white placeholder:text-slate-500 focus:border-zinc-900 dark:focus:border-zinc-400 focus:ring-2 focus:ring-zinc-900/15 dark:focus:ring-zinc-400/20 focus:outline-none"
+                        className="w-full rounded-xl border border-slate-800 bg-slate-900/90 py-2.5 pr-4 pl-10 text-sm text-white placeholder:text-slate-500 focus:border-blue-500 dark:focus:border-blue-400 focus:ring-2 focus:ring-zinc-900/15 dark:focus:ring-zinc-400/20 focus:outline-none"
                       />
                     </div>
                   </div>
 
                   <div>
                     <label className="block text-xs font-semibold text-slate-300">
-                      Telefon raqam <span className="text-[#FF6B7F]">*</span>
+                      Telefon raqam <span className="text-blue-400">*</span>
                     </label>
                     <div className="relative mt-1.5">
-                      <Phone className="pointer-events-none absolute top-3.5 left-3.5 h-4 w-4 text-[#FF6B7F]" />
+                      <Phone className="pointer-events-none absolute top-3.5 left-3.5 h-4 w-4 text-blue-400" />
                       <input
                         type="tel"
                         required
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="+998 90 123 45 67"
-                        className="w-full rounded-xl border border-slate-800 bg-slate-900/90 py-2.5 pr-4 pl-10 font-mono text-sm text-white placeholder:text-slate-500 focus:border-zinc-900 dark:focus:border-zinc-400 focus:ring-2 focus:ring-zinc-900/15 dark:focus:ring-zinc-400/20 focus:outline-none"
+                        className="w-full rounded-xl border border-slate-800 bg-slate-900/90 py-2.5 pr-4 pl-10 tabular-nums text-sm text-white placeholder:text-slate-500 focus:border-blue-500 dark:focus:border-blue-400 focus:ring-2 focus:ring-zinc-900/15 dark:focus:ring-zinc-400/20 focus:outline-none"
                       />
                     </div>
                   </div>
@@ -343,27 +343,27 @@ export function AuthScreen({ mode }: AuthScreenProps) {
 
               <div>
                 <label className="block text-xs font-semibold text-slate-300">
-                  Elektron pochta <span className="text-[#FF6B7F]">*</span>
+                  Elektron pochta <span className="text-blue-400">*</span>
                 </label>
                 <div className="relative mt-1.5">
-                  <Mail className="pointer-events-none absolute top-3.5 left-3.5 h-4 w-4 text-[#FF6B7F]" />
+                  <Mail className="pointer-events-none absolute top-3.5 left-3.5 h-4 w-4 text-blue-400" />
                   <input
                     type="email"
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="namuna@gmail.com"
-                    className="w-full rounded-xl border border-slate-800 bg-slate-900/90 py-2.5 pr-4 pl-10 text-sm text-white placeholder:text-slate-500 focus:border-zinc-900 dark:focus:border-zinc-400 focus:ring-2 focus:ring-zinc-900/15 dark:focus:ring-zinc-400/20 focus:outline-none"
+                    className="w-full rounded-xl border border-slate-800 bg-slate-900/90 py-2.5 pr-4 pl-10 text-sm text-white placeholder:text-slate-500 focus:border-blue-500 dark:focus:border-blue-400 focus:ring-2 focus:ring-zinc-900/15 dark:focus:ring-zinc-400/20 focus:outline-none"
                   />
                 </div>
               </div>
 
               <div>
                 <label className="block text-xs font-semibold text-slate-300">
-                  Parol <span className="text-[#FF6B7F]">*</span>
+                  Parol <span className="text-blue-400">*</span>
                 </label>
                 <div className="relative mt-1.5">
-                  <Lock className="pointer-events-none absolute top-3.5 left-3.5 h-4 w-4 text-[#FF6B7F]" />
+                  <Lock className="pointer-events-none absolute top-3.5 left-3.5 h-4 w-4 text-blue-400" />
                   <input
                     type={showPassword ? "text" : "password"}
                     required
@@ -371,7 +371,7 @@ export function AuthScreen({ mode }: AuthScreenProps) {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Kamida 6 ta belgi"
-                    className="w-full rounded-xl border border-slate-800 bg-slate-900/90 py-2.5 pr-10 pl-10 text-sm text-white placeholder:text-slate-500 focus:border-zinc-900 dark:focus:border-zinc-400 focus:ring-2 focus:ring-zinc-900/15 dark:focus:ring-zinc-400/20 focus:outline-none"
+                    className="w-full rounded-xl border border-slate-800 bg-slate-900/90 py-2.5 pr-10 pl-10 text-sm text-white placeholder:text-slate-500 focus:border-blue-500 dark:focus:border-blue-400 focus:ring-2 focus:ring-zinc-900/15 dark:focus:ring-zinc-400/20 focus:outline-none"
                   />
                   <button
                     type="button"
@@ -400,9 +400,9 @@ export function AuthScreen({ mode }: AuthScreenProps) {
                         type="button"
                         onClick={() => setTargetBand(band)}
                         className={cn(
-                          "rounded-lg border py-1.5 font-mono text-xs font-bold transition-colors cursor-pointer",
+                          "rounded-lg border py-1.5 tabular-nums text-xs font-bold transition-colors cursor-pointer",
                           targetBand === band
-                            ? "border-zinc-200 bg-zinc-100 dark:bg-zinc-800/80 text-zinc-200"
+                            ? "border-slate-200/80 bg-slate-100/80 dark:bg-white/[0.06] text-zinc-200"
                             : "border-slate-800 bg-slate-900/80 text-slate-400 hover:border-slate-700"
                         )}
                       >
@@ -423,7 +423,7 @@ export function AuthScreen({ mode }: AuthScreenProps) {
               <button
                 type="submit"
                 disabled={loading}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-zinc-950 dark:bg-[#C8102E] px-4 py-3 text-sm font-bold text-white shadow-lg shadow-zinc-950/5 transition-colors hover:bg-zinc-800 dark:hover:bg-[#A60D26] disabled:opacity-60 cursor-pointer"
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-3 text-sm font-bold text-white shadow-lg shadow-zinc-950/5 transition-colors hover:bg-blue-700 dark:hover:bg-blue-500 disabled:opacity-60 cursor-pointer"
               >
                 <span>
                   {loading

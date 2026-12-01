@@ -539,9 +539,9 @@ export default function AdminPanelPage() {
 
   if (checkingAuth) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#FAFAFA] dark:bg-[#09090B]">
-        <div className="flex items-center gap-2.5 text-sm font-semibold text-zinc-500 dark:text-zinc-400">
-          <span className="h-4 w-4 animate-spin rounded-full border-2 border-zinc-200 border-t-transparent" />
+      <div className="flex min-h-screen items-center justify-center bg-[#F8F9FB] dark:bg-[#0B1120]">
+        <div className="flex items-center gap-2.5 text-sm font-semibold text-slate-500 dark:text-slate-400">
+          <span className="h-4 w-4 animate-spin rounded-full border-2 border-slate-200/80 border-t-transparent" />
           <span>Shaxsiy Adminlar paneli tekshirilmoqda...</span>
         </div>
       </div>
@@ -553,32 +553,32 @@ export default function AdminPanelPage() {
   // =========================================================================
   if (!authenticated) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#09090b] px-4 py-10 text-zinc-100">
+      <div className="flex min-h-screen items-center justify-center bg-[#0B1120] px-4 py-10 text-zinc-100">
         <div className="w-full max-w-md">
           <div className="mb-5 flex items-center justify-between">
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-[#111113] px-3 py-1.5 text-xs font-semibold text-zinc-400 hover:border-zinc-600 hover:text-white"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-[#111827] px-3 py-1.5 text-xs font-semibold text-slate-400 hover:border-zinc-600 hover:text-white"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               <span>Bosh sahifaga</span>
             </Link>
-            <span className="inline-flex items-center gap-1.5 rounded-md border border-zinc-800 bg-[#111113] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-zinc-400">
+            <span className="inline-flex items-center gap-1.5 rounded-md border border-zinc-800 bg-[#111827] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-slate-400">
               <Shield className="h-3.5 w-3.5" />
               SHAXSIY ADMINLAR
             </span>
           </div>
 
-          <div className="overflow-hidden rounded-xl border border-zinc-800 bg-[#111113] shadow-2xl">
+          <div className="overflow-hidden rounded-xl border border-zinc-800 bg-[#111827] shadow-2xl">
             <div className="p-7">
               <div className="mb-6 text-center">
-                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl border border-zinc-700 bg-[#18181b] text-white">
+                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl border border-zinc-700 bg-[#151F32] text-white">
                   <ShieldCheck className="h-6 w-6" />
                 </div>
                 <h1 className="mt-4 text-xl font-bold tracking-tight text-white">
                   Shaxsiy Adminlar Paneli
                 </h1>
-                <p className="mt-1.5 text-xs text-zinc-400">
+                <p className="mt-1.5 text-xs text-slate-400">
                   Admin panelga kirish uchun login va parolingizni kiriting.
                 </p>
               </div>
@@ -589,7 +589,7 @@ export default function AdminPanelPage() {
                     Login
                   </label>
                   <div className="relative mt-1.5">
-                    <User className="pointer-events-none absolute top-3.5 left-3.5 h-4 w-4 text-zinc-500" />
+                    <User className="pointer-events-none absolute top-3.5 left-3.5 h-4 w-4 text-slate-500" />
                     <input
                       type="text"
                       data-testid="admin-login-email"
@@ -599,7 +599,7 @@ export default function AdminPanelPage() {
                       value={loginEmail}
                       onChange={(e) => setLoginEmail(e.target.value)}
                       placeholder="Login"
-                      className="w-full rounded-lg border border-zinc-800 bg-[#18181b] py-3 pr-4 pl-10 text-sm font-medium text-white placeholder:text-zinc-600 focus:border-zinc-400 focus:outline-none"
+                      className="w-full rounded-lg border border-zinc-800 bg-[#151F32] py-3 pr-4 pl-10 text-sm font-medium text-white placeholder:text-slate-600 focus:border-zinc-400 focus:outline-none"
                     />
                   </div>
                 </div>
@@ -609,7 +609,7 @@ export default function AdminPanelPage() {
                     Parol
                   </label>
                   <div className="relative mt-1.5">
-                    <Lock className="pointer-events-none absolute top-3.5 left-3.5 h-4 w-4 text-zinc-500" />
+                    <Lock className="pointer-events-none absolute top-3.5 left-3.5 h-4 w-4 text-slate-500" />
                     <input
                       type={showLoginPass ? "text" : "password"}
                       data-testid="admin-login-password"
@@ -618,12 +618,12 @@ export default function AdminPanelPage() {
                       value={loginPassword}
                       onChange={(e) => setLoginPassword(e.target.value)}
                       placeholder="Parol"
-                      className="w-full rounded-lg border border-zinc-800 bg-[#18181b] py-3 pr-10 pl-10 text-sm font-medium text-white placeholder:text-zinc-600 focus:border-zinc-400 focus:outline-none"
+                      className="w-full rounded-lg border border-zinc-800 bg-[#151F32] py-3 pr-10 pl-10 text-sm font-medium text-white placeholder:text-slate-600 focus:border-zinc-400 focus:outline-none"
                     />
                     <button
                       type="button"
                       onClick={() => setShowLoginPass((v) => !v)}
-                      className="absolute top-3 right-3 text-zinc-400 hover:text-zinc-200 cursor-pointer"
+                      className="absolute top-3 right-3 text-slate-400 hover:text-zinc-200 cursor-pointer"
                     >
                       {showLoginPass ? (
                         <EyeOff className="h-4 w-4" />
@@ -648,7 +648,7 @@ export default function AdminPanelPage() {
                   type="submit"
                   data-testid="admin-login-submit"
                   disabled={loginLoading}
-                  className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-white px-4 py-3 text-sm font-bold text-zinc-950 transition-colors hover:bg-zinc-200 disabled:opacity-60"
+                  className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-3 text-sm font-semibold text-white shadow-sm shadow-blue-600/20 transition-colors hover:bg-blue-500 disabled:opacity-60"
                 >
                   <ShieldCheck className="h-4 w-4" />
                   <span>
@@ -667,7 +667,7 @@ export default function AdminPanelPage() {
   // AUTHENTICATED ADMIN DASHBOARD
   // =========================================================================
   return (
-    <div className="dark min-h-screen bg-[#09090b] text-zinc-100">
+    <div className="dark min-h-screen bg-[#0B1120] text-zinc-100">
       {/* Toast Notification */}
       <AnimatePresence>
         {toast && (
@@ -678,7 +678,7 @@ export default function AdminPanelPage() {
             className={cn(
               "fixed top-20 right-5 z-50 flex items-center gap-2 rounded-lg border px-4 py-2.5 text-xs font-bold shadow-xl backdrop-blur-md",
               toast.type === "ok"
-                ? "border-zinc-700 bg-white text-zinc-950"
+                ? "border-zinc-700 bg-white text-slate-900"
                 : "border-red-800 bg-red-950 text-red-200"
             )}
           >
@@ -693,24 +693,24 @@ export default function AdminPanelPage() {
       </AnimatePresence>
 
       {/* Top Sticky Serious Dark Admin Header */}
-      <header className="sticky top-0 z-30 border-b border-zinc-800 bg-[#111113]/95 px-4 py-3 backdrop-blur-md sm:px-6">
+      <header className="sticky top-0 z-30 border-b border-zinc-800 bg-[#111827]/95 px-4 py-3 backdrop-blur-md sm:px-6">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <BrandLogo href="/dashboard" subtitle="CDI ADMIN" />
-            <span className="hidden items-center gap-1.5 rounded border border-zinc-700 bg-[#18181b] px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-zinc-300 sm:inline-flex">
+            <span className="hidden items-center gap-1.5 rounded border border-zinc-700 bg-[#151F32] px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-zinc-300 sm:inline-flex">
               <ShieldCheck className="h-3 w-3" />
               PROCTOR &amp; ADMIN
             </span>
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="hidden rounded-md border border-zinc-800 bg-[#18181b] px-2.5 py-1.5 font-mono text-[11px] font-medium text-zinc-400 md:inline">
+            <span className="hidden rounded-md border border-zinc-800 bg-[#151F32] px-2.5 py-1.5 font-mono text-[11px] font-medium text-slate-400 md:inline">
               {adminEmail}
             </span>
 
             <Link
               href="/exam"
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-zinc-700 bg-[#18181b] px-3 text-xs font-semibold text-zinc-200 hover:border-zinc-500 hover:text-white"
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-zinc-700 bg-[#151F32] px-3 text-xs font-semibold text-zinc-200 hover:border-zinc-500 hover:text-white"
             >
               <ClipboardList className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">/exam Zali</span>
@@ -718,7 +718,7 @@ export default function AdminPanelPage() {
 
             <Link
               href="/dashboard"
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-zinc-800 bg-[#18181b] px-3 text-xs font-semibold text-zinc-300 hover:border-zinc-600 hover:text-white"
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-zinc-800 bg-[#151F32] px-3 text-xs font-semibold text-zinc-300 hover:border-zinc-600 hover:text-white"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">Kabinet</span>
@@ -728,7 +728,7 @@ export default function AdminPanelPage() {
               type="button"
               data-testid="admin-logout-btn"
               onClick={() => void handleAdminLogout()}
-              className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg border border-zinc-800 bg-[#18181b] px-3 text-xs font-semibold text-zinc-300 hover:border-red-800 hover:bg-red-950/40 hover:text-red-300"
+              className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg border border-zinc-800 bg-[#151F32] px-3 text-xs font-semibold text-zinc-300 hover:border-red-800 hover:bg-red-950/40 hover:text-red-300"
             >
               <LogOut className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">Chiqish</span>
@@ -745,8 +745,8 @@ export default function AdminPanelPage() {
             className={cn(
               "inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-bold transition",
               activeSection === "mock_exams"
-                ? "bg-white text-zinc-950"
-                : "border border-zinc-800 bg-[#18181b] text-zinc-400 hover:border-zinc-600 hover:text-white"
+                ? "bg-white text-slate-900"
+                : "border border-zinc-800 bg-[#151F32] text-slate-400 hover:border-zinc-600 hover:text-white"
             )}
           >
             <ClipboardList className="h-3.5 w-3.5" />
@@ -760,8 +760,8 @@ export default function AdminPanelPage() {
             className={cn(
               "inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-bold transition",
               activeSection === "practice_tests"
-                ? "bg-white text-zinc-950"
-                : "border border-zinc-800 bg-[#18181b] text-zinc-400 hover:border-zinc-600 hover:text-white"
+                ? "bg-white text-slate-900"
+                : "border border-zinc-800 bg-[#151F32] text-slate-400 hover:border-zinc-600 hover:text-white"
             )}
           >
             <Sparkles className="h-3.5 w-3.5" />
@@ -775,8 +775,8 @@ export default function AdminPanelPage() {
             className={cn(
               "inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-bold transition",
               activeSection === "mock_results"
-                ? "bg-white text-zinc-950"
-                : "border border-zinc-800 bg-[#18181b] text-zinc-400 hover:border-zinc-600 hover:text-white"
+                ? "bg-white text-slate-900"
+                : "border border-zinc-800 bg-[#151F32] text-slate-400 hover:border-zinc-600 hover:text-white"
             )}
           >
             <Trophy className="h-3.5 w-3.5" />
@@ -790,8 +790,8 @@ export default function AdminPanelPage() {
             className={cn(
               "inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-bold transition",
               activeSection === "users"
-                ? "bg-white text-zinc-950"
-                : "border border-zinc-800 bg-[#18181b] text-zinc-400 hover:border-zinc-600 hover:text-white"
+                ? "bg-white text-slate-900"
+                : "border border-zinc-800 bg-[#151F32] text-slate-400 hover:border-zinc-600 hover:text-white"
             )}
           >
             <Users className="h-3.5 w-3.5" />
@@ -819,10 +819,10 @@ export default function AdminPanelPage() {
             {/* Title Row */}
             <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-black tracking-tight text-zinc-950 sm:text-3xl dark:text-white">
+            <h1 className="text-2xl font-black tracking-tight text-slate-900 sm:text-3xl dark:text-white">
               Shaxsiy Adminlar — Foydalanuvchilar Boshqaruvi
             </h1>
-            <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
               Saytga kirgan barcha foydalanuvchilarning ism-familiyasi, emaili, paroli, telefon raqami va paketlarini real vaqtda sozlang.
             </p>
           </div>
@@ -831,7 +831,7 @@ export default function AdminPanelPage() {
             <button
               type="button"
               onClick={() => void fetchUsers()}
-              className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-zinc-200 bg-white px-3.5 text-xs font-bold text-zinc-700 hover:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 cursor-pointer"
+              className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-slate-200/80 bg-white px-3.5 text-xs font-bold text-slate-700 hover:border-zinc-400 dark:border-white/[0.08] dark:bg-[#151F32] dark:text-slate-200 cursor-pointer"
             >
               <RefreshCw className={cn("h-3.5 w-3.5", loadingUsers && "animate-spin")} />
               <span>Yangilash</span>
@@ -840,7 +840,7 @@ export default function AdminPanelPage() {
               type="button"
               data-testid="admin-add-user-btn"
               onClick={openCreateModal}
-              className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-zinc-950 dark:bg-[#C8102E] px-4 text-xs font-bold text-white shadow-sm shadow-zinc-950/5 hover:bg-zinc-800 dark:hover:bg-[#A60D26] dark:hover:bg-[#A60D26] cursor-pointer"
+              className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-blue-600 px-4 text-xs font-bold text-white shadow-sm shadow-zinc-950/5 hover:bg-blue-700 dark:hover:bg-blue-500 dark:hover:bg-blue-500 cursor-pointer"
             >
               <Plus className="h-4 w-4" />
               <span>Foydalanuvchi qo&apos;shish</span>
@@ -850,35 +850,35 @@ export default function AdminPanelPage() {
 
         {/* KPI Cards */}
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-          <div className="rounded-2xl border border-zinc-200/90 bg-white p-4 shadow-2xs dark:border-zinc-800 dark:bg-[#111113]">
-            <div className="flex items-center justify-between text-xs font-semibold text-zinc-500 dark:text-zinc-400">
+          <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-2xs dark:border-white/[0.08] dark:bg-[#111827]">
+            <div className="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
               <span>Jami foydalanuvchilar</span>
-              <Users className="h-4 w-4 text-[#C8102E] dark:text-zinc-100" />
+              <Users className="h-4 w-4 text-blue-600 dark:text-blue-400" />
             </div>
             <div
               data-testid="admin-stat-total"
-              className="mt-2 font-mono text-3xl font-black text-zinc-950 dark:text-white"
+              className="mt-2 font-mono text-3xl font-black text-slate-900 dark:text-white"
             >
               {stats.total}
             </div>
           </div>
 
-          <div className="rounded-2xl border border-zinc-200/90 bg-white p-4 shadow-2xs dark:border-zinc-800 dark:bg-[#111113]">
-            <div className="flex items-center justify-between text-xs font-semibold text-zinc-500 dark:text-zinc-400">
+          <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-2xs dark:border-white/[0.08] dark:bg-[#111827]">
+            <div className="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
               <span>Free Paket</span>
-              <User className="h-4 w-4 text-zinc-500" />
+              <User className="h-4 w-4 text-slate-500" />
             </div>
-            <div className="mt-2 font-mono text-3xl font-black text-zinc-700 dark:text-zinc-200">
+            <div className="mt-2 font-mono text-3xl font-black text-slate-700 dark:text-slate-200">
               {stats.free}
             </div>
           </div>
 
-          <div className="rounded-2xl border border-zinc-200 bg-zinc-50 p-4 shadow-2xs dark:border-zinc-700 dark:bg-zinc-800/80">
-            <div className="flex items-center justify-between text-xs font-semibold text-zinc-900 dark:text-zinc-200">
+          <div className="rounded-2xl border border-slate-200/80 bg-slate-50/80 p-4 shadow-2xs dark:border-white/10 dark:bg-white/[0.06]">
+            <div className="flex items-center justify-between text-xs font-semibold text-slate-900 dark:text-slate-200">
               <span>Pro Paket</span>
-              <Sparkles className="h-4 w-4 text-[#C8102E] dark:text-zinc-100" />
+              <Sparkles className="h-4 w-4 text-blue-600 dark:text-blue-400" />
             </div>
-            <div className="mt-2 font-mono text-3xl font-black text-zinc-900 dark:text-zinc-100">
+            <div className="mt-2 font-mono text-3xl font-black text-slate-900 dark:text-slate-100">
               {stats.pro}
             </div>
           </div>
@@ -895,16 +895,16 @@ export default function AdminPanelPage() {
         </div>
 
         {/* Search + Filters Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-zinc-200/90 bg-white p-3.5 shadow-2xs dark:border-zinc-800 dark:bg-[#111113]">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white p-3.5 shadow-2xs dark:border-white/[0.08] dark:bg-[#111827]">
           <div className="relative min-w-[240px] flex-1">
-            <Search className="pointer-events-none absolute top-3 left-3.5 h-4 w-4 text-zinc-400" />
+            <Search className="pointer-events-none absolute top-3 left-3.5 h-4 w-4 text-slate-400" />
             <input
               type="text"
               data-testid="admin-search-input"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Ism, email yoki telefon raqam bo'yicha qidirish..."
-              className="w-full rounded-xl border border-zinc-200 bg-zinc-50 py-2 pr-4 pl-10 text-sm text-zinc-950 placeholder:text-zinc-400 focus:border-zinc-900 dark:focus:border-zinc-400 focus:bg-white focus:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+              className="w-full rounded-xl border border-slate-200/80 bg-slate-50/80 py-2 pr-4 pl-10 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 dark:focus:border-blue-400 focus:bg-white focus:outline-none dark:border-white/[0.08] dark:bg-[#151F32] dark:text-slate-100"
             />
           </div>
 
@@ -917,8 +917,8 @@ export default function AdminPanelPage() {
                 className={cn(
                   "rounded-xl px-3 py-1.5 font-mono text-xs font-bold uppercase transition-colors cursor-pointer",
                   planFilter === p
-                    ? "bg-zinc-950 dark:bg-[#C8102E] text-white shadow-xs"
-                    : "border border-zinc-200 bg-white text-zinc-600 hover:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400"
+                    ? "bg-blue-600 text-white shadow-xs"
+                    : "border border-slate-200/80 bg-white text-slate-600 hover:border-zinc-400 dark:border-white/[0.08] dark:bg-[#151F32] dark:text-slate-400"
                 )}
               >
                 {p === "all" ? "Barchasi" : p}
@@ -928,7 +928,7 @@ export default function AdminPanelPage() {
             <button
               type="button"
               onClick={() => setShowAllPasswords((v) => !v)}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-xs font-semibold text-zinc-700 hover:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200/80 bg-slate-50/80 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-zinc-400 dark:border-white/[0.08] dark:bg-[#151F32] dark:text-slate-300 cursor-pointer"
             >
               {showAllPasswords ? (
                 <EyeOff className="h-3.5 w-3.5" />
@@ -941,11 +941,11 @@ export default function AdminPanelPage() {
         </div>
 
         {/* Users Table */}
-        <div className="overflow-hidden rounded-2xl border border-zinc-200/90 bg-white shadow-sm dark:border-zinc-800 dark:bg-[#111113]">
+        <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm dark:border-white/[0.08] dark:bg-[#111827]">
           <div className="overflow-x-auto">
             <table className="w-full border-collapse text-left">
               <thead>
-                <tr className="border-b border-zinc-200 bg-zinc-50/90 font-mono text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:border-zinc-800 dark:bg-zinc-900/70 dark:text-zinc-400">
+                <tr className="border-b border-slate-200/80 bg-slate-50/80 font-mono text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:border-white/[0.08] dark:bg-[#151F32] dark:text-slate-400">
                   <th className="py-3.5 pr-3 pl-5">Foydalanuvchi</th>
                   <th className="px-4 py-3.5">Email &amp; Parol</th>
                   <th className="px-4 py-3.5">Telefon raqam</th>
@@ -954,12 +954,12 @@ export default function AdminPanelPage() {
                   <th className="py-3.5 pr-5 pl-3 text-right">Amallar</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-200/80 dark:divide-zinc-800/80">
+              <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06]">
                 {filteredUsers.length === 0 ? (
                   <tr>
                     <td
                       colSpan={6}
-                      className="px-6 py-12 text-center text-sm text-zinc-500 dark:text-zinc-400"
+                      className="px-6 py-12 text-center text-sm text-slate-500 dark:text-slate-400"
                     >
                       Hech qanday foydalanuvchi topilmadi.
                     </td>
@@ -980,24 +980,24 @@ export default function AdminPanelPage() {
                       <tr
                         key={u.email}
                         data-testid={`admin-user-row-${u.email}`}
-                        className="transition-colors hover:bg-zinc-50/80 dark:hover:bg-zinc-900/40"
+                        className="transition-colors hover:bg-slate-50/80 dark:hover:bg-zinc-900/40"
                       >
                         {/* User Info */}
                         <td className="py-4 pr-3 pl-5 align-top">
                           <div className="flex items-start gap-3">
-                            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-zinc-100 dark:bg-zinc-800/80 font-mono text-sm font-black text-zinc-900 dark:bg-zinc-800/80 dark:text-zinc-200">
+                            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-100/80 dark:bg-white/[0.06] font-mono text-sm font-black text-slate-900 dark:bg-white/[0.06] dark:text-slate-200">
                               {(u.name?.[0] || "U").toUpperCase()}
                             </span>
                             <div className="min-w-0">
-                              <div className="flex items-center gap-1.5 font-bold text-zinc-950 dark:text-zinc-100">
+                              <div className="flex items-center gap-1.5 font-bold text-slate-900 dark:text-slate-100">
                                 <span className="truncate">{u.name}</span>
                                 {u.role === "admin" && (
-                                  <span className="rounded bg-zinc-950 dark:bg-[#C8102E] px-1.5 py-0.5 font-mono text-[9px] font-black text-white">
+                                  <span className="rounded bg-blue-600 px-1.5 py-0.5 font-mono text-[9px] font-black text-white">
                                     ADMIN
                                   </span>
                                 )}
                               </div>
-                              <div className="mt-0.5 font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
+                              <div className="mt-0.5 font-mono text-[11px] text-slate-500 dark:text-slate-400">
                                 Band maqsad: {u.targetBand.toFixed(1)} · Testlar: {u.attemptsCount}
                               </div>
                             </div>
@@ -1006,11 +1006,11 @@ export default function AdminPanelPage() {
 
                         {/* Email & Password */}
                         <td className="px-4 py-4 align-top">
-                          <div className="font-mono text-xs font-bold text-zinc-900 dark:text-zinc-100">
+                          <div className="font-mono text-xs font-bold text-slate-900 dark:text-slate-100">
                             {u.email}
                           </div>
                           <div className="mt-1.5 flex items-center gap-2">
-                            <span className="rounded-md border border-zinc-200 bg-zinc-50 px-2 py-0.5 font-mono text-[11px] text-zinc-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300">
+                            <span className="rounded-md border border-slate-200/80 bg-slate-50/80 px-2 py-0.5 font-mono text-[11px] text-slate-700 dark:border-white/10 dark:bg-[#151F32] dark:text-slate-300">
                               {u.password
                                 ? passVisible
                                   ? u.password
@@ -1026,7 +1026,7 @@ export default function AdminPanelPage() {
                                     [u.email]: !prev[u.email],
                                   }))
                                 }
-                                className="text-zinc-400 hover:text-zinc-950 cursor-pointer"
+                                className="text-slate-400 hover:text-slate-900 cursor-pointer"
                               >
                                 {passVisible ? (
                                   <EyeOff className="h-3.5 w-3.5" />
@@ -1041,12 +1041,12 @@ export default function AdminPanelPage() {
                         {/* Phone */}
                         <td className="px-4 py-4 align-top">
                           {u.phone ? (
-                            <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-zinc-800 dark:text-zinc-200">
-                              <Phone className="h-3.5 w-3.5 text-[#C8102E] dark:text-zinc-100" />
+                            <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-zinc-800 dark:text-slate-200">
+                              <Phone className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
                               {u.phone}
                             </span>
                           ) : (
-                            <span className="text-xs italic text-zinc-400">
+                            <span className="text-xs italic text-slate-400">
                               Kiritilmagan
                             </span>
                           )}
@@ -1054,7 +1054,7 @@ export default function AdminPanelPage() {
 
                         {/* Instant Package Switcher */}
                         <td className="px-4 py-4 align-top">
-                          <div className="inline-flex rounded-xl border border-zinc-200 bg-zinc-50 p-0.5 dark:border-zinc-800 dark:bg-zinc-900">
+                          <div className="inline-flex rounded-xl border border-slate-200/80 bg-slate-50/80 p-0.5 dark:border-white/[0.08] dark:bg-[#151F32]">
                             {PLANS.map((p) => {
                               const active = u.plan === p;
                               return (
@@ -1072,9 +1072,9 @@ export default function AdminPanelPage() {
                                       ? p === "elite"
                                         ? "bg-amber-500 text-white shadow-xs"
                                         : p === "pro"
-                                          ? "bg-zinc-950 dark:bg-[#C8102E] text-white shadow-xs"
-                                          : "bg-zinc-800 text-white dark:bg-zinc-200 dark:text-zinc-950"
-                                      : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+                                          ? "bg-blue-600 text-white shadow-xs"
+                                          : "bg-zinc-800 text-white dark:bg-zinc-200 dark:text-slate-900"
+                                      : "text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-zinc-100"
                                   )}
                                 >
                                   {p}
@@ -1085,7 +1085,7 @@ export default function AdminPanelPage() {
                         </td>
 
                         {/* Created Date */}
-                        <td className="px-4 py-4 align-top font-mono text-xs text-zinc-500 dark:text-zinc-400">
+                        <td className="px-4 py-4 align-top font-mono text-xs text-slate-500 dark:text-slate-400">
                           {createdLabel}
                         </td>
 
@@ -1096,7 +1096,7 @@ export default function AdminPanelPage() {
                               type="button"
                               data-testid={`admin-edit-${u.email}`}
                               onClick={() => openEditModal(u)}
-                              className="inline-flex items-center gap-1 rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-zinc-700 hover:border-zinc-400 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 cursor-pointer"
+                              className="inline-flex items-center gap-1 rounded-lg border border-slate-200/80 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:border-zinc-400 hover:text-slate-900 dark:border-white/[0.08] dark:bg-[#151F32] dark:text-slate-200 cursor-pointer"
                             >
                               <Edit3 className="h-3.5 w-3.5" />
                               <span>Tahrirlash</span>
@@ -1115,7 +1115,7 @@ export default function AdminPanelPage() {
                                   <button
                                     type="button"
                                     onClick={() => setConfirmDeleteEmail(null)}
-                                    className="rounded-lg border border-zinc-200 px-2 py-1.5 text-xs font-semibold text-zinc-600 dark:border-zinc-700 dark:text-zinc-300 cursor-pointer"
+                                    className="rounded-lg border border-slate-200/80 px-2 py-1.5 text-xs font-semibold text-slate-600 dark:border-white/10 dark:text-slate-300 cursor-pointer"
                                   >
                                     Yo&apos;q
                                   </button>
@@ -1125,7 +1125,7 @@ export default function AdminPanelPage() {
                                   type="button"
                                   onClick={() => setConfirmDeleteEmail(u.email)}
                                   title="O'chirish"
-                                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-200 text-zinc-400 hover:border-red-300 hover:bg-red-50 hover:text-red-600 dark:border-zinc-800 dark:hover:border-red-900 dark:hover:bg-red-950/40 cursor-pointer"
+                                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200/80 text-slate-400 hover:border-red-300 hover:bg-red-50 hover:text-red-600 dark:border-white/[0.08] dark:hover:border-red-900 dark:hover:bg-red-950/40 cursor-pointer"
                                 >
                                   <Trash2 className="h-3.5 w-3.5" />
                                 </button>
@@ -1162,10 +1162,10 @@ export default function AdminPanelPage() {
               initial={{ opacity: 0, scale: 0.95, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 12 }}
-              className="relative z-10 w-full max-w-md overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-2xl dark:border-zinc-800 dark:bg-[#111113]"
+              className="relative z-10 w-full max-w-md overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-2xl dark:border-white/[0.08] dark:bg-[#111827]"
             >
-              <div className="flex items-center justify-between border-b border-zinc-200 px-6 py-4 dark:border-zinc-800">
-                <h2 className="text-base font-extrabold text-zinc-950 dark:text-white">
+              <div className="flex items-center justify-between border-b border-slate-200/80 px-6 py-4 dark:border-white/[0.08]">
+                <h2 className="text-base font-extrabold text-slate-900 dark:text-white">
                   {modalMode === "create"
                     ? "Yangi foydalanuvchi qo'shish"
                     : "Foydalanuvchini tahrirlash"}
@@ -1173,7 +1173,7 @@ export default function AdminPanelPage() {
                 <button
                   type="button"
                   onClick={() => setModalMode(null)}
-                  className="flex h-8 w-8 items-center justify-center rounded-lg text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
+                  className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100/80 dark:hover:bg-zinc-800 cursor-pointer"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -1181,7 +1181,7 @@ export default function AdminPanelPage() {
 
               <form onSubmit={handleModalSave} className="space-y-4 p-6">
                 <div>
-                  <label className="block text-xs font-bold text-zinc-700 dark:text-zinc-300">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300">
                     Ism va familiya *
                   </label>
                   <input
@@ -1190,12 +1190,12 @@ export default function AdminPanelPage() {
                     value={formName}
                     onChange={(e) => setFormName(e.target.value)}
                     placeholder="Sardor Alimov"
-                    className="mt-1.5 w-full rounded-xl border border-zinc-200 bg-white px-3.5 py-2.5 text-sm font-semibold text-zinc-950 focus:border-zinc-900 dark:focus:border-zinc-400 focus:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+                    className="mt-1.5 w-full rounded-xl border border-slate-200/80 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:border-blue-500 dark:focus:border-blue-400 focus:outline-none dark:border-white/[0.08] dark:bg-[#151F32] dark:text-slate-100"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-zinc-700 dark:text-zinc-300">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300">
                     Elektron pochta (Email) *
                   </label>
                   <input
@@ -1204,12 +1204,12 @@ export default function AdminPanelPage() {
                     value={formEmail}
                     onChange={(e) => setFormEmail(e.target.value)}
                     placeholder="user@gmail.com"
-                    className="mt-1.5 w-full rounded-xl border border-zinc-200 bg-white px-3.5 py-2.5 font-mono text-sm text-zinc-950 focus:border-zinc-900 dark:focus:border-zinc-400 focus:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+                    className="mt-1.5 w-full rounded-xl border border-slate-200/80 bg-white px-3.5 py-2.5 font-mono text-sm text-slate-900 focus:border-blue-500 dark:focus:border-blue-400 focus:outline-none dark:border-white/[0.08] dark:bg-[#151F32] dark:text-slate-100"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-zinc-700 dark:text-zinc-300">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300">
                     Parol {modalMode === "create" ? "*" : "(o'zgartirish uchun yozing)"}
                   </label>
                   <input
@@ -1218,12 +1218,12 @@ export default function AdminPanelPage() {
                     value={formPassword}
                     onChange={(e) => setFormPassword(e.target.value)}
                     placeholder="Parol"
-                    className="mt-1.5 w-full rounded-xl border border-zinc-200 bg-white px-3.5 py-2.5 font-mono text-sm text-zinc-950 focus:border-zinc-900 dark:focus:border-zinc-400 focus:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+                    className="mt-1.5 w-full rounded-xl border border-slate-200/80 bg-white px-3.5 py-2.5 font-mono text-sm text-slate-900 focus:border-blue-500 dark:focus:border-blue-400 focus:outline-none dark:border-white/[0.08] dark:bg-[#151F32] dark:text-slate-100"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-zinc-700 dark:text-zinc-300">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300">
                     Telefon raqam
                   </label>
                   <input
@@ -1231,19 +1231,19 @@ export default function AdminPanelPage() {
                     value={formPhone}
                     onChange={(e) => setFormPhone(e.target.value)}
                     placeholder="+998 90 123 45 67"
-                    className="mt-1.5 w-full rounded-xl border border-zinc-200 bg-white px-3.5 py-2.5 font-mono text-sm text-zinc-950 focus:border-zinc-900 dark:focus:border-zinc-400 focus:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+                    className="mt-1.5 w-full rounded-xl border border-slate-200/80 bg-white px-3.5 py-2.5 font-mono text-sm text-slate-900 focus:border-blue-500 dark:focus:border-blue-400 focus:outline-none dark:border-white/[0.08] dark:bg-[#151F32] dark:text-slate-100"
                   />
                 </div>
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-bold text-zinc-700 dark:text-zinc-300">
+                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300">
                       Paket (Tarif)
                     </label>
                     <select
                       value={formPlan}
                       onChange={(e) => setFormPlan(e.target.value as PlanType)}
-                      className="mt-1.5 w-full rounded-xl border border-zinc-200 bg-white px-3 py-2.5 font-mono text-sm font-bold text-zinc-950 focus:border-zinc-900 dark:focus:border-zinc-400 focus:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+                      className="mt-1.5 w-full rounded-xl border border-slate-200/80 bg-white px-3 py-2.5 font-mono text-sm font-bold text-slate-900 focus:border-blue-500 dark:focus:border-blue-400 focus:outline-none dark:border-white/[0.08] dark:bg-[#151F32] dark:text-slate-100"
                     >
                       <option value="free">FREE</option>
                       <option value="pro">PRO</option>
@@ -1252,13 +1252,13 @@ export default function AdminPanelPage() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-zinc-700 dark:text-zinc-300">
+                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300">
                       Maqsadli Band
                     </label>
                     <select
                       value={formTargetBand}
                       onChange={(e) => setFormTargetBand(Number(e.target.value))}
-                      className="mt-1.5 w-full rounded-xl border border-zinc-200 bg-white px-3 py-2.5 font-mono text-sm font-bold text-zinc-950 focus:border-zinc-900 dark:focus:border-zinc-400 focus:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+                      className="mt-1.5 w-full rounded-xl border border-slate-200/80 bg-white px-3 py-2.5 font-mono text-sm font-bold text-slate-900 focus:border-blue-500 dark:focus:border-blue-400 focus:outline-none dark:border-white/[0.08] dark:bg-[#151F32] dark:text-slate-100"
                     >
                       {[6.0, 6.5, 7.0, 7.5, 8.0, 8.5, 9.0].map((b) => (
                         <option key={b} value={b}>
@@ -1280,7 +1280,7 @@ export default function AdminPanelPage() {
                   <button
                     type="button"
                     onClick={() => setModalMode(null)}
-                    className="rounded-xl border border-zinc-200 px-4 py-2.5 text-xs font-bold text-zinc-700 hover:bg-zinc-50 dark:border-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-900 cursor-pointer"
+                    className="rounded-xl border border-slate-200/80 px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50/80 dark:border-white/[0.08] dark:text-slate-300 dark:hover:bg-zinc-900 cursor-pointer"
                   >
                     Bekor qilish
                   </button>
@@ -1288,7 +1288,7 @@ export default function AdminPanelPage() {
                     type="submit"
                     data-testid="admin-modal-save-btn"
                     disabled={modalSaving}
-                    className="rounded-xl bg-zinc-950 dark:bg-[#C8102E] px-5 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-zinc-800 dark:hover:bg-[#A60D26] disabled:opacity-50 cursor-pointer"
+                    className="rounded-xl bg-blue-600 px-5 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-blue-700 dark:hover:bg-blue-500 disabled:opacity-50 cursor-pointer"
                   >
                     {modalSaving ? "Saqlanmoqda..." : "Saqlash"}
                   </button>

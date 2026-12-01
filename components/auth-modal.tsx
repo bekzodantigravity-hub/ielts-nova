@@ -437,7 +437,7 @@ export function AuthModal({
           age: calculatedAge,
           goal: selectedGoalLabel,
           targetBand,
-          picture: `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(trimmedName)}&backgroundColor=18181b`,
+          picture: `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(trimmedName)}&backgroundColor=2563eb`,
         });
         document.cookie = `${SESSION_COOKIE_NAME}=${token}; path=/; max-age=${SESSION_TTL_SECONDS}; SameSite=Lax`;
         finishAuthRedirect(user, false, trimmedPass);
@@ -494,16 +494,16 @@ export function AuthModal({
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 8 }}
               transition={SPRING_SNAPPY}
-              className="relative z-10 max-h-[92vh] w-full max-w-[470px] overflow-y-auto rounded-3xl border border-zinc-200 bg-white shadow-2xl shadow-zinc-950/5 dark:border-zinc-800 dark:bg-[#111113] dark:shadow-black/60"
+              className="relative z-10 max-h-[92vh] w-full max-w-[470px] overflow-y-auto rounded-3xl border border-slate-200/80 bg-white shadow-2xl shadow-zinc-950/5 dark:border-white/[0.08] dark:bg-[#111827] dark:shadow-black/60"
             >
               {/* Top Emerald Accent Line */}
-              <div className="h-1.5 w-full bg-gradient-to-r from-zinc-100/70 via-white to-zinc-900" />
+              <div className="h-1.5 w-full bg-gradient-to-r from-[#0F172A] via-[#132247] to-[#1E3A8A]" />
 
               <div className="relative bg-gradient-to-b from-zinc-100/70 via-transparent to-transparent p-6 sm:p-7">
                 {/* Brand Banner on Initial Screen */}
                 {(tab === "login" || regStep === 0) && (
                   <div className="mb-4 flex flex-col items-center pt-1 text-center">
-                    <div className="overflow-hidden rounded-2xl border border-zinc-200 bg-[#09090B] p-1 shadow-[0_0_32px_rgba(16,185,129,0.2)]">
+                    <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-[#0B1120] p-1 shadow-[0_0_32px_rgba(16,185,129,0.2)]">
                       <Image
                         src="/logo.png"
                         alt="IELTS Nova"
@@ -526,7 +526,7 @@ export function AuthModal({
                           setErrorMsg(null);
                           setRegStep((prev) => (prev - 1) as 0 | 1 | 2 | 3 | 4);
                         }}
-                        className="flex h-9 w-9 items-center justify-center rounded-xl border border-zinc-200 bg-zinc-50 text-zinc-900 transition-colors hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 cursor-pointer"
+                        className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200/80 bg-slate-50/80 text-slate-900 transition-colors hover:bg-slate-100/80 dark:border-white/[0.08] dark:bg-[#151F32] dark:text-slate-300 cursor-pointer"
                       >
                         <ChevronLeft className="h-5 w-5" />
                       </button>
@@ -534,14 +534,14 @@ export function AuthModal({
 
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-[#C8102E] dark:text-zinc-100">
+                        <span className="inline-flex items-center gap-1.5 tabular-nums text-[10px] font-bold uppercase tracking-widest text-blue-600 dark:text-blue-400">
                           <ShieldCheck className="h-3.5 w-3.5" />
                           {tab === "register"
                             ? `RO'YXATDAN O'TISH (${regStep + 1}/5)`
                             : "SHAXSIY KABINETGA KIRISH"}
                         </span>
                       </div>
-                      <h2 className="mt-0.5 text-lg font-extrabold tracking-tight text-zinc-950 dark:text-zinc-50">
+                      <h2 className="mt-0.5 text-lg font-extrabold tracking-tight text-slate-900 dark:text-slate-50">
                         {tab === "login"
                           ? "Hisobingizga kiring"
                           : registerHeadings[regStep]}
@@ -553,7 +553,7 @@ export function AuthModal({
                     type="button"
                     onClick={onClose}
                     aria-label="Yopish"
-                    className="flex h-8 w-8 items-center justify-center rounded-lg text-zinc-400 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:hover:bg-zinc-800 dark:hover:text-zinc-100 cursor-pointer"
+                    className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-slate-100/80 hover:text-slate-900 dark:hover:bg-zinc-800 dark:hover:text-zinc-100 cursor-pointer"
                   >
                     <X className="h-4 w-4" />
                   </button>
@@ -561,7 +561,7 @@ export function AuthModal({
 
                 {/* Auth Mode Switcher Tabs (Register | Login) */}
                 {regStep === 0 && (
-                  <div className="mt-4 grid grid-cols-2 rounded-xl border border-zinc-200 bg-zinc-100/80 p-1 dark:border-zinc-800 dark:bg-zinc-900/90">
+                  <div className="mt-4 grid grid-cols-2 rounded-xl border border-slate-200/80 bg-slate-100/80 p-1 dark:border-white/[0.08] dark:bg-[#151F32]">
                     <button
                       type="button"
                       data-testid="auth-tab-register"
@@ -573,8 +573,8 @@ export function AuthModal({
                       className={cn(
                         "rounded-lg py-2 text-xs font-bold transition-colors cursor-pointer",
                         tab === "register"
-                          ? "bg-zinc-950 dark:bg-[#C8102E] text-white shadow-xs"
-                          : "text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100"
+                          ? "bg-blue-600 text-white shadow-xs"
+                          : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-zinc-100"
                       )}
                     >
                       Ro&apos;yxatdan o&apos;tish
@@ -590,8 +590,8 @@ export function AuthModal({
                       className={cn(
                         "rounded-lg py-2 text-xs font-bold transition-colors cursor-pointer",
                         tab === "login"
-                          ? "bg-zinc-950 dark:bg-[#C8102E] text-white shadow-xs"
-                          : "text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100"
+                          ? "bg-blue-600 text-white shadow-xs"
+                          : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-zinc-100"
                       )}
                     >
                       Kirish
@@ -601,8 +601,8 @@ export function AuthModal({
 
                 {/* Redirected Notice */}
                 {requiredReason && regStep === 0 && (
-                  <div className="mt-3.5 flex items-start gap-2.5 rounded-xl border border-zinc-200 bg-zinc-100 dark:bg-zinc-800/80 p-3 text-xs font-medium text-zinc-950 dark:border-zinc-700 dark:bg-zinc-800/80 dark:text-zinc-200">
-                    <Lock className="mt-0.5 h-4 w-4 shrink-0 text-[#C8102E] dark:text-zinc-100" />
+                  <div className="mt-3.5 flex items-start gap-2.5 rounded-xl border border-slate-200/80 bg-slate-100/80 dark:bg-white/[0.06] p-3 text-xs font-medium text-slate-900 dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-200">
+                    <Lock className="mt-0.5 h-4 w-4 shrink-0 text-blue-600 dark:text-blue-400" />
                     <span>
                       Shaxsiy kabinet va testlarga kirish uchun o&apos;zingizning hisobingiz bilan kiring yoki yangi hisob oching.
                     </span>
@@ -624,11 +624,11 @@ export function AuthModal({
                       className="mt-4 space-y-3.5"
                     >
                       <div>
-                        <label className="block text-xs font-bold text-zinc-700 dark:text-zinc-300">
-                          Elektron pochta <span className="text-[#C8102E]">*</span>
+                        <label className="block text-xs font-bold text-slate-700 dark:text-slate-300">
+                          Elektron pochta <span className="text-blue-600 dark:text-blue-400">*</span>
                         </label>
                         <div className="relative mt-1.5">
-                          <Mail className="pointer-events-none absolute top-3.5 left-3.5 h-4 w-4 text-[#C8102E] dark:text-zinc-400" />
+                          <Mail className="pointer-events-none absolute top-3.5 left-3.5 h-4 w-4 text-blue-600 dark:text-blue-400" />
                           <input
                             type="email"
                             data-testid="auth-login-email"
@@ -637,17 +637,17 @@ export function AuthModal({
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
                             placeholder="sizning@gmail.com"
-                            className="w-full rounded-xl border border-zinc-200 bg-white py-3 pr-4 pl-10 text-sm font-medium text-zinc-950 placeholder:text-zinc-400 focus:border-zinc-900 dark:focus:border-zinc-400 focus:ring-2 focus:ring-zinc-900/15 dark:focus:ring-zinc-400/20 focus:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+                            className="w-full rounded-xl border border-slate-200/80 bg-white py-3 pr-4 pl-10 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-blue-500 dark:focus:border-blue-400 focus:ring-2 focus:ring-zinc-900/15 dark:focus:ring-zinc-400/20 focus:outline-none dark:border-white/[0.08] dark:bg-[#151F32] dark:text-slate-100"
                           />
                         </div>
                       </div>
 
                       <div>
-                        <label className="block text-xs font-bold text-zinc-700 dark:text-zinc-300">
-                          Parol <span className="text-[#C8102E]">*</span>
+                        <label className="block text-xs font-bold text-slate-700 dark:text-slate-300">
+                          Parol <span className="text-blue-600 dark:text-blue-400">*</span>
                         </label>
                         <div className="relative mt-1.5">
-                          <Lock className="pointer-events-none absolute top-3.5 left-3.5 h-4 w-4 text-[#C8102E] dark:text-zinc-400" />
+                          <Lock className="pointer-events-none absolute top-3.5 left-3.5 h-4 w-4 text-blue-600 dark:text-blue-400" />
                           <input
                             type={showPassword ? "text" : "password"}
                             data-testid="auth-login-password"
@@ -655,13 +655,13 @@ export function AuthModal({
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
                             placeholder="Parolingizni kiriting"
-                            className="w-full rounded-xl border border-zinc-200 bg-white py-3 pr-10 pl-10 text-sm font-medium text-zinc-950 placeholder:text-zinc-400 focus:border-zinc-900 dark:focus:border-zinc-400 focus:ring-2 focus:ring-zinc-900/15 dark:focus:ring-zinc-400/20 focus:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+                            className="w-full rounded-xl border border-slate-200/80 bg-white py-3 pr-10 pl-10 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-blue-500 dark:focus:border-blue-400 focus:ring-2 focus:ring-zinc-900/15 dark:focus:ring-zinc-400/20 focus:outline-none dark:border-white/[0.08] dark:bg-[#151F32] dark:text-slate-100"
                           />
                           <button
                             type="button"
                             onClick={() => setShowPassword((v) => !v)}
                             aria-label="Parolni ko'rsatish"
-                            className="absolute top-3 right-3 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 cursor-pointer"
+                            className="absolute top-3 right-3 text-slate-400 hover:text-slate-700 dark:hover:text-zinc-200 cursor-pointer"
                           >
                             {showPassword ? (
                               <EyeOff className="h-4 w-4" />
@@ -678,7 +678,7 @@ export function AuthModal({
                         disabled={loading}
                         whileTap={{ scale: 0.98 }}
                         transition={SPRING_TACTILE}
-                        className="btn-sheen mt-2 flex w-full items-center justify-center gap-2 rounded-2xl bg-zinc-950 dark:bg-[#C8102E] px-4 py-3.5 text-sm font-bold text-white shadow-lg shadow-zinc-950/5 hover:bg-zinc-800 dark:hover:bg-[#A60D26] disabled:opacity-60 dark:hover:bg-[#A60D26] cursor-pointer"
+                        className="btn-sheen mt-2 flex w-full items-center justify-center gap-2 rounded-2xl bg-blue-600 px-4 py-3.5 text-sm font-bold text-white shadow-lg shadow-zinc-950/5 hover:bg-blue-700 dark:hover:bg-blue-500 disabled:opacity-60 dark:hover:bg-blue-500 cursor-pointer"
                       >
                         <span>
                           {loading ? "Tekshirilmoqda..." : "Kabinetga kirish"}
@@ -701,16 +701,16 @@ export function AuthModal({
                       onSubmit={handleRegisterStep0}
                       className="mt-4 space-y-3.5"
                     >
-                      <p className="text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
+                      <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-400">
                         Shaxsiy hisobingizni oching — natijalaringiz va mock testlaringiz faqat sizga biriktiriladi.
                       </p>
 
                       <div>
-                        <label className="block text-xs font-bold text-zinc-700 dark:text-zinc-300">
-                          Elektron pochta <span className="text-[#C8102E]">*</span>
+                        <label className="block text-xs font-bold text-slate-700 dark:text-slate-300">
+                          Elektron pochta <span className="text-blue-600 dark:text-blue-400">*</span>
                         </label>
                         <div className="relative mt-1.5">
-                          <Mail className="pointer-events-none absolute top-3.5 left-3.5 h-4 w-4 text-[#C8102E] dark:text-zinc-400" />
+                          <Mail className="pointer-events-none absolute top-3.5 left-3.5 h-4 w-4 text-blue-600 dark:text-blue-400" />
                           <input
                             type="email"
                             data-testid="auth-reg-email"
@@ -723,17 +723,17 @@ export function AuthModal({
                               if (errorMsg) setErrorMsg(null);
                             }}
                             placeholder="namuna@gmail.com"
-                            className="w-full rounded-xl border border-zinc-200 bg-white py-3 pr-4 pl-10 text-sm font-medium text-zinc-950 placeholder:text-zinc-400 focus:border-zinc-900 dark:focus:border-zinc-400 focus:ring-2 focus:ring-zinc-900/15 dark:focus:ring-zinc-400/20 focus:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+                            className="w-full rounded-xl border border-slate-200/80 bg-white py-3 pr-4 pl-10 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-blue-500 dark:focus:border-blue-400 focus:ring-2 focus:ring-zinc-900/15 dark:focus:ring-zinc-400/20 focus:outline-none dark:border-white/[0.08] dark:bg-[#151F32] dark:text-slate-100"
                           />
                         </div>
                       </div>
 
                       <div>
-                        <label className="block text-xs font-bold text-zinc-700 dark:text-zinc-300">
-                          Parol o&apos;ylab toping <span className="text-[#C8102E]">*</span>
+                        <label className="block text-xs font-bold text-slate-700 dark:text-slate-300">
+                          Parol o&apos;ylab toping <span className="text-blue-600 dark:text-blue-400">*</span>
                         </label>
                         <div className="relative mt-1.5">
-                          <Lock className="pointer-events-none absolute top-3.5 left-3.5 h-4 w-4 text-[#C8102E] dark:text-zinc-400" />
+                          <Lock className="pointer-events-none absolute top-3.5 left-3.5 h-4 w-4 text-blue-600 dark:text-blue-400" />
                           <input
                             type={showPassword ? "text" : "password"}
                             data-testid="auth-reg-password"
@@ -745,13 +745,13 @@ export function AuthModal({
                               if (errorMsg) setErrorMsg(null);
                             }}
                             placeholder="Kamida 6 ta belgi"
-                            className="w-full rounded-xl border border-zinc-200 bg-white py-3 pr-10 pl-10 text-sm font-medium text-zinc-950 placeholder:text-zinc-400 focus:border-zinc-900 dark:focus:border-zinc-400 focus:ring-2 focus:ring-zinc-900/15 dark:focus:ring-zinc-400/20 focus:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+                            className="w-full rounded-xl border border-slate-200/80 bg-white py-3 pr-10 pl-10 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-blue-500 dark:focus:border-blue-400 focus:ring-2 focus:ring-zinc-900/15 dark:focus:ring-zinc-400/20 focus:outline-none dark:border-white/[0.08] dark:bg-[#151F32] dark:text-slate-100"
                           />
                           <button
                             type="button"
                             onClick={() => setShowPassword((v) => !v)}
                             aria-label="Parolni ko'rsatish"
-                            className="absolute top-3 right-3 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 cursor-pointer"
+                            className="absolute top-3 right-3 text-slate-400 hover:text-slate-700 dark:hover:text-zinc-200 cursor-pointer"
                           >
                             {showPassword ? (
                               <EyeOff className="h-4 w-4" />
@@ -768,7 +768,7 @@ export function AuthModal({
                         disabled={loading}
                         whileTap={{ scale: 0.98 }}
                         transition={SPRING_TACTILE}
-                        className="btn-sheen mt-2 flex w-full items-center justify-center gap-2 rounded-2xl bg-zinc-950 dark:bg-[#C8102E] px-4 py-3.5 text-sm font-bold text-white shadow-lg shadow-zinc-950/5 hover:bg-zinc-800 dark:hover:bg-[#A60D26] disabled:opacity-60 dark:hover:bg-[#A60D26] cursor-pointer"
+                        className="btn-sheen mt-2 flex w-full items-center justify-center gap-2 rounded-2xl bg-blue-600 px-4 py-3.5 text-sm font-bold text-white shadow-lg shadow-zinc-950/5 hover:bg-blue-700 dark:hover:bg-blue-500 disabled:opacity-60 dark:hover:bg-blue-500 cursor-pointer"
                       >
                         <span>
                           {loading
@@ -793,16 +793,16 @@ export function AuthModal({
                       onSubmit={handleRegisterStep1}
                       className="mt-4 space-y-4"
                     >
-                      <p className="text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
+                      <p className="text-xs leading-relaxed text-slate-500 dark:text-slate-400">
                         IELTS sertifikatlaringiz va shaxsiy profil bog&apos;lanishi uchun ism-familiyangiz hamda telefon raqamingizni kiriting:
                       </p>
 
                       <div>
-                        <label className="block text-xs font-bold text-zinc-700 dark:text-zinc-300">
-                          Ism va familiyangiz <span className="text-[#C8102E]">*</span>
+                        <label className="block text-xs font-bold text-slate-700 dark:text-slate-300">
+                          Ism va familiyangiz <span className="text-blue-600 dark:text-blue-400">*</span>
                         </label>
                         <div className="relative mt-1.5">
-                          <User className="pointer-events-none absolute top-3.5 left-3.5 h-4 w-4 text-[#C8102E] dark:text-zinc-400" />
+                          <User className="pointer-events-none absolute top-3.5 left-3.5 h-4 w-4 text-blue-600 dark:text-blue-400" />
                           <input
                             type="text"
                             data-testid="auth-reg-name"
@@ -814,17 +814,17 @@ export function AuthModal({
                               if (errorMsg) setErrorMsg(null);
                             }}
                             placeholder="Masalan: Sardor Alimov"
-                            className="w-full rounded-xl border border-zinc-200 bg-white py-3 pr-4 pl-10 text-sm font-bold text-zinc-950 placeholder:text-zinc-400 focus:border-zinc-900 dark:focus:border-zinc-400 focus:ring-2 focus:ring-zinc-900/15 dark:focus:ring-zinc-400/20 focus:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+                            className="w-full rounded-xl border border-slate-200/80 bg-white py-3 pr-4 pl-10 text-sm font-bold text-slate-900 placeholder:text-slate-400 focus:border-blue-500 dark:focus:border-blue-400 focus:ring-2 focus:ring-zinc-900/15 dark:focus:ring-zinc-400/20 focus:outline-none dark:border-white/[0.08] dark:bg-[#151F32] dark:text-slate-100"
                           />
                         </div>
                       </div>
 
                       <div>
-                        <label className="block text-xs font-bold text-zinc-700 dark:text-zinc-300">
-                          Telefon raqamingiz <span className="text-[#C8102E]">*</span>
+                        <label className="block text-xs font-bold text-slate-700 dark:text-slate-300">
+                          Telefon raqamingiz <span className="text-blue-600 dark:text-blue-400">*</span>
                         </label>
                         <div className="relative mt-1.5">
-                          <Phone className="pointer-events-none absolute top-3.5 left-3.5 h-4 w-4 text-[#C8102E] dark:text-zinc-400" />
+                          <Phone className="pointer-events-none absolute top-3.5 left-3.5 h-4 w-4 text-blue-600 dark:text-blue-400" />
                           <input
                             type="tel"
                             data-testid="auth-reg-phone"
@@ -835,7 +835,7 @@ export function AuthModal({
                               if (errorMsg) setErrorMsg(null);
                             }}
                             placeholder="+998 90 123 45 67"
-                            className="w-full rounded-xl border border-zinc-200 bg-white py-3 pr-4 pl-10 font-mono text-sm font-semibold text-zinc-950 placeholder:text-zinc-400 focus:border-zinc-900 dark:focus:border-zinc-400 focus:ring-2 focus:ring-zinc-900/15 dark:focus:ring-zinc-400/20 focus:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+                            className="w-full rounded-xl border border-slate-200/80 bg-white py-3 pr-4 pl-10 tabular-nums text-sm font-semibold text-slate-900 placeholder:text-slate-400 focus:border-blue-500 dark:focus:border-blue-400 focus:ring-2 focus:ring-zinc-900/15 dark:focus:ring-zinc-400/20 focus:outline-none dark:border-white/[0.08] dark:bg-[#151F32] dark:text-slate-100"
                           />
                         </div>
                       </div>
@@ -845,7 +845,7 @@ export function AuthModal({
                         data-testid="auth-reg-step1-next"
                         whileTap={{ scale: 0.98 }}
                         transition={SPRING_TACTILE}
-                        className="btn-sheen mt-2 flex w-full items-center justify-center gap-2 rounded-2xl bg-zinc-950 dark:bg-[#C8102E] px-4 py-3.5 text-sm font-bold text-white shadow-lg shadow-zinc-950/5 hover:bg-zinc-800 dark:hover:bg-[#A60D26] dark:hover:bg-[#A60D26] cursor-pointer"
+                        className="btn-sheen mt-2 flex w-full items-center justify-center gap-2 rounded-2xl bg-blue-600 px-4 py-3.5 text-sm font-bold text-white shadow-lg shadow-zinc-950/5 hover:bg-blue-700 dark:hover:bg-blue-500 dark:hover:bg-blue-500 cursor-pointer"
                       >
                         <span>Keyingisi: Tug&apos;ilgan sana va yosh</span>
                         <ArrowRight className="h-4 w-4" />
@@ -865,19 +865,19 @@ export function AuthModal({
                       transition={{ duration: 0.2 }}
                       className="mt-4 space-y-4"
                     >
-                      <p className="text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
+                      <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-400">
                         Tug&apos;ilgan kuningiz, oyingiz va yilingizni belgilang:
                       </p>
 
                       <div className="grid grid-cols-3 gap-2.5">
                         <div>
-                          <label className="mb-1 block text-[11px] font-bold text-zinc-600 dark:text-zinc-400">
+                          <label className="mb-1 block text-[11px] font-bold text-slate-600 dark:text-slate-400">
                             Kun
                           </label>
                           <select
                             value={birthDay}
                             onChange={(e) => setBirthDay(Number(e.target.value))}
-                            className="w-full rounded-xl border border-zinc-200 bg-white px-2.5 py-2.5 text-xs font-bold text-zinc-950 focus:border-zinc-900 dark:focus:border-zinc-400 focus:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+                            className="w-full rounded-xl border border-slate-200/80 bg-white px-2.5 py-2.5 text-xs font-bold text-slate-900 focus:border-blue-500 dark:focus:border-blue-400 focus:outline-none dark:border-white/[0.08] dark:bg-[#151F32] dark:text-slate-100"
                           >
                             {Array.from({ length: 31 }, (_, i) => i + 1).map((d) => (
                               <option key={d} value={d}>
@@ -888,13 +888,13 @@ export function AuthModal({
                         </div>
 
                         <div>
-                          <label className="mb-1 block text-[11px] font-bold text-zinc-600 dark:text-zinc-400">
+                          <label className="mb-1 block text-[11px] font-bold text-slate-600 dark:text-slate-400">
                             Oy
                           </label>
                           <select
                             value={birthMonth}
                             onChange={(e) => setBirthMonth(Number(e.target.value))}
-                            className="w-full rounded-xl border border-zinc-200 bg-white px-2.5 py-2.5 text-xs font-bold text-zinc-950 focus:border-zinc-900 dark:focus:border-zinc-400 focus:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+                            className="w-full rounded-xl border border-slate-200/80 bg-white px-2.5 py-2.5 text-xs font-bold text-slate-900 focus:border-blue-500 dark:focus:border-blue-400 focus:outline-none dark:border-white/[0.08] dark:bg-[#151F32] dark:text-slate-100"
                           >
                             {MONTHS_LIST.map((m) => (
                               <option key={m.id} value={m.id}>
@@ -905,13 +905,13 @@ export function AuthModal({
                         </div>
 
                         <div>
-                          <label className="mb-1 block text-[11px] font-bold text-zinc-600 dark:text-zinc-400">
+                          <label className="mb-1 block text-[11px] font-bold text-slate-600 dark:text-slate-400">
                             Yil
                           </label>
                           <select
                             value={birthYear}
                             onChange={(e) => setBirthYear(Number(e.target.value))}
-                            className="w-full rounded-xl border border-zinc-200 bg-white px-2.5 py-2.5 text-xs font-bold text-zinc-950 focus:border-zinc-900 dark:focus:border-zinc-400 focus:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+                            className="w-full rounded-xl border border-slate-200/80 bg-white px-2.5 py-2.5 text-xs font-bold text-slate-900 focus:border-blue-500 dark:focus:border-blue-400 focus:outline-none dark:border-white/[0.08] dark:bg-[#151F32] dark:text-slate-100"
                           >
                             {Array.from({ length: 45 }, (_, i) => currentYear - 10 - i).map(
                               (y) => (
@@ -924,16 +924,16 @@ export function AuthModal({
                         </div>
                       </div>
 
-                      <div className="flex items-center justify-between rounded-2xl border border-zinc-200 bg-zinc-100 dark:bg-zinc-800/80 p-4 dark:border-zinc-700 dark:bg-zinc-800/80">
+                      <div className="flex items-center justify-between rounded-2xl border border-slate-200/80 bg-slate-100/80 dark:bg-white/[0.06] p-4 dark:border-white/10 dark:bg-white/[0.06]">
                         <div>
-                          <div className="text-xs font-bold text-zinc-950 dark:text-zinc-200">
+                          <div className="text-xs font-bold text-slate-900 dark:text-slate-200">
                             Hisoblangan yoshingiz
                           </div>
-                          <div className="mt-0.5 text-[11px] text-zinc-900 dark:text-zinc-200">
+                          <div className="mt-0.5 text-[11px] text-slate-900 dark:text-slate-200">
                             Imtihon tavsiyalari yosh guruhingizga moslanadi
                           </div>
                         </div>
-                        <span className="shrink-0 rounded-xl bg-zinc-950 dark:bg-[#C8102E] px-3 py-1.5 font-mono text-sm font-black text-white shadow-xs">
+                        <span className="shrink-0 rounded-xl bg-blue-600 px-3 py-1.5 tabular-nums text-sm font-black text-white shadow-xs">
                           {calculatedAge} {t.yearsOld}
                         </span>
                       </div>
@@ -944,7 +944,7 @@ export function AuthModal({
                         whileTap={{ scale: 0.98 }}
                         transition={SPRING_TACTILE}
                         onClick={() => setRegStep(3)}
-                        className="btn-sheen mt-2 flex w-full items-center justify-center gap-2 rounded-2xl bg-zinc-950 dark:bg-[#C8102E] px-4 py-3.5 text-sm font-bold text-white shadow-lg shadow-zinc-950/5 hover:bg-zinc-800 dark:hover:bg-[#A60D26] dark:hover:bg-[#A60D26] cursor-pointer"
+                        className="btn-sheen mt-2 flex w-full items-center justify-center gap-2 rounded-2xl bg-blue-600 px-4 py-3.5 text-sm font-bold text-white shadow-lg shadow-zinc-950/5 hover:bg-blue-700 dark:hover:bg-blue-500 dark:hover:bg-blue-500 cursor-pointer"
                       >
                         <span>Keyingisi: Asosiy maqsad</span>
                         <ArrowRight className="h-4 w-4" />
@@ -964,7 +964,7 @@ export function AuthModal({
                       transition={{ duration: 0.2 }}
                       className="mt-4 space-y-3"
                     >
-                      <p className="text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
+                      <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-400">
                         IELTS topshirishdan asosiy maqsadingizni tanlang:
                       </p>
 
@@ -980,23 +980,23 @@ export function AuthModal({
                               className={cn(
                                 "flex w-full items-center gap-3 rounded-2xl border p-3 text-left text-xs font-semibold transition-all cursor-pointer",
                                 active
-                                  ? "border-zinc-900 bg-zinc-950 text-white shadow-xs dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-950"
-                                  : "border-zinc-200 bg-zinc-50/80 text-zinc-700 hover:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-900/60 dark:text-zinc-300"
+                                  ? "border-zinc-900 bg-zinc-950 text-white shadow-xs dark:border-zinc-100 dark:bg-slate-100/80 dark:text-slate-900"
+                                  : "border-slate-200/80 bg-slate-50/80 text-slate-700 hover:border-zinc-400 dark:border-white/[0.08] dark:bg-[#151F32] dark:text-slate-300"
                               )}
                             >
                               <span
                                 className={cn(
                                   "flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border transition-colors",
                                   active
-                                    ? "border-zinc-200 bg-zinc-950 dark:bg-[#C8102E] text-white"
-                                    : "border-zinc-200 bg-white text-zinc-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-400"
+                                    ? "border-slate-200/80 bg-blue-600 text-white"
+                                    : "border-slate-200/80 bg-white text-slate-500 dark:border-white/10 dark:bg-[#151F32] dark:text-slate-400"
                                 )}
                               >
                                 <GoalIcon className="h-4 w-4" />
                               </span>
                               <span className="flex-1 leading-snug">{opt.label}</span>
                               {active && (
-                                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-zinc-950 dark:bg-[#C8102E] text-white">
+                                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-600 text-white">
                                   <Check className="h-3 w-3 stroke-[3]" />
                                 </span>
                               )}
@@ -1011,7 +1011,7 @@ export function AuthModal({
                         whileTap={{ scale: 0.98 }}
                         transition={SPRING_TACTILE}
                         onClick={() => setRegStep(4)}
-                        className="btn-sheen mt-2 flex w-full items-center justify-center gap-2 rounded-2xl bg-zinc-950 dark:bg-[#C8102E] px-4 py-3.5 text-sm font-bold text-white shadow-lg shadow-zinc-950/5 hover:bg-zinc-800 dark:hover:bg-[#A60D26] dark:hover:bg-[#A60D26] cursor-pointer"
+                        className="btn-sheen mt-2 flex w-full items-center justify-center gap-2 rounded-2xl bg-blue-600 px-4 py-3.5 text-sm font-bold text-white shadow-lg shadow-zinc-950/5 hover:bg-blue-700 dark:hover:bg-blue-500 dark:hover:bg-blue-500 cursor-pointer"
                       >
                         <span>Keyingisi: Maqsadli Band ball</span>
                         <ArrowRight className="h-4 w-4" />
@@ -1040,10 +1040,10 @@ export function AuthModal({
                               type="button"
                               onClick={() => setTargetBand(b)}
                               className={cn(
-                                "rounded-xl border px-3.5 py-2 font-mono text-xs font-bold transition-all cursor-pointer",
+                                "rounded-xl border px-3.5 py-2 tabular-nums text-xs font-bold transition-all cursor-pointer",
                                 active
-                                  ? "border-zinc-200 bg-zinc-950 dark:bg-[#C8102E] text-white shadow-md shadow-zinc-950/5"
-                                  : "border-zinc-200 bg-zinc-50 text-zinc-700 hover:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
+                                  ? "border-slate-200/80 bg-blue-600 text-white shadow-md shadow-zinc-950/5"
+                                  : "border-slate-200/80 bg-slate-50/80 text-slate-700 hover:border-zinc-400 dark:border-white/[0.08] dark:bg-[#151F32] dark:text-slate-300"
                               )}
                             >
                               Band {b.toFixed(1)}
@@ -1053,28 +1053,28 @@ export function AuthModal({
                       </div>
 
                       {BAND_GUIDE[targetBand] && (
-                        <div className="rounded-2xl border border-zinc-200 bg-zinc-100 dark:bg-zinc-800/80 p-3.5 dark:border-zinc-700 dark:bg-zinc-800/80">
+                        <div className="rounded-2xl border border-slate-200/80 bg-slate-100/80 dark:bg-white/[0.06] p-3.5 dark:border-white/10 dark:bg-white/[0.06]">
                           <div className="flex items-center justify-between">
-                            <span className="font-mono text-xs font-bold text-zinc-900 dark:text-zinc-200">
+                            <span className="tabular-nums text-xs font-bold text-slate-900 dark:text-slate-200">
                               CEFR: {BAND_GUIDE[targetBand].cefr} · {BAND_GUIDE[targetBand].title}
                             </span>
-                            <span className="font-mono text-sm font-black text-[#C8102E] dark:text-zinc-100">
+                            <span className="tabular-nums text-sm font-black text-blue-600 dark:text-blue-400">
                               Band {targetBand.toFixed(1)}
                             </span>
                           </div>
-                          <p className="mt-1 text-xs leading-relaxed text-zinc-700 dark:text-zinc-300">
+                          <p className="mt-1 text-xs leading-relaxed text-slate-700 dark:text-slate-300">
                             {BAND_GUIDE[targetBand].desc}
                           </p>
                         </div>
                       )}
 
                       {/* Summary Pill */}
-                      <div className="flex flex-wrap items-center gap-2 rounded-xl border border-zinc-200 bg-zinc-50/80 p-2.5 text-[11px] font-medium text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
-                        <span className="font-bold text-zinc-900 dark:text-zinc-100">
+                      <div className="flex flex-wrap items-center gap-2 rounded-xl border border-slate-200/80 bg-slate-50/80 p-2.5 text-[11px] font-medium text-slate-600 dark:border-white/[0.08] dark:bg-[#151F32] dark:text-slate-400">
+                        <span className="font-bold text-slate-900 dark:text-slate-100">
                           {fullName}
                         </span>
                         <span>·</span>
-                        <span className="font-mono">{phone}</span>
+                        <span className="tabular-nums">{phone}</span>
                         <span>·</span>
                         <span>{calculatedAge} {t.yearsOld}</span>
                       </div>
@@ -1086,7 +1086,7 @@ export function AuthModal({
                         whileTap={{ scale: 0.98 }}
                         transition={SPRING_TACTILE}
                         onClick={() => void handleCompleteRegistration()}
-                        className="btn-sheen mt-2 flex w-full items-center justify-center gap-2 rounded-2xl bg-zinc-950 dark:bg-[#C8102E] px-4 py-3.5 text-sm font-bold text-white shadow-lg shadow-zinc-950/5 hover:bg-zinc-800 dark:hover:bg-[#A60D26] disabled:opacity-60 dark:hover:bg-[#A60D26] cursor-pointer"
+                        className="btn-sheen mt-2 flex w-full items-center justify-center gap-2 rounded-2xl bg-blue-600 px-4 py-3.5 text-sm font-bold text-white shadow-lg shadow-zinc-950/5 hover:bg-blue-700 dark:hover:bg-blue-500 disabled:opacity-60 dark:hover:bg-blue-500 cursor-pointer"
                       >
                         {loading ? (
                           <span className="flex items-center gap-2">
@@ -1133,7 +1133,7 @@ export function AuthModal({
                 )}
 
                 {/* Security Footer */}
-                <div className="mt-5 border-t border-zinc-200/80 pt-3.5 text-center font-mono text-[10.5px] text-zinc-400 dark:border-zinc-800/80 dark:text-zinc-500">
+                <div className="mt-5 border-t border-slate-200/80 pt-3.5 text-center tabular-nums text-[10.5px] text-slate-400 dark:border-white/[0.08] dark:text-slate-500">
                   Har bir nomzod uchun shaxsiy himoyalangan IELTS Nova hisobi
                 </div>
               </div>

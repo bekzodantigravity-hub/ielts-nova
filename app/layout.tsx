@@ -1,12 +1,20 @@
 import type { Metadata } from "next";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import type { ReactNode } from "react";
 import { SplashScreen } from "@/components/splash-screen";
 import "./globals.css";
 
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-jakarta",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: "IELTS Nova — Official CDI Mock Suite",
   description:
-    "Professional Computer-Delivered IELTS Listening & Reading Mock Examination Platform.",
+    "Professional Computer-Delivered IELTS Listening, Reading & Writing Mock Examination Platform.",
   icons: {
     icon: [
       { url: "/icon.png", type: "image/png" },
@@ -37,11 +45,15 @@ const themeInitScript = `
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="uz" suppressHydrationWarning>
+    <html
+      lang="uz"
+      className={plusJakartaSans.variable}
+      suppressHydrationWarning
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="min-h-screen font-sans antialiased selection:bg-zinc-100 dark:bg-zinc-800/80">
+      <body className="min-h-screen bg-[#F8F9FB] font-sans text-[#0F172A] antialiased selection:bg-blue-600/15 selection:text-blue-900 dark:bg-[#0B1120] dark:text-[#F8FAFC] dark:selection:bg-blue-500/25 dark:selection:text-blue-100">
         <SplashScreen />
         {children}
       </body>

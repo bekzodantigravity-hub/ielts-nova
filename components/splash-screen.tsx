@@ -30,14 +30,12 @@ export function SplashScreen({ onComplete }: SplashScreenProps) {
         onComplete?.();
         return;
       }
-    } catch {
-      /* ignore storage errors */
-    }
+    } catch {}
 
     setVisible(true);
     const timer = setTimeout(() => {
       dismiss();
-    }, 680);
+    }, 640);
 
     return () => clearTimeout(timer);
   }, [dismiss, onComplete]);
@@ -51,40 +49,40 @@ export function SplashScreen({ onComplete }: SplashScreenProps) {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.18, ease: "easeOut" }}
           onClick={dismiss}
-          className="fixed inset-0 z-[120] flex flex-col items-center justify-center bg-[#09090B] px-6 text-white select-none cursor-pointer"
+          className="fixed inset-0 z-[120] flex flex-col items-center justify-center bg-[#0B1120] px-6 text-slate-50 select-none cursor-pointer"
         >
-          <div className="bg-hero-grid pointer-events-none absolute inset-0 opacity-40" />
+          <div className="bg-hero-grid pointer-events-none absolute inset-0 opacity-60" />
 
           <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
+            initial={{ opacity: 0, scale: 0.97 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.18, ease: "easeOut" }}
             className="relative z-10 flex flex-col items-center"
           >
-            <div className="flex items-center gap-4">
-              <span className="inline-flex items-start font-sans text-5xl font-black tracking-[-0.045em] text-[#D32F2F] sm:text-6xl leading-none">
+            <div className="flex items-center gap-3.5">
+              <span className="inline-flex items-start font-sans text-4xl font-extrabold tracking-[-0.04em] text-[#E11D48] sm:text-5xl leading-none">
                 <span>IELTS</span>
-                <span className="ml-0.5 mt-1 text-sm font-extrabold tracking-normal">
+                <span className="ml-0.5 mt-0.5 text-xs font-bold tracking-normal">
                   TM
                 </span>
               </span>
-              <span className="h-11 w-px bg-zinc-800" />
+              <span className="h-9 w-px bg-slate-700" />
               <div className="flex flex-col leading-none">
-                <span className="text-lg font-bold tracking-[0.24em] text-zinc-50 uppercase sm:text-xl">
-                  NOVA
+                <span className="text-xl font-bold tracking-[-0.02em] text-white sm:text-2xl">
+                  Nova
                 </span>
-                <span className="mt-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-zinc-500">
-                  CDI SUITE
+                <span className="mt-1 text-[11px] font-medium text-slate-400">
+                  CDI Examination Suite
                 </span>
               </div>
             </div>
 
-            <div className="mt-7 h-[2px] w-40 overflow-hidden rounded-full bg-zinc-800">
+            <div className="mt-7 h-1 w-40 overflow-hidden rounded-full bg-slate-800">
               <motion.div
                 initial={{ x: "-100%" }}
                 animate={{ x: "0%" }}
-                transition={{ duration: 0.62, ease: [0.22, 1, 0.36, 1] }}
-                className="h-full w-full bg-[#C8102E]"
+                transition={{ duration: 0.58, ease: [0.22, 1, 0.36, 1] }}
+                className="h-full w-full rounded-full bg-blue-500"
               />
             </div>
           </motion.div>

@@ -2,17 +2,17 @@ export default function SettingsLoading() {
   return (
     <div className="space-y-7 animate-pulse">
       <div className="space-y-2">
-        <div className="h-4 w-36 rounded-full bg-zinc-100 dark:bg-zinc-800/80" />
-        <div className="h-9 w-64 rounded-xl bg-zinc-200 dark:bg-zinc-800" />
-        <div className="h-4 w-80 max-w-full rounded-md bg-zinc-100 dark:bg-zinc-800/70" />
+        <div className="h-4 w-36 rounded-full bg-slate-100/80 dark:bg-white/[0.06]" />
+        <div className="h-9 w-64 rounded-xl bg-zinc-200 dark:bg-white/[0.06]" />
+        <div className="h-4 w-80 max-w-full rounded-md bg-slate-100/80 dark:bg-white/[0.06]" />
       </div>
-      <div className="rounded-3xl border border-zinc-200/80 bg-white p-6 dark:border-zinc-800/80 dark:bg-[#111113] space-y-6">
-        <div className="h-10 w-64 rounded-xl bg-zinc-200 dark:bg-zinc-800" />
+      <div className="rounded-3xl border border-slate-200/80 bg-white p-6 dark:border-white/[0.08] dark:bg-[#111827] space-y-6">
+        <div className="h-10 w-64 rounded-xl bg-zinc-200 dark:bg-white/[0.06]" />
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div className="h-12 rounded-xl bg-zinc-100 dark:bg-zinc-800/70" />
-          <div className="h-12 rounded-xl bg-zinc-100 dark:bg-zinc-800/70" />
+          <div className="h-12 rounded-xl bg-slate-100/80 dark:bg-white/[0.06]" />
+          <div className="h-12 rounded-xl bg-slate-100/80 dark:bg-white/[0.06]" />
         </div>
-        <div className="h-16 rounded-2xl bg-zinc-100 dark:bg-zinc-800/80" />
+        <div className="h-16 rounded-2xl bg-slate-100/80 dark:bg-white/[0.06]" />
       </div>
     </div>
   );

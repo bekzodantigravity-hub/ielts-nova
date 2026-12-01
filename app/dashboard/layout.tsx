@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { LogOut, Menu, Moon, Shield, Sun } from "lucide-react";
+import { ChevronRight, LogOut, Menu, Moon, Shield, Sun } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
@@ -28,6 +28,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [authChecked, setAuthChecked] = useState(false);
+  const [isAdminUser, setIsAdminUser] = useState(false);
 
   const lang: Lang = state.lang;
   const t = DICT[lang].nav;
@@ -67,10 +68,17 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
           targetBand: syncedUser.targetBand ?? 7.5,
         });
         actions.setAuthUser(syncedUser);
+        setIsAdminUser(
+          Boolean(data.isAdmin) ||
+            syncedUser.role === "admin" ||
+            syncedUser.email.toLowerCase() === "bekzodhungary@gmail.com" ||
+            syncedUser.email.toLowerCase() === "diyorbekzokirov@gmail.com"
+        );
         setAuthChecked(true);
         return;
       }
       actions.clearAuthUser();
+      setIsAdminUser(false);
       setAuthChecked(true);
       const next = pathnameRef.current || "/dashboard";
       router.replace(`/?auth=required&next=${encodeURIComponent(next)}`);
@@ -124,26 +132,39 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
     .map((p) => p[0]?.toUpperCase() ?? "")
     .join("");
 
-  const activePlan = (
-    state.authUser?.plan ||
-    state.profile.plan ||
-    "free"
-  ).toUpperCase();
+  const currentSectionTitle = (() => {
+    if (pathname === "/dashboard") return t.home;
+    if (pathname.startsWith("/dashboard/full-mock"))
+      return t.fullMock || "To'liq Full Mock";
+    if (pathname.startsWith("/dashboard/practice")) return t.practice;
+    if (pathname.startsWith("/dashboard/listening")) return t.listening;
+    if (pathname.startsWith("/dashboard/reading")) return t.reading;
+    if (pathname.startsWith("/dashboard/results")) return t.results;
+    if (pathname.startsWith("/dashboard/streak")) return t.streak;
+    if (pathname.startsWith("/dashboard/settings")) return t.settings;
+    return t.home;
+  })();
+
+  const showAdminLink =
+    isAdminUser ||
+    state.authUser?.role === "admin" ||
+    state.authUser?.email?.toLowerCase() === "bekzodhungary@gmail.com" ||
+    state.authUser?.email?.toLowerCase() === "diyorbekzokirov@gmail.com";
 
   void authChecked;
 
   return (
-    <div className="flex min-h-screen bg-[#F8F8F9] text-zinc-950 dark:bg-[#09090B] dark:text-zinc-50">
+    <div className="flex min-h-screen bg-[#F8F9FB] text-slate-900 dark:bg-[#0B1120] dark:text-slate-50">
       <ScrollProgressBar />
 
-      {/* Desktop Sidebar */}
+      {/* Desktop Sidebar (256px) */}
       <motion.aside
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.14, ease: "easeOut" }}
         className={cn(
-          "sticky top-0 hidden h-screen max-h-screen shrink-0 overflow-hidden border-r border-zinc-200/80 bg-white transition-[width] duration-200 lg:block dark:border-zinc-800/80 dark:bg-[#111113]",
-          collapsed ? "w-[68px]" : "w-[248px]"
+          "sticky top-0 hidden h-screen max-h-screen shrink-0 overflow-hidden border-r border-slate-200/80 bg-white transition-[width] duration-200 lg:block dark:border-white/[0.08] dark:bg-[#0F172A]",
+          collapsed ? "w-[72px]" : "w-[256px]"
         )}
       >
         <Sidebar
@@ -160,15 +181,15 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-zinc-950/50 backdrop-blur-xs"
+              className="fixed inset-0 bg-slate-950/50 backdrop-blur-xs"
               onClick={() => setMobileOpen(false)}
             />
             <motion.aside
-              initial={{ opacity: 0, x: -16 }}
+              initial={{ opacity: 0, x: -24 }}
               animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -16 }}
-              transition={{ duration: 0.16, ease: "easeOut" }}
-              className="relative z-10 h-full max-h-screen w-[264px] overflow-hidden border-r border-zinc-200 bg-white dark:border-zinc-800 dark:bg-[#111113]"
+              exit={{ opacity: 0, x: -24 }}
+              transition={{ duration: 0.18, ease: "easeOut" }}
+              className="relative z-10 h-full max-h-screen w-[272px] overflow-hidden border-r border-slate-200 bg-white shadow-2xl dark:border-white/[0.08] dark:bg-[#0F172A]"
             >
               <Sidebar
                 isMobile
@@ -179,66 +200,57 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
         )}
       </AnimatePresence>
 
-      {/* Main Content Area */}
+      {/* Main Workspace */}
       <div className="flex min-w-0 flex-1 flex-col">
-        {/* Precision Architectural Topbar */}
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-zinc-200/80 bg-white/90 px-4 backdrop-blur-md sm:px-6 dark:border-zinc-800/80 dark:bg-[#111113]/90">
-          <div className="flex items-center gap-3">
+        {/* Clean 64px Glass Header */}
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-slate-200/80 bg-white/80 px-4 backdrop-blur-md sm:px-8 dark:border-white/[0.08] dark:bg-[#0B1120]/80">
+          {/* Left: Mobile Trigger + Clean Breadcrumb */}
+          <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Open menu"
-              className="flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-700 transition-colors hover:border-zinc-300 hover:bg-zinc-50 lg:hidden dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 cursor-pointer"
+              className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200/80 bg-white text-slate-600 transition-colors hover:border-slate-300 hover:bg-slate-50 lg:hidden dark:border-white/10 dark:bg-[#151F32] dark:text-slate-200 cursor-pointer"
             >
               <Menu className="h-4 w-4 pointer-events-none" />
             </button>
+
             <div className="lg:hidden">
               <BrandLogo compact />
             </div>
 
-            {/* Quiet Architectural Telemetry Strip */}
-            <div className="hidden items-center gap-3 sm:flex">
-              <span className="inline-flex items-center gap-2 font-mono text-xs text-zinc-500 dark:text-zinc-400">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#C8102E]" />
-                <span>{t.targetShort}</span>
-                <span className="font-semibold tabular-nums text-zinc-950 dark:text-zinc-100">
-                  {state.profile.targetBand.toFixed(1)}
-                </span>
-              </span>
-
-              <span className="h-3.5 w-px bg-zinc-200 dark:bg-zinc-800" />
-
-              <span
-                data-testid="dashboard-plan-badge"
-                className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-zinc-500 dark:text-zinc-400"
+            <nav
+              aria-label="Breadcrumb"
+              className="hidden items-center gap-2 text-sm sm:flex"
+            >
+              <Link
+                href="/dashboard"
+                className="font-medium text-slate-400 transition-colors hover:text-slate-700 dark:text-slate-500 dark:hover:text-slate-200"
               >
-                {activePlan}
+                IELTS Nova
+              </Link>
+              <ChevronRight className="h-3.5 w-3.5 text-slate-300 dark:text-slate-600" />
+              <span className="truncate font-semibold text-slate-900 dark:text-slate-50">
+                {currentSectionTitle}
               </span>
+            </nav>
+          </div>
 
-              <span className="h-3.5 w-px bg-zinc-200 dark:bg-zinc-800" />
-
+          {/* Right: Light/Dark Toggle + Subtle Admin Link + Clean User Chip */}
+          <div className="flex items-center gap-2.5">
+            {showAdminLink && (
               <Link
                 href="/admin"
                 prefetch={true}
                 data-testid="topbar-admin-link"
-                className="inline-flex items-center gap-1.5 rounded-md border border-zinc-200/90 bg-zinc-50/80 px-2.5 py-1 font-mono text-[11px] font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:bg-zinc-100 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900/70 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:text-zinc-50"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200/80 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 transition-all hover:border-blue-200 hover:bg-blue-50/50 hover:text-blue-700 dark:border-white/10 dark:bg-[#151F32] dark:text-slate-300 dark:hover:border-blue-500/30 dark:hover:text-blue-400"
               >
-                <Shield className="h-3.5 w-3.5 text-zinc-500 dark:text-zinc-400 pointer-events-none" />
-                <span className="pointer-events-none">Admin</span>
+                <Shield className="h-3.5 w-3.5 pointer-events-none" />
+                <span className="pointer-events-none hidden sm:inline">
+                  Admin Panel
+                </span>
               </Link>
-            </div>
-          </div>
-
-          {/* Right Controls */}
-          <div className="flex items-center gap-2">
-            <Link
-              href="/admin"
-              prefetch={true}
-              className="flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-600 transition-colors hover:border-zinc-300 hover:text-zinc-950 sm:hidden dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
-              aria-label="Admin Panel"
-            >
-              <Shield className="h-4 w-4 pointer-events-none" />
-            </Link>
+            )}
 
             <button
               type="button"
@@ -246,7 +258,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
               onClick={() => actions.toggleTheme()}
               title={state.theme === "dark" ? t.lightMode : t.darkMode}
               aria-label={state.theme === "dark" ? t.lightMode : t.darkMode}
-              className="flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-200/90 bg-white text-zinc-600 transition-colors hover:border-zinc-300 hover:bg-zinc-50 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:bg-zinc-800 dark:hover:text-zinc-50 cursor-pointer"
+              className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200/80 bg-white text-slate-600 transition-colors hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900 dark:border-white/10 dark:bg-[#151F32] dark:text-slate-300 dark:hover:border-white/20 dark:hover:bg-[#1E293B] dark:hover:text-white cursor-pointer"
             >
               {state.theme === "dark" ? (
                 <Sun className="h-4 w-4 pointer-events-none" />
@@ -259,7 +271,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
               href="/dashboard/settings"
               prefetch={true}
               title={state.authUser?.email || displayName}
-              className="relative z-20 cursor-pointer inline-flex items-center gap-2 rounded-lg border border-zinc-200/90 bg-white px-2.5 py-1 transition-colors hover:border-zinc-300 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700 dark:hover:bg-zinc-800"
+              className="relative z-20 cursor-pointer inline-flex items-center gap-2.5 rounded-xl border border-slate-200/80 bg-white py-1 pr-3 pl-1.5 transition-colors hover:border-slate-300 hover:bg-slate-50 dark:border-white/10 dark:bg-[#151F32] dark:hover:border-white/20 dark:hover:bg-[#1E293B]"
             >
               {state.authUser?.picture &&
               !state.authUser.picture.includes("backgroundColor=059669") ? (
@@ -268,14 +280,14 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
                   src={state.authUser.picture}
                   alt={displayName}
                   referrerPolicy="no-referrer"
-                  className="pointer-events-none h-6 w-6 rounded-md object-cover"
+                  className="pointer-events-none h-7 w-7 rounded-lg object-cover"
                 />
               ) : (
-                <span className="pointer-events-none flex h-6 w-6 items-center justify-center rounded-md bg-zinc-950 font-mono text-[10px] font-bold text-white dark:bg-zinc-100 dark:text-zinc-950">
+                <span className="pointer-events-none flex h-7 w-7 items-center justify-center rounded-lg bg-blue-600 text-[11px] font-semibold text-white">
                   {initials || "C"}
                 </span>
               )}
-              <span className="pointer-events-none hidden max-w-[140px] truncate text-xs font-medium text-zinc-900 sm:inline dark:text-zinc-100">
+              <span className="pointer-events-none hidden max-w-[140px] truncate text-xs font-semibold text-slate-800 sm:inline dark:text-slate-100">
                 {displayName}
               </span>
             </Link>
@@ -285,15 +297,15 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
               onClick={handleSignOut}
               title={t.signOut}
               aria-label={t.signOut}
-              className="flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-200/90 bg-white text-zinc-500 transition-colors hover:border-red-300 hover:bg-red-50/50 hover:text-red-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:border-red-900 dark:hover:bg-red-950/40 dark:hover:text-red-400 cursor-pointer"
+              className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200/80 bg-white text-slate-400 transition-colors hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600 dark:border-white/10 dark:bg-[#151F32] dark:text-slate-400 dark:hover:border-rose-500/30 dark:hover:bg-rose-500/10 dark:hover:text-rose-400 cursor-pointer"
             >
               <LogOut className="h-4 w-4 pointer-events-none" />
             </button>
           </div>
         </header>
 
-        {/* Page Container */}
-        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 sm:py-8">
+        {/* Generous Whitespace Content Canvas */}
+        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-7 sm:px-8 sm:py-9">
           <PageRouteTransition routeKey={pathname}>
             {children}
           </PageRouteTransition>

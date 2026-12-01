@@ -37,9 +37,6 @@ export const SPRING_TACTILE = {
   mass: 0.68,
 };
 
-/**
- * Top fixed scroll progress indicator (surgical 2px official IELTS crimson line)
- */
 export function ScrollProgressBar({ className }: { className?: string }) {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -53,16 +50,13 @@ export function ScrollProgressBar({ className }: { className?: string }) {
       aria-hidden="true"
       style={{ scaleX, transformOrigin: "0% 50%" }}
       className={cn(
-        "pointer-events-none fixed top-0 right-0 left-0 z-50 h-[2px] bg-[#C8102E]",
+        "pointer-events-none fixed top-0 right-0 left-0 z-50 h-[2px] bg-blue-600 dark:bg-blue-500",
         className
       )}
     />
   );
 }
 
-/**
- * Masked word-by-word entrance for executive headlines
- */
 export function AnimatedWords({
   text,
   className,
@@ -83,7 +77,7 @@ export function AnimatedWords({
             initial={{ opacity: 0, filter: "blur(4px)" }}
             animate={{ opacity: 1, filter: "blur(0px)" }}
             transition={{
-              duration: 0.15,
+              duration: 0.16,
               ease: "easeOut",
               delay: delay + idx * stagger,
             }}
@@ -97,9 +91,6 @@ export function AnimatedWords({
   );
 }
 
-/**
- * Tactile interactive button with subtle spring press
- */
 export function TactileButton({
   children,
   className,
@@ -239,9 +230,9 @@ export function SpotlightSurface({
       ref={ref}
       onMouseMove={handleMouseMove}
       className={cn(
-        "nova-spotlight rounded-xl border border-zinc-200/90 bg-white transition-[border-color,box-shadow] duration-150 dark:border-zinc-800/90 dark:bg-[#111113]",
+        "nova-spotlight rounded-2xl border border-slate-200/80 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.04)] transition-all duration-200 dark:border-white/[0.08] dark:bg-[#111827] dark:shadow-none",
         hoverLift &&
-          "hover:border-zinc-300 hover:shadow-[0_6px_24px_-8px_rgba(9,9,11,0.08)] dark:hover:border-zinc-700 dark:hover:shadow-[0_8px_28px_-8px_rgba(0,0,0,0.55)]",
+          "hover:border-blue-200 hover:shadow-[0_4px_12px_rgba(15,23,42,0.06),0_12px_28px_rgba(37,99,235,0.06)] dark:hover:border-blue-500/30 dark:hover:bg-[#151F32]",
         className
       )}
     >
@@ -300,7 +291,7 @@ export function AnimatedNumber({
   }, [value, decimals, prefix, suffix]);
 
   return (
-    <span ref={spanRef} className={className}>
+    <span ref={spanRef} className={cn("tabular-nums", className)}>
       {format(value)}
     </span>
   );
@@ -330,54 +321,54 @@ export function PortalTransitionOverlay({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-          className="fixed inset-0 z-100 flex flex-col items-center justify-center bg-[#F8F8F9]/96 px-6 backdrop-blur-xl dark:bg-[#09090B]/96"
+          className="fixed inset-0 z-100 flex flex-col items-center justify-center bg-[#F8F9FB]/96 px-6 backdrop-blur-xl dark:bg-[#0B1120]/96"
         >
           <div className="bg-hero-grid pointer-events-none absolute inset-0" />
 
           <motion.div
-            initial={{ scale: 0.94, opacity: 0, y: 12 }}
+            initial={{ scale: 0.95, opacity: 0, y: 10 }}
             animate={{ scale: 1, opacity: 1, y: 0 }}
             transition={SPRING_SNAPPY}
-            className="relative z-10 flex w-full max-w-md flex-col items-center rounded-2xl border border-zinc-200 bg-white p-8 text-center shadow-2xl shadow-zinc-950/10 dark:border-zinc-800 dark:bg-[#111113]"
+            className="relative z-10 flex w-full max-w-md flex-col items-center rounded-2xl border border-slate-200/80 bg-white p-8 text-center shadow-xl shadow-slate-900/5 dark:border-white/[0.08] dark:bg-[#111827]"
           >
-            {/* Clean Official IELTS™ Nova Monograph */}
             <div className="flex items-center gap-2.5">
-              <span className="inline-flex items-start font-sans text-3xl font-black tracking-[-0.04em] text-[#C8102E] leading-none">
+              <span className="inline-flex items-start font-sans text-2xl font-extrabold tracking-[-0.04em] text-[#E11D48] leading-none">
                 <span>IELTS</span>
-                <span className="ml-0.5 text-[10px] font-extrabold">TM</span>
+                <span className="ml-0.5 text-[9px] font-bold">TM</span>
               </span>
-              <span className="h-6 w-px bg-zinc-200 dark:bg-zinc-800" />
-              <span className="text-sm font-bold tracking-[0.18em] text-zinc-950 uppercase dark:text-zinc-50">
-                NOVA
+              <span className="h-5 w-px bg-slate-200 dark:bg-slate-700" />
+              <span className="text-base font-bold tracking-tight text-slate-900 dark:text-slate-50">
+                Nova
               </span>
             </div>
 
-            <div className="mt-5 inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-zinc-100 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
-              <CheckCircle2 className="h-3.5 w-3.5 text-[#C8102E]" />
+            <div className="mt-5 inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1 text-xs font-medium text-blue-700 dark:bg-blue-500/15 dark:text-blue-400">
+              <CheckCircle2 className="h-3.5 w-3.5" />
               {verifiedLabel}
             </div>
 
             {userName && (
-              <div className="mt-4 flex items-center gap-3 rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-2.5 dark:border-zinc-800 dark:bg-zinc-900">
-                {userPicture ? (
+              <div className="mt-4 flex items-center gap-3 rounded-xl border border-slate-200/80 bg-slate-50/80 px-4 py-2.5 dark:border-white/[0.08] dark:bg-[#151F32]">
+                {userPicture &&
+                !userPicture.includes("backgroundColor=059669") ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
                     src={userPicture}
                     alt={userName}
                     referrerPolicy="no-referrer"
-                    className="h-9 w-9 rounded-full border border-zinc-200 object-cover dark:border-zinc-700"
+                    className="h-9 w-9 rounded-full border border-slate-200 object-cover dark:border-white/10"
                   />
                 ) : (
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-zinc-950 font-mono text-xs font-bold text-white dark:bg-zinc-100 dark:text-zinc-950">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-600 text-xs font-semibold text-white">
                     {userName[0]?.toUpperCase() ?? "C"}
                   </span>
                 )}
                 <div className="text-left">
-                  <div className="text-sm font-semibold text-zinc-950 dark:text-zinc-100">
+                  <div className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                     {userName}
                   </div>
                   {userEmail && (
-                    <div className="font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
+                    <div className="text-xs text-slate-500 dark:text-slate-400">
                       {userEmail}
                     </div>
                   )}
@@ -385,16 +376,16 @@ export function PortalTransitionOverlay({
               </div>
             )}
 
-            <p className="mt-4 text-sm font-medium text-zinc-600 dark:text-zinc-400">
+            <p className="mt-4 text-sm text-slate-600 dark:text-slate-400">
               {launchingLabel}
             </p>
 
-            <div className="mt-5 h-1 w-full overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-800">
+            <div className="mt-5 h-1.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
               <motion.div
                 initial={{ width: "8%" }}
                 animate={{ width: "100%" }}
                 transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-                className="h-full rounded-full bg-zinc-950 dark:bg-zinc-100"
+                className="h-full rounded-full bg-blue-600 dark:bg-blue-500"
               />
             </div>
           </motion.div>

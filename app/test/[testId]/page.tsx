@@ -128,8 +128,8 @@ export default function FullscreenTestRunnerPage() {
 
   if (!authorized) {
     return (
-      <div className="fixed inset-0 flex items-center justify-center bg-[#FAFAFA] dark:bg-[#09090B]">
-        <span className="h-3 w-3 animate-ping rounded-full bg-[#C8102E]" />
+      <div className="fixed inset-0 flex items-center justify-center bg-[#F8F9FB] dark:bg-[#0B1120]">
+        <span className="h-3 w-3 animate-ping rounded-full bg-blue-600" />
       </div>
     );
   }
@@ -158,10 +158,10 @@ export default function FullscreenTestRunnerPage() {
         : "Full Mock";
 
   return (
-    <div className="fixed inset-0 flex h-dvh w-screen flex-col overflow-hidden bg-[#FAFAFA] dark:bg-[#09090B]">
+    <div className="fixed inset-0 flex h-dvh w-screen flex-col overflow-hidden bg-[#F8F9FB] dark:bg-[#0B1120]">
       {/* Compact Top Corner Micro-Topics Strip (only visible after Start) */}
-      <div className="flex shrink-0 items-center justify-between gap-3 border-b border-zinc-200 bg-emerald-950/95 px-3 py-1 text-[10px] font-mono text-emerald-100/90">
-        <span className="shrink-0 font-bold text-[#FF6B7F]">
+      <div className="flex shrink-0 items-center justify-between gap-3 border-b border-slate-200/80 bg-emerald-950/95 px-3 py-1 text-[10px] font-mono text-emerald-100/90">
+        <span className="shrink-0 font-bold text-blue-400">
           {test.testNumber} · {skillLabel}
         </span>
         <span

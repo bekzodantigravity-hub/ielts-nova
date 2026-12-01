@@ -323,7 +323,7 @@ export function WritingCanvas({
   return (
     <div className={cn("space-y-3", className)}>
       {/* Precision Annotation Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-1.5 rounded-xl border border-zinc-200/90 bg-zinc-100/90 p-1.5 backdrop-blur-sm dark:border-zinc-800 dark:bg-zinc-900/90">
+      <div className="flex flex-wrap items-center justify-between gap-1.5 rounded-xl border border-slate-200/80 bg-slate-100/80 p-1.5 backdrop-blur-sm dark:border-white/[0.08] dark:bg-[#151F32]">
         {/* Tool Selector */}
         <div className="flex items-center gap-1">
           <button
@@ -333,7 +333,7 @@ export function WritingCanvas({
               "flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors cursor-pointer",
               activeTool === "pen"
                 ? "bg-zinc-950 dark:bg-[#C8102E] text-white shadow-2xs"
-                : "text-zinc-600 hover:bg-zinc-200/60 dark:text-zinc-400 dark:hover:bg-zinc-800"
+                : "text-slate-600 hover:bg-zinc-200/60 dark:text-slate-400 dark:hover:bg-zinc-800"
             )}
           >
             <Pencil className="h-3.5 w-3.5" />
@@ -347,7 +347,7 @@ export function WritingCanvas({
               "flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors cursor-pointer",
               activeTool === "highlighter"
                 ? "bg-zinc-950 dark:bg-[#C8102E] text-white shadow-2xs"
-                : "text-zinc-600 hover:bg-zinc-200/60 dark:text-zinc-400 dark:hover:bg-zinc-800"
+                : "text-slate-600 hover:bg-zinc-200/60 dark:text-slate-400 dark:hover:bg-zinc-800"
             )}
           >
             <Highlighter className="h-3.5 w-3.5" />
@@ -361,7 +361,7 @@ export function WritingCanvas({
               "flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors cursor-pointer",
               activeTool === "eraser"
                 ? "bg-zinc-950 dark:bg-[#C8102E] text-white shadow-2xs"
-                : "text-zinc-600 hover:bg-zinc-200/60 dark:text-zinc-400 dark:hover:bg-zinc-800"
+                : "text-slate-600 hover:bg-zinc-200/60 dark:text-slate-400 dark:hover:bg-zinc-800"
             )}
           >
             <Eraser className="h-3.5 w-3.5" />
@@ -371,7 +371,7 @@ export function WritingCanvas({
 
         {/* Color Palette */}
         {activeTool !== "eraser" && (
-          <div className="flex items-center gap-1 border-x border-zinc-200 px-2 dark:border-zinc-800">
+          <div className="flex items-center gap-1 border-x border-slate-200/80 px-2 dark:border-white/[0.08]">
             {COLORS.map((col) => (
               <button
                 key={col.id}
@@ -399,8 +399,8 @@ export function WritingCanvas({
               className={cn(
                 "rounded px-1.5 py-0.5 font-mono text-[10px] font-semibold transition-colors cursor-pointer",
                 strokeWidth === w.value
-                  ? "bg-zinc-300 text-zinc-900 dark:bg-zinc-700 dark:text-zinc-100"
-                  : "text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200"
+                  ? "bg-zinc-300 text-slate-900 dark:bg-zinc-700 dark:text-slate-100"
+                  : "text-slate-500 hover:text-zinc-800 dark:hover:text-zinc-200"
               )}
             >
               {w.label}
@@ -415,7 +415,7 @@ export function WritingCanvas({
             onClick={handleUndo}
             disabled={strokes.length === 0}
             title="Qaytarish (Undo)"
-            className="flex h-7 w-7 items-center justify-center rounded-lg text-zinc-600 transition-colors hover:bg-zinc-200 disabled:opacity-40 dark:text-zinc-400 dark:hover:bg-zinc-800 cursor-pointer"
+            className="flex h-7 w-7 items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-zinc-200 disabled:opacity-40 dark:text-slate-400 dark:hover:bg-zinc-800 cursor-pointer"
           >
             <RotateCcw className="h-3.5 w-3.5" />
           </button>
@@ -433,7 +433,7 @@ export function WritingCanvas({
             type="button"
             onClick={() => setIsLightboxOpen(true)}
             title="HD Kattalashtirib ko'rish (Zoom In / Lightbox)"
-            className="flex items-center gap-1 rounded-lg bg-zinc-100 dark:bg-zinc-800/80 px-2 py-1 text-xs font-semibold text-zinc-900 hover:bg-zinc-100 dark:bg-zinc-800/80 dark:text-zinc-200 cursor-pointer"
+            className="flex items-center gap-1 rounded-lg bg-slate-100/80 dark:bg-white/[0.06] px-2 py-1 text-xs font-semibold text-slate-900 hover:bg-slate-100/80 dark:bg-white/[0.06] dark:text-slate-200 cursor-pointer"
           >
             <ZoomIn className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">Kattalashtirish</span>
@@ -444,7 +444,7 @@ export function WritingCanvas({
       {/* Visual Canvas Drawing Container with Enhanced Contrast Filter */}
       <div
         ref={containerRef}
-        className="group relative mx-auto w-full overflow-hidden rounded-2xl border border-zinc-200/90 bg-white shadow-md dark:border-zinc-800 dark:bg-zinc-950"
+        className="group relative mx-auto w-full overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-md dark:border-white/[0.08] dark:bg-zinc-950"
       >
         {/* Underlying official task image with high-definition contrast filter */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -479,7 +479,7 @@ export function WritingCanvas({
         <button
           type="button"
           onClick={() => setIsLightboxOpen(true)}
-          className="absolute bottom-2.5 right-2.5 z-10 flex items-center gap-1.5 rounded-xl border border-zinc-200/80 bg-white/90 px-2.5 py-1 text-[11px] font-bold text-zinc-800 shadow-sm backdrop-blur-xs transition-transform hover:scale-105 hover:bg-white dark:border-zinc-700 dark:bg-zinc-900/90 dark:text-zinc-100 cursor-pointer"
+          className="absolute bottom-2.5 right-2.5 z-10 flex items-center gap-1.5 rounded-xl border border-slate-200/80 bg-white/90 px-2.5 py-1 text-[11px] font-bold text-zinc-800 shadow-sm backdrop-blur-xs transition-transform hover:scale-105 hover:bg-white dark:border-white/10 dark:bg-[#151F32] dark:text-slate-100 cursor-pointer"
         >
           <ZoomIn className="h-3.5 w-3.5 text-[#C8102E]" />
           <span>HD Ko&apos;rish</span>
@@ -487,20 +487,20 @@ export function WritingCanvas({
       </div>
 
       {/* Interactive HD Data Table Toggle & Content */}
-      <div className="rounded-2xl border border-zinc-200/90 bg-white p-3.5 shadow-2xs dark:border-zinc-800 dark:bg-[#111113]">
+      <div className="rounded-2xl border border-slate-200/80 bg-white p-3.5 shadow-2xs dark:border-white/[0.08] dark:bg-[#111827]">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span className="flex h-6 w-6 items-center justify-center rounded-md bg-zinc-100 dark:bg-zinc-800/80 text-[#C8102E] dark:text-zinc-100">
+            <span className="flex h-6 w-6 items-center justify-center rounded-md bg-slate-100/80 dark:bg-white/[0.06] text-[#C8102E] dark:text-slate-100">
               <TableIcon className="h-3.5 w-3.5" />
             </span>
-            <span className="text-xs font-bold text-zinc-900 dark:text-zinc-100">
+            <span className="text-xs font-bold text-slate-900 dark:text-slate-100">
               {tableTitle}
             </span>
           </div>
           <button
             type="button"
             onClick={() => setShowDataTable(!showDataTable)}
-            className="font-mono text-[11px] font-semibold text-[#C8102E] hover:underline dark:text-zinc-100 cursor-pointer"
+            className="font-mono text-[11px] font-semibold text-[#C8102E] hover:underline dark:text-slate-100 cursor-pointer"
           >
             {showDataTable ? "Yopish ▲" : "Ko'rsatish ▼"}
           </button>
@@ -510,7 +510,7 @@ export function WritingCanvas({
           <div className="mt-3 overflow-x-auto scrollbar-thin">
             <table className="w-full text-left font-mono text-[11px]">
               <thead>
-                <tr className="border-b border-zinc-200 text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
+                <tr className="border-b border-slate-200/80 text-slate-500 dark:border-white/[0.08] dark:text-slate-400">
                   {columns.map((col, idx) => (
                     <th
                       key={col}
@@ -518,7 +518,7 @@ export function WritingCanvas({
                         "py-1.5 font-bold",
                         idx === 0
                           ? "pr-2"
-                          : "px-2 text-zinc-800 dark:text-zinc-200"
+                          : "px-2 text-zinc-800 dark:text-slate-200"
                       )}
                     >
                       {col}
@@ -526,21 +526,21 @@ export function WritingCanvas({
                   ))}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800/60">
+              <tbody className="divide-y divide-zinc-100 dark:divide-white/[0.06]">
                 {rows.map((row) => (
-                  <tr key={row.keyLabel} className="hover:bg-zinc-50 dark:hover:bg-zinc-900/50">
-                    <td className="py-1.5 pr-2 font-black text-[#C8102E] dark:text-zinc-100">
+                  <tr key={row.keyLabel} className="hover:bg-slate-50/80 dark:hover:bg-zinc-900/50">
+                    <td className="py-1.5 pr-2 font-black text-[#C8102E] dark:text-slate-100">
                       {row.keyLabel}
                     </td>
                     {row.cells.map((cell, idx) => (
                       <td
                         key={`${row.keyLabel}-${idx}`}
-                        className="py-1.5 px-2 text-zinc-700 dark:text-zinc-300"
+                        className="py-1.5 px-2 text-slate-700 dark:text-slate-300"
                       >
                         <span
                           className={cn(
                             cell.highlight === "emerald" &&
-                              "font-black text-[#C8102E] dark:text-zinc-100",
+                              "font-black text-[#C8102E] dark:text-slate-100",
                             cell.highlight === "red" &&
                               "font-black text-red-500 dark:text-red-400"
                           )}
@@ -564,28 +564,28 @@ export function WritingCanvas({
             onClick={() => setIsLightboxOpen(false)}
             className="fixed inset-0 bg-black/80 backdrop-blur-md"
           />
-          <div className="relative z-10 flex max-h-[92vh] max-w-4xl flex-col overflow-hidden rounded-3xl border border-zinc-700 bg-white shadow-2xl dark:bg-[#111113]">
+          <div className="relative z-10 flex max-h-[92vh] max-w-4xl flex-col overflow-hidden rounded-3xl border border-zinc-700 bg-white shadow-2xl dark:bg-[#111827]">
             {/* Modal Header */}
-            <div className="flex items-center justify-between border-b border-zinc-200 px-5 py-3.5 dark:border-zinc-800">
+            <div className="flex items-center justify-between border-b border-slate-200/80 px-5 py-3.5 dark:border-white/[0.08]">
               <div className="flex items-center gap-2">
-                <span className="rounded-lg bg-zinc-100 dark:bg-zinc-800/80 px-2 py-0.5 font-mono text-xs font-bold text-zinc-900 dark:text-zinc-100">
+                <span className="rounded-lg bg-slate-100/80 dark:bg-white/[0.06] px-2 py-0.5 font-mono text-xs font-bold text-slate-900 dark:text-slate-100">
                   HD DIAGRAMMA
                 </span>
-                <span className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
                   {lightboxTitle}
                 </span>
               </div>
               <button
                 type="button"
                 onClick={() => setIsLightboxOpen(false)}
-                className="flex h-8 w-8 items-center justify-center rounded-full bg-zinc-100 text-zinc-700 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700 cursor-pointer"
+                className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-100/80 text-slate-700 hover:bg-zinc-200 dark:bg-white/[0.06] dark:text-slate-300 dark:hover:bg-zinc-700 cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
             {/* Modal Image container */}
-            <div className="flex-1 overflow-auto p-4 sm:p-6 bg-zinc-50 dark:bg-zinc-950 flex items-center justify-center">
+            <div className="flex-1 overflow-auto p-4 sm:p-6 bg-slate-50/80 dark:bg-zinc-950 flex items-center justify-center">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={imageUrl}
