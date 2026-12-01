@@ -113,12 +113,12 @@ export function ModuleOverview({
     <StaggerContainer className="space-y-6">
       {/* Test Selector Strip */}
       <StaggerItem>
-        <div className="flex flex-col gap-3 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)] dark:border-white/[0.08] dark:bg-[#0F1117]">
+        <div className="flex flex-col gap-3 rounded-2xl border border-[#DCD2BC] bg-[#F8F4EA] p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)] dark:border-[#243B5A] dark:bg-[#0D1B2E]">
           <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-xs">
-            <span className="font-semibold text-slate-600 dark:text-slate-300">
+            <span className="font-semibold text-[#4A4235] dark:text-[#CBD5E1]">
               {activeSkill === "listening" ? "Listening" : "Reading"} ({skillTests.length} ta test)
             </span>
-            <span className="font-semibold text-[#1D4ED8] dark:text-blue-400">
+            <span className="font-semibold text-[#B45309] dark:text-blue-400">
               {test.testNumber}
             </span>
           </div>
@@ -135,8 +135,8 @@ export function ModuleOverview({
                   className={cn(
                     "flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer",
                     isSelected
-                      ? "bg-[#1D4ED8] text-white dark:bg-[#2563EB] dark:text-white text-white shadow-xs shadow-black/10"
-                      : "border border-slate-200/80 bg-slate-50/70 text-slate-600 hover:border-[#D4D0C8] hover:bg-[#F1F3F6]/40 hover:text-slate-900 dark:border-white/[0.08] dark:bg-[#161922] dark:text-slate-300 dark:hover:border-[#44423C]"
+                      ? "bg-[#B45309] text-white dark:bg-[#2563EB] dark:text-white text-white shadow-xs shadow-black/10"
+                      : "border border-[#DCD2BC] bg-[#F3EDE0]/70 text-[#4A4235] hover:border-[#D4D0C8] hover:bg-[#E6DEC8]/40 hover:text-[#1E1A14] dark:border-[#243B5A] dark:bg-[#13233A] dark:text-[#CBD5E1] dark:hover:border-[#44423C]"
                   )}
                 >
                   <span
@@ -144,12 +144,12 @@ export function ModuleOverview({
                       "h-1.5 w-1.5 rounded-full",
                       stSummary.status === "completed"
                         ? isSelected
-                          ? "bg-white"
-                          : "bg-[#1D4ED8] text-white dark:bg-[#2563EB] dark:text-white"
+                          ? "bg-[#F8F4EA]"
+                          : "bg-[#B45309] text-white dark:bg-[#2563EB] dark:text-white"
                         : stSummary.status === "in_progress"
                           ? "bg-amber-400"
                           : isSelected
-                            ? "bg-white/70"
+                            ? "bg-[#F8F4EA]/70"
                             : "bg-slate-300 dark:bg-slate-600"
                     )}
                   />
@@ -180,42 +180,42 @@ export function ModuleOverview({
       {/* Top Spec Strip */}
       <StaggerItem className="grid grid-cols-2 gap-4 sm:grid-cols-4">
         <Card hoverLift className="p-5">
-          <div className="flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400">
-            <Clock className="h-4 w-4 text-[#1D4ED8] dark:text-blue-400" />
+          <div className="flex items-center gap-2 text-xs font-medium text-[#786D5B] dark:text-[#8BA0BD]">
+            <Clock className="h-4 w-4 text-[#B45309] dark:text-blue-400" />
             <span>{tc.minutes}</span>
           </div>
-          <div className="mt-2 text-2xl font-bold tabular-nums text-slate-900 dark:text-slate-50">
+          <div className="mt-2 text-2xl font-bold tabular-nums text-[#1E1A14] dark:text-[#F8FAFC]">
             <AnimatedNumber value={test.durationMinutes} />
             {test.extraCheckMinutes ? ` + ${test.extraCheckMinutes}` : ""}
           </div>
         </Card>
 
         <Card hoverLift className="p-5">
-          <div className="flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400">
-            <Layers className="h-4 w-4 text-[#1D4ED8] dark:text-blue-400" />
+          <div className="flex items-center gap-2 text-xs font-medium text-[#786D5B] dark:text-[#8BA0BD]">
+            <Layers className="h-4 w-4 text-[#B45309] dark:text-blue-400" />
             <span>{test.skill === "listening" ? tc.parts : tc.passages}</span>
           </div>
-          <div className="mt-2 text-2xl font-bold tabular-nums text-slate-900 dark:text-slate-50">
+          <div className="mt-2 text-2xl font-bold tabular-nums text-[#1E1A14] dark:text-[#F8FAFC]">
             <AnimatedNumber value={test.sectionsCount} />
           </div>
         </Card>
 
         <Card hoverLift className="p-5">
-          <div className="flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400">
-            <Icon className="h-4 w-4 text-[#1D4ED8] dark:text-blue-400" />
+          <div className="flex items-center gap-2 text-xs font-medium text-[#786D5B] dark:text-[#8BA0BD]">
+            <Icon className="h-4 w-4 text-[#B45309] dark:text-blue-400" />
             <span>{tc.questions}</span>
           </div>
-          <div className="mt-2 text-2xl font-bold tabular-nums text-slate-900 dark:text-slate-50">
+          <div className="mt-2 text-2xl font-bold tabular-nums text-[#1E1A14] dark:text-[#F8FAFC]">
             <AnimatedNumber value={test.questionsCount} />
           </div>
         </Card>
 
         <Card hoverLift className="p-5">
-          <div className="flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400">
-            <Award className="h-4 w-4 text-[#1D4ED8] dark:text-blue-400" />
+          <div className="flex items-center gap-2 text-xs font-medium text-[#786D5B] dark:text-[#8BA0BD]">
+            <Award className="h-4 w-4 text-[#B45309] dark:text-blue-400" />
             <span>{tc.bestBand}</span>
           </div>
-          <div className="mt-2 text-2xl font-bold tabular-nums text-[#1D4ED8] dark:text-blue-400">
+          <div className="mt-2 text-2xl font-bold tabular-nums text-[#B45309] dark:text-blue-400">
             {summary.bestBand !== null ? (
               <AnimatedNumber value={summary.bestBand} decimals={1} />
             ) : (
@@ -229,8 +229,8 @@ export function ModuleOverview({
       <StaggerItem className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div className="space-y-5 lg:col-span-2">
           <Card className="overflow-hidden">
-            <div className="border-b border-slate-100 px-6 py-4 dark:border-white/[0.06]">
-              <h2 className="text-base font-semibold text-slate-900 dark:text-slate-50">
+            <div className="border-b border-slate-100 px-6 py-4 dark:border-[#1E324D]">
+              <h2 className="text-base font-semibold text-[#1E1A14] dark:text-[#F8FAFC]">
                 {t.overview}
               </h2>
             </div>
@@ -259,7 +259,7 @@ export function ModuleOverview({
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2.5">
                         <Badge tone="blue">{label}</Badge>
-                        <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                        <h3 className="text-sm font-semibold text-[#1E1A14] dark:text-[#F8FAFC]">
                           {sec.title}
                         </h3>
                       </div>
@@ -268,17 +268,17 @@ export function ModuleOverview({
                       </Badge>
                     </div>
 
-                    <p className="mt-2 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+                    <p className="mt-2 text-xs leading-relaxed text-[#786D5B] dark:text-[#8BA0BD]">
                       {qTypes}
                     </p>
 
                     {latestSecScore !== undefined && (
                       <div className="mt-3">
                         <div className="mb-1.5 flex items-center justify-between text-xs">
-                          <span className="text-slate-500 dark:text-slate-400">
+                          <span className="text-[#786D5B] dark:text-[#8BA0BD]">
                             {tc.lastScore}
                           </span>
-                          <span className="font-semibold tabular-nums text-[#1D4ED8] dark:text-blue-400">
+                          <span className="font-semibold tabular-nums text-[#B45309] dark:text-blue-400">
                             {latestSecScore} / {latestSecTotal}
                           </span>
                         </div>
@@ -297,14 +297,14 @@ export function ModuleOverview({
 
           {/* Attempt History */}
           <Card className="overflow-hidden">
-            <div className="flex items-center justify-between border-b border-slate-100 px-6 py-4 dark:border-white/[0.06]">
-              <h2 className="text-base font-semibold text-slate-900 dark:text-slate-50">
+            <div className="flex items-center justify-between border-b border-slate-100 px-6 py-4 dark:border-[#1E324D]">
+              <h2 className="text-base font-semibold text-[#1E1A14] dark:text-[#F8FAFC]">
                 {t.yourHistory}
               </h2>
               {summary.attempts.length > 0 && (
                 <Link
                   href="/dashboard/results"
-                  className="text-xs font-semibold text-[#1D4ED8] hover:text-slate-900 dark:text-[#60A5FA]"
+                  className="text-xs font-semibold text-[#B45309] hover:text-[#1E1A14] dark:text-[#60A5FA]"
                 >
                   {DICT[lang].nav.results} &rarr;
                 </Link>
@@ -312,7 +312,7 @@ export function ModuleOverview({
             </div>
 
             {summary.attempts.length === 0 ? (
-              <div className="p-6 text-sm text-slate-500 dark:text-slate-400">
+              <div className="p-6 text-sm text-[#786D5B] dark:text-[#8BA0BD]">
                 {t.noHistory}
               </div>
             ) : (
@@ -334,19 +334,19 @@ export function ModuleOverview({
                       className="flex flex-wrap items-center justify-between gap-3 px-6 py-4 text-sm"
                     >
                       <div className="flex items-center gap-3">
-                        <CheckCircle2 className="h-4 w-4 text-[#1D4ED8] dark:text-blue-400" />
+                        <CheckCircle2 className="h-4 w-4 text-[#B45309] dark:text-blue-400" />
                         <div>
-                          <div className="text-xs font-semibold text-slate-900 dark:text-slate-100">
+                          <div className="text-xs font-semibold text-[#1E1A14] dark:text-[#F8FAFC]">
                             {dt}
                           </div>
-                          <div className="text-xs tabular-nums text-slate-500 dark:text-slate-400">
+                          <div className="text-xs tabular-nums text-[#786D5B] dark:text-[#8BA0BD]">
                             {t.timeTaken}: {formatDuration(att.timeSpentSec)}
                           </div>
                         </div>
                       </div>
 
                       <div className="flex items-center gap-3">
-                        <span className="text-xs font-medium tabular-nums text-slate-600 dark:text-slate-300">
+                        <span className="text-xs font-medium tabular-nums text-[#4A4235] dark:text-[#CBD5E1]">
                           {att.rawScore} / 40
                         </span>
                         <Badge tone="blue" mono>
@@ -364,15 +364,15 @@ export function ModuleOverview({
         {/* Official Band Conversion Table */}
         <div>
           <Card className="overflow-hidden">
-            <div className="border-b border-slate-100 px-6 py-4 dark:border-white/[0.06]">
-              <h2 className="text-base font-semibold text-slate-900 dark:text-slate-50">
+            <div className="border-b border-slate-100 px-6 py-4 dark:border-[#1E324D]">
+              <h2 className="text-base font-semibold text-[#1E1A14] dark:text-[#F8FAFC]">
                 {t.bandTable}
               </h2>
             </div>
 
             <table className="w-full text-left text-sm">
               <thead>
-                <tr className="border-b border-slate-100 bg-slate-50/70 text-xs text-slate-500 dark:border-white/[0.06] dark:bg-white/[0.02] dark:text-slate-400">
+                <tr className="border-b border-slate-100 bg-[#F3EDE0]/70 text-xs text-[#786D5B] dark:border-[#1E324D] dark:bg-[#13233A] dark:text-[#8BA0BD]">
                   <th className="px-6 py-3 font-medium">{t.rawScore}</th>
                   <th className="px-6 py-3 text-right font-medium">
                     {t.bandScore}
@@ -383,12 +383,12 @@ export function ModuleOverview({
                 {bandTable.map((row) => (
                   <tr
                     key={row.band}
-                    className="transition-colors hover:bg-slate-50/80 dark:hover:bg-white/[0.02]"
+                    className="transition-colors hover:bg-[#F3EDE0] dark:hover:bg-[#1A2E4C]"
                   >
-                    <td className="px-6 py-2.5 text-slate-600 dark:text-slate-300">
+                    <td className="px-6 py-2.5 text-[#4A4235] dark:text-[#CBD5E1]">
                       {row.raw} / 40
                     </td>
-                    <td className="px-6 py-2.5 text-right font-bold text-[#1D4ED8] dark:text-blue-400">
+                    <td className="px-6 py-2.5 text-right font-bold text-[#B45309] dark:text-blue-400">
                       {row.band}
                     </td>
                   </tr>
@@ -396,7 +396,7 @@ export function ModuleOverview({
               </tbody>
             </table>
 
-            <div className="border-t border-slate-100 p-4 dark:border-white/[0.06]">
+            <div className="border-t border-slate-100 p-4 dark:border-[#1E324D]">
               <Link
                 href="/dashboard/practice"
                 className={cn(btnOutline, "relative z-20 cursor-pointer w-full text-xs")}

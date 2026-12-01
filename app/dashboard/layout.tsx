@@ -222,18 +222,23 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
   }, [cmdQuery, showAdminLink, t]);
 
   return (
-    <div className="flex h-screen w-full flex-col overflow-hidden bg-[#F1F3F6] text-slate-900 transition-colors duration-200 dark:bg-[#090A0F] dark:text-slate-50">
+    <div className="flex h-screen w-full flex-col overflow-hidden bg-[#E6DEC8] text-[#1E1A14] transition-colors duration-200 dark:bg-[#0A1525] dark:text-[#F8FAFC]">
       {/* =====================================================================
-          DESKTOP TOP BAR (52px) — #F1F3F6 Light / #090A0F Dark
+          DESKTOP TOP BAR (52px) — Warm Sand #E6DEC8 Light / Deep Navy #0A1525 Dark
           ===================================================================== */}
-      <header className="flex h-[52px] shrink-0 items-center justify-between gap-3 bg-[#F1F3F6] px-3.5 sm:px-4 dark:bg-[#090A0F]">
+      <header className="flex h-[52px] shrink-0 items-center justify-between gap-3 border-b border-[#D4C9B0] bg-[#E6DEC8] px-3.5 sm:px-4 dark:border-[#1B2E48] dark:bg-[#0A1525]">
         {/* Left: Brand + Sidebar Toggle */}
-        <div className="flex items-center gap-2.5 lg:w-[228px]">
+        <div
+          className={cn(
+            "flex items-center gap-2.5 transition-all duration-200",
+            collapsed ? "lg:w-[132px]" : "lg:w-[228px]"
+          )}
+        >
           <button
             type="button"
             onClick={() => setMobileOpen(true)}
             aria-label="Open menu"
-            className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-black/[0.05] hover:text-slate-900 lg:hidden dark:text-slate-400 dark:hover:bg-white/[0.08] dark:hover:text-white cursor-pointer"
+            className="flex h-8 w-8 items-center justify-center rounded-lg text-[#4A4235] transition-colors hover:bg-[#D8CEB8]/80 hover:text-[#1E1A14] lg:hidden dark:text-[#8BA0BD] dark:hover:bg-[#1A2E4C] dark:hover:text-[#F8FAFC] cursor-pointer"
           >
             <Menu className="h-4 w-4 pointer-events-none" />
           </button>
@@ -244,7 +249,8 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
             type="button"
             onClick={() => setCollapsed((v) => !v)}
             title={collapsed ? t.expand : t.collapse}
-            className="ml-auto hidden h-7 w-7 items-center justify-center rounded-md text-slate-400 transition-colors hover:bg-black/[0.05] hover:text-slate-800 lg:flex dark:text-slate-500 dark:hover:bg-white/[0.08] dark:hover:text-white cursor-pointer"
+            aria-label={collapsed ? t.expand : t.collapse}
+            className="ml-auto hidden h-7 w-7 items-center justify-center rounded-md text-[#786D5B] transition-all duration-200 hover:bg-[#D8CEB8]/80 hover:text-[#1E1A14] lg:flex dark:text-[#8BA0BD] dark:hover:bg-[#1A2E4C] dark:hover:text-[#F8FAFC] cursor-pointer"
           >
             <PanelLeft className="h-4 w-4 pointer-events-none" />
           </button>
@@ -258,13 +264,13 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
               setCmdQuery("");
               setCmdOpen(true);
             }}
-            className="flex h-8 w-full max-w-[360px] items-center justify-between gap-2 rounded-full border border-[#E2E6EE] bg-white px-3.5 text-xs text-slate-500 shadow-2xs transition-colors hover:border-blue-300 hover:text-slate-800 dark:border-white/[0.08] dark:bg-[#161922] dark:text-slate-400 dark:shadow-none dark:hover:border-white/[0.16] dark:hover:text-white cursor-pointer"
+            className="flex h-8 w-full max-w-[420px] items-center justify-between gap-2 rounded-full border border-[#CFC3A9] bg-[#F3EDE0] px-3.5 text-xs text-[#786D5B] shadow-2xs transition-colors hover:border-[#B45309]/50 hover:text-[#1E1A14] dark:border-[#2A4263] dark:bg-[#091322] dark:text-[#8BA0BD] dark:shadow-none dark:hover:border-[#3B82F6]/60 dark:hover:text-[#F8FAFC] cursor-pointer"
           >
             <span className="inline-flex items-center gap-2 truncate pointer-events-none">
-              <Search className="h-3.5 w-3.5 shrink-0 opacity-70" />
+              <Search className="h-3.5 w-3.5 shrink-0 opacity-75" />
               <span className="truncate">Qidirish yoki tezkor o&apos;tish...</span>
             </span>
-            <kbd className="pointer-events-none hidden shrink-0 rounded bg-slate-100 px-1.5 py-0.5 font-sans text-[10px] font-medium text-slate-500 sm:inline-block dark:bg-white/[0.08] dark:text-slate-400">
+            <kbd className="pointer-events-none hidden shrink-0 rounded bg-[#E6DEC8] px-1.5 py-0.5 font-sans text-[10px] font-medium text-[#4A4235] sm:inline-block dark:bg-[#13233A] dark:text-[#CBD5E1]">
               ⌘K
             </kbd>
           </button>
@@ -277,9 +283,9 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
               href="/admin"
               prefetch={true}
               data-testid="topbar-admin-link"
-              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#E2E6EE] bg-white px-2.5 text-xs font-medium text-slate-700 shadow-2xs transition-colors hover:border-blue-200 hover:bg-blue-50/60 hover:text-blue-700 dark:border-white/[0.08] dark:bg-[#161922] dark:text-slate-300 dark:shadow-none dark:hover:border-white/[0.16] dark:hover:text-white"
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#CFC3A9] bg-[#F8F4EA] px-2.5 text-xs font-medium text-[#4A4235] shadow-2xs transition-colors hover:border-[#B45309]/50 hover:bg-[#F3EDE0] hover:text-[#1E1A14] dark:border-[#243B5A] dark:bg-[#13233A] dark:text-[#CBD5E1] dark:shadow-none dark:hover:border-[#3B82F6]/60 dark:hover:bg-[#1A2E4C] dark:hover:text-[#F8FAFC]"
             >
-              <Shield className="h-3.5 w-3.5 opacity-75 pointer-events-none" />
+              <Shield className="h-3.5 w-3.5 opacity-80 pointer-events-none" />
               <span className="pointer-events-none hidden sm:inline">
                 Admin Panel
               </span>
@@ -292,7 +298,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
             onClick={() => actions.toggleTheme()}
             title={state.theme === "dark" ? t.lightMode : t.darkMode}
             aria-label={state.theme === "dark" ? t.lightMode : t.darkMode}
-            className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E2E6EE] bg-white text-slate-600 shadow-2xs transition-colors hover:border-blue-200 hover:text-blue-700 dark:border-white/[0.08] dark:bg-[#161922] dark:text-slate-300 dark:shadow-none dark:hover:border-white/[0.16] dark:hover:bg-[#1D212E] dark:hover:text-white cursor-pointer"
+            className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#CFC3A9] bg-[#F8F4EA] text-[#4A4235] shadow-2xs transition-colors hover:border-[#B45309]/50 hover:text-[#B45309] dark:border-[#243B5A] dark:bg-[#13233A] dark:text-[#CBD5E1] dark:shadow-none dark:hover:border-[#3B82F6]/60 dark:hover:bg-[#1A2E4C] dark:hover:text-[#F8FAFC] cursor-pointer"
           >
             {state.theme === "dark" ? (
               <Sun className="h-4 w-4 pointer-events-none" />
@@ -301,13 +307,13 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
             )}
           </button>
 
-          {/* Clean Circular Avatar (Uploaded photo OR clean initials without "(") */}
+          {/* Clean Circular Avatar (Uploaded photo OR unclipped initials) */}
           <Link
             href="/dashboard/settings"
             prefetch={true}
             title={displayName}
             data-testid="topbar-avatar-link"
-            className="relative z-20 flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full ring-1 ring-[#D5DBE6] transition-all hover:ring-[#1D4ED8] dark:ring-white/15 dark:hover:ring-blue-400 cursor-pointer"
+            className="relative z-20 flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full ring-1 ring-[#C5B79A] transition-all hover:ring-[#B45309] dark:ring-[#2E4A73] dark:hover:ring-[#3B82F6] cursor-pointer"
           >
             {resolvedAvatar ? (
               // eslint-disable-next-line @next/next/no-img-element
@@ -318,7 +324,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
                 className="pointer-events-none h-full w-full object-cover object-center"
               />
             ) : (
-              <span className="pointer-events-none flex h-full w-full items-center justify-center bg-[#1D4ED8] text-[11px] font-semibold text-white dark:bg-[#2563EB]">
+              <span className="pointer-events-none flex h-full w-full items-center justify-center bg-[#B45309] text-[11px] font-semibold leading-none tracking-tight text-[#FDFBF7] dark:bg-[#2563EB] dark:text-[#F8FAFC]">
                 {initials}
               </span>
             )}
@@ -329,7 +335,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
             onClick={handleSignOut}
             title={t.signOut}
             aria-label={t.signOut}
-            className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-rose-50 hover:text-rose-600 dark:text-slate-500 dark:hover:bg-rose-500/10 dark:hover:text-rose-400 cursor-pointer"
+            className="flex h-8 w-8 items-center justify-center rounded-lg text-[#786D5B] transition-colors hover:bg-rose-700/10 hover:text-rose-700 dark:text-[#8BA0BD] dark:hover:bg-rose-500/15 dark:hover:text-rose-400 cursor-pointer"
           >
             <LogOut className="h-4 w-4 pointer-events-none" />
           </button>
@@ -337,13 +343,13 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
       </header>
 
       {/* =====================================================================
-          WORKSPACE BODY: LEFT 240px SIDEBAR + SINGLE WIDE ROUNDED MAIN CANVAS
+          WORKSPACE BODY: FLUID LEFT SIDEBAR + SINGLE FLUID ROUNDED MAIN CANVAS
           ===================================================================== */}
       <div className="flex min-h-0 flex-1 overflow-hidden">
         <aside
           className={cn(
-            "hidden h-full shrink-0 overflow-hidden bg-[#F1F3F6] transition-[width] duration-200 lg:block dark:bg-[#090A0F]",
-            collapsed ? "w-[64px]" : "w-[240px]"
+            "hidden h-full shrink-0 overflow-hidden border-r border-[#D4C9B0] bg-[#E6DEC8] transition-all duration-200 ease-out lg:block dark:border-[#1B2E48] dark:bg-[#0A1525]",
+            collapsed ? "w-[68px]" : "w-[240px]"
           )}
         >
           <Sidebar collapsed={collapsed} />
@@ -365,7 +371,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -24 }}
                 transition={{ duration: 0.16, ease: "easeOut" }}
-                className="relative z-10 h-full w-[256px] overflow-hidden border-r border-[#E2E6EE] bg-[#F1F3F6] dark:border-white/[0.08] dark:bg-[#090A0F]"
+                className="relative z-10 h-full w-[256px] overflow-hidden border-r border-[#D4C9B0] bg-[#E6DEC8] dark:border-[#1B2E48] dark:bg-[#0A1525]"
               >
                 <Sidebar
                   isMobile
@@ -376,9 +382,9 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
           )}
         </AnimatePresence>
 
-        {/* SINGLE WIDE ROUNDED MAIN CANVAS (#F7F8FA Light / #0F1117 Dark) */}
-        <main className="mx-2 mb-2 flex-1 min-w-0 min-h-0 overflow-y-auto rounded-2xl border border-[#E2E6EE] bg-[#F7F8FA] text-slate-900 transition-colors duration-200 lg:ml-0 lg:mr-2.5 lg:mb-2.5 dark:border-white/[0.08] dark:bg-[#0F1117] dark:text-slate-50">
-          <div className="mx-auto w-full max-w-5xl px-5 py-7 sm:px-9 sm:py-9">
+        {/* SINGLE FLUID ROUNDED MAIN CANVAS (#EFE8D8 Light / #0D1B2E Dark) */}
+        <main className="mx-2 my-2 flex-1 min-w-0 min-h-0 overflow-y-auto rounded-2xl border border-[#D4C9B0] bg-[#EFE8D8] text-[#1E1A14] transition-all duration-200 lg:mx-2.5 lg:my-2.5 dark:border-[#1E324D] dark:bg-[#0D1B2E] dark:text-[#F8FAFC]">
+          <div className="w-full px-4 py-5 sm:px-6 sm:py-7 lg:px-8 xl:px-10">
             <PageRouteTransition routeKey={pathname}>
               {children}
             </PageRouteTransition>
@@ -404,22 +410,22 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.97, y: -8 }}
               transition={{ duration: 0.14 }}
-              className="relative z-10 w-full max-w-lg overflow-hidden rounded-2xl border border-[#E2E6EE] bg-white text-slate-900 shadow-2xl dark:border-white/[0.1] dark:bg-[#161922] dark:text-slate-50"
+              className="relative z-10 w-full max-w-lg overflow-hidden rounded-2xl border border-[#DCD2BC] bg-[#F8F4EA] text-[#1E1A14] shadow-2xl dark:border-[#243B5A] dark:bg-[#13233A] dark:text-[#F8FAFC]"
             >
-              <div className="flex items-center gap-2.5 border-b border-[#E2E6EE] px-4 py-3 dark:border-white/[0.08]">
-                <Search className="h-4 w-4 text-slate-400" />
+              <div className="flex items-center gap-2.5 border-b border-[#DCD2BC] bg-[#F3EDE0] px-4 py-3 dark:border-[#243B5A] dark:bg-[#091322]">
+                <Search className="h-4 w-4 text-[#786D5B] dark:text-[#8BA0BD]" />
                 <input
                   type="text"
                   autoFocus
                   value={cmdQuery}
                   onChange={(e) => setCmdQuery(e.target.value)}
                   placeholder="Bo'lim yoki mock test qidiring..."
-                  className="flex-1 bg-transparent text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none dark:text-white dark:placeholder:text-slate-500"
+                  className="flex-1 bg-transparent text-sm text-[#1E1A14] placeholder:text-[#786D5B] focus:outline-none dark:text-[#F8FAFC] dark:placeholder:text-[#8BA0BD]"
                 />
                 <button
                   type="button"
                   onClick={() => setCmdOpen(false)}
-                  className="rounded-md p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-white/[0.08] dark:hover:text-white cursor-pointer"
+                  className="rounded-md p-1 text-[#786D5B] hover:bg-[#E6DEC8] hover:text-[#1E1A14] dark:text-[#8BA0BD] dark:hover:bg-[#1A2E4C] dark:hover:text-[#F8FAFC] cursor-pointer"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -427,7 +433,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
 
               <div className="max-h-80 overflow-y-auto p-2">
                 {quickItems.length === 0 ? (
-                  <div className="py-8 text-center text-xs text-slate-400">
+                  <div className="py-8 text-center text-xs text-[#786D5B] dark:text-[#8BA0BD]">
                     Hech narsa topilmadi.
                   </div>
                 ) : (
@@ -441,13 +447,13 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
                           setCmdOpen(false);
                           router.push(item.href);
                         }}
-                        className="flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left text-sm text-slate-700 transition-colors hover:bg-blue-50/70 hover:text-blue-700 dark:text-slate-200 dark:hover:bg-white/[0.06] dark:hover:text-white cursor-pointer"
+                        className="flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left text-sm text-[#4A4235] transition-colors hover:bg-[#EFE8D8] hover:text-[#1E1A14] dark:text-[#CBD5E1] dark:hover:bg-[#1A2E4C] dark:hover:text-[#F8FAFC] cursor-pointer"
                       >
                         <span className="flex items-center gap-2.5">
-                          <Icon className="h-4 w-4 text-slate-400" />
+                          <Icon className="h-4 w-4 text-[#786D5B] dark:text-[#8BA0BD]" />
                           <span>{item.label}</span>
                         </span>
-                        <span className="flex items-center gap-2 text-[11px] text-slate-400 dark:text-slate-500">
+                        <span className="flex items-center gap-2 text-[11px] text-[#786D5B] dark:text-[#8BA0BD]">
                           <span>{item.group}</span>
                           <ArrowRight className="h-3.5 w-3.5" />
                         </span>

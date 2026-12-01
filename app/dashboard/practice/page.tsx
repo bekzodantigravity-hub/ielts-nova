@@ -116,7 +116,7 @@ export default function PracticeCatalogPage() {
             value={sort}
             onChange={(e) => setSort(e.target.value as SortOrder)}
             aria-label="Sort tests"
-            className="h-9 rounded-xl border border-[#E2E6EE] bg-white px-3 text-xs font-medium text-slate-700 shadow-xs outline-none focus:border-[#1D4ED8] dark:border-white/[0.08] dark:bg-[#161922] dark:text-slate-200 dark:focus:border-[#2563EB]"
+            className="h-9 rounded-xl border border-[#CFC3A9] bg-[#F3EDE0] px-3 text-xs font-medium text-[#4A4235] shadow-2xs outline-none focus:border-[#B45309] dark:border-[#2A4263] dark:bg-[#091322] dark:text-[#CBD5E1] dark:focus:border-[#3B82F6]"
           >
             <option value="default">{t.sortNewest}</option>
             <option value="listening">{t.sortListening}</option>
@@ -158,7 +158,7 @@ export default function PracticeCatalogPage() {
               animate={{ opacity: 1, filter: "blur(0px)" }}
               exit={{ opacity: 0, filter: "blur(4px)" }}
               transition={{ duration: 0.15, ease: "easeOut" }}
-              className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3"
+              className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4"
             >
               {filtered.map((test) => (
                 <div key={test.id}>

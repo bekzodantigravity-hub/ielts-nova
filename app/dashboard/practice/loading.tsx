@@ -20,7 +20,7 @@ export default function PracticeLoading() {
         {Array.from({ length: 4 }).map((_, i) => (
           <div
             key={i}
-            className="h-48 rounded-2xl border border-zinc-200/80 bg-white p-6 dark:border-zinc-800/80 dark:bg-[#111113]"
+            className="h-48 rounded-2xl border border-[#DCD2BC]/80 bg-[#F8F4EA] p-6 dark:border-zinc-800/80 dark:bg-[#111113]"
           >
             <div className="flex items-center justify-between">
               <div className="h-6 w-28 rounded-full bg-emerald-500/15" />

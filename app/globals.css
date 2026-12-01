@@ -17,12 +17,16 @@
   }
 
   body {
-    @apply bg-[#F1F3F6] text-slate-900 dark:bg-[#090A0F] dark:text-slate-50 transition-colors duration-200;
+    @apply bg-[#E6DEC8] text-[#1E1A14] dark:bg-[#0A1525] dark:text-[#F8FAFC] transition-colors duration-200;
   }
 
   ::selection {
-    background-color: rgba(29, 78, 216, 0.16);
+    background-color: rgba(180, 83, 9, 0.18);
     color: inherit;
+  }
+
+  .dark ::selection {
+    background-color: rgba(59, 130, 246, 0.28);
   }
 }
 
@@ -116,13 +120,13 @@ input[type="range"].nova-slider {
   appearance: none;
   height: 5px;
   border-radius: 9999px;
-  background: #e2e6ee;
+  background: #d4c9b0;
   outline: none;
   transition: background 0.18s ease;
 }
 
 .dark input[type="range"].nova-slider {
-  background: rgba(255, 255, 255, 0.12);
+  background: #243b5a;
 }
 
 input[type="range"].nova-slider::-webkit-slider-thumb {
@@ -131,39 +135,39 @@ input[type="range"].nova-slider::-webkit-slider-thumb {
   width: 18px;
   height: 18px;
   border-radius: 9999px;
-  background: #1d4ed8;
-  border: 2.5px solid #ffffff;
-  box-shadow: 0 2px 6px rgba(29, 78, 216, 0.28);
+  background: #b45309;
+  border: 2.5px solid #f8f4ea;
+  box-shadow: 0 2px 6px rgba(68, 52, 26, 0.25);
   cursor: pointer;
   transition: transform 0.15s ease, background-color 0.15s ease;
 }
 
 .dark input[type="range"].nova-slider::-webkit-slider-thumb {
-  background: #2563eb;
-  border-color: #161922;
+  background: #3b82f6;
+  border-color: #13233a;
 }
 
 input[type="range"].nova-slider::-webkit-slider-thumb:hover {
   transform: scale(1.12);
-  background: #1e40af;
+  background: #92400e;
 }
 
 .dark input[type="range"].nova-slider::-webkit-slider-thumb:hover {
-  background: #3b82f6;
+  background: #60a5fa;
 }
 
 input[type="range"].nova-slider::-moz-range-thumb {
   width: 18px;
   height: 18px;
   border-radius: 9999px;
-  background: #1d4ed8;
-  border: 2.5px solid #ffffff;
+  background: #b45309;
+  border: 2.5px solid #f8f4ea;
   cursor: pointer;
 }
 
 .dark input[type="range"].nova-slider::-moz-range-thumb {
-  background: #2563eb;
-  border-color: #161922;
+  background: #3b82f6;
+  border-color: #13233a;
 }
 
 @keyframes fadeUp {

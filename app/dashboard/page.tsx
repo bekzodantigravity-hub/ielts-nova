@@ -135,15 +135,15 @@ export default function DashboardHomePage() {
   return (
     <StaggerContainer className="space-y-6">
       {/* =====================================================================
-          GREETING + ROYAL SAPPHIRE PRIMARY CTA
+          GREETING + WARM AMBER / ROYAL BLUE PRIMARY CTA
           ===================================================================== */}
       <StaggerItem>
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h1 className="text-2xl font-semibold tracking-[-0.025em] text-slate-900 sm:text-[28px] dark:text-white">
+            <h1 className="text-2xl font-semibold tracking-[-0.025em] text-[#1E1A14] sm:text-[28px] dark:text-[#F8FAFC]">
               Xush kelibsiz, {firstName}
             </h1>
-            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+            <p className="mt-1 text-sm text-[#786D5B] dark:text-[#8BA0BD]">
               {todayFormatted}
             </p>
           </div>
@@ -163,7 +163,7 @@ export default function DashboardHomePage() {
               prefetch={true}
               className={cn(btnOutline, "px-4 py-2 text-xs sm:text-sm")}
             >
-              <BookOpen className="h-4 w-4 text-blue-600 dark:text-blue-400 pointer-events-none" />
+              <BookOpen className="h-4 w-4 text-[#B45309] dark:text-[#3B82F6] pointer-events-none" />
               <span className="pointer-events-none">
                 Mock Testlar ({catalogTotal})
               </span>
@@ -173,44 +173,44 @@ export default function DashboardHomePage() {
       </StaggerItem>
 
       {/* =====================================================================
-          VIVID SINGLE-ROW STATUS STRIP (EMERALD / BLUE / INDIGO / AMBER)
+          FLEXIBLE SINGLE-ROW STATUS STRIP
           ===================================================================== */}
       <StaggerItem>
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 rounded-xl border border-[#E2E6EE] bg-white px-4 py-3 text-xs shadow-sm dark:border-white/[0.08] dark:bg-[#161922] dark:shadow-none">
-          <div className="inline-flex items-center gap-2 text-slate-600 dark:text-slate-400">
-            <span className="h-2 w-2 rounded-full bg-emerald-500" />
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 rounded-xl border border-[#DCD2BC] bg-[#F8F4EA] px-4 py-3 text-xs shadow-[0_2px_8px_rgba(68,52,26,0.05)] dark:border-[#243B5A] dark:bg-[#13233A] dark:shadow-none">
+          <div className="inline-flex items-center gap-2 text-[#4A4235] dark:text-[#CBD5E1]">
+            <span className="h-2 w-2 rounded-full bg-emerald-600 dark:bg-emerald-400" />
             <span>Joriy Band</span>
-            <span className="font-semibold tabular-nums text-emerald-700 dark:text-emerald-400">
+            <span className="font-semibold tabular-nums text-emerald-800 dark:text-emerald-400">
               {estBand !== null ? estBand.toFixed(1) : "—"}
             </span>
           </div>
 
-          <span className="hidden h-3.5 w-px bg-slate-200 sm:inline-block dark:bg-white/10" />
+          <span className="hidden h-3.5 w-px bg-[#DCD2BC] sm:inline-block dark:bg-[#243B5A]" />
 
-          <div className="inline-flex items-center gap-2 text-slate-600 dark:text-slate-400">
-            <span className="h-2 w-2 rounded-full bg-[#1D4ED8] dark:bg-blue-400" />
+          <div className="inline-flex items-center gap-2 text-[#4A4235] dark:text-[#CBD5E1]">
+            <span className="h-2 w-2 rounded-full bg-[#B45309] dark:bg-[#3B82F6]" />
             <span>Maqsad Band</span>
-            <span className="font-semibold tabular-nums text-[#1D4ED8] dark:text-blue-400">
+            <span className="font-semibold tabular-nums text-[#B45309] dark:text-[#60A5FA]">
               {state.profile.targetBand.toFixed(1)}
             </span>
           </div>
 
-          <span className="hidden h-3.5 w-px bg-slate-200 sm:inline-block dark:bg-white/10" />
+          <span className="hidden h-3.5 w-px bg-[#DCD2BC] sm:inline-block dark:bg-[#243B5A]" />
 
-          <div className="inline-flex items-center gap-2 text-slate-600 dark:text-slate-400">
-            <span className="h-2 w-2 rounded-full bg-indigo-500" />
+          <div className="inline-flex items-center gap-2 text-[#4A4235] dark:text-[#CBD5E1]">
+            <span className="h-2 w-2 rounded-full bg-[#786D5B] dark:bg-sky-400" />
             <span>Topshirilgan testlar</span>
-            <span className="font-semibold tabular-nums text-slate-900 dark:text-white">
+            <span className="font-semibold tabular-nums text-[#1E1A14] dark:text-[#F8FAFC]">
               <AnimatedNumber value={state.attempts.length} />
             </span>
           </div>
 
-          <span className="hidden h-3.5 w-px bg-slate-200 sm:inline-block dark:bg-white/10" />
+          <span className="hidden h-3.5 w-px bg-[#DCD2BC] sm:inline-block dark:bg-[#243B5A]" />
 
-          <div className="inline-flex items-center gap-1.5 text-slate-600 dark:text-slate-400">
-            <Flame className="h-3.5 w-3.5 text-amber-500" />
+          <div className="inline-flex items-center gap-1.5 text-[#4A4235] dark:text-[#CBD5E1]">
+            <Flame className="h-3.5 w-3.5 text-[#B45309] dark:text-amber-400" />
             <span>Kunlik streak</span>
-            <span className="font-semibold tabular-nums text-amber-600 dark:text-amber-400">
+            <span className="font-semibold tabular-nums text-[#92400E] dark:text-amber-400">
               {streak.current} {navT.days}
             </span>
           </div>
@@ -224,23 +224,23 @@ export default function DashboardHomePage() {
         <Card hoverLift className="flex flex-col justify-between p-5 sm:p-6">
           <div>
             <div className="flex items-start justify-between gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-500/15 dark:text-blue-400">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#B45309]/12 text-[#B45309] dark:bg-[#3B82F6]/15 dark:text-[#60A5FA]">
                 <Layers className="h-5 w-5" />
               </span>
               <Badge tone="blue" mono>
                 80 savol · 100 daq
               </Badge>
             </div>
-            <h2 className="mt-4 text-base font-semibold tracking-tight text-slate-900 dark:text-white">
+            <h2 className="mt-4 text-base font-semibold tracking-tight text-[#1E1A14] dark:text-[#F8FAFC]">
               To&apos;liq Full Mock Imtihoni
             </h2>
-            <p className="mt-1.5 text-sm leading-relaxed text-slate-500 dark:text-slate-400">
+            <p className="mt-1.5 text-sm leading-relaxed text-[#4A4235] dark:text-[#CBD5E1]">
               Listening (40 savol) va Academic Reading (40 savol) ketma-ket
               rasmiy Cambridge CDI tartibida, taymer va avtomatik Band bilan.
             </p>
           </div>
 
-          <div className="mt-5 pt-4 border-t border-slate-100 dark:border-white/[0.06]">
+          <div className="mt-5 pt-4 border-t border-[#DCD2BC]/80 dark:border-[#243B5A]">
             <Link
               href="/dashboard/full-mock"
               prefetch={true}
@@ -249,7 +249,7 @@ export default function DashboardHomePage() {
               <span className="pointer-events-none">
                 Full Mock sahifasiga o&apos;tish
               </span>
-              <ArrowRight className="pointer-events-none h-4 w-4 opacity-70" />
+              <ArrowRight className="pointer-events-none h-4 w-4 opacity-75" />
             </Link>
           </div>
         </Card>
@@ -257,23 +257,23 @@ export default function DashboardHomePage() {
         <Card hoverLift className="flex flex-col justify-between p-5 sm:p-6">
           <div>
             <div className="flex items-start justify-between gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-400">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EFE8D8] text-[#4A4235] dark:bg-[#1A2E4C] dark:text-[#93C5FD]">
                 <BookOpen className="h-5 w-5" />
               </span>
               <Badge tone="neutral" mono>
                 {catalogTotal} ta mock
               </Badge>
             </div>
-            <h2 className="mt-4 text-base font-semibold tracking-tight text-slate-900 dark:text-white">
+            <h2 className="mt-4 text-base font-semibold tracking-tight text-[#1E1A14] dark:text-[#F8FAFC]">
               Mock Testlar Katalogi
             </h2>
-            <p className="mt-1.5 text-sm leading-relaxed text-slate-500 dark:text-slate-400">
+            <p className="mt-1.5 text-sm leading-relaxed text-[#4A4235] dark:text-[#CBD5E1]">
               {listeningTotal} ta Listening va {readingTotal} ta Academic
               Reading alohida mashg&apos;ulot rejimi. Istalgan testdan boshlang.
             </p>
           </div>
 
-          <div className="mt-5 pt-4 border-t border-slate-100 dark:border-white/[0.06]">
+          <div className="mt-5 pt-4 border-t border-[#DCD2BC]/80 dark:border-[#243B5A]">
             <Link
               href="/dashboard/practice"
               prefetch={true}
@@ -282,7 +282,7 @@ export default function DashboardHomePage() {
               <span className="pointer-events-none">
                 Barcha {catalogTotal} ta testni ko&apos;rish
               </span>
-              <ArrowRight className="pointer-events-none h-4 w-4 opacity-70" />
+              <ArrowRight className="pointer-events-none h-4 w-4 opacity-75" />
             </Link>
           </div>
         </Card>
@@ -293,16 +293,16 @@ export default function DashboardHomePage() {
           ===================================================================== */}
       <StaggerItem className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <Card hoverLift className="flex flex-col justify-between p-5">
-          <div className="flex items-start justify-between gap-3">
+          <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="flex items-center gap-3">
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-amber-50 text-amber-600 dark:bg-amber-500/15 dark:text-amber-400">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#B45309]/12 text-[#B45309] dark:bg-amber-500/15 dark:text-amber-400">
                 <Calendar className="h-4 w-4" />
               </span>
               <div>
-                <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
+                <h3 className="text-sm font-semibold text-[#1E1A14] dark:text-[#F8FAFC]">
                   {t.countdownTitle}
                 </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-[#786D5B] dark:text-[#8BA0BD]">
                   {daysRemaining === null
                     ? "Imtihon sanangizni belgilang"
                     : daysRemaining > 0
@@ -317,7 +317,7 @@ export default function DashboardHomePage() {
             <button
               type="button"
               onClick={() => setEditingDate((v) => !v)}
-              className="rounded-lg border border-[#E2E6EE] bg-[#F7F8FA] px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700 dark:border-white/[0.08] dark:bg-white/[0.05] dark:text-slate-200 dark:hover:bg-white/10 cursor-pointer"
+              className="rounded-lg border border-[#CFC3A9] bg-[#F3EDE0] px-3 py-1.5 text-xs font-medium text-[#4A4235] transition-colors hover:border-[#B45309]/50 hover:bg-[#EAE1CE] hover:text-[#1E1A14] dark:border-[#2A4263] dark:bg-[#091322] dark:text-[#CBD5E1] dark:hover:border-[#3B82F6]/60 dark:hover:bg-[#1A2E4C] dark:hover:text-[#F8FAFC] cursor-pointer"
             >
               {editingDate
                 ? "Yopish"
@@ -343,7 +343,7 @@ export default function DashboardHomePage() {
                       actions.setProfile({ examDate: e.target.value || null });
                       setEditingDate(false);
                     }}
-                    className="w-full rounded-lg border border-[#E2E6EE] bg-[#F7F8FA] px-3 py-2 text-xs font-medium text-slate-900 outline-none focus:border-[#1D4ED8] dark:border-white/[0.1] dark:bg-[#0F1117] dark:text-white dark:focus:border-blue-500"
+                    className="w-full rounded-lg border border-[#CFC3A9] bg-[#F3EDE0] px-3 py-2 text-xs font-medium text-[#1E1A14] outline-none focus:border-[#B45309] dark:border-[#2A4263] dark:bg-[#091322] dark:text-[#F8FAFC] dark:focus:border-[#3B82F6]"
                   />
                 </div>
               </motion.div>
@@ -353,14 +353,14 @@ export default function DashboardHomePage() {
 
         <Card hoverLift className="flex flex-col justify-between p-5">
           <div className="flex items-center gap-3">
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-blue-600 dark:bg-blue-500/15 dark:text-blue-400">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#B45309]/12 text-[#B45309] dark:bg-[#3B82F6]/15 dark:text-[#60A5FA]">
               <Target className="h-4 w-4" />
             </span>
             <div>
-              <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
+              <h3 className="text-sm font-semibold text-[#1E1A14] dark:text-[#F8FAFC]">
                 {t.targetBand} sozlamasi
               </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-[#786D5B] dark:text-[#8BA0BD]">
                 {estBand !== null
                   ? `Hozirgi daraja: ${estBand.toFixed(1)} / ${state.profile.targetBand.toFixed(1)}`
                   : "Maqsadli ballni tanlang"}
@@ -385,15 +385,15 @@ export default function DashboardHomePage() {
                   className={cn(
                     "relative rounded-lg px-2.5 py-1 text-xs font-medium tabular-nums transition-colors cursor-pointer",
                     active
-                      ? "text-white"
-                      : "border border-[#E2E6EE] bg-[#F7F8FA] text-slate-600 hover:border-blue-200 hover:text-blue-700 dark:border-white/[0.08] dark:bg-[#0F1117] dark:text-slate-400 dark:hover:text-white"
+                      ? "text-[#FDFBF7] dark:text-[#F8FAFC]"
+                      : "border border-[#CFC3A9] bg-[#F3EDE0] text-[#4A4235] hover:border-[#B45309]/50 hover:text-[#1E1A14] dark:border-[#2A4263] dark:bg-[#091322] dark:text-[#8BA0BD] dark:hover:border-[#3B82F6]/60 dark:hover:text-[#F8FAFC]"
                   )}
                 >
                   {active && (
                     <motion.span
                       layoutId="home-target-band-pill"
                       transition={SPRING_SNAPPY}
-                      className="pointer-events-none absolute inset-0 rounded-lg bg-[#1D4ED8] dark:bg-[#2563EB]"
+                      className="pointer-events-none absolute inset-0 rounded-lg bg-[#B45309] dark:bg-[#3B82F6]"
                     />
                   )}
                   <span className="relative z-10">{b.toFixed(1)}</span>
@@ -411,19 +411,19 @@ export default function DashboardHomePage() {
         <Link
           href="/dashboard/results"
           prefetch={true}
-          className="group relative z-20 flex flex-col justify-between rounded-xl border border-[#E2E6EE] bg-white p-5 shadow-sm transition-all hover:border-blue-200 hover:shadow-md dark:border-white/[0.08] dark:bg-[#161922] dark:shadow-none dark:hover:border-white/[0.14] dark:hover:bg-[#1B1F2B]"
+          className="group relative z-20 flex flex-col justify-between rounded-xl border border-[#DCD2BC] bg-[#F8F4EA] p-5 shadow-[0_2px_8px_rgba(68,52,26,0.05)] transition-all hover:border-[#C5B79A] hover:shadow-[0_4px_14px_rgba(68,52,26,0.09)] dark:border-[#243B5A] dark:bg-[#13233A] dark:shadow-none dark:hover:border-[#34547E] dark:hover:bg-[#172A45]"
         >
           <div className="pointer-events-none flex items-center justify-between">
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-blue-600 dark:bg-blue-500/15 dark:text-blue-400">
+            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#B45309]/12 text-[#B45309] dark:bg-[#3B82F6]/15 dark:text-[#60A5FA]">
               <BarChart3 className="h-4 w-4" />
             </span>
-            <ArrowRight className="h-4 w-4 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-blue-600 dark:group-hover:text-blue-400" />
+            <ArrowRight className="h-4 w-4 text-[#786D5B] transition-transform group-hover:translate-x-0.5 group-hover:text-[#B45309] dark:text-[#8BA0BD] dark:group-hover:text-[#60A5FA]" />
           </div>
           <div className="pointer-events-none mt-4">
-            <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
+            <h3 className="text-sm font-semibold text-[#1E1A14] dark:text-[#F8FAFC]">
               Natijalar va Xatolar Tahlili
             </h3>
-            <p className="mt-1 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+            <p className="mt-1 text-xs leading-relaxed text-[#4A4235] dark:text-[#CBD5E1]">
               Har bir savol bo&apos;yicha tushuntirish va Band dinamikasi.
             </p>
           </div>
@@ -432,36 +432,36 @@ export default function DashboardHomePage() {
         <Link
           href="/writing"
           prefetch={true}
-          className="group relative z-20 flex flex-col justify-between rounded-xl border border-[#E2E6EE] bg-white p-5 shadow-sm transition-all hover:border-blue-200 hover:shadow-md dark:border-white/[0.08] dark:bg-[#161922] dark:shadow-none dark:hover:border-white/[0.14] dark:hover:bg-[#1B1F2B]"
+          className="group relative z-20 flex flex-col justify-between rounded-xl border border-[#DCD2BC] bg-[#F8F4EA] p-5 shadow-[0_2px_8px_rgba(68,52,26,0.05)] transition-all hover:border-[#C5B79A] hover:shadow-[0_4px_14px_rgba(68,52,26,0.09)] dark:border-[#243B5A] dark:bg-[#13233A] dark:shadow-none dark:hover:border-[#34547E] dark:hover:bg-[#172A45]"
         >
           <div className="pointer-events-none flex items-center justify-between">
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400">
+            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-700/10 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400">
               <PenTool className="h-4 w-4" />
             </span>
             <Badge tone="emerald">Faol</Badge>
           </div>
           <div className="pointer-events-none mt-4">
-            <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
+            <h3 className="text-sm font-semibold text-[#1E1A14] dark:text-[#F8FAFC]">
               {navT.writing} · AI Baholash
             </h3>
-            <p className="mt-1 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+            <p className="mt-1 text-xs leading-relaxed text-[#4A4235] dark:text-[#CBD5E1]">
               {WRITING_TESTS.length} ta to&apos;plam · Split-screen · Task 1 &amp; 2.
             </p>
           </div>
         </Link>
 
-        <Card className="flex flex-col justify-between p-5 opacity-75">
+        <Card className="flex flex-col justify-between p-5 opacity-80">
           <div className="flex items-center justify-between">
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-100 text-slate-500 dark:bg-white/[0.06] dark:text-slate-400">
+            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#EFE8D8] text-[#786D5B] dark:bg-[#091322] dark:text-[#8BA0BD]">
               <Mic className="h-4 w-4" />
             </span>
             <Badge tone="neutral">{navT.soon}</Badge>
           </div>
           <div className="mt-4">
-            <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
+            <h3 className="text-sm font-semibold text-[#1E1A14] dark:text-[#F8FAFC]">
               {navT.speaking}
             </h3>
-            <p className="mt-1 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+            <p className="mt-1 text-xs leading-relaxed text-[#4A4235] dark:text-[#CBD5E1]">
               {t.speakingDesc}
             </p>
           </div>
@@ -473,14 +473,14 @@ export default function DashboardHomePage() {
           ===================================================================== */}
       <StaggerItem className="space-y-3">
         <div className="flex items-center justify-between">
-          <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
+          <h2 className="text-sm font-semibold text-[#1E1A14] dark:text-[#F8FAFC]">
             {t.recentHeading}
           </h2>
           {state.attempts.length > 0 && (
             <Link
               href="/dashboard/results"
               prefetch={true}
-              className="inline-flex items-center gap-1 text-xs font-medium text-[#1D4ED8] hover:text-[#1E40AF] dark:text-blue-400"
+              className="inline-flex items-center gap-1 text-xs font-medium text-[#B45309] hover:text-[#92400E] dark:text-[#60A5FA] dark:hover:text-[#93C5FD]"
             >
               <span>{DICT[state.lang].nav.results}</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -489,11 +489,11 @@ export default function DashboardHomePage() {
         </div>
 
         {state.attempts.length === 0 ? (
-          <Card className="p-5 text-sm text-slate-500 dark:text-slate-400">
+          <Card className="p-5 text-sm text-[#4A4235] dark:text-[#CBD5E1]">
             {t.noAttempts}
           </Card>
         ) : (
-          <Card className="divide-y divide-slate-100 overflow-hidden dark:divide-white/[0.06]">
+          <Card className="divide-y divide-[#DCD2BC]/70 overflow-hidden dark:divide-[#243B5A]">
             {state.attempts.slice(0, 5).map((att) => {
               const meta = TEST_BY_ID[att.testId];
               const dt = new Date(att.submittedAt).toLocaleString(
@@ -512,10 +512,10 @@ export default function DashboardHomePage() {
               return (
                 <div
                   key={att.id}
-                  className="flex flex-wrap items-center justify-between gap-4 px-5 py-3.5 text-sm transition-colors hover:bg-slate-50 dark:hover:bg-white/[0.03]"
+                  className="flex flex-wrap items-center justify-between gap-4 px-5 py-3.5 text-sm transition-colors hover:bg-[#F3EDE0]/80 dark:hover:bg-[#1A2E4C]/50"
                 >
                   <div className="flex items-center gap-3">
-                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-50 text-blue-600 dark:bg-blue-500/15 dark:text-blue-400">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#B45309]/12 text-[#B45309] dark:bg-[#3B82F6]/15 dark:text-[#60A5FA]">
                       {att.skill === "listening" ? (
                         <Headphones className="h-4 w-4" />
                       ) : (
@@ -523,17 +523,17 @@ export default function DashboardHomePage() {
                       )}
                     </span>
                     <div>
-                      <div className="text-sm font-medium text-slate-900 dark:text-white">
+                      <div className="text-sm font-medium text-[#1E1A14] dark:text-[#F8FAFC]">
                         {meta?.titleEn ?? att.testId}
                       </div>
-                      <div className="text-xs tabular-nums text-slate-500 dark:text-slate-400">
+                      <div className="text-xs tabular-nums text-[#786D5B] dark:text-[#8BA0BD]">
                         {dt} · {formatDuration(att.timeSpentSec)}
                       </div>
                     </div>
                   </div>
 
                   <div className="flex items-center gap-3">
-                    <span className="text-xs font-medium tabular-nums text-slate-500 dark:text-slate-400">
+                    <span className="text-xs font-medium tabular-nums text-[#786D5B] dark:text-[#8BA0BD]">
                       {att.rawScore} / {att.total}
                     </span>
                     <Badge tone="blue" mono>

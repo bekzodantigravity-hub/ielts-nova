@@ -373,8 +373,8 @@ export const DICT = {
       appearanceSection: "Ko'rinish va til",
       themeLabel: "Interfeys rejimi",
       langLabel: "Platforma tili",
-      light: "Yorug' (Oq / Zumrad Yashil)",
-      dark: "Tungi (Obsidian / Zumrad Yashil)",
+      light: "Yorug' (Iliq Qum-Sariq)",
+      dark: "Tungi (Deep Midnight Navy)",
       dangerSection: "Ma'lumotlarni tozalash",
       dangerDesc:
         "Barcha urinishlar, saqlangan chala testlar va streak tarixini ushbu qurilmadan o'chiradi.",
@@ -758,8 +758,8 @@ export const DICT = {
       appearanceSection: "Оформление и язык",
       themeLabel: "Тема интерфейса",
       langLabel: "Язык платформы",
-      light: "Светлая (Белый / Изумрудный)",
-      dark: "Тёмная (Obsidian / Изумрудный)",
+      light: "Светлая (Тёплый песок)",
+      dark: "Тёмная (Deep Midnight Navy)",
       dangerSection: "Сброс прогресса",
       dangerDesc:
         "Удаляет историю попыток, незавершённые тесты и статистику стрика с этого устройства.",
@@ -1144,8 +1144,8 @@ export const DICT = {
       appearanceSection: "Appearance & Language",
       themeLabel: "Color theme",
       langLabel: "Interface language",
-      light: "Light (Crisp White / Emerald)",
-      dark: "Dark (Obsidian / Emerald)",
+      light: "Light (Warm Sand)",
+      dark: "Dark (Deep Midnight Navy)",
       dangerSection: "Reset Local Data",
       dangerDesc:
         "Permanently clears saved attempts, in-progress answers and streak history on this browser.",
