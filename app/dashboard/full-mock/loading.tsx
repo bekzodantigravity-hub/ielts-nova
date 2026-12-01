@@ -9,7 +9,7 @@ export default function FullMockLoading() {
       </div>
 
       {/* Main Hero Banner Skeleton */}
-      <div className="relative overflow-hidden rounded-3xl border border-slate-200/80 bg-slate-100/80 p-6 dark:border-white/[0.08] dark:bg-[#232220] sm:p-8">
+      <div className="relative overflow-hidden rounded-3xl border border-slate-200/80 bg-slate-100/80 p-6 dark:border-white/[0.08] dark:bg-[#161922] sm:p-8">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
           <div className="max-w-2xl space-y-3">
             <div className="flex items-center gap-2">
@@ -33,7 +33,7 @@ export default function FullMockLoading() {
         {Array.from({ length: 2 }).map((_, i) => (
           <div
             key={i}
-            className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xs dark:border-white/[0.08] dark:bg-[#1C1C1A]"
+            className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xs dark:border-white/[0.08] dark:bg-[#0F1117]"
           >
             <div className="flex items-center justify-between">
               <div className="h-10 w-10 rounded-xl bg-zinc-200 dark:bg-white/[0.06]" />

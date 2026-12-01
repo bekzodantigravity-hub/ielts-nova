@@ -6,13 +6,13 @@ import { type ReactNode, useId } from "react";
 import { cn } from "@/lib/utils";
 import { AnimatedNumber, SPRING_SNAPPY, SpotlightSurface } from "./motion";
 
-// Primary CTA: Editorial Warm Espresso Ink (Light) / Soft Warm Sand-Ivory (Dark)
+// Primary CTA: Royal Indigo / Sapphire (#1D4ED8 -> #1E40AF Light, #2563EB -> #3B82F6 Dark)
 export const btnPrimary =
-  "btn-sheen relative z-20 inline-flex items-center justify-center gap-2 rounded-xl bg-[#1F1E1C] px-4 py-2.5 text-sm font-medium text-[#FAF9F6] transition-colors duration-150 hover:bg-[#33312E] disabled:pointer-events-none disabled:opacity-45 dark:bg-[#EFECE6] dark:text-[#181715] dark:hover:bg-white cursor-pointer select-none";
+  "btn-sheen relative z-20 inline-flex items-center justify-center gap-2 rounded-xl bg-[#1D4ED8] px-4 py-2.5 text-sm font-semibold text-white shadow-xs shadow-blue-700/20 transition-all duration-150 hover:bg-[#1E40AF] disabled:pointer-events-none disabled:opacity-45 dark:bg-[#2563EB] dark:text-white dark:hover:bg-[#3B82F6] cursor-pointer select-none";
 
-// Quiet Card Action Button (warm stone surface — never glaring white bars on dark cards!)
+// Soft Elevated Action Button (inside cards)
 export const btnSoft =
-  "relative z-20 inline-flex items-center justify-center gap-2 rounded-xl border border-[#E5E2DC] bg-white px-4 py-2.5 text-sm font-medium text-[#181715] transition-colors duration-150 hover:border-[#CFCBC2] hover:bg-[#F4F3EF] disabled:pointer-events-none disabled:opacity-45 dark:border-[#383631] dark:bg-[#2B2A27] dark:text-[#F5F4F0] dark:hover:border-[#4A4740] dark:hover:bg-[#34322E] cursor-pointer select-none";
+  "relative z-20 inline-flex items-center justify-center gap-2 rounded-xl border border-[#E2E6EE] bg-[#F7F8FA] px-4 py-2.5 text-sm font-medium text-slate-800 transition-colors duration-150 hover:border-blue-200 hover:bg-blue-50/70 hover:text-blue-700 disabled:pointer-events-none disabled:opacity-45 dark:border-white/[0.08] dark:bg-white/[0.05] dark:text-slate-100 dark:hover:border-white/[0.16] dark:hover:bg-white/[0.1] cursor-pointer select-none";
 
 export const btnWhite = btnPrimary;
 export const btnCrimson = btnPrimary;
@@ -20,10 +20,10 @@ export const btnContrast = btnPrimary;
 
 // Secondary Outline CTA
 export const btnOutline =
-  "relative z-20 inline-flex items-center justify-center gap-2 rounded-xl border border-[#E5E2DC] bg-white px-4 py-2.5 text-sm font-medium text-[#47443E] transition-colors duration-150 hover:border-[#CFCBC2] hover:bg-[#FAF9F6] hover:text-[#181715] disabled:pointer-events-none disabled:opacity-45 dark:border-[#32312D] dark:bg-[#232220] dark:text-[#D1CDC4] dark:hover:border-[#44423C] dark:hover:bg-[#2C2B28] dark:hover:text-[#F5F4F0] cursor-pointer select-none";
+  "relative z-20 inline-flex items-center justify-center gap-2 rounded-xl border border-[#E2E6EE] bg-white px-4 py-2.5 text-sm font-medium text-slate-700 shadow-2xs transition-colors duration-150 hover:border-slate-300 hover:bg-slate-50 hover:text-slate-950 disabled:pointer-events-none disabled:opacity-45 dark:border-white/[0.08] dark:bg-[#161922] dark:text-slate-200 dark:hover:border-white/[0.16] dark:hover:bg-[#1D212E] dark:hover:text-white cursor-pointer select-none";
 
 export const btnGhost =
-  "relative z-20 inline-flex items-center justify-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-[#615E57] transition-colors duration-150 hover:bg-[#F4F3EF] hover:text-[#181715] dark:text-[#A8A49B] dark:hover:bg-white/[0.06] dark:hover:text-[#F5F4F0] cursor-pointer select-none";
+  "relative z-20 inline-flex items-center justify-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-slate-600 transition-colors duration-150 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-white/[0.06] dark:hover:text-white cursor-pointer select-none";
 
 export function Card({
   children,
@@ -54,19 +54,19 @@ export function Badge({
 }) {
   const tones = {
     neutral:
-      "border-[#E5E2DC] bg-[#F4F3EF] text-[#5C5952] dark:border-[#34322E] dark:bg-[#2B2A27] dark:text-[#C4C0B7]",
+      "border-[#E2E6EE] bg-slate-100/90 text-slate-600 dark:border-white/[0.08] dark:bg-white/[0.06] dark:text-slate-300",
     blue:
-      "border-[#E5E2DC] bg-[#F4F3EF] text-[#181715] dark:border-[#3A3833] dark:bg-[#2E2D29] dark:text-[#EFECE6]",
+      "border-blue-200/80 bg-blue-50 text-blue-700 dark:border-blue-500/25 dark:bg-blue-500/15 dark:text-blue-300",
     emerald:
-      "border-[#E5E2DC] bg-[#F4F3EF] text-[#181715] dark:border-[#3A3833] dark:bg-[#2E2D29] dark:text-[#EFECE6]",
+      "border-emerald-200/80 bg-emerald-50 text-emerald-700 dark:border-emerald-500/25 dark:bg-emerald-500/15 dark:text-emerald-300",
     crimson:
-      "border-[#B91C1C]/20 bg-[#B91C1C]/[0.06] text-[#991B1B] dark:border-[#E05263]/25 dark:bg-[#E05263]/12 dark:text-[#F28B97]",
+      "border-blue-200/80 bg-blue-50 text-blue-700 dark:border-blue-500/25 dark:bg-blue-500/15 dark:text-blue-300",
     dark:
-      "border-[#1F1E1C] bg-[#1F1E1C] text-[#FAF9F6] dark:border-[#3A3833] dark:bg-[#32312D] dark:text-[#F5F4F0]",
+      "border-slate-800 bg-slate-900 text-white dark:border-white/10 dark:bg-white/10 dark:text-white",
     danger:
-      "border-[#B91C1C]/20 bg-[#B91C1C]/[0.06] text-[#991B1B] dark:border-[#E05263]/25 dark:bg-[#E05263]/12 dark:text-[#F28B97]",
+      "border-rose-200 bg-rose-50 text-rose-700 dark:border-rose-500/25 dark:bg-rose-500/15 dark:text-rose-300",
     sky:
-      "border-[#E5E2DC] bg-white text-[#5C5952] dark:border-[#34322E] dark:bg-[#2B2A27] dark:text-[#C4C0B7]",
+      "border-sky-200 bg-sky-50 text-sky-700 dark:border-sky-500/25 dark:bg-sky-500/15 dark:text-sky-300",
   };
   return (
     <span
@@ -102,16 +102,16 @@ export function PageHeader({
     >
       <div className="space-y-1">
         {eyebrow && (
-          <div className="inline-flex items-center gap-1.5 text-xs font-medium text-[#7D7970] dark:text-[#9E9A90]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#B91C1C] dark:bg-[#E05263]" />
+          <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1D4ED8] dark:text-blue-400">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#1D4ED8] dark:bg-blue-400" />
             {eyebrow}
           </div>
         )}
-        <h1 className="text-2xl font-semibold tracking-[-0.025em] text-[#181715] sm:text-[26px] dark:text-[#F5F4F0]">
+        <h1 className="text-2xl font-semibold tracking-[-0.025em] text-slate-900 sm:text-[26px] dark:text-white">
           {title}
         </h1>
         {subtitle && (
-          <p className="max-w-2xl text-sm leading-relaxed text-[#615E57] dark:text-[#A8A49B]">
+          <p className="max-w-2xl text-sm leading-relaxed text-slate-500 dark:text-slate-400">
             {subtitle}
           </p>
         )}
@@ -134,7 +134,7 @@ export function ProgressBar({
   return (
     <div
       className={cn(
-        "relative h-1.5 w-full overflow-hidden rounded-full bg-[#E7E5DF] dark:bg-[#32312D]",
+        "relative h-1.5 w-full overflow-hidden rounded-full bg-slate-200/80 dark:bg-white/10",
         className
       )}
     >
@@ -142,7 +142,7 @@ export function ProgressBar({
         initial={{ width: 0 }}
         animate={{ width: `${pct}%` }}
         transition={{ type: "spring", stiffness: 120, damping: 22 }}
-        className="relative h-full overflow-hidden rounded-full bg-[#1F1E1C] dark:bg-[#EFECE6]"
+        className="relative h-full overflow-hidden rounded-full bg-[#1D4ED8] dark:bg-[#2563EB]"
       />
     </div>
   );
@@ -164,25 +164,25 @@ export function StatCard({
   return (
     <Card hoverLift className="group p-5">
       <div className="flex items-start justify-between gap-3">
-        <span className="text-xs font-medium text-[#7D7970] dark:text-[#9E9A90]">
+        <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
           {label}
         </span>
         <span
           className={cn(
             "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors duration-150",
             accent
-              ? "bg-[#B91C1C]/[0.08] text-[#B91C1C] dark:bg-[#E05263]/15 dark:text-[#E05263]"
-              : "bg-[#F4F3EF] text-[#5C5952] dark:bg-[#2C2B28] dark:text-[#C4C0B7]"
+              ? "bg-blue-50 text-blue-600 dark:bg-blue-500/15 dark:text-blue-400"
+              : "bg-slate-100 text-slate-600 dark:bg-white/[0.06] dark:text-slate-300"
           )}
         >
           <Icon className="h-4 w-4" />
         </span>
       </div>
-      <div className="mt-3 text-2xl font-semibold tracking-tight tabular-nums text-[#181715] dark:text-[#F5F4F0]">
+      <div className="mt-3 text-2xl font-semibold tracking-tight tabular-nums text-slate-900 dark:text-white">
         {typeof value === "number" ? <AnimatedNumber value={value} /> : value}
       </div>
       {hint && (
-        <div className="mt-1.5 text-xs text-[#7D7970] dark:text-[#8A867E]">{hint}</div>
+        <div className="mt-1.5 text-xs text-slate-500 dark:text-slate-400">{hint}</div>
       )}
     </Card>
   );
@@ -199,7 +199,7 @@ export function TabBar<T extends string>({
 }) {
   const uid = useId();
   return (
-    <div className="inline-flex flex-wrap items-center gap-1 rounded-xl border border-[#E7E5DF] bg-[#F4F3EF] p-1 dark:border-[#32312D] dark:bg-[#232220]">
+    <div className="inline-flex flex-wrap items-center gap-1 rounded-xl border border-[#E2E6EE] bg-white p-1 shadow-2xs dark:border-white/[0.08] dark:bg-[#161922] dark:shadow-none">
       {tabs.map((tab) => {
         const isActive = tab.id === active;
         return (
@@ -210,15 +210,15 @@ export function TabBar<T extends string>({
             className={cn(
               "relative inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors duration-150 cursor-pointer",
               isActive
-                ? "text-[#181715] dark:text-[#181715]"
-                : "text-[#615E57] hover:text-[#181715] dark:text-[#A8A49B] dark:hover:text-[#F5F4F0]"
+                ? "text-white"
+                : "text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white"
             )}
           >
             {isActive && (
               <motion.span
                 layoutId={`tab-pill-${uid}`}
                 transition={SPRING_SNAPPY}
-                className="pointer-events-none absolute inset-0 rounded-lg bg-white shadow-[0_1px_2px_rgba(24,23,21,0.08)] dark:bg-[#EFECE6]"
+                className="pointer-events-none absolute inset-0 rounded-lg bg-[#1D4ED8] dark:bg-[#2563EB]"
               />
             )}
             <span className="relative z-10">{tab.label}</span>
@@ -227,8 +227,8 @@ export function TabBar<T extends string>({
                 className={cn(
                   "relative z-10 rounded-md px-1.5 py-0.5 text-[11px] font-medium tabular-nums",
                   isActive
-                    ? "bg-[#F4F3EF] text-[#181715] dark:bg-black/10 dark:text-[#181715]"
-                    : "bg-black/[0.05] text-[#615E57] dark:bg-white/[0.06] dark:text-[#9E9A90]"
+                    ? "bg-white/20 text-white"
+                    : "bg-slate-100 text-slate-600 dark:bg-white/[0.08] dark:text-slate-300"
                 )}
               >
                 {tab.count}
@@ -259,13 +259,13 @@ export function EmptyState({
       transition={SPRING_SNAPPY}
     >
       <Card className="flex flex-col items-center justify-center px-6 py-14 text-center">
-        <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F4F3EF] text-[#5C5952] dark:bg-[#2C2B28] dark:text-[#C4C0B7]">
+        <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-500/15 dark:text-blue-400">
           <Icon className="h-5 w-5" />
         </div>
-        <h3 className="mt-4 text-base font-semibold text-[#181715] dark:text-[#F5F4F0]">
+        <h3 className="mt-4 text-base font-semibold text-slate-900 dark:text-white">
           {title}
         </h3>
-        <p className="mt-1.5 max-w-md text-sm leading-relaxed text-[#615E57] dark:text-[#A8A49B]">
+        <p className="mt-1.5 max-w-md text-sm leading-relaxed text-slate-500 dark:text-slate-400">
           {description}
         </p>
         {action && <div className="mt-5">{action}</div>}

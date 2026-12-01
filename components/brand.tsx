@@ -37,23 +37,23 @@ export function BrandLogo({
           className={cn(
             "pointer-events-none flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border",
             onDark
-              ? "border-[#2E2D2A] bg-[#232220]"
-              : "border-[#E5E2DC] bg-white dark:border-[#2E2D2A] dark:bg-[#232220]"
+              ? "border-white/[0.08] bg-[#161922]"
+              : "border-[#E2E6EE] bg-white shadow-xs dark:border-white/[0.08] dark:bg-[#161922]"
           )}
         >
-          <span className="font-sans text-[13px] font-extrabold tracking-tighter text-[#B91C1C] dark:text-[#E05263] leading-none">
+          <span className="font-sans text-[13px] font-extrabold tracking-tighter text-[#E11D48] dark:text-[#FB7185] leading-none">
             IN
           </span>
         </span>
       ) : (
         <span className="pointer-events-none inline-flex items-baseline gap-1.5">
-          {/* Warm Academic Crimson IELTS (NO ™) + Editorial Espresso/Ivory Nova */}
+          {/* Brand IELTS Red (NO ™) + Crisp Slate/White Nova */}
           <span
             className={cn(
               "font-sans font-extrabold tracking-[-0.04em] leading-none",
               onDark
-                ? "text-[#E05263]"
-                : "text-[#B91C1C] dark:text-[#E05263]",
+                ? "text-[#FB7185]"
+                : "text-[#E11D48] dark:text-[#FB7185]",
               wordSize
             )}
           >
@@ -63,7 +63,7 @@ export function BrandLogo({
             className={cn(
               "font-sans font-semibold tracking-[-0.02em] leading-none",
               wordSize,
-              onDark ? "text-[#F5F4F0]" : "text-[#181715] dark:text-[#F5F4F0]"
+              onDark ? "text-slate-50" : "text-slate-900 dark:text-slate-50"
             )}
           >
             Nova
@@ -73,8 +73,8 @@ export function BrandLogo({
               className={cn(
                 "ml-1 text-[11px] font-medium",
                 onDark
-                  ? "text-[#8A867E]"
-                  : "text-[#7D7970] dark:text-[#8A867E]"
+                  ? "text-slate-400"
+                  : "text-slate-500 dark:text-slate-400"
               )}
             >
               {subtitle}

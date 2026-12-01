@@ -9,7 +9,7 @@ export default function StreakLoading() {
       </div>
 
       {/* Main Streak Highlight Banner Skeleton */}
-      <div className="relative overflow-hidden rounded-3xl border border-slate-200/80 bg-slate-100/80 p-6 dark:border-white/[0.08] dark:bg-[#232220] sm:p-8">
+      <div className="relative overflow-hidden rounded-3xl border border-slate-200/80 bg-slate-100/80 p-6 dark:border-white/[0.08] dark:bg-[#161922] sm:p-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
           <div className="space-y-3">
             <div className="flex items-center gap-2">
@@ -27,7 +27,7 @@ export default function StreakLoading() {
       </div>
 
       {/* 30-Day Preparation Roadmap Grid Skeleton */}
-      <div className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xs dark:border-white/[0.08] dark:bg-[#1C1C1A] sm:p-8">
+      <div className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xs dark:border-white/[0.08] dark:bg-[#0F1117] sm:p-8">
         <div className="mb-6 flex items-center justify-between">
           <div className="h-6 w-48 rounded-lg bg-zinc-200 dark:bg-white/[0.06]" />
           <div className="h-4 w-28 rounded-full bg-slate-100/80 dark:bg-white/[0.06]" />
@@ -36,7 +36,7 @@ export default function StreakLoading() {
           {Array.from({ length: 30 }).map((_, i) => (
             <div
               key={i}
-              className="h-24 rounded-2xl border border-zinc-100 bg-slate-50/80 p-3 dark:border-white/[0.08] dark:bg-[#232220]"
+              className="h-24 rounded-2xl border border-zinc-100 bg-slate-50/80 p-3 dark:border-white/[0.08] dark:bg-[#161922]"
             >
               <div className="flex items-center justify-between">
                 <div className="h-4 w-6 rounded bg-zinc-200 dark:bg-white/[0.06]" />

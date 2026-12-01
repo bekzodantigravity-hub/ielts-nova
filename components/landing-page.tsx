@@ -256,7 +256,7 @@ export function LandingPage() {
   return (
     <div
       id="top"
-      className="min-h-screen bg-[#F4F3EF] text-slate-900 selection:bg-slate-100/80 dark:bg-white/[0.06] dark:bg-[#161615] dark:text-slate-50"
+      className="min-h-screen bg-[#F1F3F6] text-slate-900 selection:bg-slate-100/80 dark:bg-white/[0.06] dark:bg-[#090A0F] dark:text-slate-50"
     >
       {/* Top Scroll Progress Bar */}
       <ScrollProgressBar />
@@ -290,7 +290,7 @@ export function LandingPage() {
           className={cn(
             "mx-auto flex items-center justify-between gap-2.5 transition-[padding,margin,background-color,border-color,box-shadow] duration-300",
             scrolled
-              ? "mt-3 max-w-5xl rounded-2xl border border-slate-200/80 bg-white/92 px-3.5 py-2.5 shadow-xl shadow-zinc-950/5 backdrop-blur-md sm:px-5 dark:border-white/[0.08] dark:bg-[#1C1C1A]/92 dark:shadow-black/45"
+              ? "mt-3 max-w-5xl rounded-2xl border border-slate-200/80 bg-white/92 px-3.5 py-2.5 shadow-xl shadow-zinc-950/5 backdrop-blur-md sm:px-5 dark:border-white/[0.08] dark:bg-[#0F1117]/92 dark:shadow-black/45"
               : "max-w-7xl border-b border-transparent py-4 sm:py-5"
           )}
         >
@@ -321,7 +321,7 @@ export function LandingPage() {
               transition={SPRING_TACTILE}
               onClick={() => actions.toggleTheme()}
               aria-label="Toggle theme"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200/80 bg-white text-slate-700 transition-colors hover:border-zinc-400 hover:text-slate-900 dark:border-white/[0.08] dark:bg-[#232220] dark:text-slate-200 dark:hover:border-zinc-400 dark:hover:text-white cursor-pointer"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200/80 bg-white text-slate-700 transition-colors hover:border-zinc-400 hover:text-slate-900 dark:border-white/[0.08] dark:bg-[#161922] dark:text-slate-200 dark:hover:border-zinc-400 dark:hover:text-white cursor-pointer"
             >
               <AnimatePresence mode="wait" initial={false}>
                 {state.theme === "dark" ? (
@@ -353,7 +353,7 @@ export function LandingPage() {
                 <Link
                   href="/dashboard"
                   title={`${sessionUser.name} (${sessionUser.email})`}
-                  className="flex items-center gap-2 rounded-full border border-slate-200/80 bg-slate-50/80 px-2.5 py-1 transition-all hover:bg-slate-100/80 dark:border-white/[0.08] dark:bg-[#232220] dark:hover:border-zinc-400"
+                  className="flex items-center gap-2 rounded-full border border-slate-200/80 bg-slate-50/80 px-2.5 py-1 transition-all hover:bg-slate-100/80 dark:border-white/[0.08] dark:bg-[#161922] dark:hover:border-zinc-400"
                 >
                   {sessionUser.picture &&
                   !sessionUser.picture.includes("backgroundColor=059669") ? (
@@ -372,7 +372,7 @@ export function LandingPage() {
                   <span className="hidden max-w-[110px] truncate text-xs font-bold text-slate-900 sm:inline dark:text-slate-100">
                     {sessionUser.name}
                   </span>
-                  <span className="rounded-md bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715] px-1.5 py-0.5 tabular-nums text-[9px] font-black uppercase tracking-wider text-white">
+                  <span className="rounded-md bg-[#1D4ED8] text-white dark:bg-[#2563EB] dark:text-white px-1.5 py-0.5 tabular-nums text-[9px] font-black uppercase tracking-wider text-white">
                     {(sessionUser.plan || "free").toUpperCase()}
                   </span>
                 </Link>
@@ -381,7 +381,7 @@ export function LandingPage() {
                   href="/dashboard"
                   prefetch={true}
                   data-testid="hero-nav-cta"
-                  className="group inline-flex items-center gap-1.5 rounded-full bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715] px-3.5 py-1.5 text-xs font-bold text-white shadow-md shadow-zinc-950/5 transition-colors hover:bg-[#33312E] dark:hover:bg-white dark:bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715] dark:hover:bg-white cursor-pointer"
+                  className="group inline-flex items-center gap-1.5 rounded-full bg-[#1D4ED8] text-white dark:bg-[#2563EB] dark:text-white px-3.5 py-1.5 text-xs font-bold text-white shadow-md shadow-zinc-950/5 transition-colors hover:bg-[#1E40AF] dark:hover:bg-[#3B82F6] dark:bg-[#1D4ED8] text-white dark:bg-[#2563EB] dark:text-white dark:hover:bg-white cursor-pointer"
                 >
                   <span>{t.openDashboard}</span>
                   <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -397,7 +397,7 @@ export function LandingPage() {
                     setAuthTab("login");
                     setAuthOpen(true);
                   }}
-                  className="inline-flex items-center rounded-full border border-slate-200/80 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 transition-colors hover:border-zinc-400 hover:text-slate-900 sm:px-4 sm:py-2.5 sm:text-sm dark:border-white/[0.08] dark:bg-[#232220] dark:text-slate-200 cursor-pointer"
+                  className="inline-flex items-center rounded-full border border-slate-200/80 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 transition-colors hover:border-zinc-400 hover:text-slate-900 sm:px-4 sm:py-2.5 sm:text-sm dark:border-white/[0.08] dark:bg-[#161922] dark:text-slate-200 cursor-pointer"
                 >
                   Kirish
                 </button>
@@ -409,7 +409,7 @@ export function LandingPage() {
                     setAuthTab("register");
                     setAuthOpen(true);
                   }}
-                  className="group inline-flex items-center gap-2 rounded-full bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715] px-3.5 py-2 text-xs font-bold text-white shadow-md shadow-zinc-950/5 transition-colors hover:bg-[#33312E] dark:hover:bg-white sm:px-5 sm:py-2.5 sm:text-sm dark:bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715] dark:hover:bg-white cursor-pointer"
+                  className="group inline-flex items-center gap-2 rounded-full bg-[#1D4ED8] text-white dark:bg-[#2563EB] dark:text-white px-3.5 py-2 text-xs font-bold text-white shadow-md shadow-zinc-950/5 transition-colors hover:bg-[#1E40AF] dark:hover:bg-[#3B82F6] sm:px-5 sm:py-2.5 sm:text-sm dark:bg-[#1D4ED8] text-white dark:bg-[#2563EB] dark:text-white dark:hover:bg-white cursor-pointer"
                 >
                   <span>{t.startFree}</span>
                   <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -441,15 +441,15 @@ export function LandingPage() {
               className="inline-flex items-center gap-2 rounded-full border border-slate-200/80 bg-slate-100/80 dark:bg-white/[0.06] px-3.5 py-1 tabular-nums text-[11px] font-bold uppercase tracking-widest text-slate-900 dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-100"
             >
               <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715] opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715]" />
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#1D4ED8] text-white dark:bg-[#2563EB] dark:text-white opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#1D4ED8] text-white dark:bg-[#2563EB] dark:text-white" />
               </span>
               {t.heroEyebrow}
             </motion.div>
 
             <h1 className="mt-6 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-[62px] lg:leading-[1.08] dark:text-slate-50">
               <AnimatedWords text={t.heroTitle1} delay={0.08} />
-              <span className="mt-1 block text-[#B91C1C] dark:text-[#E05263]">
+              <span className="mt-1 block text-[#1D4ED8] dark:text-blue-400">
                 <AnimatedWords text={t.heroTitleAccent} delay={0.22} />
               </span>
             </h1>
@@ -474,7 +474,7 @@ export function LandingPage() {
                 href="/dashboard"
                 prefetch={true}
                 data-testid="hero-main-cta"
-                className="group inline-flex items-center gap-2.5 rounded-full bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715] px-7 py-3.5 text-sm font-bold text-white shadow-xl shadow-zinc-950/5 transition-colors hover:bg-[#33312E] dark:hover:bg-white sm:text-base dark:bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715] dark:shadow-zinc-950/5 dark:hover:bg-white cursor-pointer"
+                className="group inline-flex items-center gap-2.5 rounded-full bg-[#1D4ED8] text-white dark:bg-[#2563EB] dark:text-white px-7 py-3.5 text-sm font-bold text-white shadow-xl shadow-zinc-950/5 transition-colors hover:bg-[#1E40AF] dark:hover:bg-[#3B82F6] sm:text-base dark:bg-[#1D4ED8] text-white dark:bg-[#2563EB] dark:text-white dark:shadow-zinc-950/5 dark:hover:bg-white cursor-pointer"
               >
                 <Sparkles className="h-4 w-4" />
                 <span>{sessionUser ? t.openDashboard : t.startFree}</span>
@@ -486,9 +486,9 @@ export function LandingPage() {
                 whileHover={{ y: -2, scale: 1.015 }}
                 whileTap={{ y: 1, scale: 0.97 }}
                 transition={SPRING_TACTILE}
-                className="inline-flex items-center gap-2 rounded-full border border-slate-200/80 bg-white px-6 py-3.5 text-sm font-semibold text-slate-900 shadow-2xs transition-colors hover:border-zinc-400 hover:bg-slate-50/80 sm:text-base dark:border-white/[0.08] dark:bg-[#1C1C1A] dark:text-slate-100 dark:hover:border-zinc-400"
+                className="inline-flex items-center gap-2 rounded-full border border-slate-200/80 bg-white px-6 py-3.5 text-sm font-semibold text-slate-900 shadow-2xs transition-colors hover:border-zinc-400 hover:bg-slate-50/80 sm:text-base dark:border-white/[0.08] dark:bg-[#0F1117] dark:text-slate-100 dark:hover:border-zinc-400"
               >
-                <Calculator className="h-4 w-4 text-[#B91C1C] dark:text-[#E05263]" />
+                <Calculator className="h-4 w-4 text-[#1D4ED8] dark:text-blue-400" />
                 <span>{t.secondaryCta}</span>
               </motion.a>
             </motion.div>
@@ -498,7 +498,7 @@ export function LandingPage() {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ ...SPRING_SNAPPY, delay: 0.44 }}
-              className="mt-10 grid grid-cols-3 gap-4 rounded-2xl border border-slate-200/80 bg-white/85 px-4 py-4 shadow-sm backdrop-blur-xs dark:border-white/[0.08] dark:bg-[#1C1C1A]/85"
+              className="mt-10 grid grid-cols-3 gap-4 rounded-2xl border border-slate-200/80 bg-white/85 px-4 py-4 shadow-sm backdrop-blur-xs dark:border-white/[0.08] dark:bg-[#0F1117]/85"
             >
               <div>
                 <div className="tabular-nums text-xl font-extrabold text-slate-900 sm:text-2xl dark:text-slate-50">
@@ -509,7 +509,7 @@ export function LandingPage() {
                 </div>
               </div>
               <div className="border-x border-slate-200/80 dark:border-white/[0.08]">
-                <div className="tabular-nums text-xl font-extrabold text-[#B91C1C] dark:text-[#E05263] sm:text-2xl dark:text-slate-100">
+                <div className="tabular-nums text-xl font-extrabold text-[#1D4ED8] dark:text-blue-400 sm:text-2xl dark:text-slate-100">
                   <AnimatedNumber value={OFFICIAL_TESTS.length * 40} />
                 </div>
                 <div className="mt-0.5 text-[11px] font-medium text-slate-500 sm:text-xs dark:text-slate-400">
@@ -548,7 +548,7 @@ export function LandingPage() {
                     >
                       <div>
                         <div className="flex items-center justify-between gap-2">
-                          <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200/80 bg-slate-100/80 dark:bg-white/[0.06] text-[#B91C1C] dark:text-[#E05263] transition-all duration-200 group-hover:scale-105 group-hover:bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715] group-hover:text-white dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-100">
+                          <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200/80 bg-slate-100/80 dark:bg-white/[0.06] text-[#1D4ED8] dark:text-blue-400 transition-all duration-200 group-hover:scale-105 group-hover:bg-[#1D4ED8] text-white dark:bg-[#2563EB] dark:text-white group-hover:text-white dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-100">
                             <Icon className="h-5 w-5" />
                           </span>
                           <Badge tone="emerald" mono>
@@ -564,7 +564,7 @@ export function LandingPage() {
                         </p>
                       </div>
 
-                      <div className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#B91C1C] dark:text-[#E05263]">
+                      <div className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#1D4ED8] dark:text-blue-400">
                         <span>{sessionUser ? t.openDashboard : t.startFree}</span>
                         <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                       </div>
@@ -599,7 +599,7 @@ export function LandingPage() {
             <ul className="mt-6 space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
               {[t.f1Bullet1, t.f1Bullet2, t.f1Bullet3].map((b) => (
                 <li key={b} className="flex items-start gap-2.5">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#B91C1C] dark:text-[#E05263]" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#1D4ED8] dark:text-blue-400" />
                   <span>{b}</span>
                 </li>
               ))}
@@ -608,7 +608,7 @@ export function LandingPage() {
 
           <ScrollReveal direction="right" className="lg:col-span-7">
             <ParallaxShowcase offset={18}>
-              <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xl shadow-zinc-950/5 sm:p-6 dark:border-white/[0.08] dark:bg-[#1C1C1A] dark:shadow-black/40">
+              <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xl shadow-zinc-950/5 sm:p-6 dark:border-white/[0.08] dark:bg-[#0F1117] dark:shadow-black/40">
                 <div className="mb-4 flex items-center justify-between border-b border-slate-200/80 pb-3 dark:border-white/[0.08]">
                   <div>
                     <div className="text-sm font-extrabold text-slate-900 dark:text-slate-100">
@@ -647,7 +647,7 @@ export function LandingPage() {
                               </Badge>
                             </div>
                             <div className="mt-3 flex items-center gap-2.5">
-                              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200/80 bg-slate-100/80 dark:bg-white/[0.06] text-[#B91C1C] dark:text-[#E05263] transition-colors group-hover:bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715] group-hover:text-white dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-100">
+                              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200/80 bg-slate-100/80 dark:bg-white/[0.06] text-[#1D4ED8] dark:text-blue-400 transition-colors group-hover:bg-[#1D4ED8] text-white dark:bg-[#2563EB] dark:text-white group-hover:text-white dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-100">
                                 <Icon className="h-4 w-4" />
                               </span>
                               <div className="text-sm font-bold text-slate-900 dark:text-slate-100">
@@ -656,7 +656,7 @@ export function LandingPage() {
                             </div>
                           <div className="mt-3 flex items-center gap-3 tabular-nums text-[11px] text-slate-500 dark:text-slate-400">
                             <span className="inline-flex items-center gap-1">
-                              <Clock className="h-3 w-3 text-[#B91C1C] dark:text-[#E05263]" />
+                              <Clock className="h-3 w-3 text-[#1D4ED8] dark:text-blue-400" />
                               {test.durationMinutes} {tc.minutes}
                             </span>
                             <span>·</span>
@@ -669,7 +669,7 @@ export function LandingPage() {
                         <Link
                           href={test.routePath}
                           prefetch={true}
-                          className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715] px-3 py-2.5 text-xs font-bold text-white shadow-sm shadow-zinc-950/5 transition-colors hover:bg-[#33312E] dark:hover:bg-white dark:bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715] dark:hover:bg-white cursor-pointer"
+                          className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#1D4ED8] text-white dark:bg-[#2563EB] dark:text-white px-3 py-2.5 text-xs font-bold text-white shadow-sm shadow-zinc-950/5 transition-colors hover:bg-[#1E40AF] dark:hover:bg-[#3B82F6] dark:bg-[#1D4ED8] text-white dark:bg-[#2563EB] dark:text-white dark:hover:bg-white cursor-pointer"
                         >
                           <Play className="h-3.5 w-3.5 fill-current" />
                           <span>{tc.startTest}</span>
@@ -698,7 +698,7 @@ export function LandingPage() {
             <ul className="mt-6 space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
               {[t.f3Bullet1, t.f3Bullet2, t.f3Bullet3].map((b) => (
                 <li key={b} className="flex items-start gap-2.5">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#B91C1C] dark:text-[#E05263]" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#1D4ED8] dark:text-blue-400" />
                   <span>{b}</span>
                 </li>
               ))}
@@ -707,7 +707,7 @@ export function LandingPage() {
 
           <ScrollReveal direction="right" className="space-y-4 lg:col-span-7">
             <ParallaxShowcase offset={18}>
-              <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xl shadow-zinc-950/5 sm:p-6 dark:border-white/[0.08] dark:bg-[#1C1C1A] dark:shadow-black/40">
+              <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xl shadow-zinc-950/5 sm:p-6 dark:border-white/[0.08] dark:bg-[#0F1117] dark:shadow-black/40">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/80 pb-3 dark:border-white/[0.08]">
                   <div className="flex items-center gap-2">
                     <Badge tone="dark" mono>
@@ -717,7 +717,7 @@ export function LandingPage() {
                       BAND 8.0
                     </Badge>
                   </div>
-                  <span className="inline-flex items-center gap-1.5 tabular-nums text-xs font-semibold text-[#B91C1C] dark:text-[#E05263]">
+                  <span className="inline-flex items-center gap-1.5 tabular-nums text-xs font-semibold text-[#1D4ED8] dark:text-blue-400">
                     <FileCheck2 className="h-4 w-4" />
                     PDF SCORE REPORT
                   </span>
@@ -748,7 +748,7 @@ export function LandingPage() {
                       key={r.q}
                       whileHover={{ x: 3 }}
                       transition={SPRING_TACTILE}
-                      className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200/80 bg-slate-50/80 px-3.5 py-2.5 text-xs transition-colors hover:border-zinc-400 dark:border-white/[0.08] dark:bg-[#232220]"
+                      className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200/80 bg-slate-50/80 px-3.5 py-2.5 text-xs transition-colors hover:border-zinc-400 dark:border-white/[0.08] dark:bg-[#161922]"
                     >
                       <div className="flex items-center gap-3">
                         <span
@@ -766,11 +766,11 @@ export function LandingPage() {
                         </span>
                       </div>
                       {!r.ok ? (
-                        <span className="tabular-nums font-semibold text-[#B91C1C] dark:text-[#E05263]">
+                        <span className="tabular-nums font-semibold text-[#1D4ED8] dark:text-blue-400">
                           &rarr; {r.key}
                         </span>
                       ) : (
-                        <Check className="h-4 w-4 text-[#B91C1C] dark:text-[#E05263]" />
+                        <Check className="h-4 w-4 text-[#1D4ED8] dark:text-blue-400" />
                       )}
                     </motion.div>
                   ))}
@@ -785,13 +785,13 @@ export function LandingPage() {
                   ].map((sec) => (
                     <div
                       key={sec.label}
-                      className="rounded-xl border border-slate-200/80 bg-slate-50/80 p-3 dark:border-white/[0.08] dark:bg-[#232220]"
+                      className="rounded-xl border border-slate-200/80 bg-slate-50/80 p-3 dark:border-white/[0.08] dark:bg-[#161922]"
                     >
                       <div className="flex items-center justify-between text-[11px] font-semibold">
                         <span className="text-slate-700 dark:text-slate-300">
                           {sec.label}
                         </span>
-                        <span className="tabular-nums text-[#B91C1C] dark:text-[#E05263]">
+                        <span className="tabular-nums text-[#1D4ED8] dark:text-blue-400">
                           {sec.val}/{sec.max}
                         </span>
                       </div>
@@ -818,7 +818,7 @@ export function LandingPage() {
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <ScrollReveal className="mx-auto max-w-2xl text-center">
-            <div className="tabular-nums text-xs font-bold uppercase tracking-widest text-[#B91C1C] dark:text-[#E05263]">
+            <div className="tabular-nums text-xs font-bold uppercase tracking-widest text-[#1D4ED8] dark:text-blue-400">
               {t.calcEyebrow}
             </div>
             <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-slate-50">
@@ -830,7 +830,7 @@ export function LandingPage() {
           </ScrollReveal>
 
           <ScrollReveal delay={0.08} className="mt-12">
-            <div className="grid grid-cols-1 gap-6 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xl shadow-zinc-950/5 sm:p-8 lg:grid-cols-12 dark:border-white/[0.08] dark:bg-[#1C1C1A]">
+            <div className="grid grid-cols-1 gap-6 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xl shadow-zinc-950/5 sm:p-8 lg:grid-cols-12 dark:border-white/[0.08] dark:bg-[#0F1117]">
               {/* Sliders Column */}
               <div className="space-y-6 lg:col-span-7">
                 {/* Listening Raw */}
@@ -921,7 +921,7 @@ export function LandingPage() {
               </div>
 
               {/* Overall Band Result Display (Emerald Executive Card in Light Mode, Deep Emerald-Obsidian in Dark Mode) */}
-              <div className="flex flex-col items-center justify-between rounded-2xl border border-slate-200/80 bg-gradient-to-br from-[#1F1E1C] via-[#262421] to-[#1A1917] p-7 text-center text-white shadow-xl shadow-zinc-950/5 lg:col-span-5 dark:border-white/10 dark:from-[#161615] dark:via-[#132247] dark:to-[#1E3A8A] dark:shadow-black/40">
+              <div className="flex flex-col items-center justify-between rounded-2xl border border-slate-200/80 bg-gradient-to-br from-[#1D4ED8] via-[#262421] to-[#1A1917] p-7 text-center text-white shadow-xl shadow-zinc-950/5 lg:col-span-5 dark:border-white/10 dark:from-[#090A0F] dark:via-[#132247] dark:to-[#1E3A8A] dark:shadow-black/40">
                 <div className="tabular-nums text-[11px] font-bold uppercase tracking-widest text-zinc-300 dark:text-slate-100">
                   {t.calcOverallLabel}
                 </div>
@@ -982,7 +982,7 @@ export function LandingPage() {
                 <Link
                   href="/dashboard"
                   prefetch={true}
-                  className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white px-4 py-3 text-sm font-bold text-slate-900 shadow-md transition-colors hover:bg-slate-50/80 dark:bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715] dark:text-white dark:hover:bg-white cursor-pointer"
+                  className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white px-4 py-3 text-sm font-bold text-slate-900 shadow-md transition-colors hover:bg-slate-50/80 dark:bg-[#1D4ED8] text-white dark:bg-[#2563EB] dark:text-white dark:text-white dark:hover:bg-white cursor-pointer"
                 >
                   <span>{sessionUser ? t.openDashboard : t.startFree}</span>
                   <ArrowRight className="h-4 w-4" />
@@ -1002,7 +1002,7 @@ export function LandingPage() {
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <ScrollReveal className="mx-auto max-w-2xl text-center">
-            <div className="tabular-nums text-xs font-bold uppercase tracking-widest text-[#B91C1C] dark:text-[#E05263]">
+            <div className="tabular-nums text-xs font-bold uppercase tracking-widest text-[#1D4ED8] dark:text-blue-400">
               {t.pricingEyebrow}
             </div>
             <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-slate-50">
@@ -1040,7 +1040,7 @@ export function LandingPage() {
                   <Link
                     href="/dashboard"
                     prefetch={true}
-                    className="mt-6 inline-flex w-full items-center justify-center rounded-xl border border-slate-200/80 bg-slate-50/80 py-3 text-sm font-bold text-slate-900 transition-colors hover:border-zinc-400 hover:bg-slate-100/80 dark:border-white/[0.08] dark:bg-[#232220] dark:text-slate-100 dark:hover:bg-zinc-800 cursor-pointer"
+                    className="mt-6 inline-flex w-full items-center justify-center rounded-xl border border-slate-200/80 bg-slate-50/80 py-3 text-sm font-bold text-slate-900 transition-colors hover:border-zinc-400 hover:bg-slate-100/80 dark:border-white/[0.08] dark:bg-[#161922] dark:text-slate-100 dark:hover:bg-zinc-800 cursor-pointer"
                   >
                     <span>{t.planFreeCta}</span>
                   </Link>
@@ -1052,7 +1052,7 @@ export function LandingPage() {
                     <ul className="mt-4 space-y-3 text-sm text-slate-600 dark:text-slate-400">
                       {[t.planFreeF1, t.planFreeF2, t.planFreeF3].map((f) => (
                         <li key={f} className="flex items-start gap-2.5">
-                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#B91C1C] dark:text-[#E05263]" />
+                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#1D4ED8] dark:text-blue-400" />
                           <span>{f}</span>
                         </li>
                       ))}
@@ -1067,7 +1067,7 @@ export function LandingPage() {
               <motion.div
                 whileHover={{ y: -6 }}
                 transition={SPRING_SNAPPY}
-                className="nova-spotlight relative flex h-full flex-col justify-between rounded-2xl border-2 border-slate-200/80 bg-white p-7 shadow-xl shadow-zinc-950/5 dark:border-white/10 dark:bg-[#1C1C1A] dark:shadow-zinc-950/5"
+                className="nova-spotlight relative flex h-full flex-col justify-between rounded-2xl border-2 border-slate-200/80 bg-white p-7 shadow-xl shadow-zinc-950/5 dark:border-white/10 dark:bg-[#0F1117] dark:shadow-zinc-950/5"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
@@ -1083,7 +1083,7 @@ export function LandingPage() {
                   </p>
 
                   <div className="mt-6 flex items-baseline gap-1">
-                    <span className="tabular-nums text-4xl font-extrabold text-[#B91C1C] dark:text-[#E05263]">
+                    <span className="tabular-nums text-4xl font-extrabold text-[#1D4ED8] dark:text-blue-400">
                       $13.99
                     </span>
                     <span className="text-sm text-slate-500 dark:text-slate-400">
@@ -1094,7 +1094,7 @@ export function LandingPage() {
                   <Link
                     href="/dashboard"
                     prefetch={true}
-                    className="mt-6 inline-flex w-full items-center justify-center rounded-xl bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715] py-3 text-sm font-bold text-white shadow-md shadow-zinc-950/5 transition-colors hover:bg-[#33312E] dark:hover:bg-white dark:bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715] dark:hover:bg-white cursor-pointer"
+                    className="mt-6 inline-flex w-full items-center justify-center rounded-xl bg-[#1D4ED8] text-white dark:bg-[#2563EB] dark:text-white py-3 text-sm font-bold text-white shadow-md shadow-zinc-950/5 transition-colors hover:bg-[#1E40AF] dark:hover:bg-[#3B82F6] dark:bg-[#1D4ED8] text-white dark:bg-[#2563EB] dark:text-white dark:hover:bg-white cursor-pointer"
                   >
                     <span>{t.planProCta}</span>
                   </Link>
@@ -1112,7 +1112,7 @@ export function LandingPage() {
                         t.planProF5,
                       ].map((f) => (
                         <li key={f} className="flex items-start gap-2.5">
-                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#B91C1C] dark:text-[#E05263]" />
+                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#1D4ED8] dark:text-blue-400" />
                           <span>{f}</span>
                         </li>
                       ))}
@@ -1148,7 +1148,7 @@ export function LandingPage() {
                   <Link
                     href="/dashboard"
                     prefetch={true}
-                    className="mt-6 inline-flex w-full items-center justify-center rounded-xl border border-slate-200/80 bg-slate-50/80 py-3 text-sm font-bold text-slate-900 transition-colors hover:border-zinc-400 hover:bg-slate-100/80 dark:border-white/[0.08] dark:bg-[#232220] dark:text-slate-100 dark:hover:bg-zinc-800 cursor-pointer"
+                    className="mt-6 inline-flex w-full items-center justify-center rounded-xl border border-slate-200/80 bg-slate-50/80 py-3 text-sm font-bold text-slate-900 transition-colors hover:border-zinc-400 hover:bg-slate-100/80 dark:border-white/[0.08] dark:bg-[#161922] dark:text-slate-100 dark:hover:bg-zinc-800 cursor-pointer"
                   >
                     <span>{t.planEliteCta}</span>
                   </Link>
@@ -1166,7 +1166,7 @@ export function LandingPage() {
                         t.planEliteF5,
                       ].map((f) => (
                         <li key={f} className="flex items-start gap-2.5">
-                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#B91C1C] dark:text-[#E05263]" />
+                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#1D4ED8] dark:text-blue-400" />
                           <span>{f}</span>
                         </li>
                       ))}
@@ -1185,7 +1185,7 @@ export function LandingPage() {
       <section className="py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <ScrollReveal direction="scale">
-            <div className="relative overflow-hidden rounded-3xl border border-slate-200/80 bg-gradient-to-br from-[#1F1E1C] via-[#262421] to-[#1A1917] px-6 py-12 text-center text-white shadow-2xl shadow-zinc-950/5 sm:px-12 sm:py-16 dark:border-white/10 dark:from-[#121B17] dark:via-[#0E1412] dark:to-[#0A0E0C] dark:shadow-black/50">
+            <div className="relative overflow-hidden rounded-3xl border border-slate-200/80 bg-gradient-to-br from-[#1D4ED8] via-[#262421] to-[#1A1917] px-6 py-12 text-center text-white shadow-2xl shadow-zinc-950/5 sm:px-12 sm:py-16 dark:border-white/10 dark:from-[#121B17] dark:via-[#0E1412] dark:to-[#0A0E0C] dark:shadow-black/50">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -top-24 left-1/2 h-56 w-96 -translate-x-1/2 rounded-full bg-white/20 blur-3xl dark:bg-white/[0.06]"
@@ -1204,7 +1204,7 @@ export function LandingPage() {
                 <Link
                   href="/dashboard"
                   prefetch={true}
-                  className="group mt-7 inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-bold text-slate-900 shadow-lg transition-colors hover:bg-slate-50/80 dark:bg-[#1F1E1C] dark:bg-[#EFECE6] dark:text-[#181715] dark:text-white dark:hover:bg-white cursor-pointer"
+                  className="group mt-7 inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-bold text-slate-900 shadow-lg transition-colors hover:bg-slate-50/80 dark:bg-[#1D4ED8] text-white dark:bg-[#2563EB] dark:text-white dark:text-white dark:hover:bg-white cursor-pointer"
                 >
                   <span>{sessionUser ? t.openDashboard : t.startFree}</span>
                   <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />

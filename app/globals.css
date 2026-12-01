@@ -17,11 +17,11 @@
   }
 
   body {
-    @apply bg-[#F4F3EF] text-[#181715] dark:bg-[#161615] dark:text-[#F5F4F0] transition-colors duration-200;
+    @apply bg-[#F1F3F6] text-slate-900 dark:bg-[#090A0F] dark:text-slate-50 transition-colors duration-200;
   }
 
   ::selection {
-    background-color: rgba(185, 28, 28, 0.14);
+    background-color: rgba(29, 78, 216, 0.16);
     color: inherit;
   }
 }
@@ -116,13 +116,13 @@ input[type="range"].nova-slider {
   appearance: none;
   height: 5px;
   border-radius: 9999px;
-  background: #e2dfd8;
+  background: #e2e6ee;
   outline: none;
   transition: background 0.18s ease;
 }
 
 .dark input[type="range"].nova-slider {
-  background: #32312d;
+  background: rgba(255, 255, 255, 0.12);
 }
 
 input[type="range"].nova-slider::-webkit-slider-thumb {
@@ -131,35 +131,39 @@ input[type="range"].nova-slider::-webkit-slider-thumb {
   width: 18px;
   height: 18px;
   border-radius: 9999px;
-  background: #1f1e1c;
+  background: #1d4ed8;
   border: 2.5px solid #ffffff;
-  box-shadow: 0 2px 6px rgba(24, 23, 21, 0.25);
+  box-shadow: 0 2px 6px rgba(29, 78, 216, 0.28);
   cursor: pointer;
   transition: transform 0.15s ease, background-color 0.15s ease;
 }
 
 .dark input[type="range"].nova-slider::-webkit-slider-thumb {
-  background: #efece6;
-  border-color: #1c1c1a;
+  background: #2563eb;
+  border-color: #161922;
 }
 
 input[type="range"].nova-slider::-webkit-slider-thumb:hover {
   transform: scale(1.12);
-  background: #b91c1c;
+  background: #1e40af;
+}
+
+.dark input[type="range"].nova-slider::-webkit-slider-thumb:hover {
+  background: #3b82f6;
 }
 
 input[type="range"].nova-slider::-moz-range-thumb {
   width: 18px;
   height: 18px;
   border-radius: 9999px;
-  background: #1f1e1c;
+  background: #1d4ed8;
   border: 2.5px solid #ffffff;
   cursor: pointer;
 }
 
 .dark input[type="range"].nova-slider::-moz-range-thumb {
-  background: #efece6;
-  border-color: #1c1c1a;
+  background: #2563eb;
+  border-color: #161922;
 }
 
 @keyframes fadeUp {

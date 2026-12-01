@@ -164,16 +164,16 @@ export function Sidebar({
   );
 
   return (
-    <div className="flex h-full flex-col overflow-hidden bg-[#F4F3EF] text-[#5C5952] dark:bg-[#161615] dark:text-[#A8A49B]">
+    <div className="flex h-full flex-col overflow-hidden bg-[#F1F3F6] text-slate-600 dark:bg-[#090A0F] dark:text-slate-400">
       {/* Mobile Drawer Header */}
       {isMobile && (
-        <div className="flex h-[52px] shrink-0 items-center justify-between border-b border-[#E7E5DF] px-4 dark:border-[#262522]">
+        <div className="flex h-[52px] shrink-0 items-center justify-between border-b border-[#E2E6EE] px-4 dark:border-white/[0.08]">
           <BrandLogo href="/dashboard" />
           {onCloseMobile && (
             <button
               type="button"
               onClick={onCloseMobile}
-              className="flex h-7 w-7 items-center justify-center rounded-lg text-[#78746C] hover:bg-black/[0.05] hover:text-[#181715] dark:text-[#9E9A90] dark:hover:bg-white/[0.06] dark:hover:text-[#F5F4F0] cursor-pointer"
+              className="flex h-7 w-7 items-center justify-center rounded-lg text-slate-500 hover:bg-black/[0.05] hover:text-slate-900 dark:text-slate-400 dark:hover:bg-white/[0.08] dark:hover:text-white cursor-pointer"
             >
               <X className="h-4 w-4" />
             </button>
@@ -186,7 +186,7 @@ export function Sidebar({
         {/* Primary Menu */}
         <div>
           {!compact && (
-            <div className="mb-1.5 px-2.5 text-[11px] font-medium text-[#8C887F] dark:text-[#78746C]">
+            <div className="mb-1.5 px-2.5 text-[11px] font-medium text-slate-400 dark:text-slate-500">
               {t.menu}
             </div>
           )}
@@ -201,19 +201,19 @@ export function Sidebar({
                   prefetch={true}
                   title={compact ? item.label : undefined}
                   className={cn(
-                    "group relative z-20 cursor-pointer flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13.5px] transition-all duration-150",
+                    "group relative z-20 cursor-pointer flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13.5px] transition-colors duration-150",
                     compact && "justify-center px-2",
                     active
-                      ? "bg-white font-medium text-[#181715] shadow-[0_1px_2px_rgba(24,23,21,0.06)] ring-1 ring-[#E7E5DF] dark:bg-[#272623] dark:text-[#F5F4F0] dark:shadow-none dark:ring-[#35332E]"
-                      : "font-normal text-[#5C5952] hover:bg-black/[0.04] hover:text-[#181715] dark:text-[#A8A49B] dark:hover:bg-white/[0.04] dark:hover:text-[#F5F4F0]"
+                      ? "bg-blue-50 font-semibold text-blue-700 dark:bg-white/10 dark:text-white"
+                      : "font-medium text-slate-600 hover:bg-black/[0.04] hover:text-slate-900 dark:text-slate-400 dark:hover:bg-white/[0.05] dark:hover:text-slate-100"
                   )}
                 >
                   <Icon
                     className={cn(
                       "pointer-events-none h-4 w-4 shrink-0 transition-colors",
                       active
-                        ? "text-[#181715] dark:text-[#F5F4F0]"
-                        : "text-[#8C887F] group-hover:text-[#47443E] dark:text-[#78746C] dark:group-hover:text-[#D1CDC4]"
+                        ? "text-blue-600 dark:text-white"
+                        : "text-slate-400 group-hover:text-slate-600 dark:text-slate-500 dark:group-hover:text-slate-300"
                     )}
                   />
                   {!compact && (
@@ -226,8 +226,8 @@ export function Sidebar({
                           className={cn(
                             "pointer-events-none text-[11px] tabular-nums",
                             active
-                              ? "text-[#615E57] dark:text-[#C4C0B7]"
-                              : "text-[#949087] dark:text-[#78746C]"
+                              ? "text-blue-600 dark:text-slate-200"
+                              : "text-slate-400 dark:text-slate-500"
                           )}
                         >
                           {item.count}
@@ -244,7 +244,7 @@ export function Sidebar({
         {/* IELTS Modules */}
         <div>
           {!compact && (
-            <div className="mb-1.5 px-2.5 text-[11px] font-medium text-[#8C887F] dark:text-[#78746C]">
+            <div className="mb-1.5 px-2.5 text-[11px] font-medium text-slate-400 dark:text-slate-500">
               {t.modules}
             </div>
           )}
@@ -257,7 +257,7 @@ export function Sidebar({
                     key={item.label}
                     title={compact ? `${item.label} (${item.soonLabel})` : undefined}
                     className={cn(
-                      "flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13.5px] text-[#A6A29A] select-none dark:text-[#5C5952]",
+                      "flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13.5px] text-slate-400 select-none dark:text-slate-600",
                       compact && "justify-center px-2"
                     )}
                   >
@@ -280,19 +280,19 @@ export function Sidebar({
                   prefetch={true}
                   title={compact ? item.label : undefined}
                   className={cn(
-                    "group relative z-20 cursor-pointer flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13.5px] transition-all duration-150",
+                    "group relative z-20 cursor-pointer flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13.5px] transition-colors duration-150",
                     compact && "justify-center px-2",
                     active
-                      ? "bg-white font-medium text-[#181715] shadow-[0_1px_2px_rgba(24,23,21,0.06)] ring-1 ring-[#E7E5DF] dark:bg-[#272623] dark:text-[#F5F4F0] dark:shadow-none dark:ring-[#35332E]"
-                      : "font-normal text-[#5C5952] hover:bg-black/[0.04] hover:text-[#181715] dark:text-[#A8A49B] dark:hover:bg-white/[0.04] dark:hover:text-[#F5F4F0]"
+                      ? "bg-blue-50 font-semibold text-blue-700 dark:bg-white/10 dark:text-white"
+                      : "font-medium text-slate-600 hover:bg-black/[0.04] hover:text-slate-900 dark:text-slate-400 dark:hover:bg-white/[0.05] dark:hover:text-slate-100"
                   )}
                 >
                   <Icon
                     className={cn(
                       "pointer-events-none h-4 w-4 shrink-0 transition-colors",
                       active
-                        ? "text-[#181715] dark:text-[#F5F4F0]"
-                        : "text-[#8C887F] group-hover:text-[#47443E] dark:text-[#78746C] dark:group-hover:text-[#D1CDC4]"
+                        ? "text-blue-600 dark:text-white"
+                        : "text-slate-400 group-hover:text-slate-600 dark:text-slate-500 dark:group-hover:text-slate-300"
                     )}
                   />
                   {!compact && (
@@ -305,8 +305,8 @@ export function Sidebar({
                           className={cn(
                             "pointer-events-none text-[11px] tabular-nums",
                             active
-                              ? "text-[#615E57] dark:text-[#C4C0B7]"
-                              : "text-[#949087] dark:text-[#78746C]"
+                              ? "text-blue-600 dark:text-slate-200"
+                              : "text-slate-400 dark:text-slate-500"
                           )}
                         >
                           {item.count}
@@ -322,48 +322,46 @@ export function Sidebar({
       </div>
 
       {/* Bottom Compact Daily Activity + Settings */}
-      <div className="shrink-0 space-y-1.5 border-t border-[#E7E5DF] px-3 py-3 dark:border-[#262522]">
+      <div className="shrink-0 space-y-1.5 border-t border-[#E2E6EE] px-3 py-3 dark:border-white/[0.08]">
         {!compact ? (
           <Link
             href="/dashboard/streak"
             prefetch={true}
-            className="relative z-20 block rounded-xl border border-[#E7E5DF] bg-white/80 p-3 transition-colors hover:border-[#D6D3CB] hover:bg-white dark:border-[#2C2B28] dark:bg-[#1E1D1B] dark:hover:border-[#3A3833] cursor-pointer"
+            className="relative z-20 block rounded-xl border border-[#E2E6EE] bg-white p-3 shadow-2xs transition-colors hover:border-blue-200 dark:border-white/[0.08] dark:bg-[#161922] dark:shadow-none dark:hover:border-white/[0.14] cursor-pointer"
           >
             <div className="pointer-events-none flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#47443E] dark:text-[#C4C0B7]">
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700 dark:text-slate-200">
                 <Flame
                   className={cn(
                     "h-3.5 w-3.5",
-                    streak.activeToday
-                      ? "text-[#B91C1C] dark:text-[#E05263]"
-                      : "text-[#8C887F] dark:text-[#78746C]"
+                    streak.activeToday ? "text-amber-500" : "text-slate-400"
                   )}
                 />
                 {t.dailyStreak}
               </span>
-              <span className="text-[11px] tabular-nums text-[#8C887F] dark:text-[#78746C]">
+              <span className="text-[11px] tabular-nums text-slate-400 dark:text-slate-500">
                 {streak.todayCount}/{state.profile.dailyGoal}
               </span>
             </div>
 
             <div className="pointer-events-none mt-1.5 flex items-baseline justify-between">
-              <span className="text-sm font-semibold tabular-nums text-[#181715] dark:text-[#F5F4F0]">
+              <span className="text-sm font-semibold tabular-nums text-slate-900 dark:text-white">
                 <AnimatedNumber value={streak.current} />{" "}
-                <span className="text-xs font-normal text-[#7D7970] dark:text-[#8A867E]">
+                <span className="text-xs font-normal text-slate-500 dark:text-slate-400">
                   {t.days}
                 </span>
               </span>
               {streak.activeToday && (
-                <span className="text-[10px] font-medium text-[#B91C1C] dark:text-[#E05263]">
+                <span className="text-[10px] font-semibold text-emerald-600 dark:text-emerald-400">
                   {t.active}
                 </span>
               )}
             </div>
 
-            <div className="pointer-events-none mt-2 h-1 w-full overflow-hidden rounded-full bg-[#E7E5DF] dark:bg-[#2E2D2A]">
+            <div className="pointer-events-none mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-white/10">
               <div
                 style={{ width: `${dailyPct}%` }}
-                className="h-full rounded-full bg-[#1F1E1C] transition-all duration-300 dark:bg-[#EFECE6]"
+                className="h-full rounded-full bg-[#1D4ED8] transition-all duration-300 dark:bg-[#2563EB]"
               />
             </div>
           </Link>
@@ -372,7 +370,7 @@ export function Sidebar({
             href="/dashboard/streak"
             prefetch={true}
             title={`${t.dailyStreak}: ${streak.current} ${t.days}`}
-            className="relative z-20 flex h-9 w-full items-center justify-center rounded-lg border border-[#E7E5DF] bg-white text-[#5C5952] hover:text-[#181715] dark:border-[#2C2B28] dark:bg-[#1E1D1B] dark:text-[#A8A49B] dark:hover:text-[#F5F4F0] cursor-pointer"
+            className="relative z-20 flex h-9 w-full items-center justify-center rounded-lg border border-[#E2E6EE] bg-white text-amber-500 hover:border-blue-200 dark:border-white/[0.08] dark:bg-[#161922] cursor-pointer"
           >
             <Flame className="pointer-events-none h-4 w-4" />
           </Link>
@@ -383,19 +381,19 @@ export function Sidebar({
           prefetch={true}
           title={compact ? t.settings : undefined}
           className={cn(
-            "relative z-20 cursor-pointer flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13.5px] transition-all",
+            "relative z-20 cursor-pointer flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13.5px] transition-colors",
             compact && "justify-center px-2",
             isActive("/dashboard/settings")
-              ? "bg-white font-medium text-[#181715] shadow-[0_1px_2px_rgba(24,23,21,0.06)] ring-1 ring-[#E7E5DF] dark:bg-[#272623] dark:text-[#F5F4F0] dark:shadow-none dark:ring-[#35332E]"
-              : "font-normal text-[#5C5952] hover:bg-black/[0.04] hover:text-[#181715] dark:text-[#A8A49B] dark:hover:bg-white/[0.04] dark:hover:text-[#F5F4F0]"
+              ? "bg-blue-50 font-semibold text-blue-700 dark:bg-white/10 dark:text-white"
+              : "font-medium text-slate-600 hover:bg-black/[0.04] hover:text-slate-900 dark:text-slate-400 dark:hover:bg-white/[0.05] dark:hover:text-slate-100"
           )}
         >
           <Settings
             className={cn(
               "pointer-events-none h-4 w-4 shrink-0",
               isActive("/dashboard/settings")
-                ? "text-[#181715] dark:text-[#F5F4F0]"
-                : "text-[#8C887F] dark:text-[#78746C]"
+                ? "text-blue-600 dark:text-white"
+                : "text-slate-400 dark:text-slate-500"
             )}
           />
           {!compact && (
