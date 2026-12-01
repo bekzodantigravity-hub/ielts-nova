@@ -16,8 +16,9 @@ import Link from "next/link";
 import { Suspense } from "react";
 import FullMockLoading from "./loading";
 import { StaggerContainer, StaggerItem } from "@/components/motion";
-import { Badge, Card, PageHeader } from "@/components/ui";
+import { Badge, btnPrimary, Card, PageHeader } from "@/components/ui";
 import { useAppState } from "@/lib/store";
+import { cn } from "@/lib/utils";
 
 export default function FullMockPage() {
   return (
@@ -41,57 +42,49 @@ function FullMockContent() {
   const latestAttempt = fullMockAttempts[0] || null;
 
   return (
-    <StaggerContainer className="space-y-7">
+    <StaggerContainer className="space-y-6">
       <PageHeader
         eyebrow="Rasmiy Computer-Delivered IELTS"
         title="To'liq Full Mock Imtihoni"
         subtitle="Listening (40 savol) va Academic Reading (40 savol) ketma-ket — rasmiy Cambridge CDI tizimi asosidagi to'liq 100 daqiqalik simulyator."
       />
 
-      {/* Executive Deep Navy-Indigo Mesh Hero Card */}
+      {/* Obsidian / Executive Hero Card */}
       <StaggerItem>
-        <div className="relative overflow-hidden rounded-2xl border border-indigo-400/20 bg-gradient-to-br from-[#0F172A] via-[#132247] to-[#1E3A8A] p-7 text-white shadow-[0_12px_36px_-12px_rgba(30,58,138,0.45)] sm:p-9">
-          {/* Subtle atmospheric mesh sheen */}
-          <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-blue-400/20 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-indigo-400/15 blur-3xl" />
-
-          <div className="relative z-10 flex flex-col justify-between gap-7 lg:flex-row lg:items-center">
-            <div className="max-w-2xl space-y-4">
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-medium text-blue-100 backdrop-blur-xs">
-                <Sparkles className="h-3.5 w-3.5 text-blue-300" />
-                <span>To&apos;liq rasmiy CDI format</span>
+        <div className="relative overflow-hidden rounded-xl border border-zinc-200/80 bg-zinc-50 p-6 sm:p-7 dark:border-white/[0.08] dark:bg-[#16161A]">
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+            <div className="max-w-2xl space-y-3.5">
+              <div className="inline-flex items-center gap-2 rounded-lg bg-blue-50 px-2.5 py-1 text-xs font-medium text-blue-700 dark:bg-blue-500/15 dark:text-blue-400">
+                <Sparkles className="h-3.5 w-3.5" />
+                <span>Cambridge CDI Full Mock — Week 03 Edition</span>
               </div>
 
-              <h2 className="text-2xl font-bold tracking-[-0.025em] text-white sm:text-3xl">
-                Cambridge CDI Full Mock — Week 03 Edition
-              </h2>
-
-              <p className="text-[14.5px] leading-relaxed text-blue-100/80">
+              <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
                 Haqiqiy imtihon tartibida: avval 4 qismdan iborat Listening (40
                 savol), so&apos;ng 60 daqiqalik 3 ta akademik matndan iborat
                 Reading (40 savol). Yakunida umumiy va modul kesimida rasmiy 9.0
                 Band hisoblanadi.
               </p>
 
-              {/* 4 Clean Icon Metrics */}
+              {/* 4 Compact Status Metrics */}
               <div className="grid grid-cols-2 gap-2.5 pt-1 sm:grid-cols-4">
                 {[
                   { icon: Headphones, label: "80 savol", sub: "Listening + Reading" },
                   { icon: Clock, label: "100 daqiqa", sub: "Real taymer" },
-                  { icon: Layers, label: "Real CDI", sub: "Split-screen + Highlight" },
+                  { icon: Layers, label: "Real CDI", sub: "Split-screen" },
                   { icon: Award, label: "9.0 Band", sub: "Rasmiy shkala" },
                 ].map(({ icon: Icon, label, sub }) => (
                   <div
                     key={label}
-                    className="rounded-xl border border-white/10 bg-white/[0.07] px-3.5 py-2.5 backdrop-blur-xs"
+                    className="rounded-lg border border-zinc-200/80 bg-white px-3 py-2.5 dark:border-white/[0.06] dark:bg-[#111114]"
                   >
-                    <div className="flex items-center gap-2">
-                      <Icon className="h-4 w-4 text-blue-300 shrink-0" />
-                      <span className="text-xs font-semibold tabular-nums text-white">
+                    <div className="flex items-center gap-1.5">
+                      <Icon className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400 shrink-0" />
+                      <span className="text-xs font-semibold tabular-nums text-zinc-950 dark:text-white">
                         {label}
                       </span>
                     </div>
-                    <div className="mt-0.5 text-[11px] text-blue-100/70">
+                    <div className="mt-0.5 text-[11px] text-zinc-500 dark:text-zinc-500">
                       {sub}
                     </div>
                   </div>
@@ -99,25 +92,26 @@ function FullMockContent() {
               </div>
             </div>
 
-            {/* Single Tactile Executive CTA */}
-            <div className="flex shrink-0 flex-col gap-3">
+            <div className="flex shrink-0 flex-col gap-2.5">
               <Link
                 href="/test/full-mock-1"
                 prefetch={true}
-                className="btn-sheen relative z-20 cursor-pointer inline-flex items-center justify-center gap-2.5 rounded-xl bg-white px-6 py-3.5 text-sm font-semibold text-slate-900 shadow-lg shadow-slate-950/20 transition-all duration-150 hover:bg-blue-50 hover:shadow-xl"
+                className={cn(btnPrimary, "px-6 py-3 text-sm font-semibold")}
               >
-                <span className="pointer-events-none">Full Mockni Boshlash</span>
-                <ArrowRight className="pointer-events-none h-4 w-4 text-blue-600" />
+                <span className="pointer-events-none">
+                  To&apos;liq Full Mockni Boshlash
+                </span>
+                <ArrowRight className="pointer-events-none h-4 w-4" />
               </Link>
 
               {latestAttempt && (
                 <Link
                   href="/dashboard/results"
                   prefetch={true}
-                  className="relative z-20 cursor-pointer inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/10 px-4 py-2 text-xs font-medium text-blue-50 transition-colors hover:bg-white/15"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-zinc-200 bg-white px-4 py-2 text-xs font-medium text-zinc-700 hover:bg-zinc-50 dark:border-white/[0.08] dark:bg-[#1C1C21] dark:text-zinc-300 dark:hover:text-white"
                 >
-                  <CheckCircle2 className="pointer-events-none h-3.5 w-3.5 text-blue-300" />
-                  <span className="pointer-events-none tabular-nums">
+                  <CheckCircle2 className="h-3.5 w-3.5 text-blue-500" />
+                  <span className="tabular-nums">
                     Avvalgi natija: Band {latestAttempt.band.toFixed(1)}
                   </span>
                 </Link>
@@ -127,20 +121,19 @@ function FullMockContent() {
         </div>
       </StaggerItem>
 
-      {/* Structure Overview: 2 Premium Module Cards */}
-      <StaggerItem className="grid grid-cols-1 gap-6 md:grid-cols-2">
-        {/* Module 1: Listening */}
-        <Card hoverLift className="p-6">
+      {/* Module 1 & Module 2 */}
+      <StaggerItem className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <Card hoverLift className="p-5 sm:p-6">
           <div className="flex items-center justify-between gap-3">
-            <div className="flex items-center gap-3.5">
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-500/15 dark:text-blue-400">
+            <div className="flex items-center gap-3">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-500/15 dark:text-blue-400">
                 <Headphones className="h-5 w-5" />
               </span>
               <div>
-                <h3 className="text-base font-semibold tracking-tight text-slate-900 dark:text-slate-50">
+                <h3 className="text-sm font-semibold text-zinc-950 dark:text-white">
                   1-Modul: Listening
                 </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-zinc-500 dark:text-zinc-400">
                   4 ta qism · 40 ta savol · Real audio
                 </p>
               </div>
@@ -148,7 +141,7 @@ function FullMockContent() {
             <Badge tone="blue">Part 1–4</Badge>
           </div>
 
-          <div className="mt-5 space-y-2.5">
+          <div className="mt-4 space-y-2">
             {[
               {
                 part: "Part 1 (1–10)",
@@ -173,13 +166,13 @@ function FullMockContent() {
             ].map((p) => (
               <div
                 key={p.part}
-                className="flex items-start justify-between gap-3 rounded-xl border border-slate-200/70 bg-slate-50/70 p-3.5 text-xs transition-colors hover:border-blue-200/70 dark:border-white/[0.06] dark:bg-white/[0.03] dark:hover:border-blue-500/25"
+                className="flex items-start justify-between gap-3 rounded-lg border border-zinc-200/70 bg-white p-3 text-xs dark:border-white/[0.06] dark:bg-[#111114]"
               >
                 <div>
-                  <div className="font-semibold text-slate-900 dark:text-slate-100">
+                  <div className="font-medium text-zinc-900 dark:text-zinc-100">
                     {p.part}: {p.title}
                   </div>
-                  <div className="mt-0.5 text-slate-500 dark:text-slate-400">
+                  <div className="mt-0.5 text-zinc-500 dark:text-zinc-500">
                     {p.type}
                   </div>
                 </div>
@@ -191,18 +184,17 @@ function FullMockContent() {
           </div>
         </Card>
 
-        {/* Module 2: Reading */}
-        <Card hoverLift className="p-6">
+        <Card hoverLift className="p-5 sm:p-6">
           <div className="flex items-center justify-between gap-3">
-            <div className="flex items-center gap-3.5">
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-400">
+            <div className="flex items-center gap-3">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-400">
                 <BookOpen className="h-5 w-5" />
               </span>
               <div>
-                <h3 className="text-base font-semibold tracking-tight text-slate-900 dark:text-slate-50">
+                <h3 className="text-sm font-semibold text-zinc-950 dark:text-white">
                   2-Modul: Academic Reading
                 </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-zinc-500 dark:text-zinc-400">
                   3 ta matn · 40 ta savol · 60 daqiqa
                 </p>
               </div>
@@ -210,7 +202,7 @@ function FullMockContent() {
             <Badge tone="neutral">Passage 1–3</Badge>
           </div>
 
-          <div className="mt-5 space-y-2.5">
+          <div className="mt-4 space-y-2">
             {[
               {
                 part: "Passage 1 (1–13)",
@@ -233,13 +225,13 @@ function FullMockContent() {
             ].map((p) => (
               <div
                 key={p.part}
-                className="flex items-start justify-between gap-3 rounded-xl border border-slate-200/70 bg-slate-50/70 p-3.5 text-xs transition-colors hover:border-blue-200/70 dark:border-white/[0.06] dark:bg-white/[0.03] dark:hover:border-blue-500/25"
+                className="flex items-start justify-between gap-3 rounded-lg border border-zinc-200/70 bg-white p-3 text-xs dark:border-white/[0.06] dark:bg-[#111114]"
               >
                 <div>
-                  <div className="font-semibold text-slate-900 dark:text-slate-100">
+                  <div className="font-medium text-zinc-900 dark:text-zinc-100">
                     {p.part}: {p.title}
                   </div>
-                  <div className="mt-0.5 text-slate-500 dark:text-slate-400">
+                  <div className="mt-0.5 text-zinc-500 dark:text-zinc-500">
                     {p.type}
                   </div>
                 </div>
@@ -254,44 +246,40 @@ function FullMockContent() {
 
       {/* CDI Guidelines */}
       <StaggerItem>
-        <Card className="p-6">
-          <div className="mb-4 flex items-center gap-3">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-500/15 dark:text-blue-400">
-              <ShieldCheck className="h-4 w-4" />
-            </span>
-            <h3 className="text-base font-semibold tracking-tight text-slate-900 dark:text-slate-50">
+        <Card className="p-5 sm:p-6">
+          <div className="mb-3.5 flex items-center gap-2.5">
+            <ShieldCheck className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+            <h3 className="text-sm font-semibold text-zinc-950 dark:text-white">
               CDI Imtihon Standart Qoidalari
             </h3>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 text-xs">
-            <div className="rounded-xl border border-slate-200/70 bg-slate-50/60 p-4 dark:border-white/[0.06] dark:bg-white/[0.02]">
-              <div className="font-semibold text-slate-900 dark:text-slate-100">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 text-xs">
+            <div className="rounded-lg border border-zinc-200/70 bg-white p-3.5 dark:border-white/[0.06] dark:bg-[#111114]">
+              <div className="font-medium text-zinc-900 dark:text-zinc-100">
                 1. Qat&apos;iy vaqt nazorati
               </div>
-              <p className="mt-1.5 leading-relaxed text-slate-500 dark:text-slate-400">
+              <p className="mt-1 leading-relaxed text-zinc-500 dark:text-zinc-400">
                 Listening audio tezligida davom etadi. Reading qismida aniq 60
                 daqiqalik teskari taymer ishlaydi.
               </p>
             </div>
-
-            <div className="rounded-xl border border-slate-200/70 bg-slate-50/60 p-4 dark:border-white/[0.06] dark:bg-white/[0.02]">
-              <div className="font-semibold text-slate-900 dark:text-slate-100">
+            <div className="rounded-lg border border-zinc-200/70 bg-white p-3.5 dark:border-white/[0.06] dark:bg-[#111114]">
+              <div className="font-medium text-zinc-900 dark:text-zinc-100">
                 2. Matn ajratgich (Highlight)
               </div>
-              <p className="mt-1.5 leading-relaxed text-slate-500 dark:text-slate-400">
+              <p className="mt-1 leading-relaxed text-zinc-500 dark:text-zinc-400">
                 Reading matnlarida kerakli jumlalarni belgilab, Highlight yoki
-                eslatma (Note) qo&apos;shishingiz mumkin.
+                eslatma qo&apos;shishingiz mumkin.
               </p>
             </div>
-
-            <div className="rounded-xl border border-slate-200/70 bg-slate-50/60 p-4 dark:border-white/[0.06] dark:bg-white/[0.02]">
-              <div className="font-semibold text-slate-900 dark:text-slate-100">
+            <div className="rounded-lg border border-zinc-200/70 bg-white p-3.5 dark:border-white/[0.06] dark:bg-[#111114]">
+              <div className="font-medium text-zinc-900 dark:text-zinc-100">
                 3. Xatolar chuqur tahlili
               </div>
-              <p className="mt-1.5 leading-relaxed text-slate-500 dark:text-slate-400">
+              <p className="mt-1 leading-relaxed text-zinc-500 dark:text-zinc-400">
                 Imtihon topshirilgach, har bir savol bo&apos;yicha xato sababi
-                va matndagi isbot batafsil ko&apos;rsatiladi.
+                va matndagi isbot ko&apos;rsatiladi.
               </p>
             </div>
           </div>

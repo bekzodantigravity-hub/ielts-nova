@@ -222,7 +222,7 @@ function DailyStreakContent() {
   return (
     <div className="relative z-10 space-y-8 pb-16">
       {/* 1. Executive Header & Greeting */}
-      <div className="rounded-2xl border border-slate-200/90 bg-gradient-to-br from-white via-slate-50/80 to-zinc-50/40 p-6 shadow-sm dark:border-slate-800/80 dark:bg-gradient-to-br dark:from-[#0B1120] dark:via-[#111827] dark:to-[#0B1120] dark:shadow-xl sm:p-8">
+      <div className="rounded-2xl border border-slate-200/90 bg-gradient-to-br from-white via-slate-50/80 to-zinc-50/40 p-6 shadow-sm dark:border-slate-800/80 dark:bg-gradient-to-br dark:from-[#09090B] dark:via-[#111114] dark:to-[#09090B] dark:shadow-xl sm:p-8">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
           <div className="space-y-2">
             <div className="inline-flex items-center gap-2 rounded-md border border-slate-200/80 bg-slate-100/80 dark:bg-white/[0.06] px-3 py-1 tabular-nums text-xs font-semibold text-slate-900 dark:border-white/10 dark:text-slate-100">

@@ -10,7 +10,7 @@ export default function ListeningLoading() {
         {Array.from({ length: 4 }).map((_, i) => (
           <div
             key={i}
-            className="h-44 rounded-2xl border border-slate-200/80 bg-white p-6 dark:border-white/[0.08] dark:bg-[#111827]"
+            className="h-44 rounded-2xl border border-slate-200/80 bg-white p-6 dark:border-white/[0.08] dark:bg-[#111114]"
           >
             <div className="h-6 w-32 rounded-full bg-slate-100/80 dark:bg-white/[0.06]" />
             <div className="mt-4 h-6 w-60 rounded bg-zinc-200 dark:bg-white/[0.06]" />

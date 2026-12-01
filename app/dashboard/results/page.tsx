@@ -203,7 +203,7 @@ function ResultsAnalyticsContent() {
                 id="attemptSelect"
                 value={activeAttempt.id}
                 onChange={(e) => setSelectedAttemptId(e.target.value)}
-                className="rounded-lg border border-slate-200/80 bg-white px-3 py-2 text-xs font-semibold text-slate-900 outline-none focus:border-blue-500 dark:focus:border-blue-400 dark:border-white/[0.08] dark:bg-[#151F32] dark:text-slate-100"
+                className="rounded-lg border border-slate-200/80 bg-white px-3 py-2 text-xs font-semibold text-slate-900 outline-none focus:border-blue-500 dark:focus:border-blue-400 dark:border-white/[0.08] dark:bg-[#16161A] dark:text-slate-100"
               >
                 {state.attempts.map((att) => {
                   const m = TEST_BY_ID[att.testId];
@@ -254,7 +254,7 @@ function ResultsAnalyticsContent() {
                 return (
                   <div
                     key={sec.index}
-                    className="rounded-xl border border-slate-200/80 bg-slate-50/80 p-3.5 dark:border-white/[0.08] dark:bg-[#151F32]"
+                    className="rounded-xl border border-slate-200/80 bg-slate-50/80 p-3.5 dark:border-white/[0.08] dark:bg-[#16161A]"
                   >
                     <div className="flex items-center justify-between text-xs">
                       <span className="font-semibold text-zinc-800 dark:text-slate-200">
@@ -428,7 +428,7 @@ function ResultsAnalyticsContent() {
                           >
                             <div className="space-y-3">
                               {/* Evidence Quote */}
-                              <div className="rounded-xl border border-slate-200/80 bg-white/80 p-3 text-xs dark:border-white/10 dark:bg-[#151F32]">
+                              <div className="rounded-xl border border-slate-200/80 bg-white/80 p-3 text-xs dark:border-white/10 dark:bg-[#16161A]">
                                 <div className="flex items-center gap-1.5 font-bold text-slate-900 dark:text-slate-200">
                                   <Sparkles className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
                                   <span>
@@ -445,7 +445,7 @@ function ResultsAnalyticsContent() {
                               </div>
 
                               {/* Why this answer is correct */}
-                              <div className="rounded-xl border border-slate-200/80 bg-white/70 p-3 text-xs dark:border-white/[0.08] dark:bg-[#151F32]">
+                              <div className="rounded-xl border border-slate-200/80 bg-white/70 p-3 text-xs dark:border-white/[0.08] dark:bg-[#16161A]">
                                 <div className="font-bold text-slate-900 dark:text-slate-100">
                                   💡{" "}
                                   {lang === "uz"
@@ -483,7 +483,7 @@ function ResultsAnalyticsContent() {
                               </div>
 
                               {/* Strategy Tip */}
-                              <div className="rounded-xl border border-slate-200/80 bg-slate-50/80 p-3 text-xs dark:border-white/[0.08] dark:bg-[#151F32]">
+                              <div className="rounded-xl border border-slate-200/80 bg-slate-50/80 p-3 text-xs dark:border-white/[0.08] dark:bg-[#16161A]">
                                 <div className="font-bold text-slate-900 dark:text-slate-200">
                                   🎯{" "}
                                   {lang === "uz"
@@ -538,7 +538,7 @@ function ResultsAnalyticsContent() {
                                           ? "Введите правильный ответ..."
                                           : "Type your answer..."
                                     }
-                                    className="flex-1 rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-900 focus:border-blue-500 dark:focus:border-blue-400 focus:outline-none dark:border-white/10 dark:bg-[#151F32] dark:text-slate-100"
+                                    className="flex-1 rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-900 focus:border-blue-500 dark:focus:border-blue-400 focus:outline-none dark:border-white/10 dark:bg-[#16161A] dark:text-slate-100"
                                   />
                                   <button
                                     type="button"

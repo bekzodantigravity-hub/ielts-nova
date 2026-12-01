@@ -7,6 +7,7 @@ interface BrandLogoProps {
   subtitle?: string;
   className?: string;
   size?: "sm" | "md" | "lg";
+  onDark?: boolean;
 }
 
 export function BrandLogo({
@@ -15,54 +16,65 @@ export function BrandLogo({
   subtitle,
   className,
   size = "md",
+  onDark = false,
 }: BrandLogoProps) {
   const wordSize =
     size === "lg"
-      ? "text-[24px]"
+      ? "text-[22px]"
       : size === "sm"
-        ? "text-[16px]"
-        : "text-[19px]";
+        ? "text-[15px]"
+        : "text-[17px]";
 
   const content = (
     <span
       className={cn(
-        "pointer-events-none group inline-flex items-center gap-2.5 select-none",
+        "pointer-events-none group inline-flex items-center gap-2 select-none",
         className
       )}
     >
       {compact ? (
-        <span className="pointer-events-none relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200/80 bg-white shadow-2xs dark:border-white/10 dark:bg-[#151F32]">
-          <span className="font-sans text-[14px] font-extrabold tracking-tighter text-[#E11D48] leading-none">
-            IE
+        <span
+          className={cn(
+            "pointer-events-none flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border",
+            onDark
+              ? "border-white/10 bg-[#141417]"
+              : "border-zinc-200 bg-white dark:border-white/10 dark:bg-[#141417]"
+          )}
+        >
+          <span className="font-sans text-[13px] font-extrabold tracking-tighter text-[#E11D48] leading-none">
+            IN
           </span>
         </span>
       ) : (
-        <span className="pointer-events-none inline-flex items-center gap-2.5">
-          {/* Official IELTS™ crimson brand mark — reserved exclusively for the logo */}
+        <span className="pointer-events-none inline-flex items-baseline gap-1.5">
+          {/* Clean red IELTS (NO ™ symbol) + crisp white/ink Nova */}
           <span
             className={cn(
-              "inline-flex items-start font-sans font-extrabold tracking-[-0.04em] text-[#E11D48] leading-none",
+              "font-sans font-extrabold tracking-[-0.04em] text-[#E11D48] leading-none",
               wordSize
             )}
           >
-            <span>IELTS</span>
-            <span className="ml-[1px] mt-[1px] text-[8px] font-bold tracking-normal text-[#E11D48]">
-              TM
-            </span>
+            IELTS
           </span>
-
-          <span className="h-4 w-px bg-slate-200 dark:bg-slate-700" />
-
-          <span className="flex flex-col leading-none">
-            <span className="text-[14px] font-bold tracking-[-0.02em] text-slate-900 dark:text-slate-50">
-              Nova
-            </span>
-            {subtitle && (
-              <span className="mt-0.5 text-[10px] font-medium text-slate-400 dark:text-slate-500">
-                {subtitle}
-              </span>
+          <span
+            className={cn(
+              "font-sans font-semibold tracking-[-0.02em] leading-none",
+              wordSize,
+              onDark ? "text-white" : "text-zinc-950 dark:text-white"
             )}
+          >
+            Nova
           </span>
+          {subtitle && (
+            <span
+              className={cn(
+                "ml-1 text-[11px] font-medium",
+                onDark ? "text-zinc-500" : "text-zinc-400 dark:text-zinc-500"
+              )}
+            >
+              {subtitle}
+            </span>
+          )}
         </span>
       )}
     </span>

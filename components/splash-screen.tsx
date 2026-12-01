@@ -49,7 +49,7 @@ export function SplashScreen({ onComplete }: SplashScreenProps) {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.18, ease: "easeOut" }}
           onClick={dismiss}
-          className="fixed inset-0 z-[120] flex flex-col items-center justify-center bg-[#0B1120] px-6 text-slate-50 select-none cursor-pointer"
+          className="fixed inset-0 z-[120] flex flex-col items-center justify-center bg-[#09090B] px-6 text-slate-50 select-none cursor-pointer"
         >
           <div className="bg-hero-grid pointer-events-none absolute inset-0 opacity-60" />
 
@@ -62,9 +62,7 @@ export function SplashScreen({ onComplete }: SplashScreenProps) {
             <div className="flex items-center gap-3.5">
               <span className="inline-flex items-start font-sans text-4xl font-extrabold tracking-[-0.04em] text-[#E11D48] sm:text-5xl leading-none">
                 <span>IELTS</span>
-                <span className="ml-0.5 mt-0.5 text-xs font-bold tracking-normal">
-                  TM
-                </span>
+                
               </span>
               <span className="h-9 w-px bg-slate-700" />
               <div className="flex flex-col leading-none">

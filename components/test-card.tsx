@@ -47,66 +47,63 @@ export function TestCard({
       hoverLift
       className="group flex h-full flex-col justify-between overflow-hidden"
     >
-      {/* Top Paper Header */}
-      <div className="border-b border-slate-100 px-5 pt-5 pb-4 dark:border-white/[0.06]">
+      <div className="border-b border-zinc-200/70 px-5 pt-4 pb-4 dark:border-white/[0.06]">
         <div className="flex items-center justify-between gap-2">
           <span
             className={cn(
-              "inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium",
+              "inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 text-[11px] font-medium",
               isListening
                 ? "bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-400"
                 : "bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-400"
             )}
           >
-            <Icon className="h-3.5 w-3.5" />
+            <Icon className="h-3 w-3" />
             <span>{skillLabel}</span>
           </span>
 
           {summary.status === "completed" ? (
-            <span className="inline-flex items-center gap-1 text-xs font-medium text-blue-600 dark:text-blue-400">
+            <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
               <CheckCircle2 className="h-3.5 w-3.5" />
               {t.completed}
             </span>
           ) : summary.status === "in_progress" ? (
-            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-amber-600 dark:text-amber-400">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-amber-500">
               <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
               {t.inProgress}
             </span>
           ) : (
-            <span className="text-xs text-slate-400 dark:text-slate-500">
+            <span className="text-[11px] text-zinc-400 dark:text-zinc-500">
               {t.notStarted}
             </span>
           )}
         </div>
 
-        {/* Clean Single-Line Title */}
         <h3
           title={test.testNumber}
-          className="mt-3 truncate text-base font-semibold tracking-tight text-slate-900 dark:text-slate-50"
+          className="mt-2.5 truncate text-[15px] font-semibold tracking-tight text-zinc-950 dark:text-white"
         >
           {test.testNumber}
         </h3>
 
-        {/* Clean Spec Strip */}
-        <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
+        <div className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-zinc-500 dark:text-zinc-400">
           <span className="inline-flex items-center gap-1">
-            <Clock className="h-3.5 w-3.5 text-slate-400" />
-            <span className="font-semibold tabular-nums text-slate-700 dark:text-slate-200">
+            <Clock className="h-3.5 w-3.5 text-zinc-400 dark:text-zinc-500" />
+            <span className="font-medium tabular-nums text-zinc-700 dark:text-zinc-200">
               {test.durationMinutes}
             </span>{" "}
             {t.minutes}
           </span>
-          <span className="text-slate-300 dark:text-slate-700">·</span>
+          <span className="text-zinc-300 dark:text-zinc-700">·</span>
           <span className="inline-flex items-center gap-1">
-            <Layers className="h-3.5 w-3.5 text-slate-400" />
-            <span className="font-semibold tabular-nums text-slate-700 dark:text-slate-200">
+            <Layers className="h-3.5 w-3.5 text-zinc-400 dark:text-zinc-500" />
+            <span className="font-medium tabular-nums text-zinc-700 dark:text-zinc-200">
               {test.sectionsCount}
             </span>{" "}
             {isListening ? t.parts : t.passages}
           </span>
-          <span className="text-slate-300 dark:text-slate-700">·</span>
+          <span className="text-zinc-300 dark:text-zinc-700">·</span>
           <span>
-            <span className="font-semibold tabular-nums text-slate-700 dark:text-slate-200">
+            <span className="font-medium tabular-nums text-zinc-700 dark:text-zinc-200">
               {test.questionsCount}
             </span>{" "}
             {t.questions}
@@ -114,13 +111,12 @@ export function TestCard({
         </div>
       </div>
 
-      {/* Metrics & Actions */}
-      <div className="flex flex-1 flex-col justify-between p-5">
-        <div className="mb-4 rounded-xl border border-slate-200/70 bg-slate-50/70 px-3.5 py-2.5 dark:border-white/[0.06] dark:bg-white/[0.03]">
+      <div className="flex flex-1 flex-col justify-between p-4 sm:p-5">
+        <div className="mb-4 rounded-lg border border-zinc-200/70 bg-white px-3.5 py-2.5 dark:border-white/[0.06] dark:bg-[#111114]">
           {summary.status === "in_progress" && summary.prog ? (
             <div>
               <div className="mb-1.5 flex items-center justify-between text-xs">
-                <span className="text-slate-500 dark:text-slate-400">
+                <span className="text-zinc-500 dark:text-zinc-400">
                   {t.inProgress}
                 </span>
                 <span className="font-semibold tabular-nums text-blue-600 dark:text-blue-400">
@@ -132,47 +128,47 @@ export function TestCard({
           ) : summary.latest ? (
             <div className="grid grid-cols-3 gap-2 text-center">
               <div>
-                <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                <div className="text-[11px] text-zinc-500 dark:text-zinc-500">
                   {t.bestBand}
                 </div>
-                <div className="mt-0.5 text-sm font-bold tabular-nums text-blue-600 dark:text-blue-400">
+                <div className="mt-0.5 text-sm font-semibold tabular-nums text-blue-600 dark:text-blue-400">
                   {summary.bestBand?.toFixed(1)}
                 </div>
               </div>
-              <div className="border-x border-slate-200/80 dark:border-white/[0.08]">
-                <div className="text-[11px] text-slate-500 dark:text-slate-400">
+              <div className="border-x border-zinc-200/80 dark:border-white/[0.06]">
+                <div className="text-[11px] text-zinc-500 dark:text-zinc-500">
                   {t.lastScore}
                 </div>
-                <div className="mt-0.5 text-sm font-semibold tabular-nums text-slate-900 dark:text-slate-100">
+                <div className="mt-0.5 text-sm font-semibold tabular-nums text-zinc-950 dark:text-white">
                   {summary.latest.rawScore}/40
                 </div>
               </div>
               <div>
-                <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                <div className="text-[11px] text-zinc-500 dark:text-zinc-500">
                   {t.attempts}
                 </div>
-                <div className="mt-0.5 text-sm font-semibold tabular-nums text-slate-900 dark:text-slate-100">
+                <div className="mt-0.5 text-sm font-semibold tabular-nums text-zinc-950 dark:text-white">
                   {summary.attempts.length}
                 </div>
               </div>
             </div>
           ) : (
             <div className="flex items-center justify-between text-xs">
-              <span className="text-slate-500 dark:text-slate-400">
+              <span className="text-zinc-500 dark:text-zinc-500">
                 {t.lastScore}
               </span>
-              <span className="font-medium tabular-nums text-slate-500 dark:text-slate-400">
+              <span className="font-medium tabular-nums text-zinc-500 dark:text-zinc-400">
                 — / 40
               </span>
             </div>
           )}
         </div>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2">
           <Link
             href={test.routePath}
             prefetch={true}
-            className={cn(btnPrimary, "relative z-20 flex-1 py-2.5 text-xs")}
+            className={cn(btnPrimary, "relative z-20 flex-1 py-2 text-xs")}
           >
             {summary.status === "completed" ? (
               <RotateCcw className="pointer-events-none h-3.5 w-3.5" />
@@ -184,10 +180,10 @@ export function TestCard({
           <Link
             href={moduleHref}
             prefetch={true}
-            className={cn(btnOutline, "relative z-20 px-3.5 py-2.5 text-xs")}
+            className={cn(btnOutline, "relative z-20 px-3 py-2 text-xs")}
           >
             <span className="pointer-events-none">{t.details}</span>
-            <ArrowUpRight className="pointer-events-none h-3.5 w-3.5 text-slate-400" />
+            <ArrowUpRight className="pointer-events-none h-3.5 w-3.5 text-zinc-400" />
           </Link>
         </div>
       </div>

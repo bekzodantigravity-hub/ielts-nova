@@ -50,6 +50,7 @@ export interface Profile {
   birthYear?: number;
   age?: number;
   goal?: string;
+  avatarDataUrl?: string | null;
 }
 
 export interface ClientAuthUser {
@@ -83,7 +84,7 @@ export const STORAGE_KEY = "ielts-nova:v2";
 export const THEME_KEY = "ielts-nova:theme";
 
 export const DEFAULT_STATE: AppState = {
-  theme: "light",
+  theme: "dark",
   lang: "uz",
   authUser: null,
   profile: {
@@ -91,6 +92,7 @@ export const DEFAULT_STATE: AppState = {
     targetBand: 7.5,
     examDate: null,
     dailyGoal: 40,
+    avatarDataUrl: null,
   },
   inProgress: {},
   attempts: [],

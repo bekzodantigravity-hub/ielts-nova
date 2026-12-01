@@ -494,16 +494,16 @@ export function AuthModal({
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 8 }}
               transition={SPRING_SNAPPY}
-              className="relative z-10 max-h-[92vh] w-full max-w-[470px] overflow-y-auto rounded-3xl border border-slate-200/80 bg-white shadow-2xl shadow-zinc-950/5 dark:border-white/[0.08] dark:bg-[#111827] dark:shadow-black/60"
+              className="relative z-10 max-h-[92vh] w-full max-w-[470px] overflow-y-auto rounded-3xl border border-slate-200/80 bg-white shadow-2xl shadow-zinc-950/5 dark:border-white/[0.08] dark:bg-[#111114] dark:shadow-black/60"
             >
               {/* Top Emerald Accent Line */}
-              <div className="h-1.5 w-full bg-gradient-to-r from-[#0F172A] via-[#132247] to-[#1E3A8A]" />
+              <div className="h-1.5 w-full bg-gradient-to-r from-[#09090B] via-[#132247] to-[#1E3A8A]" />
 
               <div className="relative bg-gradient-to-b from-zinc-100/70 via-transparent to-transparent p-6 sm:p-7">
                 {/* Brand Banner on Initial Screen */}
                 {(tab === "login" || regStep === 0) && (
                   <div className="mb-4 flex flex-col items-center pt-1 text-center">
-                    <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-[#0B1120] p-1 shadow-[0_0_32px_rgba(16,185,129,0.2)]">
+                    <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-[#09090B] p-1 shadow-[0_0_32px_rgba(16,185,129,0.2)]">
                       <Image
                         src="/logo.png"
                         alt="IELTS Nova"
@@ -526,7 +526,7 @@ export function AuthModal({
                           setErrorMsg(null);
                           setRegStep((prev) => (prev - 1) as 0 | 1 | 2 | 3 | 4);
                         }}
-                        className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200/80 bg-slate-50/80 text-slate-900 transition-colors hover:bg-slate-100/80 dark:border-white/[0.08] dark:bg-[#151F32] dark:text-slate-300 cursor-pointer"
+                        className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200/80 bg-slate-50/80 text-slate-900 transition-colors hover:bg-slate-100/80 dark:border-white/[0.08] dark:bg-[#16161A] dark:text-slate-300 cursor-pointer"
                       >
                         <ChevronLeft className="h-5 w-5" />
                       </button>
@@ -561,7 +561,7 @@ export function AuthModal({
 
                 {/* Auth Mode Switcher Tabs (Register | Login) */}
                 {regStep === 0 && (
-                  <div className="mt-4 grid grid-cols-2 rounded-xl border border-slate-200/80 bg-slate-100/80 p-1 dark:border-white/[0.08] dark:bg-[#151F32]">
+                  <div className="mt-4 grid grid-cols-2 rounded-xl border border-slate-200/80 bg-slate-100/80 p-1 dark:border-white/[0.08] dark:bg-[#16161A]">
                     <button
                       type="button"
                       data-testid="auth-tab-register"
@@ -637,7 +637,7 @@ export function AuthModal({
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
                             placeholder="sizning@gmail.com"
-                            className="w-full rounded-xl border border-slate-200/80 bg-white py-3 pr-4 pl-10 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-blue-500 dark:focus:border-blue-400 focus:ring-2 focus:ring-zinc-900/15 dark:focus:ring-zinc-400/20 focus:outline-none dark:border-white/[0.08] dark:bg-[#151F32] dark:text-slate-100"
+                            className="w-full rounded-xl border border-slate-200/80 bg-white py-3 pr-4 pl-10 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-blue-500 dark:focus:border-blue-400 focus:ring-2 focus:ring-zinc-900/15 dark:focus:ring-zinc-400/20 focus:outline-none dark:border-white/[0.08] dark:bg-[#16161A] dark:text-slate-100"
                           />
                         </div>
                       </div>
@@ -655,7 +655,7 @@ export function AuthModal({
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
                             placeholder="Parolingizni kiriting"
-                            className="w-full rounded-xl border border-slate-200/80 bg-white py-3 pr-10 pl-10 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-blue-500 dark:focus:border-blue-400 focus:ring-2 focus:ring-zinc-900/15 dark:focus:ring-zinc-400/20 focus:outline-none dark:border-white/[0.08] dark:bg-[#151F32] dark:text-slate-100"
+                            className="w-full rounded-xl border border-slate-200/80 bg-white py-3 pr-10 pl-10 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-blue-500 dark:focus:border-blue-400 focus:ring-2 focus:ring-zinc-900/15 dark:focus:ring-zinc-400/20 focus:outline-none dark:border-white/[0.08] dark:bg-[#16161A] dark:text-slate-100"
                           />
                           <button
                             type="button"
@@ -723,7 +723,7 @@ export function AuthModal({
                               if (errorMsg) setErrorMsg(null);
                             }}
                             placeholder="namuna@gmail.com"
-                            className="w-full rounded-xl border border-slate-200/80 bg-white py-3 pr-4 pl-10 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-blue-500 dark:focus:border-blue-400 focus:ring-2 focus:ring-zinc-900/15 dark:focus:ring-zinc-400/20 focus:outline-none dark:border-white/[0.08] dark:bg-[#151F32] dark:text-slate-100"
+                            className="w-full rounded-xl border border-slate-200/80 bg-white py-3 pr-4 pl-10 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-blue-500 dark:focus:border-blue-400 focus:ring-2 focus:ring-zinc-900/15 dark:focus:ring-zinc-400/20 focus:outline-none dark:border-white/[0.08] dark:bg-[#16161A] dark:text-slate-100"
                           />
                         </div>
                       </div>
@@ -745,7 +745,7 @@ export function AuthModal({
                               if (errorMsg) setErrorMsg(null);
                             }}
                             placeholder="Kamida 6 ta belgi"
-                            className="w-full rounded-xl border border-slate-200/80 bg-white py-3 pr-10 pl-10 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-blue-500 dark:focus:border-blue-400 focus:ring-2 focus:ring-zinc-900/15 dark:focus:ring-zinc-400/20 focus:outline-none dark:border-white/[0.08] dark:bg-[#151F32] dark:text-slate-100"
+                            className="w-full rounded-xl border border-slate-200/80 bg-white py-3 pr-10 pl-10 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-blue-500 dark:focus:border-blue-400 focus:ring-2 focus:ring-zinc-900/15 dark:focus:ring-zinc-400/20 focus:outline-none dark:border-white/[0.08] dark:bg-[#16161A] dark:text-slate-100"
                           />
                           <button
                             type="button"
@@ -814,7 +814,7 @@ export function AuthModal({
                               if (errorMsg) setErrorMsg(null);
                             }}
                             placeholder="Masalan: Sardor Alimov"
-                            className="w-full rounded-xl border border-slate-200/80 bg-white py-3 pr-4 pl-10 text-sm font-bold text-slate-900 placeholder:text-slate-400 focus:border-blue-500 dark:focus:border-blue-400 focus:ring-2 focus:ring-zinc-900/15 dark:focus:ring-zinc-400/20 focus:outline-none dark:border-white/[0.08] dark:bg-[#151F32] dark:text-slate-100"
+                            className="w-full rounded-xl border border-slate-200/80 bg-white py-3 pr-4 pl-10 text-sm font-bold text-slate-900 placeholder:text-slate-400 focus:border-blue-500 dark:focus:border-blue-400 focus:ring-2 focus:ring-zinc-900/15 dark:focus:ring-zinc-400/20 focus:outline-none dark:border-white/[0.08] dark:bg-[#16161A] dark:text-slate-100"
                           />
                         </div>
                       </div>
@@ -835,7 +835,7 @@ export function AuthModal({
                               if (errorMsg) setErrorMsg(null);
                             }}
                             placeholder="+998 90 123 45 67"
-                            className="w-full rounded-xl border border-slate-200/80 bg-white py-3 pr-4 pl-10 tabular-nums text-sm font-semibold text-slate-900 placeholder:text-slate-400 focus:border-blue-500 dark:focus:border-blue-400 focus:ring-2 focus:ring-zinc-900/15 dark:focus:ring-zinc-400/20 focus:outline-none dark:border-white/[0.08] dark:bg-[#151F32] dark:text-slate-100"
+                            className="w-full rounded-xl border border-slate-200/80 bg-white py-3 pr-4 pl-10 tabular-nums text-sm font-semibold text-slate-900 placeholder:text-slate-400 focus:border-blue-500 dark:focus:border-blue-400 focus:ring-2 focus:ring-zinc-900/15 dark:focus:ring-zinc-400/20 focus:outline-none dark:border-white/[0.08] dark:bg-[#16161A] dark:text-slate-100"
                           />
                         </div>
                       </div>
@@ -877,7 +877,7 @@ export function AuthModal({
                           <select
                             value={birthDay}
                             onChange={(e) => setBirthDay(Number(e.target.value))}
-                            className="w-full rounded-xl border border-slate-200/80 bg-white px-2.5 py-2.5 text-xs font-bold text-slate-900 focus:border-blue-500 dark:focus:border-blue-400 focus:outline-none dark:border-white/[0.08] dark:bg-[#151F32] dark:text-slate-100"
+                            className="w-full rounded-xl border border-slate-200/80 bg-white px-2.5 py-2.5 text-xs font-bold text-slate-900 focus:border-blue-500 dark:focus:border-blue-400 focus:outline-none dark:border-white/[0.08] dark:bg-[#16161A] dark:text-slate-100"
                           >
                             {Array.from({ length: 31 }, (_, i) => i + 1).map((d) => (
                               <option key={d} value={d}>
@@ -894,7 +894,7 @@ export function AuthModal({
                           <select
                             value={birthMonth}
                             onChange={(e) => setBirthMonth(Number(e.target.value))}
-                            className="w-full rounded-xl border border-slate-200/80 bg-white px-2.5 py-2.5 text-xs font-bold text-slate-900 focus:border-blue-500 dark:focus:border-blue-400 focus:outline-none dark:border-white/[0.08] dark:bg-[#151F32] dark:text-slate-100"
+                            className="w-full rounded-xl border border-slate-200/80 bg-white px-2.5 py-2.5 text-xs font-bold text-slate-900 focus:border-blue-500 dark:focus:border-blue-400 focus:outline-none dark:border-white/[0.08] dark:bg-[#16161A] dark:text-slate-100"
                           >
                             {MONTHS_LIST.map((m) => (
                               <option key={m.id} value={m.id}>
@@ -911,7 +911,7 @@ export function AuthModal({
                           <select
                             value={birthYear}
                             onChange={(e) => setBirthYear(Number(e.target.value))}
-                            className="w-full rounded-xl border border-slate-200/80 bg-white px-2.5 py-2.5 text-xs font-bold text-slate-900 focus:border-blue-500 dark:focus:border-blue-400 focus:outline-none dark:border-white/[0.08] dark:bg-[#151F32] dark:text-slate-100"
+                            className="w-full rounded-xl border border-slate-200/80 bg-white px-2.5 py-2.5 text-xs font-bold text-slate-900 focus:border-blue-500 dark:focus:border-blue-400 focus:outline-none dark:border-white/[0.08] dark:bg-[#16161A] dark:text-slate-100"
                           >
                             {Array.from({ length: 45 }, (_, i) => currentYear - 10 - i).map(
                               (y) => (
@@ -981,7 +981,7 @@ export function AuthModal({
                                 "flex w-full items-center gap-3 rounded-2xl border p-3 text-left text-xs font-semibold transition-all cursor-pointer",
                                 active
                                   ? "border-zinc-900 bg-zinc-950 text-white shadow-xs dark:border-zinc-100 dark:bg-slate-100/80 dark:text-slate-900"
-                                  : "border-slate-200/80 bg-slate-50/80 text-slate-700 hover:border-zinc-400 dark:border-white/[0.08] dark:bg-[#151F32] dark:text-slate-300"
+                                  : "border-slate-200/80 bg-slate-50/80 text-slate-700 hover:border-zinc-400 dark:border-white/[0.08] dark:bg-[#16161A] dark:text-slate-300"
                               )}
                             >
                               <span
@@ -989,7 +989,7 @@ export function AuthModal({
                                   "flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border transition-colors",
                                   active
                                     ? "border-slate-200/80 bg-blue-600 text-white"
-                                    : "border-slate-200/80 bg-white text-slate-500 dark:border-white/10 dark:bg-[#151F32] dark:text-slate-400"
+                                    : "border-slate-200/80 bg-white text-slate-500 dark:border-white/10 dark:bg-[#16161A] dark:text-slate-400"
                                 )}
                               >
                                 <GoalIcon className="h-4 w-4" />
@@ -1043,7 +1043,7 @@ export function AuthModal({
                                 "rounded-xl border px-3.5 py-2 tabular-nums text-xs font-bold transition-all cursor-pointer",
                                 active
                                   ? "border-slate-200/80 bg-blue-600 text-white shadow-md shadow-zinc-950/5"
-                                  : "border-slate-200/80 bg-slate-50/80 text-slate-700 hover:border-zinc-400 dark:border-white/[0.08] dark:bg-[#151F32] dark:text-slate-300"
+                                  : "border-slate-200/80 bg-slate-50/80 text-slate-700 hover:border-zinc-400 dark:border-white/[0.08] dark:bg-[#16161A] dark:text-slate-300"
                               )}
                             >
                               Band {b.toFixed(1)}
@@ -1069,7 +1069,7 @@ export function AuthModal({
                       )}
 
                       {/* Summary Pill */}
-                      <div className="flex flex-wrap items-center gap-2 rounded-xl border border-slate-200/80 bg-slate-50/80 p-2.5 text-[11px] font-medium text-slate-600 dark:border-white/[0.08] dark:bg-[#151F32] dark:text-slate-400">
+                      <div className="flex flex-wrap items-center gap-2 rounded-xl border border-slate-200/80 bg-slate-50/80 p-2.5 text-[11px] font-medium text-slate-600 dark:border-white/[0.08] dark:bg-[#16161A] dark:text-slate-400">
                         <span className="font-bold text-slate-900 dark:text-slate-100">
                           {fullName}
                         </span>

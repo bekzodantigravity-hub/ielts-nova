@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import {
   AlertCircle,
+  Camera,
   Check,
   Globe,
   LogOut,
@@ -11,9 +12,10 @@ import {
   Save,
   ShieldCheck,
   Sun,
+  Trash2,
   User,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { SPRING_SNAPPY, StaggerContainer, StaggerItem } from "@/components/motion";
 import { Badge, btnOutline, Card, PageHeader } from "@/components/ui";
 import { DICT, translateGoal } from "@/lib/i18n";
@@ -54,6 +56,72 @@ export default function SettingsPage() {
   const [isSaving, setIsSaving] = useState(false);
   const [saveStatus, setSaveStatus] = useState<"idle" | "saved" | "error">("idle");
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
+  const [avatarBusy, setAvatarBusy] = useState(false);
+  const avatarInputRef = useRef<HTMLInputElement | null>(null);
+
+  const resolvedAvatar =
+    state.profile.avatarDataUrl ||
+    (state.authUser?.picture &&
+    !state.authUser.picture.includes("backgroundColor=059669")
+      ? state.authUser.picture
+      : null);
+
+  const handleAvatarFileChange = (file: File | null) => {
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+      setSaveStatus("error");
+      setStatusMessage("Faqat rasm fayli (JPG, PNG, WebP) yuklash mumkin.");
+      return;
+    }
+    setAvatarBusy(true);
+    setStatusMessage(null);
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const size = 240;
+          const canvas = document.createElement("canvas");
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext("2d");
+          if (ctx) {
+            const minSide = Math.min(img.width, img.height);
+            const sx = (img.width - minSide) / 2;
+            const sy = (img.height - minSide) / 2;
+            ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+            const dataUrl = canvas.toDataURL("image/jpeg", 0.86);
+            actions.setProfile({ avatarDataUrl: dataUrl });
+            setSaveStatus("saved");
+            setTimeout(() => setSaveStatus("idle"), 2800);
+          }
+        } catch {
+          setSaveStatus("error");
+          setStatusMessage("Rasmni qayta ishlab bo'lmadi.");
+        } finally {
+          setAvatarBusy(false);
+        }
+      };
+      img.onerror = () => {
+        setAvatarBusy(false);
+        setSaveStatus("error");
+        setStatusMessage("Rasm fayli buzilgan.");
+      };
+      img.src = String(reader.result || "");
+    };
+    reader.onerror = () => {
+      setAvatarBusy(false);
+      setSaveStatus("error");
+      setStatusMessage("Rasmni o'qib bo'lmadi.");
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const handleRemoveAvatar = () => {
+    actions.setProfile({ avatarDataUrl: null });
+    setSaveStatus("saved");
+    setTimeout(() => setSaveStatus("idle"), 2400);
+  };
 
   // Sync form fields cleanly once real user session/profile hydrates
   useEffect(() => {
@@ -193,10 +261,10 @@ export default function SettingsPage() {
               disabled={isSaving}
               onClick={() => void handleSaveProfile()}
               className={cn(
-                "inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-colors cursor-pointer",
+                "inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition-colors cursor-pointer",
                 isDirty
-                  ? "bg-blue-600 text-white shadow-sm shadow-zinc-950/5 hover:bg-blue-700 dark:hover:bg-blue-500 dark:bg-blue-600 dark:hover:bg-blue-500"
-                  : "bg-slate-100/80 dark:bg-white/[0.06] text-white hover:bg-blue-600 dark:bg-white/[0.06]"
+                  ? "bg-blue-600 text-white hover:bg-blue-700 dark:bg-blue-600 dark:hover:bg-blue-500"
+                  : "border border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50 dark:border-white/[0.08] dark:bg-[#1C1C21] dark:text-zinc-200 dark:hover:bg-[#25252C]"
               )}
             >
               {isSaving ? (
@@ -215,40 +283,93 @@ export default function SettingsPage() {
         }
       />
 
-      {/* Verified Google Account Card */}
+      {/* Verified Account & Profile Avatar Upload Card */}
       {state.authUser && (
         <StaggerItem>
           <Card className="p-5 sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-4">
-              <div className="flex items-center gap-3.5">
-                {state.authUser.picture ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={state.authUser.picture}
-                    alt={state.authUser.name}
-                    referrerPolicy="no-referrer"
-                    className="h-12 w-12 rounded-xl border border-slate-200/80 object-cover"
+              <div className="flex items-center gap-4">
+                <div className="relative shrink-0">
+                  <div className="flex h-16 w-16 items-center justify-center overflow-hidden rounded-full border border-zinc-200 bg-zinc-100 ring-2 ring-white/10 dark:border-white/[0.1] dark:bg-[#1C1C21]">
+                    {resolvedAvatar ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={resolvedAvatar}
+                        alt={state.authUser.name}
+                        referrerPolicy="no-referrer"
+                        className="h-full w-full object-cover object-center"
+                      />
+                    ) : (
+                      <span className="flex h-full w-full items-center justify-center bg-blue-600 text-lg font-semibold text-white">
+                        {state.authUser.name[0]?.toUpperCase() ?? "C"}
+                      </span>
+                    )}
+                  </div>
+                  <button
+                    type="button"
+                    data-testid="avatar-upload-trigger"
+                    disabled={avatarBusy}
+                    onClick={() => avatarInputRef.current?.click()}
+                    title="Profil rasmini yuklash"
+                    className="absolute -right-0.5 -bottom-0.5 flex h-7 w-7 items-center justify-center rounded-full border border-white bg-blue-600 text-white shadow-sm transition-colors hover:bg-blue-500 dark:border-[#16161A] cursor-pointer"
+                  >
+                    <Camera className="h-3.5 w-3.5" />
+                  </button>
+                  <input
+                    ref={avatarInputRef}
+                    type="file"
+                    accept="image/png,image/jpeg,image/webp,image/gif"
+                    className="hidden"
+                    onChange={(e) => {
+                      handleAvatarFileChange(e.target.files?.[0] || null);
+                      e.target.value = "";
+                    }}
                   />
-                ) : (
-                  <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-600 tabular-nums text-base font-bold text-white shadow-sm shadow-zinc-950/5">
-                    {state.authUser.name[0]?.toUpperCase() ?? "G"}
-                  </span>
-                )}
+                </div>
+
                 <div>
-                  <div className="inline-flex items-center gap-1.5 tabular-nums text-[10px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
+                  <div className="inline-flex items-center gap-1.5 text-[11px] font-medium text-blue-600 dark:text-blue-400">
                     <ShieldCheck className="h-3.5 w-3.5" />
                     <span>{t.accountSection}</span>
                   </div>
-                  <div className="mt-0.5 flex flex-wrap items-center gap-2 text-base font-bold text-slate-900 dark:text-slate-50">
+                  <div className="mt-0.5 flex flex-wrap items-center gap-2 text-base font-semibold text-zinc-950 dark:text-white">
                     <span>{state.authUser.name}</span>
-                    <Badge tone="emerald" mono>
-                      Paket: {(state.authUser.plan || state.profile.plan || "free").toUpperCase()}
+                    <Badge tone="blue">
+                      {(state.authUser.plan || state.profile.plan || "free").toUpperCase()}
                     </Badge>
                   </div>
-                  <div className="tabular-nums text-xs text-slate-500 dark:text-slate-400">
+                  <div className="text-xs text-zinc-500 dark:text-zinc-400">
                     {state.authUser.email}
                     {(state.authUser.phone || state.profile.phone) &&
                       ` · ${state.authUser.phone || state.profile.phone}`}
+                  </div>
+
+                  <div className="mt-2.5 flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      disabled={avatarBusy}
+                      onClick={() => avatarInputRef.current?.click()}
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-2.5 py-1 text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-50 dark:border-white/[0.08] dark:bg-[#1C1C21] dark:text-zinc-200 dark:hover:bg-[#25252C] cursor-pointer"
+                    >
+                      <Camera className="h-3.5 w-3.5" />
+                      <span>
+                        {avatarBusy
+                          ? "Yuklanmoqda..."
+                          : state.profile.avatarDataUrl
+                            ? "Rasmni almashtirish"
+                            : "Rasm yuklash"}
+                      </span>
+                    </button>
+                    {state.profile.avatarDataUrl && (
+                      <button
+                        type="button"
+                        onClick={handleRemoveAvatar}
+                        className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-zinc-500 transition-colors hover:text-rose-500 cursor-pointer"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                        <span>O&apos;chirish</span>
+                      </button>
+                    )}
                   </div>
                 </div>
               </div>
@@ -258,7 +379,7 @@ export default function SettingsPage() {
                 onClick={() => void handleSignOut()}
                 className={btnOutline}
               >
-                <LogOut className="h-4 w-4 text-red-600 dark:text-red-400" />
+                <LogOut className="h-4 w-4 text-rose-500" />
                 <span>{t.signOutBtn}</span>
               </button>
             </div>
@@ -302,7 +423,7 @@ export default function SettingsPage() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Jasur Karimov"
-                  className="w-full max-w-md rounded-xl border border-slate-200/80 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 outline-none transition-all focus:border-blue-500 dark:focus:border-blue-400 focus:ring-2 focus:ring-zinc-900/15 dark:focus:ring-zinc-400/20 dark:border-white/[0.08] dark:bg-[#151F32] dark:text-slate-100"
+                  className="w-full max-w-md rounded-xl border border-slate-200/80 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 outline-none transition-all focus:border-blue-500 dark:focus:border-blue-400 focus:ring-2 focus:ring-zinc-900/15 dark:focus:ring-zinc-400/20 dark:border-white/[0.08] dark:bg-[#16161A] dark:text-slate-100"
                 />
                 <button
                   type="button"
@@ -349,7 +470,7 @@ export default function SettingsPage() {
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="+998 90 123 45 67"
-                className="mt-1.5 w-full max-w-md rounded-xl border border-slate-200/80 bg-white px-3.5 py-2.5 tabular-nums text-sm font-semibold text-slate-900 outline-none transition-all focus:border-blue-500 dark:focus:border-blue-400 focus:ring-2 focus:ring-zinc-900/15 dark:focus:ring-zinc-400/20 dark:border-white/[0.08] dark:bg-[#151F32] dark:text-slate-100"
+                className="mt-1.5 w-full max-w-md rounded-xl border border-slate-200/80 bg-white px-3.5 py-2.5 tabular-nums text-sm font-semibold text-slate-900 outline-none transition-all focus:border-blue-500 dark:focus:border-blue-400 focus:ring-2 focus:ring-zinc-900/15 dark:focus:ring-zinc-400/20 dark:border-white/[0.08] dark:bg-[#16161A] dark:text-slate-100"
               />
             </div>
 
@@ -369,7 +490,7 @@ export default function SettingsPage() {
                   max={new Date().getFullYear() - 10}
                   value={birthYear}
                   onChange={(e) => setBirthYear(Number(e.target.value))}
-                  className="w-32 rounded-xl border border-slate-200/80 bg-white px-3.5 py-2.5 tabular-nums text-sm font-bold text-slate-900 outline-none transition-all focus:border-blue-500 dark:focus:border-blue-400 focus:ring-2 focus:ring-zinc-900/15 dark:focus:ring-zinc-400/20 dark:border-white/[0.08] dark:bg-[#151F32] dark:text-slate-100"
+                  className="w-32 rounded-xl border border-slate-200/80 bg-white px-3.5 py-2.5 tabular-nums text-sm font-bold text-slate-900 outline-none transition-all focus:border-blue-500 dark:focus:border-blue-400 focus:ring-2 focus:ring-zinc-900/15 dark:focus:ring-zinc-400/20 dark:border-white/[0.08] dark:bg-[#16161A] dark:text-slate-100"
                 />
                 <span className="tabular-nums text-xs font-bold text-blue-600 dark:text-blue-400">
                   {calculatedAge} {authT.yearsOld}
@@ -391,7 +512,7 @@ export default function SettingsPage() {
                 value={goal}
                 onChange={(e) => setGoal(e.target.value)}
                 placeholder="Chet elda ta'lim (Bakalavr / Magistratura)"
-                className="mt-1.5 w-full rounded-xl border border-slate-200/80 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-900 outline-none transition-all focus:border-blue-500 dark:focus:border-blue-400 focus:ring-2 focus:ring-zinc-900/15 dark:focus:ring-zinc-400/20 dark:border-white/[0.08] dark:bg-[#151F32] dark:text-slate-100"
+                className="mt-1.5 w-full rounded-xl border border-slate-200/80 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-900 outline-none transition-all focus:border-blue-500 dark:focus:border-blue-400 focus:ring-2 focus:ring-zinc-900/15 dark:focus:ring-zinc-400/20 dark:border-white/[0.08] dark:bg-[#16161A] dark:text-slate-100"
               />
             </div>
 
@@ -412,7 +533,7 @@ export default function SettingsPage() {
                         "relative rounded-lg px-3 py-1.5 tabular-nums text-xs font-bold transition-colors cursor-pointer",
                         active
                           ? "text-white"
-                          : "border border-slate-200/80 bg-white text-slate-700 hover:border-zinc-400 dark:border-white/[0.08] dark:bg-[#151F32] dark:text-slate-300"
+                          : "border border-slate-200/80 bg-white text-slate-700 hover:border-zinc-400 dark:border-white/[0.08] dark:bg-[#16161A] dark:text-slate-300"
                       )}
                     >
                       {active && (
@@ -442,7 +563,7 @@ export default function SettingsPage() {
                 type="date"
                 value={examDate}
                 onChange={(e) => setExamDate(e.target.value)}
-                className="mt-2 rounded-xl border border-slate-200/80 bg-white px-3.5 py-2 tabular-nums text-xs text-slate-900 outline-none transition-all focus:border-blue-500 dark:focus:border-blue-400 focus:ring-2 focus:ring-zinc-900/15 dark:focus:ring-zinc-400/20 dark:border-white/[0.08] dark:bg-[#151F32] dark:text-slate-100"
+                className="mt-2 rounded-xl border border-slate-200/80 bg-white px-3.5 py-2 tabular-nums text-xs text-slate-900 outline-none transition-all focus:border-blue-500 dark:focus:border-blue-400 focus:ring-2 focus:ring-zinc-900/15 dark:focus:ring-zinc-400/20 dark:border-white/[0.08] dark:bg-[#16161A] dark:text-slate-100"
               />
             </div>
 
@@ -463,7 +584,7 @@ export default function SettingsPage() {
                         "relative rounded-lg px-3.5 py-1.5 tabular-nums text-xs font-bold transition-colors cursor-pointer",
                         active
                           ? "text-white"
-                          : "border border-slate-200/80 bg-white text-slate-700 hover:border-zinc-400 dark:border-white/[0.08] dark:bg-[#151F32] dark:text-slate-300"
+                          : "border border-slate-200/80 bg-white text-slate-700 hover:border-zinc-400 dark:border-white/[0.08] dark:bg-[#16161A] dark:text-slate-300"
                       )}
                     >
                       {active && (
@@ -482,7 +603,7 @@ export default function SettingsPage() {
           </div>
 
           {/* Explicit Save Action Banner & Button */}
-          <div className="mt-7 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200/80 bg-slate-50/80 p-4 dark:border-white/[0.08] dark:bg-[#151F32]">
+          <div className="mt-7 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200/80 bg-slate-50/80 p-4 dark:border-white/[0.08] dark:bg-[#16161A]">
             <div>
               <div className="text-sm font-bold text-slate-900 dark:text-slate-100">
                 {isDirty ? t.unsavedChanges : t.allSaved}
@@ -552,7 +673,7 @@ export default function SettingsPage() {
                     "flex items-center justify-between rounded-xl border p-4 text-left transition-all cursor-pointer",
                     state.theme === "light"
                       ? "border-slate-200/80 bg-slate-100/80 dark:bg-white/[0.06] dark:bg-white/[0.06]"
-                      : "border-slate-200/80 bg-white hover:border-zinc-300 dark:border-white/[0.08] dark:bg-[#151F32]"
+                      : "border-slate-200/80 bg-white hover:border-zinc-300 dark:border-white/[0.08] dark:bg-[#16161A]"
                   )}
                 >
                   <span className="flex items-center gap-3">
@@ -575,7 +696,7 @@ export default function SettingsPage() {
                     "flex items-center justify-between rounded-xl border p-4 text-left transition-all cursor-pointer",
                     state.theme === "dark"
                       ? "border-slate-200/80 bg-slate-100/80 dark:bg-white/[0.06]"
-                      : "border-slate-200/80 bg-white hover:border-zinc-300 dark:border-white/[0.08] dark:bg-[#151F32]"
+                      : "border-slate-200/80 bg-white hover:border-zinc-300 dark:border-white/[0.08] dark:bg-[#16161A]"
                   )}
                 >
                   <span className="flex items-center gap-3">

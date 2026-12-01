@@ -6,15 +6,15 @@ import {
   BarChart3,
   BookOpen,
   Calendar,
+  Flame,
   Headphones,
   Layers,
   Mic,
   PenTool,
-  Sparkles,
   Target,
 } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   AnimatedNumber,
   SPRING_SNAPPY,
@@ -25,10 +25,11 @@ import {
   Badge,
   btnOutline,
   btnPrimary,
+  btnWhite,
   Card,
   ProgressBar,
 } from "@/components/ui";
-import { DICT, translateGoal } from "@/lib/i18n";
+import { DICT } from "@/lib/i18n";
 import {
   type CustomPracticeSummary,
   getArchivedPracticeTests,
@@ -45,11 +46,34 @@ import { WRITING_TESTS } from "@/lib/writing-tests";
 
 const TARGET_BANDS = [6.0, 6.5, 7.0, 7.5, 8.0, 8.5, 9.0];
 
+const UZ_MONTHS = [
+  "Yanvar",
+  "Fevral",
+  "Mart",
+  "Aprel",
+  "May",
+  "Iyun",
+  "Iyul",
+  "Avgust",
+  "Sentabr",
+  "Oktabr",
+  "Noyabr",
+  "Dekabr",
+];
+const UZ_DAYS = [
+  "Yakshanba",
+  "Dushanba",
+  "Seshanba",
+  "Chorshanba",
+  "Payshanba",
+  "Juma",
+  "Shanba",
+];
+
 export default function DashboardHomePage() {
   const state = useAppState();
   const t = DICT[state.lang].home;
   const navT = DICT[state.lang].nav;
-  const authT = DICT[state.lang].auth;
   const [editingDate, setEditingDate] = useState(false);
   const [customCounts, setCustomCounts] = useState({ listening: 0, reading: 0 });
 
@@ -95,296 +119,258 @@ export default function DashboardHomePage() {
   const candidateDisplayName =
     state.profile.name && state.profile.name !== "Candidate"
       ? state.profile.name
-      : state.authUser?.name || state.profile.name;
+      : state.authUser?.name || "Nomzod";
 
-  const candidateAge =
-    state.profile.age ||
-    (state.profile.birthYear
-      ? new Date().getFullYear() - state.profile.birthYear
-      : null);
+  const firstName = candidateDisplayName.trim().split(/\s+/)[0] || "Nomzod";
 
-  const localizedGoal = state.profile.goal
-    ? translateGoal(state.profile.goal, state.lang)
-    : null;
+  const todayFormatted = useMemo(() => {
+    const now = new Date();
+    return `${now.getDate()} ${UZ_MONTHS[now.getMonth()]} ${now.getFullYear()}, ${UZ_DAYS[now.getDay()]}`;
+  }, []);
 
   return (
-    <StaggerContainer className="space-y-7">
+    <StaggerContainer className="space-y-6">
       {/* =====================================================================
-          EXECUTIVE HERO CARD — CLEAN WHITE + ROYAL INDIGO TELEMETRY PANEL
+          CLEAN DESKTOP GREETING + PRIMARY LAUNCH CTA
           ===================================================================== */}
       <StaggerItem>
-        <div className="relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.04)] dark:border-white/[0.08] dark:bg-[#111827] dark:shadow-none">
-          <div className="grid grid-cols-1 gap-6 p-6 sm:p-8 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-7">
-              <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-blue-50 px-3 py-1 text-xs font-medium text-blue-700 dark:bg-blue-500/15 dark:text-blue-400">
-                <Sparkles className="h-3.5 w-3.5" />
-                <span>Computer-Delivered IELTS Simulyatori</span>
-              </div>
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <h1 className="text-2xl font-semibold tracking-[-0.025em] text-zinc-950 sm:text-[28px] dark:text-white">
+              Xush kelibsiz, {firstName}
+            </h1>
+            <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+              {todayFormatted}
+            </p>
+          </div>
 
-              <h1 className="text-2xl font-bold tracking-[-0.025em] text-slate-900 sm:text-3xl lg:text-[34px] lg:leading-[1.15] dark:text-slate-50">
-                Xush kelibsiz,{" "}
-                <span className="text-blue-600 dark:text-blue-400">
-                  {candidateDisplayName?.split(" ")[0] || "Nomzod"}
-                </span>
-              </h1>
-
-              <p className="mt-3 max-w-xl text-[14.5px] leading-relaxed text-slate-500 dark:text-slate-400">
-                Haqiqiy Cambridge CDI imtihon muhiti: split-screen o&apos;qish,
-                sinxron audio, matn ajratgich, avtomatik Band hisoblash va
-                har bir xato bo&apos;yicha batafsil akademik tahlil.
-              </p>
-
-              <div className="mt-6 flex flex-wrap items-center gap-3">
-                <Link
-                  href="/dashboard/full-mock"
-                  prefetch={true}
-                  className={cn(btnPrimary, "px-5 py-2.5")}
-                >
-                  <Layers className="h-4 w-4 pointer-events-none" />
-                  <span className="pointer-events-none">
-                    To&apos;liq Full Mock (80 savol)
-                  </span>
-                  <ArrowRight className="h-4 w-4 pointer-events-none" />
-                </Link>
-                <Link
-                  href="/dashboard/practice"
-                  prefetch={true}
-                  className={cn(btnOutline, "px-5 py-2.5")}
-                >
-                  <BookOpen className="h-4 w-4 text-slate-400 pointer-events-none" />
-                  <span className="pointer-events-none">
-                    Mock Testlar ({catalogTotal})
-                  </span>
-                </Link>
-              </div>
-            </div>
-
-            {/* Right Executive Metric Panel */}
-            <div className="grid grid-cols-2 gap-3 rounded-2xl border border-blue-100/80 bg-gradient-to-br from-blue-50/70 via-slate-50/70 to-white p-4 lg:col-span-5 dark:border-white/[0.08] dark:from-blue-950/30 dark:via-[#151F32] dark:to-[#111827]">
-              <div className="rounded-xl border border-slate-200/70 bg-white/95 p-3.5 dark:border-white/[0.08] dark:bg-[#0F172A]/80">
-                <div className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                  {t.currentEst}
-                </div>
-                <div className="mt-1.5 text-2xl font-bold tracking-tight tabular-nums text-slate-900 dark:text-slate-50">
-                  {estBand !== null ? (
-                    <AnimatedNumber value={estBand} decimals={1} />
-                  ) : (
-                    "—"
-                  )}
-                </div>
-              </div>
-
-              <div className="rounded-xl border border-blue-200/70 bg-white/95 p-3.5 dark:border-blue-500/20 dark:bg-[#0F172A]/80">
-                <div className="text-xs font-medium text-blue-600 dark:text-blue-400">
-                  {t.targetBand}
-                </div>
-                <div className="mt-1.5 text-2xl font-bold tracking-tight tabular-nums text-blue-600 dark:text-blue-400">
-                  <AnimatedNumber value={state.profile.targetBand} decimals={1} />
-                </div>
-              </div>
-
-              <div className="rounded-xl border border-slate-200/70 bg-white/95 p-3.5 dark:border-white/[0.08] dark:bg-[#0F172A]/80">
-                <div className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                  Topshirilgan testlar
-                </div>
-                <div className="mt-1.5 text-xl font-bold tracking-tight tabular-nums text-slate-900 dark:text-slate-50">
-                  <AnimatedNumber value={state.attempts.length} />
-                </div>
-              </div>
-
-              <div className="rounded-xl border border-slate-200/70 bg-white/95 p-3.5 dark:border-white/[0.08] dark:bg-[#0F172A]/80">
-                <div className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                  Kunlik streak
-                </div>
-                <div className="mt-1.5 text-xl font-bold tracking-tight tabular-nums text-slate-900 dark:text-slate-50">
-                  <AnimatedNumber value={streak.current} />{" "}
-                  <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                    {navT.days}
-                  </span>
-                </div>
-              </div>
-            </div>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <Link
+              href="/dashboard/full-mock"
+              prefetch={true}
+              className={cn(btnPrimary, "px-4 py-2 text-xs sm:text-sm")}
+            >
+              <Layers className="h-4 w-4 pointer-events-none" />
+              <span className="pointer-events-none">
+                To&apos;liq Full Mockni Boshlash
+              </span>
+              <ArrowRight className="h-4 w-4 pointer-events-none" />
+            </Link>
+            <Link
+              href="/dashboard/practice"
+              prefetch={true}
+              className={cn(btnOutline, "px-4 py-2 text-xs sm:text-sm")}
+            >
+              <BookOpen className="h-4 w-4 text-zinc-400 pointer-events-none" />
+              <span className="pointer-events-none">
+                Mock Testlar ({catalogTotal})
+              </span>
+            </Link>
           </div>
         </div>
       </StaggerItem>
 
-      {/* Clean Candidate Profile Strip */}
-      {(candidateAge || localizedGoal) && (
-        <StaggerItem>
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl border border-slate-200/80 bg-white px-5 py-3 text-xs shadow-[0_1px_2px_rgba(15,23,42,0.03)] dark:border-white/[0.08] dark:bg-[#111827]">
-            <span className="inline-flex items-center gap-2 font-semibold text-slate-900 dark:text-slate-100">
-              <span className="h-2 w-2 rounded-full bg-blue-600 dark:bg-blue-400" />
-              {candidateDisplayName}
+      {/* =====================================================================
+          COMPACT SINGLE-ROW HORIZONTAL STATUS STRIP (ZERO DUPLICATION)
+          ===================================================================== */}
+      <StaggerItem>
+        <div className="flex flex-wrap items-center gap-2.5 rounded-xl border border-zinc-200/80 bg-zinc-50 px-4 py-2.5 text-xs dark:border-white/[0.06] dark:bg-[#16161A]">
+          <span className="inline-flex items-center gap-2 rounded-lg bg-white px-2.5 py-1 font-medium text-zinc-700 ring-1 ring-zinc-200/80 dark:bg-white/[0.04] dark:text-zinc-300 dark:ring-white/[0.06]">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+            <span>Joriy Band:</span>
+            <span className="font-semibold tabular-nums text-zinc-950 dark:text-white">
+              {estBand !== null ? estBand.toFixed(1) : "—"}
             </span>
-            {candidateAge && (
-              <>
-                <span className="text-slate-300 dark:text-slate-700">·</span>
-                <span className="tabular-nums text-slate-500 dark:text-slate-400">
-                  {candidateAge} {authT.yearsOld}
-                </span>
-              </>
-            )}
-            {localizedGoal && (
-              <>
-                <span className="text-slate-300 dark:text-slate-700">·</span>
-                <span className="text-slate-600 dark:text-slate-300">
-                  {localizedGoal}
-                </span>
-              </>
-            )}
-            {state.authUser?.email && (
-              <span className="ml-auto text-xs text-slate-400 dark:text-slate-500">
-                {state.authUser.email}
-              </span>
-            )}
-          </div>
-        </StaggerItem>
-      )}
+          </span>
 
-      {/* 2-Column Row: Exam Countdown + Target Band */}
-      <StaggerItem className="grid grid-cols-1 gap-6 md:grid-cols-2">
-        <Card hoverLift className="flex h-full flex-col justify-between p-6">
+          <span className="inline-flex items-center gap-2 rounded-lg bg-blue-50 px-2.5 py-1 font-medium text-blue-700 ring-1 ring-blue-200/70 dark:bg-blue-500/12 dark:text-blue-300 dark:ring-blue-500/20">
+            <span className="h-1.5 w-1.5 rounded-full bg-blue-500" />
+            <span>Maqsad Band:</span>
+            <span className="font-semibold tabular-nums">
+              {state.profile.targetBand.toFixed(1)}
+            </span>
+          </span>
+
+          <span className="inline-flex items-center gap-2 rounded-lg bg-white px-2.5 py-1 font-medium text-zinc-700 ring-1 ring-zinc-200/80 dark:bg-white/[0.04] dark:text-zinc-300 dark:ring-white/[0.06]">
+            <span className="h-1.5 w-1.5 rounded-full bg-violet-500" />
+            <span>Topshirilgan testlar:</span>
+            <span className="font-semibold tabular-nums text-zinc-950 dark:text-white">
+              <AnimatedNumber value={state.attempts.length} />
+            </span>
+          </span>
+
+          <span className="inline-flex items-center gap-2 rounded-lg bg-white px-2.5 py-1 font-medium text-zinc-700 ring-1 ring-zinc-200/80 dark:bg-white/[0.04] dark:text-zinc-300 dark:ring-white/[0.06]">
+            <Flame className="h-3.5 w-3.5 text-amber-500" />
+            <span>Kunlik streak:</span>
+            <span className="font-semibold tabular-nums text-zinc-950 dark:text-white">
+              {streak.current} {navT.days}
+            </span>
+          </span>
+        </div>
+      </StaggerItem>
+
+      {/* =====================================================================
+          2-PORTAL CORE HUBS: FULL MOCK + PRACTICE CATALOG
+          ===================================================================== */}
+      <StaggerItem className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <Card hoverLift className="flex flex-col justify-between p-5 sm:p-6">
           <div>
-            <div className="flex items-center justify-between gap-3">
-              <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-500/15 dark:text-blue-400">
-                  <Calendar className="h-5 w-5" />
-                </span>
-                <h3 className="text-base font-semibold tracking-tight text-slate-900 dark:text-slate-50">
-                  {t.countdownTitle}
-                </h3>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => setEditingDate((v) => !v)}
-                className="text-xs font-semibold text-blue-600 transition-colors hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 cursor-pointer"
-              >
-                {state.profile.examDate ? t.changeDate : t.setDate}
-              </button>
+            <div className="flex items-start justify-between gap-3">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-500/15 dark:text-blue-400">
+                <Layers className="h-5 w-5" />
+              </span>
+              <Badge tone="blue" mono>
+                80 savol · 100 daq
+              </Badge>
             </div>
-
-            <AnimatePresence>
-              {editingDate && (
-                <motion.div
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: "auto" }}
-                  exit={{ opacity: 0, height: 0 }}
-                  className="overflow-hidden"
-                >
-                  <div className="mt-4 flex items-center gap-2 rounded-xl border border-slate-200/80 bg-slate-50 p-2.5 dark:border-white/10 dark:bg-[#151F32]">
-                    <input
-                      type="date"
-                      value={state.profile.examDate ?? ""}
-                      onChange={(e) => {
-                        actions.setProfile({ examDate: e.target.value || null });
-                        setEditingDate(false);
-                      }}
-                      className="flex-1 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-900 outline-none focus:border-blue-500 dark:border-white/10 dark:bg-[#0B1120] dark:text-slate-100"
-                    />
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-
-            <div className="mt-5">
-              {daysRemaining === null ? (
-                <p className="text-sm leading-relaxed text-slate-500 dark:text-slate-400">
-                  {t.countdownUnset}
-                </p>
-              ) : daysRemaining > 0 ? (
-                <div>
-                  <div className="flex items-baseline gap-2">
-                    <span className="text-4xl font-bold tracking-tight tabular-nums text-slate-900 dark:text-slate-50">
-                      <AnimatedNumber value={daysRemaining} />
-                    </span>
-                    <span className="text-sm font-semibold text-blue-600 dark:text-blue-400">
-                      {daysRemaining === 1 ? t.dayLeft : t.daysLeft}
-                    </span>
-                  </div>
-                  <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400">
-                    {t.countdownDatePrefix} {state.profile.examDate}
-                  </p>
-                </div>
-              ) : daysRemaining === 0 ? (
-                <div className="text-xl font-bold text-blue-600 dark:text-blue-400">
-                  {t.examToday}
-                </div>
-              ) : (
-                <div className="text-sm text-slate-500 dark:text-slate-400">
-                  {t.examPassed} ({state.profile.examDate})
-                </div>
-              )}
-            </div>
+            <h2 className="mt-4 text-base font-semibold tracking-tight text-zinc-950 dark:text-white">
+              To&apos;liq Full Mock Imtihoni
+            </h2>
+            <p className="mt-1.5 text-sm leading-relaxed text-zinc-500 dark:text-zinc-400">
+              Listening (40 savol) va Academic Reading (40 savol) ketma-ket
+              rasmiy Cambridge CDI tartibida, taymer va avtomatik Band bilan.
+            </p>
           </div>
 
-          {!state.profile.examDate && !editingDate && (
-            <div className="mt-5">
-              <button
-                type="button"
-                onClick={() => setEditingDate(true)}
-                className={cn(btnOutline, "w-full justify-center py-2.5 text-xs")}
-              >
-                <Calendar className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
-                <span>{t.setDate}</span>
-              </button>
-            </div>
-          )}
+          <div className="mt-5 pt-4 border-t border-zinc-200/70 dark:border-white/[0.06]">
+            <Link
+              href="/dashboard/full-mock"
+              prefetch={true}
+              className={cn(btnWhite, "w-full py-2.5 text-xs sm:text-sm")}
+            >
+              <span className="pointer-events-none">
+                Full Mock Sahifasiga o&apos;tish
+              </span>
+              <ArrowRight className="pointer-events-none h-4 w-4" />
+            </Link>
+          </div>
         </Card>
 
-        {/* Target Band Card */}
-        <Card hoverLift className="flex h-full flex-col justify-between p-6">
+        <Card hoverLift className="flex flex-col justify-between p-5 sm:p-6">
           <div>
+            <div className="flex items-start justify-between gap-3">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-zinc-100 text-zinc-700 dark:bg-white/[0.06] dark:text-zinc-200">
+                <BookOpen className="h-5 w-5" />
+              </span>
+              <Badge tone="neutral" mono>
+                {catalogTotal} ta mock
+              </Badge>
+            </div>
+            <h2 className="mt-4 text-base font-semibold tracking-tight text-zinc-950 dark:text-white">
+              Mock Testlar Katalogi
+            </h2>
+            <p className="mt-1.5 text-sm leading-relaxed text-zinc-500 dark:text-zinc-400">
+              {listeningTotal} ta Listening va {readingTotal} ta Academic
+              Reading alohida mashg&apos;ulot rejimi. Istalgan testdan boshlang.
+            </p>
+          </div>
+
+          <div className="mt-5 pt-4 border-t border-zinc-200/70 dark:border-white/[0.06]">
+            <Link
+              href="/dashboard/practice"
+              prefetch={true}
+              className={cn(btnOutline, "w-full py-2.5 text-xs sm:text-sm")}
+            >
+              <span className="pointer-events-none">
+                Barcha {catalogTotal} ta testni ko&apos;rish
+              </span>
+              <ArrowRight className="pointer-events-none h-4 w-4 text-zinc-400" />
+            </Link>
+          </div>
+        </Card>
+      </StaggerItem>
+
+      {/* =====================================================================
+          PLANNING ROW: EXAM DATE + TARGET BAND SELECTOR (ZERO DUPLICATE BUTTONS)
+          ===================================================================== */}
+      <StaggerItem className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        {/* Exam Countdown (Single Clean Action Trigger) */}
+        <Card hoverLift className="flex flex-col justify-between p-5">
+          <div className="flex items-start justify-between gap-3">
             <div className="flex items-center gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-500/15 dark:text-blue-400">
-                <Target className="h-5 w-5" />
+              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-zinc-100 text-zinc-700 dark:bg-white/[0.06] dark:text-zinc-300">
+                <Calendar className="h-4 w-4" />
               </span>
               <div>
-                <h3 className="text-base font-semibold tracking-tight text-slate-900 dark:text-slate-50">
-                  {t.targetTitle}
+                <h3 className="text-sm font-semibold text-zinc-950 dark:text-white">
+                  {t.countdownTitle}
                 </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
-                  {t.targetSubtitle}
+                <p className="text-xs text-zinc-500 dark:text-zinc-400">
+                  {daysRemaining === null
+                    ? "Imtihon sanangizni belgilang"
+                    : daysRemaining > 0
+                      ? `${daysRemaining} ${daysRemaining === 1 ? t.dayLeft : t.daysLeft} · ${state.profile.examDate}`
+                      : daysRemaining === 0
+                        ? t.examToday
+                        : `${t.examPassed} (${state.profile.examDate})`}
                 </p>
               </div>
             </div>
 
-            <div className="mt-5 grid grid-cols-2 gap-3">
-              <div className="rounded-xl border border-slate-200/80 bg-slate-50/80 p-3.5 dark:border-white/[0.08] dark:bg-[#151F32]">
-                <div className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                  {t.currentEst}
-                </div>
-                <div className="mt-1 text-2xl font-bold tabular-nums text-slate-900 dark:text-slate-50">
-                  {estBand !== null ? (
-                    <AnimatedNumber value={estBand} decimals={1} />
-                  ) : (
-                    "—"
-                  )}
-                </div>
-              </div>
-
-              <div className="rounded-xl border border-blue-200/80 bg-blue-50/60 p-3.5 dark:border-blue-500/20 dark:bg-blue-500/10">
-                <div className="text-xs font-medium text-blue-700 dark:text-blue-300">
-                  {t.targetBand}
-                </div>
-                <div className="mt-1 text-2xl font-bold tabular-nums text-blue-600 dark:text-blue-400">
-                  <AnimatedNumber value={state.profile.targetBand} decimals={1} />
-                </div>
-              </div>
-            </div>
-
-            {estBand !== null ? (
-              <div className="mt-4">
-                <ProgressBar value={estBand} max={state.profile.targetBand} />
-              </div>
-            ) : (
-              <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
-                {t.noBandYet}
-              </p>
-            )}
+            <button
+              type="button"
+              onClick={() => setEditingDate((v) => !v)}
+              className="rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-50 dark:border-white/[0.08] dark:bg-[#1C1C21] dark:text-zinc-200 dark:hover:bg-[#25252C] cursor-pointer"
+            >
+              {editingDate
+                ? "Yopish"
+                : state.profile.examDate
+                  ? t.changeDate
+                  : t.setDate}
+            </button>
           </div>
 
-          <div className="mt-5 flex flex-wrap items-center gap-1.5">
+          <AnimatePresence>
+            {editingDate && (
+              <motion.div
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: "auto" }}
+                exit={{ opacity: 0, height: 0 }}
+                className="overflow-hidden"
+              >
+                <div className="mt-4">
+                  <input
+                    type="date"
+                    value={state.profile.examDate ?? ""}
+                    onChange={(e) => {
+                      actions.setProfile({ examDate: e.target.value || null });
+                      setEditingDate(false);
+                    }}
+                    className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-xs font-medium text-zinc-900 outline-none focus:border-blue-500 dark:border-white/[0.1] dark:bg-[#111114] dark:text-white"
+                  />
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </Card>
+
+        {/* Target Band Quick Selector (Single Compact Control) */}
+        <Card hoverLift className="flex flex-col justify-between p-5">
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-blue-600 dark:bg-blue-500/15 dark:text-blue-400">
+                <Target className="h-4 w-4" />
+              </span>
+              <div>
+                <h3 className="text-sm font-semibold text-zinc-950 dark:text-white">
+                  {t.targetBand} sozlamasi
+                </h3>
+                <p className="text-xs text-zinc-500 dark:text-zinc-400">
+                  {estBand !== null
+                    ? `Hozirgi daraja: ${estBand.toFixed(1)} / ${state.profile.targetBand.toFixed(1)}`
+                    : "Maqsadli ballni tanlang"}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {estBand !== null && (
+            <div className="mt-3">
+              <ProgressBar value={estBand} max={state.profile.targetBand} />
+            </div>
+          )}
+
+          <div className="mt-3.5 flex flex-wrap items-center gap-1.5">
             {TARGET_BANDS.map((b) => {
               const active = state.profile.targetBand === b;
               return (
@@ -393,17 +379,17 @@ export default function DashboardHomePage() {
                   type="button"
                   onClick={() => actions.setProfile({ targetBand: b })}
                   className={cn(
-                    "relative rounded-lg px-2.5 py-1.5 text-xs font-semibold tabular-nums transition-colors duration-150 cursor-pointer",
+                    "relative rounded-lg px-2.5 py-1 text-xs font-medium tabular-nums transition-colors cursor-pointer",
                     active
                       ? "text-white"
-                      : "border border-slate-200/80 bg-white text-slate-600 hover:border-blue-200 hover:text-blue-700 dark:border-white/10 dark:bg-[#151F32] dark:text-slate-300 dark:hover:border-blue-500/30"
+                      : "border border-zinc-200/80 bg-white text-zinc-600 hover:border-zinc-300 hover:text-zinc-950 dark:border-white/[0.07] dark:bg-[#111114] dark:text-zinc-400 dark:hover:text-white"
                   )}
                 >
                   {active && (
                     <motion.span
                       layoutId="home-target-band-pill"
                       transition={SPRING_SNAPPY}
-                      className="pointer-events-none absolute inset-0 rounded-lg bg-blue-600 shadow-xs shadow-blue-600/20"
+                      className="pointer-events-none absolute inset-0 rounded-lg bg-blue-600"
                     />
                   )}
                   <span className="relative z-10">{b.toFixed(1)}</span>
@@ -414,168 +400,83 @@ export default function DashboardHomePage() {
         </Card>
       </StaggerItem>
 
-      {/* 2-Portal Hubs: Full Mock + Practice Library */}
-      <StaggerItem className="grid grid-cols-1 gap-6 md:grid-cols-2">
-        <Card hoverLift className="flex flex-col justify-between p-6">
-          <div>
-            <div className="flex items-start justify-between gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-500/15 dark:text-blue-400">
-                <Layers className="h-5 w-5" />
-              </div>
-              <Badge tone="blue" mono>
-                80 savol · 100 daq
-              </Badge>
-            </div>
-            <h3 className="mt-4 text-lg font-semibold tracking-tight text-slate-900 dark:text-slate-50">
-              To&apos;liq Full Mock Imtihoni
+      {/* =====================================================================
+          ANALYTICS + MODULES ROW
+          ===================================================================== */}
+      <StaggerItem className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <Link
+          href="/dashboard/results"
+          prefetch={true}
+          className="group relative z-20 flex flex-col justify-between rounded-xl border border-zinc-200/80 bg-[#FAFAFA] p-5 transition-colors hover:border-zinc-300 hover:bg-zinc-50 dark:border-white/[0.07] dark:bg-[#16161A] dark:hover:border-white/[0.13] dark:hover:bg-[#1C1C21]"
+        >
+          <div className="pointer-events-none flex items-center justify-between">
+            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-blue-600 dark:bg-blue-500/15 dark:text-blue-400">
+              <BarChart3 className="h-4 w-4" />
+            </span>
+            <ArrowRight className="h-4 w-4 text-zinc-400 transition-transform group-hover:translate-x-0.5 group-hover:text-zinc-900 dark:group-hover:text-white" />
+          </div>
+          <div className="pointer-events-none mt-4">
+            <h3 className="text-sm font-semibold text-zinc-950 dark:text-white">
+              Natijalar va Xatolar Tahlili
             </h3>
-            <p className="mt-2 text-sm leading-relaxed text-slate-500 dark:text-slate-400">
-              Listening (40 savol, 4 qism) va Reading (40 savol, 3 matn) ketma-ket
-              rasmiy Cambridge CDI tartibida o&apos;tkaziladi. Matn belgilash,
-              taymer va avtomatik Band hisoblanadi.
+            <p className="mt-1 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
+              Har bir savol bo&apos;yicha tushuntirish va Band dinamikasi.
             </p>
           </div>
+        </Link>
 
-          <div className="mt-6 pt-4 border-t border-slate-100 dark:border-white/[0.06]">
-            <Link
-              href="/dashboard/full-mock"
-              prefetch={true}
-              className={cn(btnPrimary, "w-full py-2.5 text-sm")}
-            >
-              <span className="pointer-events-none">
-                Full Mock Sahifasiga o&apos;tish
-              </span>
-              <ArrowRight className="pointer-events-none h-4 w-4" />
-            </Link>
+        <Link
+          href="/writing"
+          prefetch={true}
+          className="group relative z-20 flex flex-col justify-between rounded-xl border border-zinc-200/80 bg-[#FAFAFA] p-5 transition-colors hover:border-zinc-300 hover:bg-zinc-50 dark:border-white/[0.07] dark:bg-[#16161A] dark:hover:border-white/[0.13] dark:hover:bg-[#1C1C21]"
+        >
+          <div className="pointer-events-none flex items-center justify-between">
+            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-400">
+              <PenTool className="h-4 w-4" />
+            </span>
+            <Badge tone="blue">Faol</Badge>
           </div>
-        </Card>
-
-        <Card hoverLift className="flex flex-col justify-between p-6">
-          <div>
-            <div className="flex items-start justify-between gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-400">
-                <BookOpen className="h-5 w-5" />
-              </div>
-              <Badge tone="neutral" mono>
-                {catalogTotal} ta rasmiy mock
-              </Badge>
-            </div>
-            <h3 className="mt-4 text-lg font-semibold tracking-tight text-slate-900 dark:text-slate-50">
-              Mock Testlar Katalogi
+          <div className="pointer-events-none mt-4">
+            <h3 className="text-sm font-semibold text-zinc-950 dark:text-white">
+              {navT.writing} · AI Baholash
             </h3>
-            <p className="mt-2 text-sm leading-relaxed text-slate-500 dark:text-slate-400">
-              {listeningTotal} ta to&apos;liq Listening va {readingTotal} ta
-              to&apos;liq Academic Reading alohida mashg&apos;ulot rejimi.
-              Istalgan testdan boshlang.
+            <p className="mt-1 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
+              {WRITING_TESTS.length} ta to&apos;plam · Split-screen · Task 1 &amp; 2.
             </p>
           </div>
+        </Link>
 
-          <div className="mt-6 pt-4 border-t border-slate-100 dark:border-white/[0.06]">
-            <Link
-              href="/dashboard/practice"
-              prefetch={true}
-              className={cn(btnOutline, "w-full py-2.5 text-sm")}
-            >
-              <span className="pointer-events-none">
-                Barcha {catalogTotal} ta testni ko&apos;rish
-              </span>
-              <ArrowRight className="pointer-events-none h-4 w-4 text-slate-400" />
-            </Link>
-          </div>
-        </Card>
-      </StaggerItem>
-
-      {/* Deep Analysis Banner */}
-      <StaggerItem>
-        <Card className="p-6">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-start gap-4">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-500/15 dark:text-blue-400">
-                <BarChart3 className="h-5 w-5" />
-              </div>
-              <div>
-                <h3 className="text-base font-semibold tracking-tight text-slate-900 dark:text-slate-50">
-                  Chuqur Savollar Tahlili va Tushuntirishlar
-                </h3>
-                <p className="mt-1 text-sm leading-relaxed text-slate-500 dark:text-slate-400">
-                  Har bir xato qilgan savolingiz uchun matndan dalil, to&apos;g&apos;ri
-                  javob izohi va Band dinamikasi statistikasi.
-                </p>
-              </div>
-            </div>
-
-            <Link
-              href="/dashboard/results"
-              prefetch={true}
-              className={cn(btnPrimary, "shrink-0 px-5 py-2.5 text-sm")}
-            >
-              <span className="pointer-events-none">Natijalar tahlili</span>
-              <ArrowRight className="pointer-events-none h-4 w-4" />
-            </Link>
-          </div>
-        </Card>
-      </StaggerItem>
-
-      {/* Modules Row: Writing & Speaking */}
-      <StaggerItem className="space-y-3">
-        <h2 className="text-xs font-semibold uppercase tracking-[0.06em] text-slate-400 dark:text-slate-500">
-          {t.upcomingHeading}
-        </h2>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <Link
-            href="/writing"
-            prefetch={true}
-            className="group relative z-20 cursor-pointer flex items-center justify-between gap-4 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all duration-200 hover:border-blue-200 hover:shadow-md dark:border-white/[0.08] dark:bg-[#111827] dark:hover:border-blue-500/30"
-          >
-            <div className="pointer-events-none flex items-center gap-3.5">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-500/15 dark:text-blue-400">
-                <PenTool className="h-5 w-5" />
-              </span>
-              <div>
-                <div className="flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-slate-100">
-                  <span>{navT.writing}</span>
-                  <span className="rounded-full bg-blue-50 px-2 py-0.5 text-[10px] font-semibold text-blue-700 dark:bg-blue-500/15 dark:text-blue-400">
-                    Faol
-                  </span>
-                </div>
-                <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-                  {WRITING_TESTS.length} ta to&apos;plam · Split-screen · AI baholash
-                </p>
-              </div>
-            </div>
-            <ArrowRight className="pointer-events-none h-4 w-4 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-blue-600 dark:group-hover:text-blue-400" />
-          </Link>
-
-          <Card className="flex items-center justify-between gap-4 p-5 opacity-75">
-            <div className="flex items-center gap-3.5">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-500 dark:bg-white/[0.06] dark:text-slate-400">
-                <Mic className="h-5 w-5" />
-              </span>
-              <div>
-                <div className="text-sm font-semibold text-slate-900 dark:text-slate-100">
-                  {navT.speaking}
-                </div>
-                <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-                  {t.speakingDesc}
-                </p>
-              </div>
-            </div>
+        <Card className="flex flex-col justify-between p-5 opacity-70">
+          <div className="flex items-center justify-between">
+            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-zinc-100 text-zinc-500 dark:bg-white/[0.06] dark:text-zinc-400">
+              <Mic className="h-4 w-4" />
+            </span>
             <Badge tone="neutral">{navT.soon}</Badge>
-          </Card>
-        </div>
+          </div>
+          <div className="mt-4">
+            <h3 className="text-sm font-semibold text-zinc-950 dark:text-white">
+              {navT.speaking}
+            </h3>
+            <p className="mt-1 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
+              {t.speakingDesc}
+            </p>
+          </div>
+        </Card>
       </StaggerItem>
 
-      {/* Recent Attempts */}
+      {/* =====================================================================
+          RECENT ATTEMPTS
+          ===================================================================== */}
       <StaggerItem className="space-y-3">
         <div className="flex items-center justify-between">
-          <h2 className="text-base font-semibold tracking-tight text-slate-900 dark:text-slate-50">
+          <h2 className="text-sm font-semibold text-zinc-950 dark:text-white">
             {t.recentHeading}
           </h2>
           {state.attempts.length > 0 && (
             <Link
               href="/dashboard/results"
               prefetch={true}
-              className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 hover:text-blue-700 dark:text-blue-400"
+              className="inline-flex items-center gap-1 text-xs font-medium text-blue-600 hover:text-blue-500 dark:text-blue-400"
             >
               <span>{DICT[state.lang].nav.results}</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -584,11 +485,11 @@ export default function DashboardHomePage() {
         </div>
 
         {state.attempts.length === 0 ? (
-          <Card className="p-6 text-sm text-slate-500 dark:text-slate-400">
+          <Card className="p-5 text-sm text-zinc-500 dark:text-zinc-400">
             {t.noAttempts}
           </Card>
         ) : (
-          <Card className="divide-y divide-slate-100 overflow-hidden dark:divide-white/[0.06]">
+          <Card className="divide-y divide-zinc-200/70 overflow-hidden dark:divide-white/[0.06]">
             {state.attempts.slice(0, 5).map((att) => {
               const meta = TEST_BY_ID[att.testId];
               const dt = new Date(att.submittedAt).toLocaleString(
@@ -607,10 +508,10 @@ export default function DashboardHomePage() {
               return (
                 <div
                   key={att.id}
-                  className="flex flex-wrap items-center justify-between gap-4 px-5 py-4 text-sm transition-colors hover:bg-slate-50/80 dark:hover:bg-white/[0.02]"
+                  className="flex flex-wrap items-center justify-between gap-4 px-5 py-3.5 text-sm transition-colors hover:bg-zinc-100/60 dark:hover:bg-white/[0.03]"
                 >
-                  <div className="flex items-center gap-3.5">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-500/15 dark:text-blue-400">
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-50 text-blue-600 dark:bg-blue-500/15 dark:text-blue-400">
                       {att.skill === "listening" ? (
                         <Headphones className="h-4 w-4" />
                       ) : (
@@ -618,20 +519,20 @@ export default function DashboardHomePage() {
                       )}
                     </span>
                     <div>
-                      <div className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                      <div className="text-sm font-medium text-zinc-950 dark:text-white">
                         {meta?.titleEn ?? att.testId}
                       </div>
-                      <div className="text-xs tabular-nums text-slate-500 dark:text-slate-400">
+                      <div className="text-xs tabular-nums text-zinc-500 dark:text-zinc-400">
                         {dt} · {formatDuration(att.timeSpentSec)}
                       </div>
                     </div>
                   </div>
 
                   <div className="flex items-center gap-3">
-                    <span className="text-xs font-medium tabular-nums text-slate-500 dark:text-slate-400">
+                    <span className="text-xs font-medium tabular-nums text-zinc-500 dark:text-zinc-400">
                       {att.rawScore} / {att.total}
                     </span>
-                    <Badge tone="blue" mono className="px-2.5 py-1 text-xs font-semibold">
+                    <Badge tone="blue" mono>
                       Band {att.band.toFixed(1)}
                     </Badge>
                   </div>

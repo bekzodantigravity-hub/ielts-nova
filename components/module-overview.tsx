@@ -113,7 +113,7 @@ export function ModuleOverview({
     <StaggerContainer className="space-y-6">
       {/* Test Selector Strip */}
       <StaggerItem>
-        <div className="flex flex-col gap-3 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)] dark:border-white/[0.08] dark:bg-[#111827]">
+        <div className="flex flex-col gap-3 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)] dark:border-white/[0.08] dark:bg-[#111114]">
           <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-xs">
             <span className="font-semibold text-slate-600 dark:text-slate-300">
               {activeSkill === "listening" ? "Listening" : "Reading"} ({skillTests.length} ta test)
@@ -136,7 +136,7 @@ export function ModuleOverview({
                     "flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer",
                     isSelected
                       ? "bg-blue-600 text-white shadow-xs shadow-blue-600/20"
-                      : "border border-slate-200/80 bg-slate-50/70 text-slate-600 hover:border-blue-200 hover:bg-blue-50/40 hover:text-blue-700 dark:border-white/[0.08] dark:bg-[#151F32] dark:text-slate-300 dark:hover:border-blue-500/30"
+                      : "border border-slate-200/80 bg-slate-50/70 text-slate-600 hover:border-blue-200 hover:bg-blue-50/40 hover:text-blue-700 dark:border-white/[0.08] dark:bg-[#16161A] dark:text-slate-300 dark:hover:border-blue-500/30"
                   )}
                 >
                   <span

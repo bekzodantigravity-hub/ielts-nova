@@ -246,7 +246,7 @@ export function AuthScreen({ mode }: AuthScreenProps) {
         <div className="overflow-hidden rounded-3xl border border-slate-200/80 bg-slate-950/90 shadow-[0_24px_80px_rgba(0,0,0,0.65)] backdrop-blur-xl">
           <div className="bg-gradient-to-b from-zinc-100/70 via-transparent to-transparent px-6 pt-8 pb-5 text-center sm:px-8">
             <div className="mx-auto inline-flex flex-col items-center">
-              <div className="relative overflow-hidden rounded-2xl border border-slate-200/80 bg-[#0B1120] p-1 shadow-[0_0_50px_rgba(16,185,129,0.28)]">
+              <div className="relative overflow-hidden rounded-2xl border border-slate-200/80 bg-[#09090B] p-1 shadow-[0_0_50px_rgba(16,185,129,0.28)]">
                 <Image
                   src="/logo.png"
                   alt="IELTS Nova"

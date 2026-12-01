@@ -9,8 +9,6 @@ import {
   Layers,
   LayoutDashboard,
   Mic,
-  PanelLeftClose,
-  PanelLeftOpen,
   PenTool,
   Settings,
   X,
@@ -20,7 +18,6 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { BrandLogo } from "@/components/brand";
 import { AnimatedNumber } from "@/components/motion";
-import { ProgressBar } from "@/components/ui";
 import { DICT, type Lang } from "@/lib/i18n";
 import {
   type CustomPracticeSummary,
@@ -32,14 +29,12 @@ import { cn } from "@/lib/utils";
 
 interface SidebarProps {
   collapsed?: boolean;
-  onToggleCollapse?: () => void;
   isMobile?: boolean;
   onCloseMobile?: () => void;
 }
 
 export function Sidebar({
   collapsed = false,
-  onToggleCollapse,
   isMobile = false,
   onCloseMobile,
 }: SidebarProps) {
@@ -158,60 +153,44 @@ export function Sidebar({
       ? pathname === href
       : pathname === href || pathname.startsWith(`${href}/`);
 
-  return (
-    <div className="flex h-full flex-col overflow-hidden bg-white dark:bg-[#0F172A]">
-      {/* Brand Header (64px) */}
-      <div
-        className={cn(
-          "shrink-0 flex h-16 items-center border-b border-slate-200/80 px-5 dark:border-white/[0.08]",
-          compact ? "justify-center px-2" : "justify-between"
-        )}
-      >
-        <BrandLogo compact={compact} href="/dashboard" />
-        {!isMobile && !compact && onToggleCollapse && (
-          <button
-            type="button"
-            onClick={onToggleCollapse}
-            title={t.collapse}
-            className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700 dark:text-slate-500 dark:hover:bg-white/[0.06] dark:hover:text-slate-200 cursor-pointer"
-          >
-            <PanelLeftClose className="h-4 w-4" />
-          </button>
-        )}
-        {isMobile && onCloseMobile && (
-          <button
-            type="button"
-            onClick={onCloseMobile}
-            className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-white/[0.06] cursor-pointer"
-          >
-            <X className="h-4 w-4" />
-          </button>
-        )}
-      </div>
+  const dailyPct = Math.max(
+    0,
+    Math.min(
+      100,
+      state.profile.dailyGoal > 0
+        ? (streak.todayCount / state.profile.dailyGoal) * 100
+        : 0
+    )
+  );
 
-      {compact && !isMobile && onToggleCollapse && (
-        <div className="flex justify-center pt-3 shrink-0">
-          <button
-            type="button"
-            onClick={onToggleCollapse}
-            title={t.expand}
-            className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 transition-colors hover:border-blue-200 hover:text-blue-600 dark:border-white/10 dark:bg-[#151F32] dark:text-slate-300 cursor-pointer"
-          >
-            <PanelLeftOpen className="h-4 w-4" />
-          </button>
+  return (
+    <div className="flex h-full flex-col overflow-hidden bg-[#09090B] text-zinc-300">
+      {/* Mobile Drawer Header */}
+      {isMobile && (
+        <div className="flex h-[52px] shrink-0 items-center justify-between border-b border-white/[0.06] px-4">
+          <BrandLogo onDark href="/dashboard" />
+          {onCloseMobile && (
+            <button
+              type="button"
+              onClick={onCloseMobile}
+              className="flex h-7 w-7 items-center justify-center rounded-lg text-zinc-400 hover:bg-white/[0.06] hover:text-white cursor-pointer"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          )}
         </div>
       )}
 
       {/* Navigation Body */}
-      <div className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden overscroll-contain select-none px-3.5 py-5 space-y-6">
+      <div className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden overscroll-contain select-none px-2.5 pt-2 pb-4 space-y-5">
         {/* Primary Menu */}
         <div>
           {!compact && (
-            <div className="mb-2 px-3 text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-400 dark:text-slate-500">
+            <div className="mb-1.5 px-2.5 text-[11px] font-medium text-zinc-500">
               {t.menu}
             </div>
           )}
-          <nav className="space-y-1">
+          <nav className="space-y-0.5">
             {primaryNav.map((item) => {
               const active = isActive(item.href, item.exact);
               const Icon = item.icon;
@@ -222,36 +201,31 @@ export function Sidebar({
                   prefetch={true}
                   title={compact ? item.label : undefined}
                   className={cn(
-                    "group relative z-20 cursor-pointer flex items-center gap-3 rounded-xl px-3 py-2.5 text-[14px] transition-all duration-150",
+                    "group relative z-20 cursor-pointer flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13.5px] transition-colors duration-150",
                     compact && "justify-center px-2",
                     active
-                      ? "bg-blue-50 font-semibold text-blue-700 dark:bg-blue-500/15 dark:text-blue-400"
-                      : "font-medium text-slate-600 hover:bg-slate-100/80 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-white/[0.05] dark:hover:text-slate-100"
+                      ? "bg-[#1C1C21] font-medium text-white"
+                      : "font-normal text-zinc-400 hover:bg-white/[0.04] hover:text-zinc-200"
                   )}
                 >
-                  {active && (
-                    <span className="pointer-events-none absolute top-2 bottom-2 left-0 w-[3px] rounded-r-full bg-blue-600 dark:bg-blue-400" />
-                  )}
                   <Icon
                     className={cn(
-                      "pointer-events-none relative z-10 h-[18px] w-[18px] shrink-0 transition-colors",
+                      "pointer-events-none h-4 w-4 shrink-0 transition-colors",
                       active
-                        ? "text-blue-600 dark:text-blue-400"
-                        : "text-slate-400 group-hover:text-slate-600 dark:text-slate-500 dark:group-hover:text-slate-300"
+                        ? "text-white"
+                        : "text-zinc-500 group-hover:text-zinc-300"
                     )}
                   />
                   {!compact && (
                     <>
-                      <span className="pointer-events-none relative z-10 flex-1 truncate">
+                      <span className="pointer-events-none flex-1 truncate">
                         {item.label}
                       </span>
                       {item.count !== undefined && (
                         <span
                           className={cn(
-                            "pointer-events-none relative z-10 text-xs tabular-nums",
-                            active
-                              ? "font-semibold text-blue-600 dark:text-blue-400"
-                              : "text-slate-400 dark:text-slate-500"
+                            "pointer-events-none text-[11px] tabular-nums",
+                            active ? "text-zinc-300" : "text-zinc-500"
                           )}
                         >
                           {item.count}
@@ -268,11 +242,11 @@ export function Sidebar({
         {/* IELTS Modules */}
         <div>
           {!compact && (
-            <div className="mb-2 px-3 text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-400 dark:text-slate-500">
+            <div className="mb-1.5 px-2.5 text-[11px] font-medium text-zinc-500">
               {t.modules}
             </div>
           )}
-          <nav className="space-y-1">
+          <nav className="space-y-0.5">
             {moduleNav.map((item) => {
               const Icon = item.icon;
               if (!item.enabled) {
@@ -281,15 +255,15 @@ export function Sidebar({
                     key={item.label}
                     title={compact ? `${item.label} (${item.soonLabel})` : undefined}
                     className={cn(
-                      "flex items-center gap-3 rounded-xl px-3 py-2 text-[14px] text-slate-400 select-none dark:text-slate-600",
+                      "flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13.5px] text-zinc-600 select-none",
                       compact && "justify-center px-2"
                     )}
                   >
-                    <Icon className="h-[18px] w-[18px] shrink-0 opacity-50" />
+                    <Icon className="h-4 w-4 shrink-0 opacity-60" />
                     {!compact && (
                       <>
                         <span className="flex-1 truncate">{item.label}</span>
-                        <span className="text-[11px] font-medium text-slate-400 dark:text-slate-600">
+                        <span className="text-[10px] text-zinc-600">
                           {item.soonLabel}
                         </span>
                       </>
@@ -306,36 +280,31 @@ export function Sidebar({
                   prefetch={true}
                   title={compact ? item.label : undefined}
                   className={cn(
-                    "group relative z-20 cursor-pointer flex items-center gap-3 rounded-xl px-3 py-2 text-[14px] transition-all duration-150",
+                    "group relative z-20 cursor-pointer flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13.5px] transition-colors duration-150",
                     compact && "justify-center px-2",
                     active
-                      ? "bg-blue-50 font-semibold text-blue-700 dark:bg-blue-500/15 dark:text-blue-400"
-                      : "font-medium text-slate-600 hover:bg-slate-100/80 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-white/[0.05] dark:hover:text-slate-100"
+                      ? "bg-[#1C1C21] font-medium text-white"
+                      : "font-normal text-zinc-400 hover:bg-white/[0.04] hover:text-zinc-200"
                   )}
                 >
-                  {active && (
-                    <span className="pointer-events-none absolute top-2 bottom-2 left-0 w-[3px] rounded-r-full bg-blue-600 dark:bg-blue-400" />
-                  )}
                   <Icon
                     className={cn(
-                      "pointer-events-none relative z-10 h-[18px] w-[18px] shrink-0 transition-colors",
+                      "pointer-events-none h-4 w-4 shrink-0 transition-colors",
                       active
-                        ? "text-blue-600 dark:text-blue-400"
-                        : "text-slate-400 group-hover:text-slate-600 dark:text-slate-500 dark:group-hover:text-slate-300"
+                        ? "text-white"
+                        : "text-zinc-500 group-hover:text-zinc-300"
                     )}
                   />
                   {!compact && (
                     <>
-                      <span className="pointer-events-none relative z-10 flex-1 truncate">
+                      <span className="pointer-events-none flex-1 truncate">
                         {item.label}
                       </span>
                       {item.count !== undefined && (
                         <span
                           className={cn(
-                            "pointer-events-none relative z-10 text-xs tabular-nums",
-                            active
-                              ? "font-semibold text-blue-600 dark:text-blue-400"
-                              : "text-slate-400 dark:text-slate-500"
+                            "pointer-events-none text-[11px] tabular-nums",
+                            active ? "text-zinc-300" : "text-zinc-500"
                           )}
                         >
                           {item.count}
@@ -348,93 +317,85 @@ export function Sidebar({
             })}
           </nav>
         </div>
+      </div>
 
-        {/* Bottom Compact Activity Card + Settings */}
-        <div className="pt-4 border-t border-slate-200/80 dark:border-white/[0.08] space-y-2 pb-6">
-          {!compact ? (
-            <Link
-              href="/dashboard/streak"
-              prefetch={true}
-              className="relative z-20 block rounded-2xl border border-slate-200/80 bg-slate-50/80 p-3.5 transition-all duration-150 hover:border-blue-200 hover:bg-blue-50/40 dark:border-white/[0.08] dark:bg-white/[0.03] dark:hover:border-blue-500/30 cursor-pointer"
-            >
-              <div className="pointer-events-none flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200">
-                  <Flame
-                    className={cn(
-                      "h-3.5 w-3.5",
-                      streak.activeToday
-                        ? "text-blue-600 dark:text-blue-400"
-                        : "text-slate-400 dark:text-slate-500"
-                    )}
-                  />
-                  {t.dailyStreak}
-                </span>
-                <span className="text-xs font-medium tabular-nums text-slate-400 dark:text-slate-500">
-                  {streak.todayCount}/{state.profile.dailyGoal}
-                </span>
-              </div>
-
-              <div className="pointer-events-none mt-2 flex items-baseline justify-between">
-                <span className="text-base font-bold tabular-nums text-slate-900 dark:text-slate-50">
-                  <AnimatedNumber value={streak.current} />{" "}
-                  <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                    {t.days}
-                  </span>
-                </span>
-                {streak.activeToday && (
-                  <span className="text-[11px] font-medium text-blue-600 dark:text-blue-400">
-                    {t.active}
-                  </span>
-                )}
-              </div>
-
-              <div className="pointer-events-none">
-                <ProgressBar
-                  value={streak.todayCount}
-                  max={state.profile.dailyGoal}
-                  className="mt-2.5 h-1.5"
-                />
-              </div>
-            </Link>
-          ) : (
-            <Link
-              href="/dashboard/streak"
-              prefetch={true}
-              title={`${t.dailyStreak}: ${streak.current} ${t.days}`}
-              className="relative z-20 flex h-10 w-full items-center justify-center rounded-xl border border-slate-200/80 bg-slate-50 text-blue-600 hover:border-blue-200 dark:border-white/[0.08] dark:bg-white/[0.03] dark:text-blue-400 cursor-pointer"
-            >
-              <Flame className="pointer-events-none h-4 w-4" />
-            </Link>
-          )}
-
+      {/* Bottom Compact Daily Activity + Settings */}
+      <div className="shrink-0 space-y-1.5 border-t border-white/[0.06] px-2.5 py-3">
+        {!compact ? (
           <Link
-            href="/dashboard/settings"
+            href="/dashboard/streak"
             prefetch={true}
-            title={compact ? t.settings : undefined}
-            className={cn(
-              "relative z-20 cursor-pointer flex items-center gap-3 rounded-xl px-3 py-2.5 text-[14px] transition-all duration-150",
-              compact && "justify-center px-2",
-              isActive("/dashboard/settings")
-                ? "bg-blue-50 font-semibold text-blue-700 dark:bg-blue-500/15 dark:text-blue-400"
-                : "font-medium text-slate-600 hover:bg-slate-100/80 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-white/[0.05] dark:hover:text-slate-100"
-            )}
+            className="relative z-20 block rounded-xl border border-white/[0.06] bg-[#141417] p-3 transition-colors hover:border-white/[0.12] hover:bg-[#18181C] cursor-pointer"
           >
-            {isActive("/dashboard/settings") && (
-              <span className="pointer-events-none absolute top-2 bottom-2 left-0 w-[3px] rounded-r-full bg-blue-600 dark:bg-blue-400" />
-            )}
-            <Settings
-              className={cn(
-                "pointer-events-none relative z-10 h-[18px] w-[18px] shrink-0",
-                isActive("/dashboard/settings")
-                  ? "text-blue-600 dark:text-blue-400"
-                  : "text-slate-400 dark:text-slate-500"
+            <div className="pointer-events-none flex items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-300">
+                <Flame
+                  className={cn(
+                    "h-3.5 w-3.5",
+                    streak.activeToday ? "text-blue-400" : "text-zinc-500"
+                  )}
+                />
+                {t.dailyStreak}
+              </span>
+              <span className="text-[11px] tabular-nums text-zinc-500">
+                {streak.todayCount}/{state.profile.dailyGoal}
+              </span>
+            </div>
+
+            <div className="pointer-events-none mt-1.5 flex items-baseline justify-between">
+              <span className="text-sm font-semibold tabular-nums text-white">
+                <AnimatedNumber value={streak.current} />{" "}
+                <span className="text-xs font-normal text-zinc-500">
+                  {t.days}
+                </span>
+              </span>
+              {streak.activeToday && (
+                <span className="text-[10px] font-medium text-blue-400">
+                  {t.active}
+                </span>
               )}
-            />
-            {!compact && (
-              <span className="pointer-events-none relative z-10">{t.settings}</span>
-            )}
+            </div>
+
+            <div className="pointer-events-none mt-2 h-1 w-full overflow-hidden rounded-full bg-zinc-800">
+              <div
+                style={{ width: `${dailyPct}%` }}
+                className="h-full rounded-full bg-blue-500 transition-all duration-300"
+              />
+            </div>
           </Link>
-        </div>
+        ) : (
+          <Link
+            href="/dashboard/streak"
+            prefetch={true}
+            title={`${t.dailyStreak}: ${streak.current} ${t.days}`}
+            className="relative z-20 flex h-9 w-full items-center justify-center rounded-lg bg-[#141417] text-zinc-400 hover:bg-[#1C1C21] hover:text-white cursor-pointer"
+          >
+            <Flame className="pointer-events-none h-4 w-4" />
+          </Link>
+        )}
+
+        <Link
+          href="/dashboard/settings"
+          prefetch={true}
+          title={compact ? t.settings : undefined}
+          className={cn(
+            "relative z-20 cursor-pointer flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13.5px] transition-colors",
+            compact && "justify-center px-2",
+            isActive("/dashboard/settings")
+              ? "bg-[#1C1C21] font-medium text-white"
+              : "font-normal text-zinc-400 hover:bg-white/[0.04] hover:text-zinc-200"
+          )}
+        >
+          <Settings
+            className={cn(
+              "pointer-events-none h-4 w-4 shrink-0",
+              isActive("/dashboard/settings") ? "text-white" : "text-zinc-500"
+            )}
+          />
+          {!compact && (
+            <span className="pointer-events-none">{t.settings}</span>
+          )}
+        </Link>
       </div>
     </div>
   );

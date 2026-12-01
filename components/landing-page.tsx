@@ -256,7 +256,7 @@ export function LandingPage() {
   return (
     <div
       id="top"
-      className="min-h-screen bg-[#F8F9FB] text-slate-900 selection:bg-slate-100/80 dark:bg-white/[0.06] dark:bg-[#0B1120] dark:text-slate-50"
+      className="min-h-screen bg-[#F8F9FB] text-slate-900 selection:bg-slate-100/80 dark:bg-white/[0.06] dark:bg-[#09090B] dark:text-slate-50"
     >
       {/* Top Scroll Progress Bar */}
       <ScrollProgressBar />
@@ -290,7 +290,7 @@ export function LandingPage() {
           className={cn(
             "mx-auto flex items-center justify-between gap-2.5 transition-[padding,margin,background-color,border-color,box-shadow] duration-300",
             scrolled
-              ? "mt-3 max-w-5xl rounded-2xl border border-slate-200/80 bg-white/92 px-3.5 py-2.5 shadow-xl shadow-zinc-950/5 backdrop-blur-md sm:px-5 dark:border-white/[0.08] dark:bg-[#111827]/92 dark:shadow-black/45"
+              ? "mt-3 max-w-5xl rounded-2xl border border-slate-200/80 bg-white/92 px-3.5 py-2.5 shadow-xl shadow-zinc-950/5 backdrop-blur-md sm:px-5 dark:border-white/[0.08] dark:bg-[#111114]/92 dark:shadow-black/45"
               : "max-w-7xl border-b border-transparent py-4 sm:py-5"
           )}
         >
@@ -321,7 +321,7 @@ export function LandingPage() {
               transition={SPRING_TACTILE}
               onClick={() => actions.toggleTheme()}
               aria-label="Toggle theme"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200/80 bg-white text-slate-700 transition-colors hover:border-zinc-400 hover:text-slate-900 dark:border-white/[0.08] dark:bg-[#151F32] dark:text-slate-200 dark:hover:border-zinc-400 dark:hover:text-white cursor-pointer"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200/80 bg-white text-slate-700 transition-colors hover:border-zinc-400 hover:text-slate-900 dark:border-white/[0.08] dark:bg-[#16161A] dark:text-slate-200 dark:hover:border-zinc-400 dark:hover:text-white cursor-pointer"
             >
               <AnimatePresence mode="wait" initial={false}>
                 {state.theme === "dark" ? (
@@ -353,7 +353,7 @@ export function LandingPage() {
                 <Link
                   href="/dashboard"
                   title={`${sessionUser.name} (${sessionUser.email})`}
-                  className="flex items-center gap-2 rounded-full border border-slate-200/80 bg-slate-50/80 px-2.5 py-1 transition-all hover:bg-slate-100/80 dark:border-white/[0.08] dark:bg-[#151F32] dark:hover:border-zinc-400"
+                  className="flex items-center gap-2 rounded-full border border-slate-200/80 bg-slate-50/80 px-2.5 py-1 transition-all hover:bg-slate-100/80 dark:border-white/[0.08] dark:bg-[#16161A] dark:hover:border-zinc-400"
                 >
                   {sessionUser.picture &&
                   !sessionUser.picture.includes("backgroundColor=059669") ? (
@@ -397,7 +397,7 @@ export function LandingPage() {
                     setAuthTab("login");
                     setAuthOpen(true);
                   }}
-                  className="inline-flex items-center rounded-full border border-slate-200/80 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 transition-colors hover:border-zinc-400 hover:text-slate-900 sm:px-4 sm:py-2.5 sm:text-sm dark:border-white/[0.08] dark:bg-[#151F32] dark:text-slate-200 cursor-pointer"
+                  className="inline-flex items-center rounded-full border border-slate-200/80 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 transition-colors hover:border-zinc-400 hover:text-slate-900 sm:px-4 sm:py-2.5 sm:text-sm dark:border-white/[0.08] dark:bg-[#16161A] dark:text-slate-200 cursor-pointer"
                 >
                   Kirish
                 </button>
@@ -486,7 +486,7 @@ export function LandingPage() {
                 whileHover={{ y: -2, scale: 1.015 }}
                 whileTap={{ y: 1, scale: 0.97 }}
                 transition={SPRING_TACTILE}
-                className="inline-flex items-center gap-2 rounded-full border border-slate-200/80 bg-white px-6 py-3.5 text-sm font-semibold text-slate-900 shadow-2xs transition-colors hover:border-zinc-400 hover:bg-slate-50/80 sm:text-base dark:border-white/[0.08] dark:bg-[#111827] dark:text-slate-100 dark:hover:border-zinc-400"
+                className="inline-flex items-center gap-2 rounded-full border border-slate-200/80 bg-white px-6 py-3.5 text-sm font-semibold text-slate-900 shadow-2xs transition-colors hover:border-zinc-400 hover:bg-slate-50/80 sm:text-base dark:border-white/[0.08] dark:bg-[#111114] dark:text-slate-100 dark:hover:border-zinc-400"
               >
                 <Calculator className="h-4 w-4 text-blue-600 dark:text-blue-400" />
                 <span>{t.secondaryCta}</span>
@@ -498,7 +498,7 @@ export function LandingPage() {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ ...SPRING_SNAPPY, delay: 0.44 }}
-              className="mt-10 grid grid-cols-3 gap-4 rounded-2xl border border-slate-200/80 bg-white/85 px-4 py-4 shadow-sm backdrop-blur-xs dark:border-white/[0.08] dark:bg-[#111827]/85"
+              className="mt-10 grid grid-cols-3 gap-4 rounded-2xl border border-slate-200/80 bg-white/85 px-4 py-4 shadow-sm backdrop-blur-xs dark:border-white/[0.08] dark:bg-[#111114]/85"
             >
               <div>
                 <div className="tabular-nums text-xl font-extrabold text-slate-900 sm:text-2xl dark:text-slate-50">
@@ -608,7 +608,7 @@ export function LandingPage() {
 
           <ScrollReveal direction="right" className="lg:col-span-7">
             <ParallaxShowcase offset={18}>
-              <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xl shadow-zinc-950/5 sm:p-6 dark:border-white/[0.08] dark:bg-[#111827] dark:shadow-black/40">
+              <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xl shadow-zinc-950/5 sm:p-6 dark:border-white/[0.08] dark:bg-[#111114] dark:shadow-black/40">
                 <div className="mb-4 flex items-center justify-between border-b border-slate-200/80 pb-3 dark:border-white/[0.08]">
                   <div>
                     <div className="text-sm font-extrabold text-slate-900 dark:text-slate-100">
@@ -707,7 +707,7 @@ export function LandingPage() {
 
           <ScrollReveal direction="right" className="space-y-4 lg:col-span-7">
             <ParallaxShowcase offset={18}>
-              <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xl shadow-zinc-950/5 sm:p-6 dark:border-white/[0.08] dark:bg-[#111827] dark:shadow-black/40">
+              <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xl shadow-zinc-950/5 sm:p-6 dark:border-white/[0.08] dark:bg-[#111114] dark:shadow-black/40">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/80 pb-3 dark:border-white/[0.08]">
                   <div className="flex items-center gap-2">
                     <Badge tone="dark" mono>
@@ -748,7 +748,7 @@ export function LandingPage() {
                       key={r.q}
                       whileHover={{ x: 3 }}
                       transition={SPRING_TACTILE}
-                      className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200/80 bg-slate-50/80 px-3.5 py-2.5 text-xs transition-colors hover:border-zinc-400 dark:border-white/[0.08] dark:bg-[#151F32]"
+                      className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200/80 bg-slate-50/80 px-3.5 py-2.5 text-xs transition-colors hover:border-zinc-400 dark:border-white/[0.08] dark:bg-[#16161A]"
                     >
                       <div className="flex items-center gap-3">
                         <span
@@ -785,7 +785,7 @@ export function LandingPage() {
                   ].map((sec) => (
                     <div
                       key={sec.label}
-                      className="rounded-xl border border-slate-200/80 bg-slate-50/80 p-3 dark:border-white/[0.08] dark:bg-[#151F32]"
+                      className="rounded-xl border border-slate-200/80 bg-slate-50/80 p-3 dark:border-white/[0.08] dark:bg-[#16161A]"
                     >
                       <div className="flex items-center justify-between text-[11px] font-semibold">
                         <span className="text-slate-700 dark:text-slate-300">
@@ -830,7 +830,7 @@ export function LandingPage() {
           </ScrollReveal>
 
           <ScrollReveal delay={0.08} className="mt-12">
-            <div className="grid grid-cols-1 gap-6 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xl shadow-zinc-950/5 sm:p-8 lg:grid-cols-12 dark:border-white/[0.08] dark:bg-[#111827]">
+            <div className="grid grid-cols-1 gap-6 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xl shadow-zinc-950/5 sm:p-8 lg:grid-cols-12 dark:border-white/[0.08] dark:bg-[#111114]">
               {/* Sliders Column */}
               <div className="space-y-6 lg:col-span-7">
                 {/* Listening Raw */}
@@ -921,7 +921,7 @@ export function LandingPage() {
               </div>
 
               {/* Overall Band Result Display (Emerald Executive Card in Light Mode, Deep Emerald-Obsidian in Dark Mode) */}
-              <div className="flex flex-col items-center justify-between rounded-2xl border border-slate-200/80 bg-gradient-to-br from-[#0F172A] via-[#132247] to-[#1E3A8A] p-7 text-center text-white shadow-xl shadow-zinc-950/5 lg:col-span-5 dark:border-white/10 dark:from-[#0F172A] dark:via-[#132247] dark:to-[#1E3A8A] dark:shadow-black/40">
+              <div className="flex flex-col items-center justify-between rounded-2xl border border-slate-200/80 bg-gradient-to-br from-[#09090B] via-[#132247] to-[#1E3A8A] p-7 text-center text-white shadow-xl shadow-zinc-950/5 lg:col-span-5 dark:border-white/10 dark:from-[#09090B] dark:via-[#132247] dark:to-[#1E3A8A] dark:shadow-black/40">
                 <div className="tabular-nums text-[11px] font-bold uppercase tracking-widest text-zinc-300 dark:text-slate-100">
                   {t.calcOverallLabel}
                 </div>
@@ -1040,7 +1040,7 @@ export function LandingPage() {
                   <Link
                     href="/dashboard"
                     prefetch={true}
-                    className="mt-6 inline-flex w-full items-center justify-center rounded-xl border border-slate-200/80 bg-slate-50/80 py-3 text-sm font-bold text-slate-900 transition-colors hover:border-zinc-400 hover:bg-slate-100/80 dark:border-white/[0.08] dark:bg-[#151F32] dark:text-slate-100 dark:hover:bg-zinc-800 cursor-pointer"
+                    className="mt-6 inline-flex w-full items-center justify-center rounded-xl border border-slate-200/80 bg-slate-50/80 py-3 text-sm font-bold text-slate-900 transition-colors hover:border-zinc-400 hover:bg-slate-100/80 dark:border-white/[0.08] dark:bg-[#16161A] dark:text-slate-100 dark:hover:bg-zinc-800 cursor-pointer"
                   >
                     <span>{t.planFreeCta}</span>
                   </Link>
@@ -1067,7 +1067,7 @@ export function LandingPage() {
               <motion.div
                 whileHover={{ y: -6 }}
                 transition={SPRING_SNAPPY}
-                className="nova-spotlight relative flex h-full flex-col justify-between rounded-2xl border-2 border-slate-200/80 bg-white p-7 shadow-xl shadow-zinc-950/5 dark:border-white/10 dark:bg-[#111827] dark:shadow-zinc-950/5"
+                className="nova-spotlight relative flex h-full flex-col justify-between rounded-2xl border-2 border-slate-200/80 bg-white p-7 shadow-xl shadow-zinc-950/5 dark:border-white/10 dark:bg-[#111114] dark:shadow-zinc-950/5"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
@@ -1148,7 +1148,7 @@ export function LandingPage() {
                   <Link
                     href="/dashboard"
                     prefetch={true}
-                    className="mt-6 inline-flex w-full items-center justify-center rounded-xl border border-slate-200/80 bg-slate-50/80 py-3 text-sm font-bold text-slate-900 transition-colors hover:border-zinc-400 hover:bg-slate-100/80 dark:border-white/[0.08] dark:bg-[#151F32] dark:text-slate-100 dark:hover:bg-zinc-800 cursor-pointer"
+                    className="mt-6 inline-flex w-full items-center justify-center rounded-xl border border-slate-200/80 bg-slate-50/80 py-3 text-sm font-bold text-slate-900 transition-colors hover:border-zinc-400 hover:bg-slate-100/80 dark:border-white/[0.08] dark:bg-[#16161A] dark:text-slate-100 dark:hover:bg-zinc-800 cursor-pointer"
                   >
                     <span>{t.planEliteCta}</span>
                   </Link>
@@ -1185,7 +1185,7 @@ export function LandingPage() {
       <section className="py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <ScrollReveal direction="scale">
-            <div className="relative overflow-hidden rounded-3xl border border-slate-200/80 bg-gradient-to-br from-[#0F172A] via-[#132247] to-[#1E3A8A] px-6 py-12 text-center text-white shadow-2xl shadow-zinc-950/5 sm:px-12 sm:py-16 dark:border-white/10 dark:from-[#121B17] dark:via-[#0E1412] dark:to-[#0A0E0C] dark:shadow-black/50">
+            <div className="relative overflow-hidden rounded-3xl border border-slate-200/80 bg-gradient-to-br from-[#09090B] via-[#132247] to-[#1E3A8A] px-6 py-12 text-center text-white shadow-2xl shadow-zinc-950/5 sm:px-12 sm:py-16 dark:border-white/10 dark:from-[#121B17] dark:via-[#0E1412] dark:to-[#0A0E0C] dark:shadow-black/50">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -top-24 left-1/2 h-56 w-96 -translate-x-1/2 rounded-full bg-white/20 blur-3xl dark:bg-white/[0.06]"

@@ -102,7 +102,7 @@ export default function GoogleOAuthCallbackPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#F8F9FB] p-6 dark:bg-[#0B1120]">
+    <div className="flex min-h-screen items-center justify-center bg-[#F8F9FB] p-6 dark:bg-[#09090B]">
       <Card className="w-full max-w-md p-6 text-center">
         {error ? (
           <div className="space-y-4">
