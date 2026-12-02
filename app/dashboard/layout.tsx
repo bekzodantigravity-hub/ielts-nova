@@ -263,28 +263,31 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
           </button>
         </div>
 
-        {/* Center: Pill Search / Quick-Jump (⌘K) */}
-        <div className="flex flex-1 justify-center px-2">
+        {/* Center: Pill Search / Quick-Jump (⌘K) — compact icon on phones so Admin/Avatar never clip */}
+        <div className="flex min-w-0 flex-1 justify-end px-1 md:justify-center md:px-2">
           <button
             type="button"
             onClick={() => {
               setCmdQuery("");
               setCmdOpen(true);
             }}
-            className="flex h-8 w-full max-w-[420px] items-center justify-between gap-2 rounded-full border border-[#CFC3A9] bg-[#F3EDE0] px-3.5 text-xs text-[#786D5B] shadow-2xs transition-colors hover:border-[#B45309]/50 hover:text-[#1E1A14] dark:border-[#2A4263] dark:bg-[#091322] dark:text-[#8BA0BD] dark:shadow-none dark:hover:border-[#3B82F6]/60 dark:hover:text-[#F8FAFC] cursor-pointer"
+            aria-label="Qidirish"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#CFC3A9] bg-[#F3EDE0] text-[#786D5B] shadow-2xs transition-colors hover:border-[#B45309]/50 hover:text-[#1E1A14] md:w-full md:max-w-[420px] md:justify-between md:gap-2 md:rounded-full md:px-3.5 md:text-xs dark:border-[#2A4263] dark:bg-[#091322] dark:text-[#8BA0BD] dark:shadow-none dark:hover:border-[#3B82F6]/60 dark:hover:text-[#F8FAFC] cursor-pointer"
           >
-            <span className="inline-flex items-center gap-2 truncate pointer-events-none">
+            <span className="inline-flex min-w-0 items-center gap-2 truncate pointer-events-none">
               <Search className="h-3.5 w-3.5 shrink-0 opacity-75" />
-              <span className="truncate">Qidirish yoki tezkor o&apos;tish...</span>
+              <span className="hidden truncate md:inline">
+                Qidirish yoki tezkor o&apos;tish...
+              </span>
             </span>
-            <kbd className="pointer-events-none hidden shrink-0 rounded bg-[#E6DEC8] px-1.5 py-0.5 font-sans text-[10px] font-medium text-[#4A4235] sm:inline-block dark:bg-[#13233A] dark:text-[#CBD5E1]">
+            <kbd className="pointer-events-none hidden shrink-0 rounded bg-[#E6DEC8] px-1.5 py-0.5 font-sans text-[10px] font-medium text-[#4A4235] md:inline-block dark:bg-[#13233A] dark:text-[#CBD5E1]">
               ⌘K
             </kbd>
           </button>
         </div>
 
         {/* Right: Admin Panel + Theme Toggle + Circular Avatar + Sign Out */}
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           {showAdminLink && (
             <Link
               href="/admin"
