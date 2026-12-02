@@ -17,6 +17,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import {
+  clearAdminSession,
   getLocalAdminUsers,
   saveAdminSession,
   upsertLocalAdminUser,
@@ -113,6 +114,8 @@ export function AuthScreen({ mode }: AuthScreenProps) {
 
       if (data.isAdmin) {
         saveAdminSession(trimmedEmail, trimmedPass);
+      } else {
+        clearAdminSession();
       }
       upsertLocalAdminUser({
         id: data.user.sub,
@@ -126,7 +129,7 @@ export function AuthScreen({ mode }: AuthScreenProps) {
       });
 
       actions.setAuthUser(data.user);
-      router.push(data.isAdmin ? "/admin" : "/dashboard");
+      router.push("/dashboard");
       router.refresh();
     } catch (err: unknown) {
       clearTimeout(timeoutId);

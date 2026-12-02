@@ -39,19 +39,13 @@ import {
   clearAdminSession,
   deleteLocalAdminUser,
   getLocalAdminUsers,
-  getSavedAdminSession,
   mergeServerAndLocalUsers,
   type PlanType,
-  saveAdminSession,
   upsertLocalAdminUser,
 } from "@/lib/admin-local-store";
 import {
   ADMIN_SESSION_COOKIE_NAME,
-  getAdminDisplayName,
   isAdminEmail,
-  SESSION_TTL_SECONDS,
-  signAdminToken,
-  verifyAdminCredentials,
 } from "@/lib/auth-token";
 import { actions, useAppState } from "@/lib/store";
 import { cn } from "@/lib/utils";
@@ -100,7 +94,7 @@ export default function AdminPanelPage() {
   const [users, setUsers] = useState<AdminUserRow[]>([]);
   const [loadingUsers, setLoadingUsers] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
-  const [planFilter, setPlanFilter] = useState<"all" | PlanType>("all");
+  const [planFilter, setPlanFilter] = useState<"all" | PlanType | "admin">("all");
   const [showAllPasswords, setShowAllPasswords] = useState(true);
   const [visiblePassMap, setVisiblePassMap] = useState<Record<string, boolean>>({});
   const [updatingEmail, setUpdatingEmail] = useState<string | null>(null);
@@ -115,6 +109,7 @@ export default function AdminPanelPage() {
   const [formPassword, setFormPassword] = useState("");
   const [formPhone, setFormPhone] = useState("");
   const [formPlan, setFormPlan] = useState<PlanType>("free");
+  const [formRole, setFormRole] = useState<"user" | "admin">("user");
   const [formTargetBand, setFormTargetBand] = useState<number>(7.5);
   const [modalSaving, setModalSaving] = useState(false);
   const [modalError, setModalError] = useState<string | null>(null);
@@ -157,48 +152,22 @@ export default function AdminPanelPage() {
     }
   }, []);
 
-  // Verify admin session on load
+  // Verify admin session on load (1-click automatic access for ANY logged-in user with Admin role)
   useEffect(() => {
     let cancelled = false;
     (async () => {
       try {
-        const saved = getSavedAdminSession();
-        if (saved && (await isAdminEmail(saved.email))) {
-          if (cancelled) return;
-          upsertLocalAdminUser({
-            email: saved.email,
-            password: saved.password || "",
-            name: "Bekzod (Admin)",
-            plan: "elite",
-            role: "admin",
-            targetBand: 8.5,
-          });
-          setAuthenticated(true);
-          setAdminEmail(saved.email);
-          setUsers(getLocalAdminUsers());
-          setCheckingAuth(false);
-          void fetchUsers();
-          return;
-        }
-
-        const res = await fetchWithTimeout("/api/admin/session", {}, 2500);
+        const res = await fetchWithTimeout("/api/admin/session", {}, 4000);
         const data = (await res.json()) as {
           authenticated?: boolean;
-          admin?: { email: string } | null;
+          admin?: { email: string; name?: string; role?: "admin" } | null;
         };
         if (!cancelled && data.authenticated && data.admin) {
-          saveAdminSession(data.admin.email);
-          upsertLocalAdminUser({
-            email: data.admin.email,
-            name: "Bekzod (Admin)",
-            plan: "elite",
-            role: "admin",
-            targetBand: 8.5,
-          });
           setAuthenticated(true);
           setAdminEmail(data.admin.email);
           void fetchUsers();
         } else if (!cancelled) {
+          clearAdminSession();
           setAuthenticated(false);
         }
       } catch {
@@ -228,66 +197,33 @@ export default function AdminPanelPage() {
         throw new Error("Login va parolni kiriting.");
       }
 
-      const isLocalValid = await verifyAdminCredentials(cleanLogin, cleanPass);
-      let serverAccepted = false;
-      let serverEmail = "";
-      let serverRejectMsg = "";
+      const res = await fetchWithTimeout(
+        "/api/admin/login",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            email: cleanLogin,
+            password: cleanPass,
+          }),
+        },
+        6000
+      );
+      const data = (await res.json().catch(() => ({}))) as {
+        ok?: boolean;
+        admin?: { email: string; name: string };
+        error?: string;
+      };
 
-      try {
-        const res = await fetchWithTimeout(
-          "/api/admin/login",
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              email: cleanLogin,
-              password: cleanPass,
-            }),
-          },
-          3000
+      if (!res.ok || !data.ok || !data.admin) {
+        throw new Error(
+          data.error ||
+            "Login yoki parol noto'g'ri, yoki bu hisobda Admin huquqi yo'q!"
         );
-        const data = (await res.json().catch(() => ({}))) as {
-          ok?: boolean;
-          admin?: { email: string; name: string };
-          error?: string;
-        };
-        if (res.ok && data.ok) {
-          serverAccepted = true;
-          serverEmail = data.admin?.email || cleanLogin;
-        } else {
-          serverRejectMsg = data.error || "Login yoki parol noto'g'ri!";
-        }
-      } catch {
-        // Network / Webview fetch error — fall back cleanly to cryptographic verification
       }
 
-      if (!serverAccepted && !isLocalValid) {
-        throw new Error(serverRejectMsg || "Login yoki parol noto'g'ri!");
-      }
-
-      const resolvedEmail =
-        serverEmail ||
-        (cleanLogin.includes("@") ? cleanLogin : "admin@ieltsnova.uz");
-
-      try {
-        const clientAdminToken = await signAdminToken(resolvedEmail);
-        document.cookie = `${ADMIN_SESSION_COOKIE_NAME}=${clientAdminToken}; path=/; max-age=${SESSION_TTL_SECONDS}; SameSite=Lax`;
-      } catch {}
-
-      saveAdminSession(resolvedEmail, cleanPass);
-      const displayAdminName = await getAdminDisplayName(resolvedEmail);
-      const seeded = upsertLocalAdminUser({
-        email: resolvedEmail,
-        password: cleanPass,
-        name: displayAdminName,
-        plan: "elite",
-        role: "admin",
-        targetBand: 8.5,
-      });
-
-      setUsers(seeded);
       setAuthenticated(true);
-      setAdminEmail(resolvedEmail);
+      setAdminEmail(data.admin.email);
       setLoginPassword("");
       await fetchUsers();
     } catch (err) {
@@ -295,7 +231,7 @@ export default function AdminPanelPage() {
         err instanceof Error ? err.message : "Login yoki parol noto'g'ri!";
       setLoginError(
         rawMsg.toLowerCase().includes("fetch")
-          ? "Login yoki parol noto'g'ri!"
+          ? "Server bilan aloqa uzildi. Qaytadan urinib ko'ring."
           : rawMsg
       );
     } finally {
@@ -317,6 +253,7 @@ export default function AdminPanelPage() {
 
   // Instant 1-click plan update
   const handleQuickPlanChange = async (userEmail: string, nextPlan: PlanType) => {
+    const targetUser = users.find((x) => x.email === userEmail);
     setUpdatingEmail(userEmail);
     try {
       const nextList = upsertLocalAdminUser({
@@ -333,6 +270,10 @@ export default function AdminPanelPage() {
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
               originalEmail: userEmail,
+              name: targetUser?.name,
+              password: targetUser?.password || undefined,
+              phone: targetUser?.phone || undefined,
+              role: targetUser?.role,
               plan: nextPlan,
             }),
           },
@@ -354,6 +295,61 @@ export default function AdminPanelPage() {
     }
   };
 
+  // Instant 1-click Admin role toggle (right next to Free / Pro / Elite)
+  const handleToggleAdminRole = async (u: AdminUserRow) => {
+    if (u.isPrimaryAdmin || (await isAdminEmail(u.email))) {
+      showToast("err", "Asosiy admin huquqini olib tashlab bo'lmaydi.");
+      return;
+    }
+    const nextRole: "user" | "admin" = u.role === "admin" ? "user" : "admin";
+    setUpdatingEmail(u.email);
+    try {
+      const res = await fetchWithTimeout(
+        "/api/admin/users",
+        {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            originalEmail: u.email,
+            name: u.name,
+            password: u.password || undefined,
+            phone: u.phone || undefined,
+            plan: u.plan,
+            role: nextRole,
+          }),
+        },
+        4000
+      );
+      const data = (await res.json().catch(() => ({}))) as {
+        ok?: boolean;
+        error?: string;
+      };
+      if (!res.ok || !data.ok) {
+        throw new Error(data.error || "Admin huquqini yangilab bo'lmadi.");
+      }
+
+      const nextList = upsertLocalAdminUser({
+        email: u.email,
+        role: nextRole,
+      });
+      setUsers(nextList);
+
+      showToast(
+        "ok",
+        nextRole === "admin"
+          ? `${u.email} ga ADMIN huquqi berildi! Endi o'z login-paroli bilan Admin Panelga to'g'ridan-to'g'ri kira oladi.`
+          : `${u.email} dan ADMIN huquqi olib tashlandi.`
+      );
+    } catch (err) {
+      showToast(
+        "err",
+        err instanceof Error ? err.message : "Huquqni yangilashda xatolik."
+      );
+    } finally {
+      setUpdatingEmail(null);
+    }
+  };
+
   const openCreateModal = () => {
     setModalMode("create");
     setEditOriginalEmail("");
@@ -362,6 +358,7 @@ export default function AdminPanelPage() {
     setFormPassword("");
     setFormPhone("+998 ");
     setFormPlan("free");
+    setFormRole("user");
     setFormTargetBand(7.5);
     setModalError(null);
   };
@@ -374,6 +371,7 @@ export default function AdminPanelPage() {
     setFormPassword(u.password || "");
     setFormPhone(u.phone || "");
     setFormPlan(u.plan);
+    setFormRole(u.role === "admin" ? "admin" : "user");
     setFormTargetBand(u.targetBand || 7.5);
     setModalError(null);
   };
@@ -399,9 +397,37 @@ export default function AdminPanelPage() {
         throw new Error("Parol kamida 4 ta belgidan iborat bo'lsin.");
       }
 
-      const role = (await isAdminEmail(cleanEmail)) ? "admin" : "user";
+      const role: "user" | "admin" =
+        (await isAdminEmail(cleanEmail)) || formRole === "admin"
+          ? "admin"
+          : "user";
 
       if (modalMode === "create") {
+        const res = await fetchWithTimeout(
+          "/api/admin/users",
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              name: cleanName,
+              email: cleanEmail,
+              password: cleanPassword,
+              phone: cleanPhone,
+              plan: formPlan,
+              role,
+              targetBand: formTargetBand,
+            }),
+          },
+          4000
+        );
+        const data = (await res.json().catch(() => ({}))) as {
+          ok?: boolean;
+          error?: string;
+        };
+        if (!res.ok || !data.ok) {
+          throw new Error(data.error || "Yangi foydalanuvchi yaratib bo'lmadi.");
+        }
+
         const nextList = upsertLocalAdminUser({
           name: cleanName,
           email: cleanEmail,
@@ -413,27 +439,34 @@ export default function AdminPanelPage() {
         });
         setUsers(nextList);
 
-        try {
-          await fetchWithTimeout(
-            "/api/admin/users",
-            {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                name: cleanName,
-                email: cleanEmail,
-                password: cleanPassword,
-                phone: cleanPhone,
-                plan: formPlan,
-                targetBand: formTargetBand,
-              }),
-            },
-            3000
-          );
-        } catch {}
-
         showToast("ok", "Yangi foydalanuvchi muvaffaqiyatli qo'shildi!");
       } else if (modalMode === "edit") {
+        const res = await fetchWithTimeout(
+          "/api/admin/users",
+          {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              originalEmail: editOriginalEmail,
+              name: cleanName,
+              email: cleanEmail,
+              password: cleanPassword,
+              phone: cleanPhone,
+              plan: formPlan,
+              role,
+              targetBand: formTargetBand,
+            }),
+          },
+          4000
+        );
+        const data = (await res.json().catch(() => ({}))) as {
+          ok?: boolean;
+          error?: string;
+        };
+        if (!res.ok || !data.ok) {
+          throw new Error(data.error || "Foydalanuvchini yangilab bo'lmadi.");
+        }
+
         const nextList = upsertLocalAdminUser(
           {
             name: cleanName,
@@ -447,26 +480,6 @@ export default function AdminPanelPage() {
           editOriginalEmail
         );
         setUsers(nextList);
-
-        try {
-          await fetchWithTimeout(
-            "/api/admin/users",
-            {
-              method: "PATCH",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                originalEmail: editOriginalEmail,
-                name: cleanName,
-                email: cleanEmail,
-                password: cleanPassword,
-                phone: cleanPhone,
-                plan: formPlan,
-                targetBand: formTargetBand,
-              }),
-            },
-            3000
-          );
-        } catch {}
 
         showToast("ok", "Foydalanuvchi ma'lumotlari saqlandi!");
       }
@@ -515,7 +528,14 @@ export default function AdminPanelPage() {
   const filteredUsers = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return users.filter((u) => {
-      if (planFilter !== "all" && u.plan !== planFilter) return false;
+      if (planFilter === "admin" && u.role !== "admin") return false;
+      if (
+        planFilter !== "all" &&
+        planFilter !== "admin" &&
+        u.plan !== planFilter
+      ) {
+        return false;
+      }
       if (!q) return true;
       return (
         u.name.toLowerCase().includes(q) ||
@@ -529,12 +549,14 @@ export default function AdminPanelPage() {
     let free = 0;
     let pro = 0;
     let elite = 0;
+    let admins = 0;
     for (const u of users) {
       if (u.plan === "pro") pro += 1;
       else if (u.plan === "elite") elite += 1;
       else free += 1;
+      if (u.role === "admin") admins += 1;
     }
-    return { total: users.length, free, pro, elite };
+    return { total: users.length, free, pro, elite, admins };
   }, [users]);
 
   if (checkingAuth) {
@@ -849,7 +871,7 @@ export default function AdminPanelPage() {
         </div>
 
         {/* KPI Cards */}
-        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-4 lg:grid-cols-5">
           <div className="rounded-2xl border border-[#DCD2BC] bg-[#F8F4EA] p-4 shadow-2xs dark:border-[#243B5A] dark:bg-[#0D1B2E]">
             <div className="flex items-center justify-between text-xs font-semibold text-[#786D5B] dark:text-[#8BA0BD]">
               <span>Jami foydalanuvchilar</span>
@@ -892,6 +914,19 @@ export default function AdminPanelPage() {
               {stats.elite}
             </div>
           </div>
+
+          <div className="rounded-2xl border border-emerald-600/30 bg-emerald-500/10 p-4 shadow-2xs dark:border-emerald-500/30 dark:bg-emerald-500/10">
+            <div className="flex items-center justify-between text-xs font-semibold text-emerald-800 dark:text-emerald-300">
+              <span>Adminlar</span>
+              <ShieldCheck className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+            </div>
+            <div
+              data-testid="admin-stat-admins"
+              className="mt-2 font-mono text-3xl font-black text-emerald-700 dark:text-emerald-400"
+            >
+              {stats.admins}
+            </div>
+          </div>
         </div>
 
         {/* Search + Filters Bar */}
@@ -909,7 +944,7 @@ export default function AdminPanelPage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            {(["all", "free", "pro", "elite"] as const).map((p) => (
+            {(["all", "free", "pro", "elite", "admin"] as const).map((p) => (
               <button
                 key={p}
                 type="button"
@@ -917,11 +952,13 @@ export default function AdminPanelPage() {
                 className={cn(
                   "rounded-xl px-3 py-1.5 font-mono text-xs font-bold uppercase transition-colors cursor-pointer",
                   planFilter === p
-                    ? "bg-[#B45309] text-white dark:bg-[#2563EB] dark:text-white text-white shadow-xs"
+                    ? p === "admin"
+                      ? "bg-emerald-600 text-white shadow-xs"
+                      : "bg-[#B45309] text-white dark:bg-[#2563EB] dark:text-white shadow-xs"
                     : "border border-[#DCD2BC] bg-[#F8F4EA] text-[#4A4235] hover:border-zinc-400 dark:border-[#243B5A] dark:bg-[#13233A] dark:text-[#8BA0BD]"
                 )}
               >
-                {p === "all" ? "Barchasi" : p}
+                {p === "all" ? "Barchasi" : p === "admin" ? "Adminlar" : p}
               </button>
             ))}
 
@@ -949,7 +986,7 @@ export default function AdminPanelPage() {
                   <th className="py-3.5 pr-3 pl-5">Foydalanuvchi</th>
                   <th className="px-4 py-3.5">Email &amp; Parol</th>
                   <th className="px-4 py-3.5">Telefon raqam</th>
-                  <th className="px-4 py-3.5">Paket (Sozlash)</th>
+                  <th className="px-4 py-3.5">Paket &amp; Admin Huquqi</th>
                   <th className="px-4 py-3.5">Sana</th>
                   <th className="py-3.5 pr-5 pl-3 text-right">Amallar</th>
                 </tr>
@@ -1052,9 +1089,9 @@ export default function AdminPanelPage() {
                           )}
                         </td>
 
-                        {/* Instant Package Switcher */}
+                        {/* Instant Package + Admin Role Switcher */}
                         <td className="px-4 py-4 align-top">
-                          <div className="inline-flex rounded-xl border border-[#DCD2BC] bg-[#F3EDE0] p-0.5 dark:border-[#243B5A] dark:bg-[#13233A]">
+                          <div className="inline-flex flex-wrap items-center gap-1 rounded-xl border border-[#DCD2BC] bg-[#F3EDE0] p-0.5 dark:border-[#243B5A] dark:bg-[#13233A]">
                             {PLANS.map((p) => {
                               const active = u.plan === p;
                               return (
@@ -1072,8 +1109,8 @@ export default function AdminPanelPage() {
                                       ? p === "elite"
                                         ? "bg-amber-500 text-white shadow-xs"
                                         : p === "pro"
-                                          ? "bg-[#B45309] text-white dark:bg-[#2563EB] dark:text-white text-white shadow-xs"
-                                          : "bg-zinc-800 text-white dark:bg-zinc-200 dark:text-[#F8FAFC]"
+                                          ? "bg-[#B45309] text-white dark:bg-[#2563EB] dark:text-white shadow-xs"
+                                          : "bg-zinc-800 text-white dark:bg-slate-200 dark:text-[#0A1525]"
                                       : "text-[#786D5B] hover:text-[#1E1A14] dark:text-[#8BA0BD] dark:hover:text-zinc-100"
                                   )}
                                 >
@@ -1081,6 +1118,31 @@ export default function AdminPanelPage() {
                                 </button>
                               );
                             })}
+
+                            <span className="mx-0.5 h-4 w-px bg-[#CFC3A9] dark:bg-[#243B5A]" />
+
+                            <button
+                              type="button"
+                              data-testid={`role-btn-${u.email}-admin`}
+                              disabled={isBusy || Boolean(u.isPrimaryAdmin)}
+                              onClick={() => void handleToggleAdminRole(u)}
+                              title={
+                                u.isPrimaryAdmin
+                                  ? "Asosiy admin hisobi"
+                                  : u.role === "admin"
+                                    ? "Admin huquqini olib tashlash"
+                                    : "Admin huquqini berish (1 klikda kirish)"
+                              }
+                              className={cn(
+                                "inline-flex items-center gap-1 rounded-lg px-2.5 py-1 font-mono text-[10px] font-extrabold uppercase transition-colors cursor-pointer disabled:cursor-not-allowed",
+                                u.role === "admin"
+                                  ? "bg-emerald-600 text-white shadow-xs hover:bg-emerald-700 disabled:opacity-85"
+                                  : "text-[#786D5B] hover:bg-emerald-600/15 hover:text-emerald-700 dark:text-[#8BA0BD] dark:hover:bg-emerald-500/15 dark:hover:text-emerald-300"
+                              )}
+                            >
+                              <ShieldCheck className="h-3 w-3" />
+                              <span>ADMIN</span>
+                            </button>
                           </div>
                         </td>
 
@@ -1235,7 +1297,7 @@ export default function AdminPanelPage() {
                   />
                 </div>
 
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-3 gap-3">
                   <div>
                     <label className="block text-xs font-bold text-[#4A4235] dark:text-[#CBD5E1]">
                       Paket (Tarif)
@@ -1248,6 +1310,22 @@ export default function AdminPanelPage() {
                       <option value="free">FREE</option>
                       <option value="pro">PRO</option>
                       <option value="elite">ELITE</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold text-[#4A4235] dark:text-[#CBD5E1]">
+                      Huquq (Rol)
+                    </label>
+                    <select
+                      value={formRole}
+                      onChange={(e) =>
+                        setFormRole(e.target.value as "user" | "admin")
+                      }
+                      className="mt-1.5 w-full rounded-xl border border-[#DCD2BC] bg-[#F8F4EA] px-3 py-2.5 font-mono text-sm font-bold text-[#1E1A14] focus:border-[#B45309] dark:focus:border-[#2563EB] focus:outline-none dark:border-[#243B5A] dark:bg-[#13233A] dark:text-[#F8FAFC]"
+                    >
+                      <option value="user">USER</option>
+                      <option value="admin">ADMIN</option>
                     </select>
                   </div>
 

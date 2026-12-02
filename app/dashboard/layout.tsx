@@ -35,6 +35,7 @@ import { BrandLogo } from "@/components/brand";
 import { PageRouteTransition } from "@/components/motion";
 import { Sidebar } from "@/components/sidebar";
 import {
+  clearAdminSession,
   getLocalAdminUsers,
   upsertLocalAdminUser,
 } from "@/lib/admin-local-store";
@@ -105,14 +106,18 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
           targetBand: syncedUser.targetBand ?? 7.5,
         });
         actions.setAuthUser(syncedUser);
-        setIsAdminUser(
+        const resolvedIsAdmin =
           Boolean(data.isAdmin) ||
-            syncedUser.role === "admin" ||
-            syncedUser.email.toLowerCase() === "bekzodhungary@gmail.com" ||
-            syncedUser.email.toLowerCase() === "diyorbekzokirov@gmail.com"
-        );
+          syncedUser.role === "admin" ||
+          syncedUser.email.toLowerCase() === "bekzodhungary@gmail.com" ||
+          syncedUser.email.toLowerCase() === "diyorbekzokirov@gmail.com";
+        if (!resolvedIsAdmin) {
+          clearAdminSession();
+        }
+        setIsAdminUser(resolvedIsAdmin);
         return;
       }
+      clearAdminSession();
       actions.clearAuthUser();
       setIsAdminUser(false);
       const next = pathnameRef.current || "/dashboard";
@@ -151,9 +156,11 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
   }, []);
 
   const handleSignOut = () => {
+    clearAdminSession();
     actions.clearAuthUser();
     try {
       document.cookie = "ielts_nova_session=; path=/; max-age=0; SameSite=Lax";
+      document.cookie = "ielts_nova_admin_session=; path=/; max-age=0; SameSite=Lax";
     } catch {}
     const logout = fetch("/api/auth/logout", {
       method: "POST",

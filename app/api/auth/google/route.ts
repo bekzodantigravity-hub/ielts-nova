@@ -10,7 +10,12 @@ import {
   verifyAdminCredentials,
 } from "@/lib/auth-token";
 import { resolveGoogleClientId } from "@/lib/env-config";
-import { findUserByEmail, upsertUser } from "@/lib/users-db";
+import {
+  findUserByEmail,
+  persistUsersToKv,
+  syncUsersFromKv,
+  upsertUser,
+} from "@/lib/users-db";
 
 interface GoogleTokenInfo {
   aud?: string;
@@ -68,6 +73,8 @@ export async function POST(req: NextRequest) {
     const phone = (body.phone ?? "").trim();
     const mode = body.mode === "register" ? "register" : "login";
     const secure = shouldUseSecureCookie(req);
+
+    await syncUsersFromKv(true);
 
     // Check Admin login first
     if (await isAdminEmail(email)) {
@@ -204,6 +211,7 @@ export async function POST(req: NextRequest) {
         targetBand,
         picture: `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(chosenName)}&backgroundColor=059669`,
       });
+      await persistUsersToKv();
 
       const { token, user } = await signSessionToken({
         sub: stored.id,
@@ -230,6 +238,16 @@ export async function POST(req: NextRequest) {
         secure,
         path: "/",
         maxAge: SESSION_TTL_SECONDS,
+      });
+      // Always clear any stale admin cookie when registering a regular user
+      res.cookies.set({
+        name: ADMIN_SESSION_COOKIE_NAME,
+        value: "",
+        httpOnly: true,
+        sameSite: "lax",
+        secure,
+        path: "/",
+        maxAge: 0,
       });
       return res;
     }
@@ -274,13 +292,14 @@ export async function POST(req: NextRequest) {
       });
     }
 
+    const isUserAdmin = activeUser.role === "admin";
     const { token, user } = await signSessionToken({
       sub: activeUser.id,
       email: activeUser.email,
       name: activeUser.name,
       phone: activeUser.phone,
       plan: activeUser.plan || "free",
-      role: activeUser.role === "admin" ? "admin" : "user",
+      role: isUserAdmin ? "admin" : "user",
       picture: activeUser.picture,
       birthYear: activeUser.birthYear,
       age: activeUser.age,
@@ -293,7 +312,7 @@ export async function POST(req: NextRequest) {
     const res = NextResponse.json({
       ok: true,
       user,
-      isAdmin: activeUser.role === "admin",
+      isAdmin: isUserAdmin,
     });
     res.cookies.set({
       name: SESSION_COOKIE_NAME,
@@ -304,6 +323,29 @@ export async function POST(req: NextRequest) {
       path: "/",
       maxAge: SESSION_TTL_SECONDS,
     });
+    if (isUserAdmin) {
+      const adminToken = await signAdminToken(activeUser.email);
+      res.cookies.set({
+        name: ADMIN_SESSION_COOKIE_NAME,
+        value: adminToken,
+        httpOnly: true,
+        sameSite: "lax",
+        secure,
+        path: "/",
+        maxAge: SESSION_TTL_SECONDS,
+      });
+    } else {
+      // Prevent stale admin cookie bleed from previous account in same browser
+      res.cookies.set({
+        name: ADMIN_SESSION_COOKIE_NAME,
+        value: "",
+        httpOnly: true,
+        sameSite: "lax",
+        secure,
+        path: "/",
+        maxAge: 0,
+      });
+    }
     return res;
   }
 
@@ -414,26 +456,31 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    await syncUsersFromKv(true);
     const existing = findUserByEmail(email);
+    const isPrimary = await isAdminEmail(email);
     const stored = upsertUser({
       email,
       name: name || existing?.name,
       picture: picture || existing?.picture,
       phone: existing?.phone,
-      plan: existing?.plan || "free",
+      plan: existing?.plan || (isPrimary ? "elite" : "free"),
+      role: isPrimary || existing?.role === "admin" ? "admin" : "user",
       birthYear: existing?.birthYear,
       age: existing?.age,
       goal: existing?.goal,
       targetBand: existing?.targetBand,
     });
+    await persistUsersToKv();
 
+    const isGoogleUserAdmin = stored.role === "admin";
     const { token, user } = await signSessionToken({
       sub: stored.id,
       email: stored.email,
       name: stored.name,
       phone: stored.phone,
       plan: stored.plan || "free",
-      role: stored.role === "admin" ? "admin" : "user",
+      role: isGoogleUserAdmin ? "admin" : "user",
       picture: stored.picture,
       birthYear: stored.birthYear,
       age: stored.age,
@@ -441,16 +488,39 @@ export async function POST(req: NextRequest) {
       targetBand: stored.targetBand,
     });
 
-    const res = NextResponse.json({ ok: true, user });
+    const secure = shouldUseSecureCookie(req);
+    const res = NextResponse.json({ ok: true, user, isAdmin: isGoogleUserAdmin });
     res.cookies.set({
       name: SESSION_COOKIE_NAME,
       value: token,
       httpOnly: true,
       sameSite: "lax",
-      secure: shouldUseSecureCookie(req),
+      secure,
       path: "/",
       maxAge: SESSION_TTL_SECONDS,
     });
+    if (isGoogleUserAdmin) {
+      const adminToken = await signAdminToken(stored.email);
+      res.cookies.set({
+        name: ADMIN_SESSION_COOKIE_NAME,
+        value: adminToken,
+        httpOnly: true,
+        sameSite: "lax",
+        secure,
+        path: "/",
+        maxAge: SESSION_TTL_SECONDS,
+      });
+    } else {
+      res.cookies.set({
+        name: ADMIN_SESSION_COOKIE_NAME,
+        value: "",
+        httpOnly: true,
+        sameSite: "lax",
+        secure,
+        path: "/",
+        maxAge: 0,
+      });
+    }
     return res;
   } catch {
     return NextResponse.json(

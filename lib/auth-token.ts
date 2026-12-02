@@ -355,7 +355,6 @@ export async function verifyAdminToken(
       parsed.role !== "admin" ||
       typeof parsed.email !== "string" ||
       !parsed.email ||
-      !(await isAdminEmail(parsed.email)) ||
       typeof parsed.exp !== "number" ||
       parsed.exp <= nowSec
     ) {

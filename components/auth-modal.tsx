@@ -23,6 +23,7 @@ import {
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import {
+  clearAdminSession,
   getLocalAdminUsers,
   saveAdminSession,
   upsertLocalAdminUser,
@@ -203,12 +204,11 @@ export function AuthModal({
     setLoading(false);
     setPortalUser(user);
 
+    if (!isAdmin) {
+      clearAdminSession();
+    }
     const dest =
-      nextPath && nextPath.startsWith("/")
-        ? nextPath
-        : isAdmin
-          ? "/admin"
-          : "/dashboard";
+      nextPath && nextPath.startsWith("/") ? nextPath : "/dashboard";
     setTimeout(() => {
       window.location.assign(dest);
     }, 380);

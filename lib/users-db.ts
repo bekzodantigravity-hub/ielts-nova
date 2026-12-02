@@ -42,10 +42,105 @@ const DB_DIR = process.env.VERCEL
   ? path.join(os.tmpdir(), "ielts-nova-data")
   : path.join(process.cwd(), ".data");
 const DB_FILE = path.join(DB_DIR, "users.json");
+const KV_USERS_KEY = "ielts_nova:users:v1";
 
 declare global {
   // eslint-disable-next-line no-var
   var __ieltsNovaUsersDbCache: DatabaseSchema | undefined;
+  // eslint-disable-next-line no-var
+  var __ieltsNovaUsersKvLastSyncAt: number | undefined;
+}
+
+function getKvConfig(): { url: string; token: string } | null {
+  const url = (
+    process.env.KV_REST_API_URL ||
+    process.env.UPSTASH_REDIS_REST_URL ||
+    ""
+  )
+    .trim()
+    .replace(/\/+$/, "");
+  const token = (
+    process.env.KV_REST_API_TOKEN ||
+    process.env.UPSTASH_REDIS_REST_TOKEN ||
+    ""
+  ).trim();
+  if (!url || !token) return null;
+  return { url, token };
+}
+
+export async function syncUsersFromKv(force = false): Promise<void> {
+  const kv = getKvConfig();
+  if (!kv) return;
+  const now = Date.now();
+  if (
+    !force &&
+    globalThis.__ieltsNovaUsersKvLastSyncAt &&
+    now - globalThis.__ieltsNovaUsersKvLastSyncAt < 3_000
+  ) {
+    return;
+  }
+  try {
+    const res = await fetch(`${kv.url}/get/${encodeURIComponent(KV_USERS_KEY)}`, {
+      headers: { Authorization: `Bearer ${kv.token}` },
+      cache: "no-store",
+    });
+    if (!res.ok) return;
+    const data = (await res.json()) as { result?: string | null };
+    globalThis.__ieltsNovaUsersKvLastSyncAt = now;
+    if (!data.result) return;
+    const remote = JSON.parse(data.result) as Partial<DatabaseSchema>;
+    if (!remote || typeof remote !== "object" || !remote.users) return;
+    const local = ensureDbFile();
+    const deletedSet = new Set<string>([
+      ...(local.deletedEmails || []),
+      ...(Array.isArray(remote.deletedEmails) ? remote.deletedEmails : []),
+    ]);
+    const mergedUsers: Record<string, StoredUser> = { ...local.users };
+    for (const [email, rUser] of Object.entries(remote.users)) {
+      const norm = email.trim().toLowerCase();
+      if (deletedSet.has(norm)) {
+        delete mergedUsers[norm];
+        continue;
+      }
+      const lUser = mergedUsers[norm];
+      const rTs = new Date(rUser.updatedAt || rUser.createdAt || 0).getTime();
+      const lTs = lUser ? new Date(lUser.updatedAt || lUser.createdAt || 0).getTime() : -1;
+      if (!lUser || rTs >= lTs) {
+        mergedUsers[norm] = {
+          ...rUser,
+          email: norm,
+          plan: normalizePlan(rUser.plan),
+          role: rUser.role === "admin" ? "admin" : "user",
+        };
+      }
+    }
+    const nextDb: DatabaseSchema = {
+      users: mergedUsers,
+      deletedEmails: Array.from(deletedSet),
+    };
+    globalThis.__ieltsNovaUsersDbCache = nextDb;
+    try {
+      if (!fs.existsSync(DB_DIR)) fs.mkdirSync(DB_DIR, { recursive: true });
+      fs.writeFileSync(DB_FILE, JSON.stringify(nextDb, null, 2), "utf8");
+    } catch {}
+  } catch {}
+}
+
+export async function persistUsersToKv(): Promise<void> {
+  const kv = getKvConfig();
+  if (!kv) return;
+  try {
+    const db = ensureDbFile();
+    await fetch(`${kv.url}/set/${encodeURIComponent(KV_USERS_KEY)}`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${kv.token}`,
+        "Content-Type": "text/plain",
+      },
+      body: JSON.stringify(db),
+    });
+    globalThis.__ieltsNovaUsersKvLastSyncAt = Date.now();
+  } catch {}
 }
 
 export function normalizePlan(raw: unknown): UserPlan {

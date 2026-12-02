@@ -10,6 +10,7 @@ export interface AdminUserRow {
   name: string;
   plan: PlanType;
   role: "user" | "admin";
+  isPrimaryAdmin?: boolean;
   birthYear: number | null;
   age: number | null;
   goal: string;
@@ -178,6 +179,9 @@ export function syncActiveAppStatePlan(email: string, patch: Partial<AdminUserRo
         appParsed.authUser.plan = patch.plan;
         if (appParsed.profile) appParsed.profile.plan = patch.plan;
       }
+      if (patch.role) {
+        appParsed.authUser.role = patch.role;
+      }
       if (patch.name) {
         appParsed.authUser.name = patch.name;
         if (appParsed.profile) appParsed.profile.name = patch.name;
@@ -304,7 +308,8 @@ export function mergeServerAndLocalUsers(
       password: s.password || loc?.password || "",
       phone: s.phone || loc?.phone || "",
       plan: normalizePlan(s.plan || loc?.plan),
-      role: s.role === "admin" || loc?.role === "admin" ? "admin" : "user",
+      role: s.role === "admin" ? "admin" : "user",
+      isPrimaryAdmin: Boolean(s.isPrimaryAdmin),
     });
   }
 

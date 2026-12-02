@@ -1,16 +1,12 @@
 import { type NextRequest, NextResponse } from "next/server";
-import {
-  ADMIN_SESSION_COOKIE_NAME,
-  verifyAdminToken,
-} from "@/lib/auth-token";
+import { resolveAdminFromRequest } from "@/lib/admin-auth-server";
 import { deleteStoredMedia, readStoredMedia } from "@/lib/media-store";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 
 async function requireAdmin(req: NextRequest) {
-  const token = req.cookies.get(ADMIN_SESSION_COOKIE_NAME)?.value;
-  return verifyAdminToken(token);
+  return resolveAdminFromRequest(req);
 }
 
 async function uploadBufferToGeminiFiles(

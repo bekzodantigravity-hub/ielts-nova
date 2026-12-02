@@ -1,8 +1,5 @@
 import { type NextRequest, NextResponse } from "next/server";
-import {
-  ADMIN_SESSION_COOKIE_NAME,
-  verifyAdminToken,
-} from "@/lib/auth-token";
+import { resolveAdminFromRequest } from "@/lib/admin-auth-server";
 import {
   deleteExamSubmission,
   getExamStorageMode,
@@ -15,8 +12,7 @@ import type { ExamSubmissionRecord } from "@/lib/exam-types";
 export const dynamic = "force-dynamic";
 
 async function requireAdmin(req: NextRequest) {
-  const token = req.cookies.get(ADMIN_SESSION_COOKIE_NAME)?.value;
-  return verifyAdminToken(token);
+  return resolveAdminFromRequest(req);
 }
 
 function parseOptionalBand(raw: unknown): number | null | undefined {

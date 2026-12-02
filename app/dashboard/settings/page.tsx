@@ -18,6 +18,7 @@ import {
 import { useEffect, useRef, useState } from "react";
 import { SPRING_SNAPPY, StaggerContainer, StaggerItem } from "@/components/motion";
 import { Badge, btnOutline, Card, PageHeader } from "@/components/ui";
+import { clearAdminSession } from "@/lib/admin-local-store";
 import { DICT, translateGoal } from "@/lib/i18n";
 import { actions, useAppState } from "@/lib/store";
 import { cn } from "@/lib/utils";
@@ -243,6 +244,7 @@ export default function SettingsPage() {
   };
 
   const handleSignOut = async () => {
+    clearAdminSession();
     try {
       await fetch("/api/auth/logout", { method: "POST" });
     } catch {

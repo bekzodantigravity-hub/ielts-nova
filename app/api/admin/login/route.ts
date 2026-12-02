@@ -9,10 +9,17 @@ import {
   signSessionToken,
   verifyAdminCredentials,
 } from "@/lib/auth-token";
-import { findUserByEmail, upsertUser } from "@/lib/users-db";
+import {
+  findUserByEmail,
+  persistUsersToKv,
+  syncUsersFromKv,
+  upsertUser,
+} from "@/lib/users-db";
 
 export async function POST(req: NextRequest) {
   try {
+    await syncUsersFromKv(true);
+
     const body = (await req.json()) as {
       email?: string;
       password?: string;
@@ -28,27 +35,37 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    if (!(await verifyAdminCredentials(email, password))) {
+    const isPrimaryValid = await verifyAdminCredentials(email, password);
+    const existing = findUserByEmail(email);
+    const isPromotedAdminValid =
+      Boolean(existing) &&
+      existing?.role === "admin" &&
+      Boolean(existing.password) &&
+      existing.password === password;
+
+    if (!isPrimaryValid && !isPromotedAdminValid) {
       return NextResponse.json(
-        { error: "Login yoki parol noto'g'ri!" },
+        { error: "Login yoki parol noto'g'ri, yoki bu hisobda Admin huquqi yo'q!" },
         { status: 401 }
       );
     }
 
-    const existing = findUserByEmail(email);
-    const defaultAdminName = await getAdminDisplayName(email);
+    const defaultAdminName = isPrimaryValid
+      ? await getAdminDisplayName(email)
+      : existing?.name || email.split("@")[0];
     const adminStored = upsertUser({
       email,
       password,
       name: existing?.name || defaultAdminName,
       phone: existing?.phone || "",
-      plan: "elite",
+      plan: existing?.plan || (isPrimaryValid ? "elite" : "free"),
       role: "admin",
       targetBand: existing?.targetBand ?? 8.5,
       picture:
         existing?.picture ||
         `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(defaultAdminName)}&backgroundColor=059669`,
     });
+    await persistUsersToKv();
 
     const [adminToken, { token: userToken }] = await Promise.all([
       signAdminToken(email),
@@ -57,7 +74,7 @@ export async function POST(req: NextRequest) {
         email: adminStored.email,
         name: adminStored.name,
         phone: adminStored.phone,
-        plan: "elite",
+        plan: adminStored.plan || "free",
         role: "admin",
         picture: adminStored.picture,
         birthYear: adminStored.birthYear,

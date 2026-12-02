@@ -1,16 +1,12 @@
 import { type NextRequest, NextResponse } from "next/server";
-import {
-  ADMIN_SESSION_COOKIE_NAME,
-  verifyAdminToken,
-} from "@/lib/auth-token";
+import { resolveAdminFromRequest } from "@/lib/admin-auth-server";
 import { getMockExamById, listLobbyParticipants } from "@/lib/exam-db";
 import { MOCK_1_ID } from "@/lib/exam-mock1";
 
 export const dynamic = "force-dynamic";
 
 export async function GET(req: NextRequest) {
-  const token = req.cookies.get(ADMIN_SESSION_COOKIE_NAME)?.value;
-  const admin = await verifyAdminToken(token);
+  const admin = await resolveAdminFromRequest(req);
   if (!admin) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
