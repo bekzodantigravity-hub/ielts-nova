@@ -233,11 +233,11 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
       {/* =====================================================================
           DESKTOP TOP BAR (52px) — Warm Sand #E6DEC8 Light / Deep Navy #0A1525 Dark
           ===================================================================== */}
-      <header className="flex h-[52px] shrink-0 items-center justify-between gap-3 border-b border-[#D4C9B0] bg-[#E6DEC8] px-3.5 sm:px-4 dark:border-[#1B2E48] dark:bg-[#0A1525]">
+      <header className="flex h-[52px] shrink-0 items-center justify-between gap-2 border-b border-[#D4C9B0] bg-[#E6DEC8] px-3 sm:gap-3 sm:px-4 dark:border-[#1B2E48] dark:bg-[#0A1525]">
         {/* Left: Brand + Sidebar Toggle */}
         <div
           className={cn(
-            "flex items-center gap-2.5 transition-all duration-200",
+            "flex shrink-0 items-center gap-2 transition-all duration-200 sm:gap-2.5",
             collapsed ? "lg:w-[132px]" : "lg:w-[228px]"
           )}
         >
@@ -263,8 +263,8 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
           </button>
         </div>
 
-        {/* Center: Pill Search / Quick-Jump (⌘K) — compact icon on phones so Admin/Avatar never clip */}
-        <div className="flex min-w-0 flex-1 justify-end px-1 md:justify-center md:px-2">
+        {/* Center: Pill Search / Quick-Jump (⌘K) — hidden on tiny <640px phones so Logo & Admin never crowd */}
+        <div className="hidden min-w-0 flex-1 justify-end px-1 sm:flex md:justify-center md:px-2">
           <button
             type="button"
             onClick={() => {
