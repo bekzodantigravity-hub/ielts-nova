@@ -1,6 +1,14 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import {
+  cloudDeleteBinary,
+  cloudReadBinary,
+  cloudReadJson,
+  cloudWriteBinary,
+  cloudWriteJson,
+  hasVercelBlob,
+} from "./cloud-store";
 
 export interface StoredMediaMeta {
   id: string;
@@ -178,6 +186,53 @@ export function readStoredMedia(
   }
 }
 
+export async function persistMediaToCloud(
+  meta: StoredMediaMeta,
+  buffer: Buffer
+): Promise<void> {
+  if (!hasVercelBlob()) return;
+  const safeId = sanitizeMediaId(meta.id);
+  if (!safeId) return;
+  await Promise.all([
+    cloudWriteBinary(`ielts-nova-media/${safeId}.bin`, buffer, meta.mimeType),
+    cloudWriteJson(`media-meta-${safeId}`, meta),
+  ]);
+}
+
+export async function readStoredMediaAsync(
+  id: string
+): Promise<{ meta: StoredMediaMeta; buffer: Buffer } | null> {
+  const local = readStoredMedia(id);
+  if (local) return local;
+  if (!hasVercelBlob()) return null;
+
+  const safeId = sanitizeMediaId(id);
+  if (!safeId) return null;
+  const [bin, meta] = await Promise.all([
+    cloudReadBinary(`ielts-nova-media/${safeId}.bin`),
+    cloudReadJson<StoredMediaMeta>(`media-meta-${safeId}`),
+  ]);
+  if (!bin) return null;
+
+  const resolvedMeta: StoredMediaMeta = meta || {
+    id: safeId,
+    filename: `${safeId}.bin`,
+    mimeType: bin.contentType || "application/octet-stream",
+    size: bin.buffer.length,
+    createdAt: new Date().toISOString(),
+  };
+
+  // Warm local cache
+  try {
+    ensureDirs();
+    const { dataPath, metaPath } = getMediaPaths(safeId);
+    fs.writeFileSync(dataPath, bin.buffer);
+    fs.writeFileSync(metaPath, JSON.stringify(resolvedMeta, null, 2), "utf8");
+  } catch {}
+
+  return { meta: resolvedMeta, buffer: bin.buffer };
+}
+
 export function deleteStoredMedia(id: string): void {
   const safeId = sanitizeMediaId(id);
   if (!safeId) return;
@@ -188,4 +243,7 @@ export function deleteStoredMedia(id: string): void {
   try {
     if (fs.existsSync(metaPath)) fs.unlinkSync(metaPath);
   } catch {}
+  if (hasVercelBlob()) {
+    void cloudDeleteBinary(`ielts-nova-media/${safeId}.bin`);
+  }
 }

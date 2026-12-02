@@ -1,9 +1,10 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { isAdminEmail } from "@/lib/auth-token";
-import { findUserByEmail } from "@/lib/users-db";
+import { findUserByEmail, syncUsersFromKv } from "@/lib/users-db";
 
 export async function POST(req: NextRequest) {
   try {
+    await syncUsersFromKv(true);
     const body = (await req.json()) as { email?: string };
     const rawEmail = body.email?.trim().toLowerCase() || "";
     if (!rawEmail || !rawEmail.includes("@")) {

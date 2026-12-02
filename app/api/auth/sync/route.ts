@@ -1,6 +1,11 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { SESSION_COOKIE_NAME, verifySessionToken } from "@/lib/auth-token";
-import { findUserByEmail, updateUserProfileAndData } from "@/lib/users-db";
+import {
+  findUserByEmail,
+  persistUsersToKv,
+  syncUsersFromKv,
+  updateUserProfileAndData,
+} from "@/lib/users-db";
 
 export const dynamic = "force-dynamic";
 
@@ -12,6 +17,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
+  await syncUsersFromKv(true);
   const stored = findUserByEmail(currentUser.email);
   if (!stored) {
     return NextResponse.json({
@@ -63,11 +69,13 @@ export async function POST(req: NextRequest) {
       activity?: Record<string, number>;
     };
 
+    await syncUsersFromKv(true);
     const updated = updateUserProfileAndData(currentUser.email, {
       inProgress: body.inProgress,
       attempts: body.attempts,
       activity: body.activity,
     });
+    await persistUsersToKv();
 
     return NextResponse.json({ ok: true, updatedAt: updated?.updatedAt });
   } catch (err) {

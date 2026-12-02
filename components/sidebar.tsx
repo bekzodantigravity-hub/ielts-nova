@@ -11,6 +11,7 @@ import {
   Mic,
   PenTool,
   Settings,
+  Shield,
   X,
 } from "lucide-react";
 import Link from "next/link";
@@ -30,12 +31,14 @@ import { cn } from "@/lib/utils";
 interface SidebarProps {
   collapsed?: boolean;
   isMobile?: boolean;
+  isAdmin?: boolean;
   onCloseMobile?: () => void;
 }
 
 export function Sidebar({
   collapsed = false,
   isMobile = false,
+  isAdmin = false,
   onCloseMobile,
 }: SidebarProps) {
   const pathname = usePathname();
@@ -375,6 +378,25 @@ export function Sidebar({
             className="relative z-20 flex h-9 w-full items-center justify-center rounded-lg border border-[#DCD2BC] bg-[#F8F4EA] text-[#B45309] hover:border-[#C5B79A] dark:border-[#243B5A] dark:bg-[#13233A] dark:text-amber-400 cursor-pointer"
           >
             <Flame className="pointer-events-none h-4 w-4" />
+          </Link>
+        )}
+
+        {isAdmin && (
+          <Link
+            href="/admin"
+            prefetch={true}
+            onClick={onCloseMobile}
+            title={compact ? "Admin Panel" : undefined}
+            data-testid="sidebar-admin-link"
+            className={cn(
+              "relative z-20 cursor-pointer flex items-center gap-2.5 rounded-lg border border-emerald-600/30 bg-emerald-600/12 px-2.5 py-2 text-[13.5px] font-semibold text-emerald-800 transition-all duration-150 hover:bg-emerald-600/20 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300 dark:hover:bg-emerald-500/25",
+              compact && "justify-center px-2"
+            )}
+          >
+            <Shield className="pointer-events-none h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-400" />
+            {!compact && (
+              <span className="pointer-events-none">Admin Panel</span>
+            )}
           </Link>
         )}
 

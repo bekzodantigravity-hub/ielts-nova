@@ -20,7 +20,7 @@ import {
 export const dynamic = "force-dynamic";
 
 export async function GET(req: NextRequest) {
-  await syncUsersFromKv();
+  await syncUsersFromKv(true);
 
   const token = req.cookies.get(SESSION_COOKIE_NAME)?.value;
   const adminToken = req.cookies.get(ADMIN_SESSION_COOKIE_NAME)?.value;

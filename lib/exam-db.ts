@@ -3,6 +3,12 @@ import os from "node:os";
 import path from "node:path";
 import { createClient as createSupabaseClient } from "@supabase/supabase-js";
 import {
+  cloudReadJson,
+  cloudWriteJson,
+  hasCloudStore,
+  hasVercelBlob,
+} from "./cloud-store";
+import {
   compareSubmissionsForRank,
   computeEffectiveWritingBand,
   roundIeltsBand,
@@ -55,7 +61,13 @@ function getSupabase() {
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
     ""
   ).trim();
-  if (!url || !key || url.includes("your-project") || key.includes("your-anon")) {
+  if (
+    !url ||
+    !key ||
+    url.includes("your-project") ||
+    url.includes("gjjyewvprarucswkrgpu.supabase.co") ||
+    key.includes("your-anon")
+  ) {
     return null;
   }
   try {
@@ -71,66 +83,52 @@ function markSupabaseTemporarilyUnavailable() {
   globalThis.__ieltsNovaSupabaseExamUnavailableUntil = Date.now() + 60_000;
 }
 
-const KV_SUBMISSIONS_KEY = "ielts_nova:cdi:submissions:v1";
+const CLOUD_MOCKS_KEY = "cdi-mocks-v1";
+const CLOUD_LOBBY_KEY = "cdi-lobby-v1";
+const CLOUD_SUBMISSIONS_KEY = "cdi-submissions-v1";
+const CLOUD_TEACHERS_KEY = "cdi-teachers-v1";
 
-function getKvConfig(): { url: string; token: string } | null {
-  const url = (
-    process.env.KV_REST_API_URL ||
-    process.env.UPSTASH_REDIS_REST_URL ||
-    ""
-  )
-    .trim()
-    .replace(/\/+$/, "");
-  const token = (
-    process.env.KV_REST_API_TOKEN ||
-    process.env.UPSTASH_REDIS_REST_TOKEN ||
-    ""
-  ).trim();
-  if (!url || !token) return null;
-  return { url, token };
+async function kvReadMocks(): Promise<Record<string, MockExamConfig> | null> {
+  return cloudReadJson<Record<string, MockExamConfig>>(CLOUD_MOCKS_KEY);
+}
+
+async function kvWriteMocks(map: Record<string, MockExamConfig>): Promise<boolean> {
+  return cloudWriteJson(CLOUD_MOCKS_KEY, map);
+}
+
+async function kvReadLobby(): Promise<Record<string, LobbyParticipant> | null> {
+  return cloudReadJson<Record<string, LobbyParticipant>>(CLOUD_LOBBY_KEY);
+}
+
+async function kvWriteLobby(map: Record<string, LobbyParticipant>): Promise<boolean> {
+  return cloudWriteJson(CLOUD_LOBBY_KEY, map);
 }
 
 async function kvReadSubmissions(): Promise<Record<string, ExamSubmissionRecord> | null> {
-  const kv = getKvConfig();
-  if (!kv) return null;
-  try {
-    const res = await fetch(`${kv.url}/get/${encodeURIComponent(KV_SUBMISSIONS_KEY)}`, {
-      headers: { Authorization: `Bearer ${kv.token}` },
-      cache: "no-store",
-    });
-    if (!res.ok) return null;
-    const data = (await res.json()) as { result?: string | null };
-    if (!data.result) return {};
-    const parsed = JSON.parse(data.result) as Record<string, ExamSubmissionRecord>;
-    return parsed && typeof parsed === "object" ? parsed : {};
-  } catch {
-    return null;
-  }
+  return cloudReadJson<Record<string, ExamSubmissionRecord>>(CLOUD_SUBMISSIONS_KEY);
 }
 
 async function kvWriteSubmissions(
   map: Record<string, ExamSubmissionRecord>
 ): Promise<boolean> {
-  const kv = getKvConfig();
-  if (!kv) return false;
-  try {
-    const res = await fetch(`${kv.url}/set/${encodeURIComponent(KV_SUBMISSIONS_KEY)}`, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${kv.token}`,
-        "Content-Type": "text/plain",
-      },
-      body: JSON.stringify(map),
-    });
-    return res.ok;
-  } catch {
-    return false;
-  }
+  return cloudWriteJson(CLOUD_SUBMISSIONS_KEY, map);
 }
 
-export function getExamStorageMode(): "supabase" | "kv" | "local_disk" | "ephemeral_archive" {
+async function kvReadTeachers(): Promise<Record<string, TeacherAccount> | null> {
+  return cloudReadJson<Record<string, TeacherAccount>>(CLOUD_TEACHERS_KEY);
+}
+
+async function kvWriteTeachers(map: Record<string, TeacherAccount>): Promise<boolean> {
+  return cloudWriteJson(CLOUD_TEACHERS_KEY, map);
+}
+
+export function getExamStorageMode():
+  | "supabase"
+  | "kv"
+  | "local_disk"
+  | "ephemeral_archive" {
+  if (hasVercelBlob() || hasCloudStore()) return "kv";
   if (getSupabase()) return "supabase";
-  if (getKvConfig()) return "kv";
   return process.env.VERCEL ? "ephemeral_archive" : "local_disk";
 }
 
@@ -213,6 +211,19 @@ export function toPublicMockPayload(mock: MockExamConfig): MockExamPublicPayload
 
 export async function listMockExams(): Promise<MockExamConfig[]> {
   const db = readLocalDb();
+  if (hasCloudStore()) {
+    const cloudMocks = await kvReadMocks();
+    if (cloudMocks && Object.keys(cloudMocks).length > 0) {
+      db.mocks = { ...cloudMocks };
+      if (!db.mocks[MOCK_1_ID]) {
+        db.mocks[MOCK_1_ID] = createDefaultMock1();
+      }
+      writeLocalDb(db);
+      return Object.values(db.mocks).sort((a, b) =>
+        a.createdAt.localeCompare(b.createdAt)
+      );
+    }
+  }
   const sb = getSupabase();
   if (sb) {
     try {
@@ -263,8 +274,20 @@ export async function saveMockExam(mock: MockExamConfig): Promise<MockExamConfig
     updatedAt: new Date().toISOString(),
   };
   const db = readLocalDb();
-  db.mocks[updated.id] = updated;
-  writeLocalDb(db);
+  if (hasCloudStore()) {
+    const cloudMocks = (await kvReadMocks()) || {};
+    const mergedMocks: Record<string, MockExamConfig> = {
+      ...db.mocks,
+      ...cloudMocks,
+      [updated.id]: updated,
+    };
+    db.mocks = mergedMocks;
+    writeLocalDb(db);
+    await kvWriteMocks(mergedMocks);
+  } else {
+    db.mocks[updated.id] = updated;
+    writeLocalDb(db);
+  }
 
   const sb = getSupabase();
   if (sb) {
@@ -381,8 +404,16 @@ export async function createNewMockExam(input: {
 export async function deleteMockExam(mockId: string): Promise<boolean> {
   if (mockId === MOCK_1_ID) return false;
   const db = readLocalDb();
-  delete db.mocks[mockId];
-  writeLocalDb(db);
+  if (hasCloudStore()) {
+    const cloudMocks = (await kvReadMocks()) || { ...db.mocks };
+    delete cloudMocks[mockId];
+    db.mocks = cloudMocks;
+    writeLocalDb(db);
+    await kvWriteMocks(cloudMocks);
+  } else {
+    delete db.mocks[mockId];
+    writeLocalDb(db);
+  }
   const sb = getSupabase();
   if (sb) {
     try {
@@ -417,13 +448,26 @@ export async function joinExamLobby(input: {
   };
 
   const db = readLocalDb();
-  const existing = db.lobby[id];
-  if (existing) {
-    participant.joinedAt = existing.joinedAt;
-    participant.status = existing.status;
+  if (hasCloudStore()) {
+    const cloudLobby = (await kvReadLobby()) || {};
+    const existing = cloudLobby[id] || db.lobby[id];
+    if (existing) {
+      participant.joinedAt = existing.joinedAt;
+      participant.status = existing.status;
+    }
+    cloudLobby[id] = participant;
+    db.lobby = cloudLobby;
+    writeLocalDb(db);
+    await kvWriteLobby(cloudLobby);
+  } else {
+    const existing = db.lobby[id];
+    if (existing) {
+      participant.joinedAt = existing.joinedAt;
+      participant.status = existing.status;
+    }
+    db.lobby[id] = participant;
+    writeLocalDb(db);
   }
-  db.lobby[id] = participant;
-  writeLocalDb(db);
 
   const sb = getSupabase();
   if (sb) {
@@ -450,7 +494,16 @@ export async function touchLobbyParticipant(
 ): Promise<void> {
   const now = new Date().toISOString();
   const db = readLocalDb();
-  if (db.lobby[participantId]) {
+  if (hasCloudStore()) {
+    const cloudLobby = (await kvReadLobby()) || { ...db.lobby };
+    if (cloudLobby[participantId]) {
+      cloudLobby[participantId].lastSeenAt = now;
+      if (status) cloudLobby[participantId].status = status;
+      db.lobby = cloudLobby;
+      writeLocalDb(db);
+      await kvWriteLobby(cloudLobby);
+    }
+  } else if (db.lobby[participantId]) {
     db.lobby[participantId].lastSeenAt = now;
     if (status) db.lobby[participantId].status = status;
     writeLocalDb(db);
@@ -471,6 +524,16 @@ export async function listLobbyParticipants(
   mockId: string
 ): Promise<LobbyParticipant[]> {
   const db = readLocalDb();
+  if (hasCloudStore()) {
+    const cloudLobby = await kvReadLobby();
+    if (cloudLobby) {
+      db.lobby = cloudLobby;
+      writeLocalDb(db);
+      return Object.values(db.lobby)
+        .filter((p) => p.mockId === mockId)
+        .sort((a, b) => a.joinedAt.localeCompare(b.joinedAt));
+    }
+  }
   const sb = getSupabase();
   if (sb) {
     try {
@@ -505,12 +568,22 @@ export async function listLobbyParticipants(
 
 export async function clearLobbyForMock(mockId: string): Promise<void> {
   const db = readLocalDb();
-  for (const [id, p] of Object.entries(db.lobby)) {
-    if (p.mockId === mockId) {
-      delete db.lobby[id];
+  if (hasCloudStore()) {
+    const cloudLobby = (await kvReadLobby()) || { ...db.lobby };
+    for (const [id, p] of Object.entries(cloudLobby)) {
+      if (p.mockId === mockId) delete cloudLobby[id];
     }
+    db.lobby = cloudLobby;
+    writeLocalDb(db);
+    await kvWriteLobby(cloudLobby);
+  } else {
+    for (const [id, p] of Object.entries(db.lobby)) {
+      if (p.mockId === mockId) {
+        delete db.lobby[id];
+      }
+    }
+    writeLocalDb(db);
   }
-  writeLocalDb(db);
   const sb = getSupabase();
   if (sb) {
     try {
@@ -557,11 +630,14 @@ export async function saveExamSubmission(
   }
   writeLocalDb(db);
 
-  // Sync to KV if configured
-  const kvMap = await kvReadSubmissions();
-  if (kvMap) {
-    kvMap[merged.id] = merged;
-    await kvWriteSubmissions(kvMap);
+  // Sync to Cloud Store (Private Vercel Blob / KV) if configured
+  if (hasCloudStore()) {
+    const cloudMap = (await kvReadSubmissions()) || {};
+    const cloudExisting = cloudMap[merged.id];
+    cloudMap[merged.id] = cloudExisting
+      ? pickFresherSubmission(cloudExisting, merged)
+      : merged;
+    await kvWriteSubmissions(cloudMap);
   }
 
   const sb = getSupabase();
@@ -597,7 +673,8 @@ export async function syncExamSubmissions(
   records: ExamSubmissionRecord[]
 ): Promise<ExamSubmissionRecord[]> {
   const db = readLocalDb();
-  const kvMap = (await kvReadSubmissions()) || null;
+  const cloudEnabled = hasCloudStore();
+  const kvMap = cloudEnabled ? (await kvReadSubmissions()) || {} : null;
   let kvDirty = false;
 
   for (const incoming of records) {
@@ -786,8 +863,8 @@ export async function deleteExamSubmission(id: string): Promise<boolean> {
   const db = readLocalDb();
   delete db.submissions[id];
   writeLocalDb(db);
-  const kvMap = await kvReadSubmissions();
-  if (kvMap && kvMap[id]) {
+  if (hasCloudStore()) {
+    const kvMap = (await kvReadSubmissions()) || { ...db.submissions };
     delete kvMap[id];
     await kvWriteSubmissions(kvMap);
   }
@@ -808,6 +885,13 @@ export async function deleteExamSubmission(id: string): Promise<boolean> {
 
 export async function listTeachers(): Promise<TeacherAccount[]> {
   const db = readLocalDb();
+  if (hasCloudStore()) {
+    const cloudTeachers = await kvReadTeachers();
+    if (cloudTeachers && Object.keys(cloudTeachers).length > 0) {
+      db.teachers = cloudTeachers;
+      writeLocalDb(db);
+    }
+  }
   return Object.values(db.teachers).sort((a, b) =>
     a.createdAt.localeCompare(b.createdAt)
   );
@@ -826,13 +910,30 @@ export async function addTeacherAccount(input: {
     role: "teacher",
     createdAt: new Date().toISOString(),
   };
-  db.teachers[id] = item;
-  writeLocalDb(db);
+  if (hasCloudStore()) {
+    const cloudTeachers = (await kvReadTeachers()) || { ...db.teachers };
+    cloudTeachers[id] = item;
+    db.teachers = cloudTeachers;
+    writeLocalDb(db);
+    await kvWriteTeachers(cloudTeachers);
+  } else {
+    db.teachers[id] = item;
+    writeLocalDb(db);
+  }
   return item;
 }
 
 export async function removeTeacherAccount(id: string): Promise<boolean> {
   const db = readLocalDb();
+  if (hasCloudStore()) {
+    const cloudTeachers = (await kvReadTeachers()) || { ...db.teachers };
+    if (cloudTeachers[id]?.role === "super_admin") return false;
+    delete cloudTeachers[id];
+    db.teachers = cloudTeachers;
+    writeLocalDb(db);
+    await kvWriteTeachers(cloudTeachers);
+    return true;
+  }
   if (db.teachers[id]?.role === "super_admin") return false;
   delete db.teachers[id];
   writeLocalDb(db);

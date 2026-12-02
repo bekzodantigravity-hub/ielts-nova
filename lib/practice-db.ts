@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { cloudReadJson, cloudWriteJson, hasCloudStore } from "./cloud-store";
 import type { CustomPracticeTest } from "./exam-types";
 
 interface PracticeDbSchema {
@@ -11,66 +12,21 @@ const DB_DIR = process.env.VERCEL
   ? path.join(os.tmpdir(), "ielts-nova-data")
   : path.join(process.cwd(), ".data");
 const DB_FILE = path.join(DB_DIR, "practice-tests.json");
-const KV_PRACTICE_KEY = "ielts_nova:cdi:practice_tests:v1";
+const CLOUD_PRACTICE_KEY = "practice-tests-v1";
 
 declare global {
   // eslint-disable-next-line no-var
   var __ieltsNovaPracticeDb: PracticeDbSchema | undefined;
 }
 
-function getKvConfig(): { url: string; token: string } | null {
-  const url = (
-    process.env.KV_REST_API_URL ||
-    process.env.UPSTASH_REDIS_REST_URL ||
-    ""
-  )
-    .trim()
-    .replace(/\/+$/, "");
-  const token = (
-    process.env.KV_REST_API_TOKEN ||
-    process.env.UPSTASH_REDIS_REST_TOKEN ||
-    ""
-  ).trim();
-  if (!url || !token) return null;
-  return { url, token };
-}
-
 async function kvReadPractice(): Promise<Record<string, CustomPracticeTest> | null> {
-  const kv = getKvConfig();
-  if (!kv) return null;
-  try {
-    const res = await fetch(`${kv.url}/get/${encodeURIComponent(KV_PRACTICE_KEY)}`, {
-      headers: { Authorization: `Bearer ${kv.token}` },
-      cache: "no-store",
-    });
-    if (!res.ok) return null;
-    const data = (await res.json()) as { result?: string | null };
-    if (!data.result) return {};
-    const parsed = JSON.parse(data.result) as Record<string, CustomPracticeTest>;
-    return parsed && typeof parsed === "object" ? parsed : {};
-  } catch {
-    return null;
-  }
+  return cloudReadJson<Record<string, CustomPracticeTest>>(CLOUD_PRACTICE_KEY);
 }
 
 async function kvWritePractice(
   map: Record<string, CustomPracticeTest>
 ): Promise<boolean> {
-  const kv = getKvConfig();
-  if (!kv) return false;
-  try {
-    const res = await fetch(`${kv.url}/set/${encodeURIComponent(KV_PRACTICE_KEY)}`, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${kv.token}`,
-        "Content-Type": "text/plain",
-      },
-      body: JSON.stringify(map),
-    });
-    return res.ok;
-  } catch {
-    return false;
-  }
+  return cloudWriteJson(CLOUD_PRACTICE_KEY, map);
 }
 
 function readLocalPracticeDb(): PracticeDbSchema {
@@ -147,8 +103,8 @@ export async function saveCustomPracticeTest(
   db.tests[updated.id] = updated;
   writeLocalPracticeDb(db);
 
-  const kvMap = await kvReadPractice();
-  if (kvMap) {
+  if (hasCloudStore()) {
+    const kvMap = (await kvReadPractice()) || { ...db.tests };
     kvMap[updated.id] = updated;
     await kvWritePractice(kvMap);
   }
@@ -159,7 +115,8 @@ export async function syncCustomPracticeTests(
   tests: CustomPracticeTest[]
 ): Promise<CustomPracticeTest[]> {
   const db = readLocalPracticeDb();
-  const kvMap = await kvReadPractice();
+  const cloudEnabled = hasCloudStore();
+  const kvMap = cloudEnabled ? (await kvReadPractice()) || { ...db.tests } : null;
   let dirty = false;
 
   for (const t of tests) {
@@ -185,8 +142,8 @@ export async function deleteCustomPracticeTest(id: string): Promise<boolean> {
   const db = readLocalPracticeDb();
   delete db.tests[id];
   writeLocalPracticeDb(db);
-  const kvMap = await kvReadPractice();
-  if (kvMap && kvMap[id]) {
+  if (hasCloudStore()) {
+    const kvMap = (await kvReadPractice()) || { ...db.tests };
     delete kvMap[id];
     await kvWritePractice(kvMap);
   }

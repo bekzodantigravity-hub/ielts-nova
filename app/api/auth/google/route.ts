@@ -104,6 +104,7 @@ export async function POST(req: NextRequest) {
           existingAdmin?.picture ||
           `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent("Bekzod Admin")}&backgroundColor=059669`,
       });
+      await persistUsersToKv();
 
       const [{ token, user }, adminToken] = await Promise.all([
         signSessionToken({

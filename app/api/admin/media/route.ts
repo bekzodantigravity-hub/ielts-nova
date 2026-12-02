@@ -1,6 +1,11 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { resolveAdminFromRequest } from "@/lib/admin-auth-server";
-import { saveCompleteMedia, saveMediaChunk } from "@/lib/media-store";
+import {
+  persistMediaToCloud,
+  readStoredMedia,
+  saveCompleteMedia,
+  saveMediaChunk,
+} from "@/lib/media-store";
 
 export const dynamic = "force-dynamic";
 
@@ -53,6 +58,11 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ ok: true, done: false, chunkIndex });
       }
 
+      const assembled = readStoredMedia(result.meta.id);
+      if (assembled) {
+        await persistMediaToCloud(assembled.meta, assembled.buffer);
+      }
+
       return NextResponse.json({
         ok: true,
         done: true,
@@ -69,6 +79,7 @@ export async function POST(req: NextRequest) {
       filename,
       mimeType,
     });
+    await persistMediaToCloud(meta, buffer);
 
     return NextResponse.json({
       ok: true,

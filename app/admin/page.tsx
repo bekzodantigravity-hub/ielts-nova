@@ -39,8 +39,8 @@ import {
   clearAdminSession,
   deleteLocalAdminUser,
   getLocalAdminUsers,
-  mergeServerAndLocalUsers,
   type PlanType,
+  saveLocalAdminUsers,
   upsertLocalAdminUser,
 } from "@/lib/admin-local-store";
 import {
@@ -55,7 +55,7 @@ const PLANS: PlanType[] = ["free", "pro", "elite"];
 async function fetchWithTimeout(
   url: string,
   init: RequestInit = {},
-  timeoutMs = 3500
+  timeoutMs = 8000
 ): Promise<Response> {
   const controller = new AbortController();
   const id = setTimeout(() => controller.abort(), timeoutMs);
@@ -127,20 +127,16 @@ export default function AdminPanelPage() {
 
   const fetchUsers = useCallback(async () => {
     setLoadingUsers(true);
-    const localInitial = getLocalAdminUsers();
-    if (localInitial.length > 0) {
-      setUsers(localInitial);
-    }
     try {
-      const res = await fetchWithTimeout("/api/admin/users");
+      const res = await fetchWithTimeout("/api/admin/users", {}, 8000);
       if (res.ok) {
         const data = (await res.json()) as {
           ok?: boolean;
           users?: AdminUserRow[];
         };
         if (data.ok && Array.isArray(data.users)) {
-          const merged = mergeServerAndLocalUsers(data.users);
-          setUsers(merged);
+          saveLocalAdminUsers(data.users);
+          setUsers(data.users);
           return;
         }
       }

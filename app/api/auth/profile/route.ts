@@ -6,7 +6,11 @@ import {
   signSessionToken,
   verifySessionToken,
 } from "@/lib/auth-token";
-import { updateUserProfileAndData } from "@/lib/users-db";
+import {
+  persistUsersToKv,
+  syncUsersFromKv,
+  updateUserProfileAndData,
+} from "@/lib/users-db";
 
 export async function POST(req: NextRequest) {
   const currentToken = req.cookies.get(SESSION_COOKIE_NAME)?.value;
@@ -53,6 +57,7 @@ export async function POST(req: NextRequest) {
         ? body.dailyGoal
         : currentUser.dailyGoal;
 
+    await syncUsersFromKv(true);
     const updatedUser = updateUserProfileAndData(currentUser.email, {
       name: newName,
       phone: newPhone,
@@ -67,6 +72,7 @@ export async function POST(req: NextRequest) {
     if (!updatedUser) {
       return NextResponse.json({ error: "User not found" }, { status: 404 });
     }
+    await persistUsersToKv();
 
     const { token, user } = await signSessionToken({
       sub: updatedUser.id,

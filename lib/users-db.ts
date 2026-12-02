@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { cloudReadJson, cloudWriteJson, hasCloudStore } from "./cloud-store";
 
 export type UserPlan = "free" | "pro" | "elite";
 export type UserRole = "user" | "admin";
@@ -42,7 +43,7 @@ const DB_DIR = process.env.VERCEL
   ? path.join(os.tmpdir(), "ielts-nova-data")
   : path.join(process.cwd(), ".data");
 const DB_FILE = path.join(DB_DIR, "users.json");
-const KV_USERS_KEY = "ielts_nova:users:v1";
+const CLOUD_USERS_KEY = "users-v1";
 
 declare global {
   // eslint-disable-next-line no-var
@@ -51,69 +52,58 @@ declare global {
   var __ieltsNovaUsersKvLastSyncAt: number | undefined;
 }
 
-function getKvConfig(): { url: string; token: string } | null {
-  const url = (
-    process.env.KV_REST_API_URL ||
-    process.env.UPSTASH_REDIS_REST_URL ||
-    ""
-  )
-    .trim()
-    .replace(/\/+$/, "");
-  const token = (
-    process.env.KV_REST_API_TOKEN ||
-    process.env.UPSTASH_REDIS_REST_TOKEN ||
-    ""
-  ).trim();
-  if (!url || !token) return null;
-  return { url, token };
-}
-
 export async function syncUsersFromKv(force = false): Promise<void> {
-  const kv = getKvConfig();
-  if (!kv) return;
+  if (!hasCloudStore()) return;
   const now = Date.now();
   if (
     !force &&
     globalThis.__ieltsNovaUsersKvLastSyncAt &&
-    now - globalThis.__ieltsNovaUsersKvLastSyncAt < 3_000
+    now - globalThis.__ieltsNovaUsersKvLastSyncAt < 1_500
   ) {
     return;
   }
   try {
-    const res = await fetch(`${kv.url}/get/${encodeURIComponent(KV_USERS_KEY)}`, {
-      headers: { Authorization: `Bearer ${kv.token}` },
-      cache: "no-store",
-    });
-    if (!res.ok) return;
-    const data = (await res.json()) as { result?: string | null };
+    const remote = await cloudReadJson<Partial<DatabaseSchema>>(CLOUD_USERS_KEY);
     globalThis.__ieltsNovaUsersKvLastSyncAt = now;
-    if (!data.result) return;
-    const remote = JSON.parse(data.result) as Partial<DatabaseSchema>;
     if (!remote || typeof remote !== "object" || !remote.users) return;
     const local = ensureDbFile();
     const deletedSet = new Set<string>([
       ...(local.deletedEmails || []),
       ...(Array.isArray(remote.deletedEmails) ? remote.deletedEmails : []),
     ]);
-    const mergedUsers: Record<string, StoredUser> = { ...local.users };
+    const mergedUsers: Record<string, StoredUser> = {};
+
+    // Start from remote cloud source of truth
     for (const [email, rUser] of Object.entries(remote.users)) {
       const norm = email.trim().toLowerCase();
-      if (deletedSet.has(norm)) {
-        delete mergedUsers[norm];
-        continue;
-      }
-      const lUser = mergedUsers[norm];
-      const rTs = new Date(rUser.updatedAt || rUser.createdAt || 0).getTime();
-      const lTs = lUser ? new Date(lUser.updatedAt || lUser.createdAt || 0).getTime() : -1;
-      if (!lUser || rTs >= lTs) {
+      if (!norm || deletedSet.has(norm)) continue;
+      mergedUsers[norm] = {
+        ...rUser,
+        email: norm,
+        plan: normalizePlan(rUser.plan),
+        role: rUser.role === "admin" ? "admin" : "user",
+      };
+    }
+
+    // Keep any strictly newer local records not deleted in cloud
+    for (const [email, lUser] of Object.entries(local.users)) {
+      const norm = email.trim().toLowerCase();
+      if (!norm || deletedSet.has(norm)) continue;
+      const rUser = mergedUsers[norm];
+      const lTs = new Date(lUser.updatedAt || lUser.createdAt || 0).getTime();
+      const rTs = rUser
+        ? new Date(rUser.updatedAt || rUser.createdAt || 0).getTime()
+        : -1;
+      if (!rUser || lTs > rTs) {
         mergedUsers[norm] = {
-          ...rUser,
+          ...lUser,
           email: norm,
-          plan: normalizePlan(rUser.plan),
-          role: rUser.role === "admin" ? "admin" : "user",
+          plan: normalizePlan(lUser.plan),
+          role: lUser.role === "admin" ? "admin" : "user",
         };
       }
     }
+
     const nextDb: DatabaseSchema = {
       users: mergedUsers,
       deletedEmails: Array.from(deletedSet),
@@ -127,18 +117,10 @@ export async function syncUsersFromKv(force = false): Promise<void> {
 }
 
 export async function persistUsersToKv(): Promise<void> {
-  const kv = getKvConfig();
-  if (!kv) return;
+  if (!hasCloudStore()) return;
   try {
     const db = ensureDbFile();
-    await fetch(`${kv.url}/set/${encodeURIComponent(KV_USERS_KEY)}`, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${kv.token}`,
-        "Content-Type": "text/plain",
-      },
-      body: JSON.stringify(db),
-    });
+    await cloudWriteJson(CLOUD_USERS_KEY, db);
     globalThis.__ieltsNovaUsersKvLastSyncAt = Date.now();
   } catch {}
 }

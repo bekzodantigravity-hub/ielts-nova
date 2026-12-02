@@ -293,6 +293,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
               className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#CFC3A9] bg-[#F8F4EA] px-2.5 text-xs font-medium text-[#4A4235] shadow-2xs transition-colors hover:border-[#B45309]/50 hover:bg-[#F3EDE0] hover:text-[#1E1A14] dark:border-[#243B5A] dark:bg-[#13233A] dark:text-[#CBD5E1] dark:shadow-none dark:hover:border-[#3B82F6]/60 dark:hover:bg-[#1A2E4C] dark:hover:text-[#F8FAFC]"
             >
               <Shield className="h-3.5 w-3.5 opacity-80 pointer-events-none" />
+              <span className="pointer-events-none sm:hidden">Admin</span>
               <span className="pointer-events-none hidden sm:inline">
                 Admin Panel
               </span>
@@ -359,7 +360,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
             collapsed ? "w-[68px]" : "w-[240px]"
           )}
         >
-          <Sidebar collapsed={collapsed} />
+          <Sidebar collapsed={collapsed} isAdmin={showAdminLink} />
         </aside>
 
         {/* Mobile Drawer */}
@@ -382,6 +383,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
               >
                 <Sidebar
                   isMobile
+                  isAdmin={showAdminLink}
                   onCloseMobile={() => setMobileOpen(false)}
                 />
               </motion.aside>

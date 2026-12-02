@@ -28,7 +28,7 @@ export interface ResolvedAdmin {
 export async function resolveAdminFromRequest(
   req: NextRequest
 ): Promise<ResolvedAdmin | null> {
-  await syncUsersFromKv();
+  await syncUsersFromKv(true);
 
   const userToken = req.cookies.get(SESSION_COOKIE_NAME)?.value;
   const adminToken = req.cookies.get(ADMIN_SESSION_COOKIE_NAME)?.value;

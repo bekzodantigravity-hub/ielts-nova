@@ -1,5 +1,5 @@
 import { type NextRequest, NextResponse } from "next/server";
-import { readStoredMedia } from "@/lib/media-store";
+import { readStoredMediaAsync } from "@/lib/media-store";
 
 export const dynamic = "force-dynamic";
 
@@ -8,7 +8,7 @@ export async function GET(
   context: { params: Promise<{ id: string }> }
 ) {
   const { id } = await context.params;
-  const media = readStoredMedia(id);
+  const media = await readStoredMediaAsync(id);
 
   if (!media) {
     return NextResponse.json({ error: "Media topilmadi." }, { status: 404 });
