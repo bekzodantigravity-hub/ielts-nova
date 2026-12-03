@@ -3,6 +3,8 @@ import os from "node:os";
 import path from "node:path";
 import {
   cloudDeleteBinary,
+  cloudDeleteMany,
+  cloudListPrefix,
   cloudReadBinary,
   cloudReadJson,
   cloudWriteBinary,
@@ -142,6 +144,78 @@ export function saveMediaChunk(input: {
   try {
     fs.rmSync(chunkDir, { recursive: true, force: true });
   } catch {}
+
+  return { done: true, meta };
+}
+
+export async function saveMediaChunkAsync(input: {
+  uploadId: string;
+  chunkIndex: number;
+  totalChunks: number;
+  buffer: Buffer;
+  filename: string;
+  mimeType?: string;
+}): Promise<{ done: boolean; meta?: StoredMediaMeta }> {
+  const safeUploadId = sanitizeMediaId(input.uploadId);
+  if (!safeUploadId) {
+    throw new Error("Invalid uploadId");
+  }
+
+  if (!hasVercelBlob()) {
+    return saveMediaChunk(input);
+  }
+
+  const chunkPrefix = `ielts-nova-chunks/${safeUploadId}/`;
+  const chunkPath = `${chunkPrefix}chunk_${String(input.chunkIndex).padStart(5, "0")}.bin`;
+
+  const wrote = await cloudWriteBinary(
+    chunkPath,
+    input.buffer,
+    "application/octet-stream"
+  );
+  if (!wrote) {
+    throw new Error("Audio/PDF bo'lagini bulutga saqlab bo'lmadi.");
+  }
+
+  const existingPaths = new Set(await cloudListPrefix(chunkPrefix));
+  const expectedPaths: string[] = [];
+  for (let i = 0; i < input.totalChunks; i++) {
+    const p = `${chunkPrefix}chunk_${String(i).padStart(5, "0")}.bin`;
+    expectedPaths.push(p);
+    if (!existingPaths.has(p)) {
+      return { done: false };
+    }
+  }
+
+  // All chunks are present in Vercel Blob — download and reassemble in order
+  const downloaded = await Promise.all(
+    expectedPaths.map((p) => cloudReadBinary(p))
+  );
+  if (downloaded.some((d) => !d)) {
+    return { done: false };
+  }
+
+  const combined = Buffer.concat(downloaded.map((d) => d!.buffer));
+  const meta: StoredMediaMeta = {
+    id: safeUploadId,
+    filename: input.filename || `${safeUploadId}.bin`,
+    mimeType: inferAudioOrMediaMime(input.filename, input.mimeType),
+    size: combined.length,
+    createdAt: new Date().toISOString(),
+  };
+
+  await persistMediaToCloud(meta, combined);
+
+  // Warm local cache best-effort
+  try {
+    ensureDirs();
+    const { dataPath, metaPath } = getMediaPaths(safeUploadId);
+    fs.writeFileSync(dataPath, combined);
+    fs.writeFileSync(metaPath, JSON.stringify(meta, null, 2), "utf8");
+  } catch {}
+
+  // Clean up temporary chunks in background
+  void cloudDeleteMany(expectedPaths);
 
   return { done: true, meta };
 }

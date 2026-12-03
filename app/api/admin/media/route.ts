@@ -2,9 +2,8 @@ import { type NextRequest, NextResponse } from "next/server";
 import { resolveAdminFromRequest } from "@/lib/admin-auth-server";
 import {
   persistMediaToCloud,
-  readStoredMedia,
   saveCompleteMedia,
-  saveMediaChunk,
+  saveMediaChunkAsync,
 } from "@/lib/media-store";
 
 export const dynamic = "force-dynamic";
@@ -45,7 +44,7 @@ export async function POST(req: NextRequest) {
     const buffer = Buffer.from(arrayBuf);
 
     if (totalChunks > 1 && uploadId) {
-      const result = saveMediaChunk({
+      const result = await saveMediaChunkAsync({
         uploadId,
         chunkIndex,
         totalChunks,
@@ -56,11 +55,6 @@ export async function POST(req: NextRequest) {
 
       if (!result.done || !result.meta) {
         return NextResponse.json({ ok: true, done: false, chunkIndex });
-      }
-
-      const assembled = readStoredMedia(result.meta.id);
-      if (assembled) {
-        await persistMediaToCloud(assembled.meta, assembled.buffer);
       }
 
       return NextResponse.json({

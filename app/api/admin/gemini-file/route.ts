@@ -1,6 +1,6 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { resolveAdminFromRequest } from "@/lib/admin-auth-server";
-import { deleteStoredMedia, readStoredMedia } from "@/lib/media-store";
+import { deleteStoredMedia, readStoredMediaAsync } from "@/lib/media-store";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -115,7 +115,7 @@ export async function POST(req: NextRequest) {
       if (!body.mediaId) {
         return NextResponse.json({ error: "mediaId ko'rsatilmagan." }, { status: 400 });
       }
-      const stored = readStoredMedia(body.mediaId);
+      const stored = await readStoredMediaAsync(body.mediaId);
       if (!stored) {
         return NextResponse.json(
           { error: "Yuklangan PDF fayl serverda topilmadi. Qayta urinib ko'ring." },

@@ -152,24 +152,111 @@ function emit() {
   listeners.forEach((l) => l());
 }
 
+function mergeAttemptsList(
+  serverAttempts: TestAttempt[] | undefined,
+  localAttempts: TestAttempt[] | undefined
+): TestAttempt[] {
+  const map = new Map<string, TestAttempt>();
+  const add = (list: TestAttempt[] | undefined) => {
+    if (!Array.isArray(list)) return;
+    for (const item of list) {
+      if (!item || typeof item !== "object") continue;
+      const key =
+        typeof item.id === "string" && item.id.trim()
+          ? item.id.trim()
+          : `${item.testId}-${item.submittedAt}`;
+      const prev = map.get(key);
+      if (!prev || (item.submittedAt ?? 0) >= (prev.submittedAt ?? 0)) {
+        map.set(key, { ...item, id: key });
+      }
+    }
+  };
+  add(serverAttempts);
+  add(localAttempts);
+  return Array.from(map.values()).sort(
+    (a, b) => (b.submittedAt ?? 0) - (a.submittedAt ?? 0)
+  );
+}
+
+function mergeActivityMaps(
+  serverActivity: Record<string, number> | undefined,
+  localActivity: Record<string, number> | undefined
+): Record<string, number> {
+  const out: Record<string, number> = { ...(serverActivity || {}) };
+  if (localActivity && typeof localActivity === "object") {
+    for (const [k, v] of Object.entries(localActivity)) {
+      if (typeof v === "number" && v > (out[k] ?? 0)) {
+        out[k] = v;
+      }
+    }
+  }
+  return out;
+}
+
+function mergeInProgressMaps(
+  serverInProgress: Partial<Record<TestId, InProgressMeta>> | undefined,
+  localInProgress: Partial<Record<TestId, InProgressMeta>> | undefined,
+  mergedAttempts: TestAttempt[]
+): Partial<Record<TestId, InProgressMeta>> {
+  const latestSubmitByTest = new Map<string, number>();
+  for (const att of mergedAttempts) {
+    const prev = latestSubmitByTest.get(att.testId) ?? 0;
+    if ((att.submittedAt ?? 0) > prev) {
+      latestSubmitByTest.set(att.testId, att.submittedAt ?? 0);
+    }
+  }
+  const out: Partial<Record<TestId, InProgressMeta>> = {};
+  const add = (src: Partial<Record<TestId, InProgressMeta>> | undefined) => {
+    if (!src || typeof src !== "object") return;
+    for (const [tid, meta] of Object.entries(src) as [TestId, InProgressMeta | undefined][]) {
+      if (!meta || typeof meta !== "object") continue;
+      const lastSub = latestSubmitByTest.get(tid) ?? 0;
+      if (lastSub > 0 && lastSub >= (meta.updatedAt ?? 0)) continue;
+      const prev = out[tid];
+      if (!prev || (meta.updatedAt ?? 0) >= (prev.updatedAt ?? 0)) {
+        out[tid] = meta;
+      }
+    }
+  };
+  add(serverInProgress);
+  add(localInProgress);
+  return out;
+}
+
 let syncTimer: ReturnType<typeof setTimeout> | null = null;
-function scheduleServerSync(s: AppState) {
+function scheduleServerSync(
+  s: AppState,
+  options?: { immediate?: boolean; explicitReset?: boolean }
+) {
   if (typeof window === "undefined" || !s.authUser?.email) return;
-  if (syncTimer) clearTimeout(syncTimer);
-  syncTimer = setTimeout(() => {
+  if (syncTimer) {
+    clearTimeout(syncTimer);
+    syncTimer = null;
+  }
+  const send = () => {
     fetch("/api/auth/sync", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
+      keepalive: true,
       body: JSON.stringify({
         inProgress: s.inProgress,
         attempts: s.attempts,
         activity: s.activity,
+        explicitReset: options?.explicitReset === true ? true : undefined,
       }),
     }).catch(() => {});
-  }, 800);
+  };
+  if (options?.immediate) {
+    send();
+  } else {
+    syncTimer = setTimeout(send, 600);
+  }
 }
 
-function persist(next: AppState) {
+function persist(
+  next: AppState,
+  syncOptions: boolean | { immediate?: boolean; explicitReset?: boolean } = true
+) {
   state = next;
   if (typeof window !== "undefined") {
     try {
@@ -185,7 +272,12 @@ function persist(next: AppState) {
       /* ignore quota errors */
     }
     applyDomTheme(state.theme);
-    scheduleServerSync(state);
+    if (syncOptions !== false) {
+      scheduleServerSync(
+        state,
+        typeof syncOptions === "object" ? syncOptions : undefined
+      );
+    }
   }
   emit();
 }
@@ -219,15 +311,17 @@ export function reloadFromStorage() {
   emit();
 }
 
-function update(fn: (s: AppState) => AppState) {
+function update(
+  fn: (s: AppState) => AppState,
+  syncOptions: boolean | { immediate?: boolean; explicitReset?: boolean } = true
+) {
   load();
   const next = fn(state);
   if (next === state) return;
-  persist(next);
+  persist(next, syncOptions);
 }
 
-// Pulls the server copy of progress and merges it in. Only touches the store when
-// the merge actually changes something (no needless persist / re-render / re-sync).
+// Pulls the server copy of progress and union-merges it in. Never wipes local or server attempts.
 let lastServerPullAt = 0;
 const SERVER_PULL_MIN_INTERVAL_MS = 30_000;
 
@@ -238,6 +332,9 @@ function pullServerState(emailKey: string) {
     .then((res) => (res.ok ? res.json() : null))
     .then((data) => {
       if (!data) return;
+      let shouldPushLocalRescue = false;
+      let mergedSnapshot: AppState | null = null;
+
       update((curr) => {
         if (
           !curr.authUser ||
@@ -245,22 +342,50 @@ function pullServerState(emailKey: string) {
         ) {
           return curr;
         }
-        const inProgress = { ...data.inProgress, ...curr.inProgress };
-        const attempts =
-          Array.isArray(data.attempts) &&
-          data.attempts.length > curr.attempts.length
-            ? data.attempts
-            : curr.attempts;
-        const activity = { ...data.activity, ...curr.activity };
+        const serverAttempts: TestAttempt[] = Array.isArray(data.attempts)
+          ? data.attempts
+          : [];
+        const mergedAttempts = mergeAttemptsList(serverAttempts, curr.attempts);
+        const mergedActivity = mergeActivityMaps(data.activity, curr.activity);
+        const mergedInProgress = mergeInProgressMaps(
+          data.inProgress,
+          curr.inProgress,
+          mergedAttempts
+        );
+
+        // If local device holds attempts/activity not yet in cloud, rescue them upward!
+        const serverAttemptIds = new Set(serverAttempts.map((a) => a.id));
+        const hasMissingAttempts = mergedAttempts.some(
+          (a) => !serverAttemptIds.has(a.id)
+        );
+        const hasHigherActivity = Object.entries(mergedActivity).some(
+          ([day, count]) => count > Number(data.activity?.[day] ?? 0)
+        );
+        if (hasMissingAttempts || hasHigherActivity) {
+          shouldPushLocalRescue = true;
+        }
+
+        const nextState: AppState = {
+          ...curr,
+          inProgress: mergedInProgress,
+          attempts: mergedAttempts,
+          activity: mergedActivity,
+        };
+        mergedSnapshot = nextState;
+
         if (
-          attempts === curr.attempts &&
-          JSON.stringify(inProgress) === JSON.stringify(curr.inProgress) &&
-          JSON.stringify(activity) === JSON.stringify(curr.activity)
+          JSON.stringify(mergedAttempts) === JSON.stringify(curr.attempts) &&
+          JSON.stringify(mergedInProgress) === JSON.stringify(curr.inProgress) &&
+          JSON.stringify(mergedActivity) === JSON.stringify(curr.activity)
         ) {
           return curr;
         }
-        return { ...curr, inProgress, attempts, activity };
-      });
+        return nextState;
+      }, false);
+
+      if (shouldPushLocalRescue && mergedSnapshot) {
+        scheduleServerSync(mergedSnapshot, { immediate: true });
+      }
     })
     .catch(() => {});
 }
@@ -285,17 +410,17 @@ export function useAppState() {
 
 export const actions = {
   setTheme(theme: ThemeMode) {
-    update((s) => ({ ...s, theme }));
+    update((s) => ({ ...s, theme }), false);
   },
   toggleTheme() {
-    update((s) => ({ ...s, theme: s.theme === "dark" ? "light" : "dark" }));
+    update((s) => ({ ...s, theme: s.theme === "dark" ? "light" : "dark" }), false);
   },
   setLang(_lang?: Lang) {
-    update((s) => ({ ...s, lang: "uz" }));
+    update((s) => ({ ...s, lang: "uz" }), false);
   },
   setAuthUser(user: ClientAuthUser | null) {
     if (!user) {
-      update((s) => ({ ...s, authUser: null }));
+      update((s) => ({ ...s, authUser: null }), false);
       return;
     }
 
@@ -367,7 +492,7 @@ export const actions = {
           dailyGoal: user.dailyGoal ?? baseProfile.dailyGoal,
         },
       };
-    });
+    }, false);
 
     if (typeof window !== "undefined") {
       pullServerState(emailKey);
@@ -383,14 +508,17 @@ export const actions = {
         );
       } catch {}
     }
-    update((s) => ({
-      ...s,
-      authUser: null,
-      inProgress: {},
-      attempts: [],
-      activity: {},
-      profile: DEFAULT_STATE.profile,
-    }));
+    update(
+      (s) => ({
+        ...s,
+        authUser: null,
+        inProgress: {},
+        attempts: [],
+        activity: {},
+        profile: DEFAULT_STATE.profile,
+      }),
+      false
+    );
   },
   setProfile(patch: Partial<Profile>) {
     update((s) => {
@@ -402,7 +530,7 @@ export const actions = {
         profile: updatedProfile,
         authUser: updatedAuthUser,
       };
-    });
+    }, false);
   },
   recordProgress(testId: TestId, answered: number, total = 40) {
     update((s) => {
@@ -468,7 +596,7 @@ export const actions = {
           [today]: Math.max(s.activity[today] ?? 0, bump),
         },
       };
-    });
+    }, { immediate: true });
   },
   reset() {
     if (typeof window !== "undefined") {
@@ -485,15 +613,18 @@ export const actions = {
         /* ignore */
       }
     }
-    update((s) => ({
-      ...DEFAULT_STATE,
-      theme: s.theme,
-      lang: s.lang,
-      authUser: s.authUser,
-      profile: s.authUser
-        ? { ...DEFAULT_STATE.profile, name: s.authUser.name }
-        : DEFAULT_STATE.profile,
-    }));
+    update(
+      (s) => ({
+        ...DEFAULT_STATE,
+        theme: s.theme,
+        lang: s.lang,
+        authUser: s.authUser,
+        profile: s.authUser
+          ? { ...DEFAULT_STATE.profile, name: s.authUser.name }
+          : DEFAULT_STATE.profile,
+      }),
+      { immediate: true, explicitReset: true }
+    );
   },
 };
 

@@ -10,8 +10,8 @@ export interface UploadedMediaResult {
   size: number;
 }
 
-// Keep chunks well below Vercel's 4.5 MB serverless body limit (2 MB raw ~= 2.7 MB base64/multipart)
-const CHUNK_SIZE_BYTES = 2 * 1024 * 1024;
+// Keep chunks safely below Vercel's 4.5 MB serverless body limit (3 MB raw)
+const CHUNK_SIZE_BYTES = 3 * 1024 * 1024;
 
 export async function uploadAdminMediaFile(
   file: File,
@@ -27,28 +27,48 @@ export async function uploadAdminMediaFile(
     const end = Math.min(file.size, start + CHUNK_SIZE_BYTES);
     const slice = file.slice(start, end);
 
-    const formData = new FormData();
-    formData.append("file", slice, file.name);
-    formData.append("uploadId", uploadId);
-    formData.append("chunkIndex", String(chunkIndex));
-    formData.append("totalChunks", String(totalChunks));
-    formData.append("filename", file.name);
-    formData.append("mimeType", file.type || "");
-
-    const res = await fetch("/api/admin/media", {
-      method: "POST",
-      credentials: "same-origin",
-      body: formData,
-    });
-
-    const data = (await res.json().catch(() => ({}))) as {
+    let data: {
       ok?: boolean;
       done?: boolean;
       media?: UploadedMediaResult;
       error?: string;
-    };
+    } = {};
+    let okRes = false;
 
-    if (!res.ok || !data.ok) {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const formData = new FormData();
+      formData.append("file", slice, file.name);
+      formData.append("uploadId", uploadId);
+      formData.append("chunkIndex", String(chunkIndex));
+      formData.append("totalChunks", String(totalChunks));
+      formData.append("filename", file.name);
+      formData.append("mimeType", file.type || "");
+
+      try {
+        const res = await fetch("/api/admin/media", {
+          method: "POST",
+          credentials: "same-origin",
+          body: formData,
+        });
+        data = (await res.json().catch(() => ({}))) as typeof data;
+        if (res.ok && data.ok) {
+          okRes = true;
+          break;
+        }
+        if (attempt === 1) {
+          throw new Error(data.error || "Faylni yuklashda xatolik yuz berdi.");
+        }
+      } catch (err) {
+        if (attempt === 1) {
+          throw err instanceof Error
+            ? err
+            : new Error("Faylni yuklashda xatolik yuz berdi.");
+        }
+        await new Promise((r) => setTimeout(r, 600));
+      }
+    }
+
+    if (!okRes) {
       throw new Error(data.error || "Faylni yuklashda xatolik yuz berdi.");
     }
 

@@ -1,6 +1,6 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { resolveAdminFromRequest } from "@/lib/admin-auth-server";
-import { deleteStoredMedia, readStoredMedia } from "@/lib/media-store";
+import { deleteStoredMedia, readStoredMediaAsync } from "@/lib/media-store";
 import {
   normalizeParsedListening,
   normalizeParsedReading,
@@ -333,7 +333,7 @@ export async function POST(req: NextRequest) {
   let base64Data = (body.pdfBase64 || "").trim();
 
   if (!fileUri && !base64Data && body.mediaId) {
-    const stored = readStoredMedia(body.mediaId);
+    const stored = await readStoredMediaAsync(body.mediaId);
     if (!stored) {
       return NextResponse.json(
         { error: "Yuklangan PDF fayl topilmadi. Qayta yuklang." },

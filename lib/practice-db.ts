@@ -72,9 +72,7 @@ export async function listCustomPracticeTests(
   const db = readLocalPracticeDb();
   const kvMap = await kvReadPractice();
   if (kvMap) {
-    for (const [id, t] of Object.entries(kvMap)) {
-      db.tests[id] = t;
-    }
+    db.tests = { ...kvMap };
     writeLocalPracticeDb(db);
   }
 
@@ -117,11 +115,15 @@ export async function syncCustomPracticeTests(
   const db = readLocalPracticeDb();
   const cloudEnabled = hasCloudStore();
   const kvMap = cloudEnabled ? (await kvReadPractice()) || { ...db.tests } : null;
+  if (kvMap) {
+    db.tests = { ...kvMap };
+  }
   let dirty = false;
 
   for (const t of tests) {
     if (!t || !t.id || !t.title) continue;
-    if (!db.tests[t.id] || t.updatedAt > db.tests[t.id].updatedAt) {
+    const existing = kvMap ? kvMap[t.id] : db.tests[t.id];
+    if (!existing || t.updatedAt > existing.updatedAt) {
       db.tests[t.id] = t;
       if (kvMap) {
         kvMap[t.id] = t;

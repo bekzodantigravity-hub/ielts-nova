@@ -47,6 +47,8 @@ import {
   ADMIN_SESSION_COOKIE_NAME,
   isAdminEmail,
 } from "@/lib/auth-token";
+import { getArchivedSubmissions } from "@/lib/exam-results-store";
+import { getArchivedPracticeTests } from "@/lib/practice-local-store";
 import { actions, useAppState } from "@/lib/store";
 import { cn } from "@/lib/utils";
 
@@ -180,6 +182,37 @@ export default function AdminPanelPage() {
       cancelled = true;
     };
   }, [fetchUsers]);
+
+  // Auto-backup any locally archived /exam results & custom practice tests to Cloud Blob as soon as admin opens /admin
+  useEffect(() => {
+    if (!authenticated) return;
+    try {
+      const archivedResults = getArchivedSubmissions();
+      if (archivedResults.length > 0) {
+        void fetch("/api/admin/exams/results", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "same-origin",
+          body: JSON.stringify({
+            action: "sync",
+            submissions: archivedResults,
+          }),
+        }).catch(() => {});
+      }
+      const archivedTests = getArchivedPracticeTests();
+      if (archivedTests.length > 0) {
+        void fetch("/api/admin/practice-tests", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "same-origin",
+          body: JSON.stringify({
+            action: "sync",
+            tests: archivedTests,
+          }),
+        }).catch(() => {});
+      }
+    } catch {}
+  }, [authenticated]);
 
   const handleAdminLogin = async (e: React.FormEvent) => {
     e.preventDefault();

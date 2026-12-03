@@ -1,4 +1,4 @@
-import { del, get, put } from "@vercel/blob";
+import { del, get, list, put } from "@vercel/blob";
 
 function getKvConfig(): { url: string; token: string } | null {
   const url = (
@@ -161,5 +161,31 @@ export async function cloudDeleteBinary(pathname: string): Promise<void> {
   if (!hasVercelBlob()) return;
   try {
     await del(pathname);
+  } catch {}
+}
+
+export async function cloudListPrefix(prefix: string): Promise<string[]> {
+  if (!hasVercelBlob()) return [];
+  try {
+    const out: string[] = [];
+    let cursor: string | undefined;
+    do {
+      const page = await list({ prefix, limit: 1000, cursor });
+      for (const b of page.blobs) {
+        out.push(b.pathname);
+      }
+      cursor = page.hasMore ? page.cursor : undefined;
+    } while (cursor);
+    return out;
+  } catch (err) {
+    console.error(`Vercel Blob list failed for ${prefix}:`, err);
+    return [];
+  }
+}
+
+export async function cloudDeleteMany(pathnames: string[]): Promise<void> {
+  if (!hasVercelBlob() || pathnames.length === 0) return;
+  try {
+    await del(pathnames);
   } catch {}
 }

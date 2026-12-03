@@ -220,6 +220,7 @@ export function AdminMockResultsTab({ onToast }: AdminMockResultsTabProps) {
   const [feedbackDraft, setFeedbackDraft] = useState<string>("");
   const [savingGrade, setSavingGrade] = useState(false);
   const [savingRowId, setSavingRowId] = useState<string | null>(null);
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const importInputRef = useRef<HTMLInputElement | null>(null);
 
   // Instant hydration from persistent local archive so reload/redeploy NEVER wipes results
@@ -472,6 +473,7 @@ export function AdminMockResultsTab({ onToast }: AdminMockResultsTabProps) {
 
   const handleDeleteSubmission = async (id: string) => {
     try {
+      setConfirmDeleteId(null);
       markSubmissionDeletedLocally(id);
       setSubmissions((prev) => prev.filter((s) => s.id !== id));
       if (selectedId === id) setSelectedId(null);
@@ -929,14 +931,35 @@ export function AdminMockResultsTab({ onToast }: AdminMockResultsTabProps) {
                         >
                           <Download className="h-3.5 w-3.5" />
                         </button>
-                        <button
-                          type="button"
-                          onClick={() => void handleDeleteSubmission(sub.id)}
-                          title="O'chirish"
-                          className="cursor-pointer rounded border border-zinc-800 bg-[#18181b] p-1.5 text-zinc-500 hover:border-red-800 hover:text-red-300"
-                        >
-                          <Trash2 className="h-3.5 w-3.5" />
-                        </button>
+                        {confirmDeleteId === sub.id ? (
+                          <div className="inline-flex items-center gap-1 rounded border border-red-800/80 bg-red-950/60 px-1.5 py-0.5">
+                            <button
+                              type="button"
+                              data-testid={`confirm-delete-result-${idx}`}
+                              onClick={() => void handleDeleteSubmission(sub.id)}
+                              className="cursor-pointer rounded bg-red-600 px-1.5 py-0.5 font-mono text-[10px] font-bold text-white hover:bg-red-500"
+                            >
+                              Ha
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setConfirmDeleteId(null)}
+                              className="cursor-pointer rounded px-1 py-0.5 font-mono text-[10px] font-semibold text-zinc-300 hover:text-white"
+                            >
+                              Yo&apos;q
+                            </button>
+                          </div>
+                        ) : (
+                          <button
+                            type="button"
+                            data-testid={`delete-result-btn-${idx}`}
+                            onClick={() => setConfirmDeleteId(sub.id)}
+                            title="O'chirish (tasdiqlash so'raladi)"
+                            className="cursor-pointer rounded border border-zinc-800 bg-[#18181b] p-1.5 text-zinc-500 hover:border-red-800 hover:text-red-300"
+                          >
+                            <Trash2 className="h-3.5 w-3.5" />
+                          </button>
+                        )}
                       </div>
                     </td>
                   </tr>
