@@ -369,15 +369,26 @@ export function DesignThemeControls({
                         <ThemeMiniPreview spec={spec} active={active} />
 
                         <div className="pointer-events-none mt-2 flex items-center justify-between gap-1 px-0.5">
-                          <span className="truncate text-xs font-semibold text-[#1E1A14] dark:text-[var(--dt-text)]">
+                          <span className="truncate text-[11.5px] font-semibold text-[#1E1A14] sm:text-xs dark:text-[var(--dt-text)]">
                             {idx + 1}. {spec.name}
                           </span>
                           <span
-                            className="shrink-0 rounded px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide"
-                            style={{
-                              backgroundColor: `${spec.preview.accent}22`,
-                              color: spec.preview.accent,
-                            }}
+                            className={cn(
+                              "hidden shrink-0 rounded px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide sm:inline-block",
+                              spec.id === "monochrome-noir"
+                                ? "bg-[#1E1A14]/12 text-[#1E1A14] dark:bg-white/15 dark:text-[#FAFAFA]"
+                                : "border border-black/10 bg-[#EFE8D8] text-[#4A4235] dark:border-transparent"
+                            )}
+                            style={
+                              spec.id === "monochrome-noir"
+                                ? undefined
+                                : isCustom || state.theme === "dark"
+                                  ? {
+                                      backgroundColor: `${spec.preview.accent}24`,
+                                      color: spec.preview.accent,
+                                    }
+                                  : undefined
+                            }
                           >
                             {spec.badge}
                           </span>
