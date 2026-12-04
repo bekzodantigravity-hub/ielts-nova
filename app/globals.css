@@ -8,10 +8,45 @@
 }
 
 /* ============================================================================
-   DEFAULT DARK THEME TOKENS (MIDNIGHT NAVY) + 10 BESPOKE CREATIVE DARK THEMES
-   Light Mode (Warm Sand) remains untouched unless a custom Dark design is active.
+   DEFAULT LIGHT (WARM SAND) + DEFAULT DARK (MIDNIGHT NAVY) TOKENS
+   PLUS 10 BESPOKE CREATIVE DESIGN THEMES — EACH WITH ITS OWN LIGHT & DARK MODE
    ============================================================================ */
 :root {
+  /* Light Mode Defaults (Standard Warm Sand) */
+  --lt-shell: #e6dec8;
+  --lt-well: #f3ede0;
+  --lt-canvas: #efe8d8;
+  --lt-surface: #f8f4ea;
+  --lt-surface-hover: #f3ede0;
+  --lt-elevated: #d8ceb8;
+  --lt-elevated-soft: #eae1ce;
+  --lt-border-shell: #d4c9b0;
+  --lt-border-canvas: #d4c9b0;
+  --lt-border-card: #dcd2bc;
+  --lt-border-well: #cfc3a9;
+  --lt-border-hover: #c5b79a;
+  --lt-text: #1e1a14;
+  --lt-text-2: #4a4235;
+  --lt-muted: #786d5b;
+  --lt-accent: #b45309;
+  --lt-accent-hover: #92400e;
+  --lt-accent-fg: #fdfbf7;
+  --lt-accent-text: #b45309;
+  --lt-accent-soft-text: #92400e;
+  --lt-accent-tint: rgba(180, 83, 9, 0.12);
+  --lt-accent-tint-sm: rgba(180, 83, 9, 0.08);
+  --lt-accent-border: rgba(217, 167, 96, 0.55);
+  --lt-accent-ring: rgba(180, 83, 9, 0.18);
+  --lt-selection: rgba(180, 83, 9, 0.18);
+  --lt-spot: rgba(24, 23, 21, 0.03);
+  --lt-canvas-art: none;
+  --lt-canvas-art-size: auto;
+  --lt-card-shadow: 0 2px 8px rgba(68, 52, 26, 0.05);
+  --lt-card-hover-shadow: 0 4px 14px rgba(68, 52, 26, 0.09);
+  --lt-btn-shadow: 0 2px 8px rgba(68, 52, 26, 0.16);
+  --lt-scroll-thumb: rgba(120, 116, 108, 0.28);
+
+  /* Dark Mode Defaults (Standard Midnight Navy) */
   --dt-shell: #0a1525;
   --dt-well: #091322;
   --dt-canvas: #0d1b2e;
@@ -45,7 +80,368 @@
   --dt-scroll-thumb: rgba(139, 160, 189, 0.26);
 }
 
-/* 1. OBSIDIAN GOLD — Luxury Matte Onyx & Brushed Champagne Gold */
+/* ============================================================================
+   10 MATCHING LIGHT MODE DESIGN THEMES (html:not(.dark)[data-design-theme=...])
+   ============================================================================ */
+
+/* 1L. OBSIDIAN GOLD (LIGHT) — Champagne Ivory & Burnished Royal Gold */
+html:not(.dark)[data-design-theme="obsidian-gold"] {
+  --lt-shell: #eae3d2;
+  --lt-well: #efe8d9;
+  --lt-canvas: #f3eee2;
+  --lt-surface: #fcf9f2;
+  --lt-surface-hover: #f5efe0;
+  --lt-elevated: #e1d6bc;
+  --lt-elevated-soft: #ece3ce;
+  --lt-border-shell: #d6cbb3;
+  --lt-border-canvas: #d6cbb3;
+  --lt-border-card: #ddd3be;
+  --lt-border-well: #d1c4a8;
+  --lt-border-hover: #b8933c;
+  --lt-text: #1c170e;
+  --lt-text-2: #4a4030;
+  --lt-muted: #786b55;
+  --lt-accent: #a16207;
+  --lt-accent-hover: #854d0e;
+  --lt-accent-fg: #fffdf7;
+  --lt-accent-text: #a16207;
+  --lt-accent-soft-text: #854d0e;
+  --lt-accent-tint: rgba(202, 138, 4, 0.14);
+  --lt-accent-tint-sm: rgba(202, 138, 4, 0.09);
+  --lt-accent-border: rgba(202, 138, 4, 0.42);
+  --lt-accent-ring: rgba(202, 138, 4, 0.22);
+  --lt-selection: rgba(202, 138, 4, 0.22);
+  --lt-spot: rgba(202, 138, 4, 0.07);
+  --lt-canvas-art: radial-gradient(ellipse 72% 45% at 88% 0%, rgba(212, 161, 56, 0.16), transparent 68%), radial-gradient(ellipse 48% 35% at 10% 100%, rgba(161, 98, 7, 0.08), transparent 65%);
+  --lt-card-shadow: 0 2px 10px rgba(72, 54, 18, 0.06);
+  --lt-card-hover-shadow: 0 6px 20px rgba(161, 98, 7, 0.11);
+  --lt-btn-shadow: 0 4px 14px rgba(161, 98, 7, 0.24);
+  --lt-scroll-thumb: rgba(161, 98, 7, 0.28);
+}
+
+/* 2L. EMERALD ATELIER (LIGHT) — Soft Mint Alabaster & Deep Botanical Jade */
+html:not(.dark)[data-design-theme="emerald-atelier"] {
+  --lt-shell: #dcece5;
+  --lt-well: #e2efe9;
+  --lt-canvas: #e8f3ee;
+  --lt-surface: #f6fbf8;
+  --lt-surface-hover: #ebf6f1;
+  --lt-elevated: #cae3d8;
+  --lt-elevated-soft: #d7ebe2;
+  --lt-border-shell: #bdd8cc;
+  --lt-border-canvas: #bdd8cc;
+  --lt-border-card: #c7e0d5;
+  --lt-border-well: #b5d4c6;
+  --lt-border-hover: #34916e;
+  --lt-text: #0b221a;
+  --lt-text-2: #2b4b3f;
+  --lt-muted: #567a6c;
+  --lt-accent: #047857;
+  --lt-accent-hover: #065f46;
+  --lt-accent-fg: #ffffff;
+  --lt-accent-text: #047857;
+  --lt-accent-soft-text: #065f46;
+  --lt-accent-tint: rgba(4, 120, 87, 0.12);
+  --lt-accent-tint-sm: rgba(4, 120, 87, 0.08);
+  --lt-accent-border: rgba(16, 185, 129, 0.38);
+  --lt-accent-ring: rgba(4, 120, 87, 0.22);
+  --lt-selection: rgba(16, 185, 129, 0.22);
+  --lt-spot: rgba(16, 185, 129, 0.07);
+  --lt-canvas-art: radial-gradient(ellipse 70% 45% at 15% 0%, rgba(16, 185, 129, 0.14), transparent 68%), radial-gradient(ellipse 50% 40% at 92% 95%, rgba(4, 120, 87, 0.08), transparent 65%);
+  --lt-card-shadow: 0 2px 10px rgba(6, 78, 59, 0.06);
+  --lt-card-hover-shadow: 0 6px 20px rgba(4, 120, 87, 0.11);
+  --lt-btn-shadow: 0 4px 14px rgba(4, 120, 87, 0.24);
+  --lt-scroll-thumb: rgba(4, 120, 87, 0.26);
+}
+
+/* 3L. AMETHYST STUDIO (LIGHT) — Soft Lavender Mist & Royal Amethyst */
+html:not(.dark)[data-design-theme="amethyst-studio"] {
+  --lt-shell: #e6e1f5;
+  --lt-well: #eae4f7;
+  --lt-canvas: #efebf9;
+  --lt-surface: #faf8ff;
+  --lt-surface-hover: #f2edfc;
+  --lt-elevated: #d8cef2;
+  --lt-elevated-soft: #e3dbf7;
+  --lt-border-shell: #cec5e8;
+  --lt-border-canvas: #cec5e8;
+  --lt-border-card: #d6cef0;
+  --lt-border-well: #c5bae6;
+  --lt-border-hover: #7c3aed;
+  --lt-text: #1b1330;
+  --lt-text-2: #433663;
+  --lt-muted: #6d5f8f;
+  --lt-accent: #6d28d9;
+  --lt-accent-hover: #5b21b6;
+  --lt-accent-fg: #ffffff;
+  --lt-accent-text: #6d28d9;
+  --lt-accent-soft-text: #5b21b6;
+  --lt-accent-tint: rgba(109, 40, 217, 0.12);
+  --lt-accent-tint-sm: rgba(109, 40, 217, 0.08);
+  --lt-accent-border: rgba(139, 92, 246, 0.38);
+  --lt-accent-ring: rgba(109, 40, 217, 0.22);
+  --lt-selection: rgba(139, 92, 246, 0.22);
+  --lt-spot: rgba(139, 92, 246, 0.08);
+  --lt-canvas-art: radial-gradient(ellipse 80% 42% at 50% -6%, rgba(139, 92, 246, 0.16), transparent 68%), radial-gradient(ellipse 45% 35% at 95% 90%, rgba(99, 102, 241, 0.09), transparent 65%);
+  --lt-card-shadow: 0 2px 10px rgba(76, 29, 149, 0.06);
+  --lt-card-hover-shadow: 0 6px 20px rgba(109, 40, 217, 0.12);
+  --lt-btn-shadow: 0 4px 16px rgba(109, 40, 217, 0.26);
+  --lt-scroll-thumb: rgba(109, 40, 217, 0.28);
+}
+
+/* 4L. CRIMSON CARBON (LIGHT) — Porcelain Rose-Quartz & Editorial Ruby */
+html:not(.dark)[data-design-theme="crimson-carbon"] {
+  --lt-shell: #efe1e4;
+  --lt-well: #f2e4e8;
+  --lt-canvas: #f7ecef;
+  --lt-surface: #fff9fa;
+  --lt-surface-hover: #faeef1;
+  --lt-elevated: #e5cfd5;
+  --lt-elevated-soft: #eedce1;
+  --lt-border-shell: #dec6cc;
+  --lt-border-canvas: #dec6cc;
+  --lt-border-card: #e3cdd3;
+  --lt-border-well: #d6bbc2;
+  --lt-border-hover: #be123c;
+  --lt-text: #241016;
+  --lt-text-2: #54313b;
+  --lt-muted: #825964;
+  --lt-accent: #be123c;
+  --lt-accent-hover: #9f1239;
+  --lt-accent-fg: #ffffff;
+  --lt-accent-text: #be123c;
+  --lt-accent-soft-text: #9f1239;
+  --lt-accent-tint: rgba(190, 18, 60, 0.11);
+  --lt-accent-tint-sm: rgba(190, 18, 60, 0.07);
+  --lt-accent-border: rgba(225, 29, 72, 0.34);
+  --lt-accent-ring: rgba(190, 18, 60, 0.22);
+  --lt-selection: rgba(225, 29, 72, 0.20);
+  --lt-spot: rgba(225, 29, 72, 0.065);
+  --lt-canvas-art: radial-gradient(ellipse 72% 40% at 80% 0%, rgba(225, 29, 72, 0.11), transparent 68%), radial-gradient(rgba(159, 18, 57, 0.06) 1px, transparent 1px);
+  --lt-canvas-art-size: 100% 100%, 24px 24px;
+  --lt-card-shadow: 0 2px 10px rgba(136, 19, 55, 0.06);
+  --lt-card-hover-shadow: 0 6px 20px rgba(190, 18, 60, 0.11);
+  --lt-btn-shadow: 0 4px 16px rgba(190, 18, 60, 0.26);
+  --lt-scroll-thumb: rgba(190, 18, 60, 0.26);
+}
+
+/* 5L. CYBER CYAN (LIGHT) — Glacier Arctic Ice & Technical Blueprint Cyan */
+html:not(.dark)[data-design-theme="cyber-cyan"] {
+  --lt-shell: #daeaf0;
+  --lt-well: #dfeef3;
+  --lt-canvas: #e6f2f6;
+  --lt-surface: #f5fafc;
+  --lt-surface-hover: #eaf5f9;
+  --lt-elevated: #c6e0ea;
+  --lt-elevated-soft: #d4e8f0;
+  --lt-border-shell: #b8d6e0;
+  --lt-border-canvas: #b8d6e0;
+  --lt-border-card: #c4dee8;
+  --lt-border-well: #aecfd9;
+  --lt-border-hover: #0891b2;
+  --lt-text: #0a212b;
+  --lt-text-2: #2b4e5c;
+  --lt-muted: #547887;
+  --lt-accent: #0e7490;
+  --lt-accent-hover: #155e75;
+  --lt-accent-fg: #ffffff;
+  --lt-accent-text: #0e7490;
+  --lt-accent-soft-text: #155e75;
+  --lt-accent-tint: rgba(14, 116, 144, 0.12);
+  --lt-accent-tint-sm: rgba(14, 116, 144, 0.08);
+  --lt-accent-border: rgba(6, 182, 212, 0.38);
+  --lt-accent-ring: rgba(14, 116, 144, 0.22);
+  --lt-selection: rgba(6, 182, 212, 0.22);
+  --lt-spot: rgba(6, 182, 212, 0.07);
+  --lt-canvas-art: radial-gradient(ellipse 75% 42% at 50% 0%, rgba(6, 182, 212, 0.13), transparent 65%), linear-gradient(to right, rgba(14, 116, 144, 0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(14, 116, 144, 0.05) 1px, transparent 1px);
+  --lt-canvas-art-size: 100% 100%, 36px 36px, 36px 36px;
+  --lt-card-shadow: 0 2px 10px rgba(14, 116, 144, 0.06);
+  --lt-card-hover-shadow: 0 6px 20px rgba(14, 116, 144, 0.11);
+  --lt-btn-shadow: 0 4px 16px rgba(14, 116, 144, 0.24);
+  --lt-scroll-thumb: rgba(14, 116, 144, 0.28);
+}
+
+/* 6L. SUNSET COPPER (LIGHT) — Warm Apricot Cream & Burnt Terracotta */
+html:not(.dark)[data-design-theme="sunset-copper"] {
+  --lt-shell: #efe0d5;
+  --lt-well: #f3e4d9;
+  --lt-canvas: #f7ece4;
+  --lt-surface: #fff9f5;
+  --lt-surface-hover: #faefe7;
+  --lt-elevated: #e5cfc0;
+  --lt-elevated-soft: #eedcd0;
+  --lt-border-shell: #dec6b6;
+  --lt-border-canvas: #dec6b6;
+  --lt-border-card: #e3cec0;
+  --lt-border-well: #d6bba8;
+  --lt-border-hover: #c2410c;
+  --lt-text: #26140a;
+  --lt-text-2: #573827;
+  --lt-muted: #85614d;
+  --lt-accent: #c2410c;
+  --lt-accent-hover: #9a3412;
+  --lt-accent-fg: #ffffff;
+  --lt-accent-text: #c2410c;
+  --lt-accent-soft-text: #9a3412;
+  --lt-accent-tint: rgba(194, 65, 12, 0.12);
+  --lt-accent-tint-sm: rgba(194, 65, 12, 0.08);
+  --lt-accent-border: rgba(234, 88, 12, 0.36);
+  --lt-accent-ring: rgba(194, 65, 12, 0.22);
+  --lt-selection: rgba(234, 88, 12, 0.22);
+  --lt-spot: rgba(234, 88, 12, 0.07);
+  --lt-canvas-art: radial-gradient(ellipse 75% 48% at 20% 0%, rgba(234, 88, 12, 0.13), transparent 68%), radial-gradient(ellipse 55% 40% at 90% 95%, rgba(194, 65, 12, 0.08), transparent 65%);
+  --lt-card-shadow: 0 2px 10px rgba(124, 45, 18, 0.06);
+  --lt-card-hover-shadow: 0 6px 20px rgba(194, 65, 12, 0.11);
+  --lt-btn-shadow: 0 4px 16px rgba(194, 65, 12, 0.26);
+  --lt-scroll-thumb: rgba(194, 65, 12, 0.28);
+}
+
+/* 7L. NORDIC SLATE (LIGHT) — Stockholm Frosted Cloud & Fjord Blue */
+html:not(.dark)[data-design-theme="nordic-slate"] {
+  --lt-shell: #dfe6ee;
+  --lt-well: #e4ebf2;
+  --lt-canvas: #eaeff5;
+  --lt-surface: #f8fafc;
+  --lt-surface-hover: #eef3f8;
+  --lt-elevated: #cfdae6;
+  --lt-elevated-soft: #dce5ef;
+  --lt-border-shell: #c5d1df;
+  --lt-border-canvas: #c5d1df;
+  --lt-border-card: #cdd8e6;
+  --lt-border-well: #bac8d8;
+  --lt-border-hover: #0284c7;
+  --lt-text: #0f1b29;
+  --lt-text-2: #33485e;
+  --lt-muted: #60758b;
+  --lt-accent: #0369a1;
+  --lt-accent-hover: #075985;
+  --lt-accent-fg: #ffffff;
+  --lt-accent-text: #0369a1;
+  --lt-accent-soft-text: #075985;
+  --lt-accent-tint: rgba(3, 105, 161, 0.11);
+  --lt-accent-tint-sm: rgba(3, 105, 161, 0.07);
+  --lt-accent-border: rgba(56, 189, 248, 0.42);
+  --lt-accent-ring: rgba(3, 105, 161, 0.22);
+  --lt-selection: rgba(56, 189, 248, 0.24);
+  --lt-spot: rgba(2, 132, 199, 0.06);
+  --lt-canvas-art: radial-gradient(ellipse 80% 42% at 65% -5%, rgba(56, 189, 248, 0.14), transparent 68%);
+  --lt-card-shadow: 0 2px 10px rgba(15, 27, 41, 0.05);
+  --lt-card-hover-shadow: 0 6px 20px rgba(3, 105, 161, 0.10);
+  --lt-btn-shadow: 0 4px 16px rgba(3, 105, 161, 0.24);
+  --lt-scroll-thumb: rgba(3, 105, 161, 0.26);
+}
+
+/* 8L. ROSE VELVET (LIGHT) — Silk Blush Pearl & Deep Velvet Magenta */
+html:not(.dark)[data-design-theme="rose-velvet"] {
+  --lt-shell: #f0dfea;
+  --lt-well: #f3e3ee;
+  --lt-canvas: #f7ebf3;
+  --lt-surface: #fff8fc;
+  --lt-surface-hover: #faedf5;
+  --lt-elevated: #e6cde0;
+  --lt-elevated-soft: #efdae8;
+  --lt-border-shell: #dfc4d6;
+  --lt-border-canvas: #dfc4d6;
+  --lt-border-card: #e5cce0;
+  --lt-border-well: #d6b6cc;
+  --lt-border-hover: #be185d;
+  --lt-text: #26101f;
+  --lt-text-2: #57324c;
+  --lt-muted: #855a78;
+  --lt-accent: #be185d;
+  --lt-accent-hover: #9d174d;
+  --lt-accent-fg: #ffffff;
+  --lt-accent-text: #be185d;
+  --lt-accent-soft-text: #9d174d;
+  --lt-accent-tint: rgba(190, 24, 93, 0.11);
+  --lt-accent-tint-sm: rgba(190, 24, 93, 0.07);
+  --lt-accent-border: rgba(236, 72, 153, 0.36);
+  --lt-accent-ring: rgba(190, 24, 93, 0.22);
+  --lt-selection: rgba(236, 72, 153, 0.22);
+  --lt-spot: rgba(236, 72, 153, 0.07);
+  --lt-canvas-art: radial-gradient(ellipse 75% 45% at 85% 0%, rgba(236, 72, 153, 0.13), transparent 68%), radial-gradient(ellipse 50% 38% at 10% 95%, rgba(168, 85, 247, 0.08), transparent 65%);
+  --lt-card-shadow: 0 2px 10px rgba(131, 24, 67, 0.06);
+  --lt-card-hover-shadow: 0 6px 20px rgba(190, 24, 93, 0.11);
+  --lt-btn-shadow: 0 4px 16px rgba(190, 24, 93, 0.26);
+  --lt-scroll-thumb: rgba(190, 24, 93, 0.26);
+}
+
+/* 9L. MATRIX LIME (LIGHT) — Botanical Sage & Crisp Olive-Lime Telemetry */
+html:not(.dark)[data-design-theme="matrix-lime"] {
+  --lt-shell: #e2ebd9;
+  --lt-well: #e6efe0;
+  --lt-canvas: #ecf3e5;
+  --lt-surface: #f8fbf5;
+  --lt-surface-hover: #eff6e8;
+  --lt-elevated: #d2e2c4;
+  --lt-elevated-soft: #dfebd4;
+  --lt-border-shell: #c4d6b6;
+  --lt-border-canvas: #c4d6b6;
+  --lt-border-card: #cedec2;
+  --lt-border-well: #b8cda8;
+  --lt-border-hover: #4d7c0f;
+  --lt-text: #14210b;
+  --lt-text-2: #374c28;
+  --lt-muted: #627852;
+  --lt-accent: #4d7c0f;
+  --lt-accent-hover: #3f6212;
+  --lt-accent-fg: #ffffff;
+  --lt-accent-text: #4d7c0f;
+  --lt-accent-soft-text: #3f6212;
+  --lt-accent-tint: rgba(77, 124, 15, 0.12);
+  --lt-accent-tint-sm: rgba(77, 124, 15, 0.08);
+  --lt-accent-border: rgba(132, 204, 22, 0.42);
+  --lt-accent-ring: rgba(77, 124, 15, 0.22);
+  --lt-selection: rgba(132, 204, 22, 0.24);
+  --lt-spot: rgba(101, 163, 13, 0.07);
+  --lt-canvas-art: radial-gradient(ellipse 72% 42% at 25% 0%, rgba(132, 204, 22, 0.14), transparent 68%), radial-gradient(rgba(77, 124, 15, 0.08) 1px, transparent 1px);
+  --lt-canvas-art-size: 100% 100%, 26px 26px;
+  --lt-card-shadow: 0 2px 10px rgba(54, 83, 20, 0.06);
+  --lt-card-hover-shadow: 0 6px 20px rgba(77, 124, 15, 0.11);
+  --lt-btn-shadow: 0 4px 16px rgba(77, 124, 15, 0.24);
+  --lt-scroll-thumb: rgba(77, 124, 15, 0.28);
+}
+
+/* 10L. MONOCHROME NOIR (LIGHT) — Swiss Architectural Gallery White */
+html:not(.dark)[data-design-theme="monochrome-noir"] {
+  --lt-shell: #e5e5e7;
+  --lt-well: #ebebed;
+  --lt-canvas: #f2f2f3;
+  --lt-surface: #ffffff;
+  --lt-surface-hover: #f5f5f6;
+  --lt-elevated: #dadadd;
+  --lt-elevated-soft: #e6e6e8;
+  --lt-border-shell: #d0d0d5;
+  --lt-border-canvas: #d0d0d5;
+  --lt-border-card: #dcdce0;
+  --lt-border-well: #c9c9cf;
+  --lt-border-hover: #18181b;
+  --lt-text: #09090b;
+  --lt-text-2: #3f3f46;
+  --lt-muted: #71717a;
+  --lt-accent: #18181b;
+  --lt-accent-hover: #27272a;
+  --lt-accent-fg: #ffffff;
+  --lt-accent-text: #18181b;
+  --lt-accent-soft-text: #27272a;
+  --lt-accent-tint: rgba(24, 24, 27, 0.08);
+  --lt-accent-tint-sm: rgba(24, 24, 27, 0.05);
+  --lt-accent-border: rgba(24, 24, 27, 0.22);
+  --lt-accent-ring: rgba(24, 24, 27, 0.18);
+  --lt-selection: rgba(24, 24, 27, 0.14);
+  --lt-spot: rgba(24, 24, 27, 0.04);
+  --lt-canvas-art: radial-gradient(ellipse 75% 38% at 50% -8%, rgba(24, 24, 27, 0.05), transparent 65%);
+  --lt-card-shadow: 0 2px 10px rgba(9, 9, 11, 0.05);
+  --lt-card-hover-shadow: 0 6px 20px rgba(9, 9, 11, 0.10);
+  --lt-btn-shadow: 0 4px 16px rgba(9, 9, 11, 0.18);
+  --lt-scroll-thumb: rgba(24, 24, 27, 0.24);
+}
+
+/* ============================================================================
+   10 BESPOKE DARK MODE DESIGN THEMES (html.dark[data-design-theme=...])
+   ============================================================================ */
+
+/* 1D. OBSIDIAN GOLD — Luxury Matte Onyx & Brushed Champagne Gold */
 html.dark[data-design-theme="obsidian-gold"] {
   --dt-shell: #09090b;
   --dt-well: #0c0b0e;
@@ -79,7 +475,7 @@ html.dark[data-design-theme="obsidian-gold"] {
   --dt-scroll-thumb: rgba(212, 161, 56, 0.28);
 }
 
-/* 2. EMERALD ATELIER — Deep Forest Velvet & Luminous Jade */
+/* 2D. EMERALD ATELIER — Deep Forest Velvet & Luminous Jade */
 html.dark[data-design-theme="emerald-atelier"] {
   --dt-shell: #06110e;
   --dt-well: #071410;
@@ -113,7 +509,7 @@ html.dark[data-design-theme="emerald-atelier"] {
   --dt-scroll-thumb: rgba(52, 211, 153, 0.26);
 }
 
-/* 3. AMETHYST STUDIO — Linear-Grade Deep Twilight Violet */
+/* 3D. AMETHYST STUDIO — Linear-Grade Deep Twilight Violet */
 html.dark[data-design-theme="amethyst-studio"] {
   --dt-shell: #0b0914;
   --dt-well: #0d0a18;
@@ -147,7 +543,7 @@ html.dark[data-design-theme="amethyst-studio"] {
   --dt-scroll-thumb: rgba(167, 139, 250, 0.28);
 }
 
-/* 4. CRIMSON CARBON — Precision Matte Carbon & IELTS Ruby Accent */
+/* 4D. CRIMSON CARBON — Precision Matte Carbon & Ruby Accent */
 html.dark[data-design-theme="crimson-carbon"] {
   --dt-shell: #0a0809;
   --dt-well: #0d090b;
@@ -182,7 +578,7 @@ html.dark[data-design-theme="crimson-carbon"] {
   --dt-scroll-thumb: rgba(244, 63, 94, 0.28);
 }
 
-/* 5. CYBER CYAN — Arctic Deep Tech & Futuristic Electric Cyan */
+/* 5D. CYBER CYAN — Arctic Deep Tech & Futuristic Electric Cyan */
 html.dark[data-design-theme="cyber-cyan"] {
   --dt-shell: #050d12;
   --dt-well: #061017;
@@ -217,7 +613,7 @@ html.dark[data-design-theme="cyber-cyan"] {
   --dt-scroll-thumb: rgba(34, 211, 238, 0.28);
 }
 
-/* 6. SUNSET COPPER — Warm Roasted Espresso & Dusk Terracotta */
+/* 6D. SUNSET COPPER — Warm Roasted Espresso & Dusk Terracotta */
 html.dark[data-design-theme="sunset-copper"] {
   --dt-shell: #110b08;
   --dt-well: #140d09;
@@ -251,7 +647,7 @@ html.dark[data-design-theme="sunset-copper"] {
   --dt-scroll-thumb: rgba(249, 115, 22, 0.28);
 }
 
-/* 7. NORDIC SLATE — Calm Scandinavian Mist & Glacial Sky */
+/* 7D. NORDIC SLATE — Calm Scandinavian Mist & Glacial Sky */
 html.dark[data-design-theme="nordic-slate"] {
   --dt-shell: #0e1117;
   --dt-well: #10141c;
@@ -285,7 +681,7 @@ html.dark[data-design-theme="nordic-slate"] {
   --dt-scroll-thumb: rgba(125, 211, 252, 0.25);
 }
 
-/* 8. ROSE VELVET — Editorial Dark Plum & Rose Titanium */
+/* 8D. ROSE VELVET — Editorial Dark Plum & Rose Titanium */
 html.dark[data-design-theme="rose-velvet"] {
   --dt-shell: #120a10;
   --dt-well: #150b13;
@@ -319,7 +715,7 @@ html.dark[data-design-theme="rose-velvet"] {
   --dt-scroll-thumb: rgba(244, 114, 182, 0.28);
 }
 
-/* 9. MATRIX LIME — Performance Graphite & Electric Volt Lime */
+/* 9D. MATRIX LIME — Performance Graphite & Electric Volt Lime */
 html.dark[data-design-theme="matrix-lime"] {
   --dt-shell: #090b09;
   --dt-well: #0b0e0a;
@@ -354,7 +750,7 @@ html.dark[data-design-theme="matrix-lime"] {
   --dt-scroll-thumb: rgba(163, 230, 53, 0.28);
 }
 
-/* 10. MONOCHROME NOIR — Pure Swiss Black & White Editorial Stillness */
+/* 10D. MONOCHROME NOIR — Pure Swiss Black & White Editorial Stillness */
 html.dark[data-design-theme="monochrome-noir"] {
   --dt-shell: #050505;
   --dt-well: #080808;
@@ -398,7 +794,9 @@ html.dark[data-design-theme="monochrome-noir"] {
   }
 
   body {
-    @apply bg-[#E6DEC8] text-[#1E1A14] transition-colors duration-200;
+    background-color: var(--lt-shell);
+    color: var(--lt-text);
+    transition: background-color 0.2s ease, color 0.2s ease;
   }
 
   .dark body {
@@ -407,7 +805,7 @@ html.dark[data-design-theme="monochrome-noir"] {
   }
 
   ::selection {
-    background-color: rgba(180, 83, 9, 0.18);
+    background-color: var(--lt-selection);
     color: inherit;
   }
 
@@ -416,9 +814,22 @@ html.dark[data-design-theme="monochrome-noir"] {
   }
 }
 
+.nova-canvas {
+  background-image: var(--lt-canvas-art);
+  background-size: var(--lt-canvas-art-size);
+}
+
 .dark .nova-canvas {
   background-image: var(--dt-canvas-art);
   background-size: var(--dt-canvas-art-size);
+}
+
+.nova-card-depth {
+  box-shadow: var(--lt-card-shadow);
+}
+
+.nova-card-depth-hover:hover {
+  box-shadow: var(--lt-card-hover-shadow);
 }
 
 .dark .nova-card-depth {
@@ -427,6 +838,10 @@ html.dark[data-design-theme="monochrome-noir"] {
 
 .dark .nova-card-depth-hover:hover {
   box-shadow: var(--dt-card-hover-shadow);
+}
+
+.nova-btn-primary {
+  box-shadow: var(--lt-btn-shadow);
 }
 
 .dark .nova-btn-primary {
@@ -474,7 +889,7 @@ html.dark[data-design-theme="monochrome-noir"] {
   transition: opacity 0.22s ease;
   background: radial-gradient(
     380px circle at var(--spot-x, 50%) var(--spot-y, 50%),
-    rgba(24, 23, 21, 0.025),
+    var(--lt-spot),
     transparent 65%
   );
 }
@@ -523,7 +938,7 @@ input[type="range"].nova-slider {
   appearance: none;
   height: 5px;
   border-radius: 9999px;
-  background: #d4c9b0;
+  background: var(--lt-border-shell);
   outline: none;
   transition: background 0.18s ease;
 }
@@ -538,9 +953,9 @@ input[type="range"].nova-slider::-webkit-slider-thumb {
   width: 18px;
   height: 18px;
   border-radius: 9999px;
-  background: #b45309;
-  border: 2.5px solid #f8f4ea;
-  box-shadow: 0 2px 6px rgba(68, 52, 26, 0.25);
+  background: var(--lt-accent);
+  border: 2.5px solid var(--lt-surface);
+  box-shadow: 0 2px 6px rgba(24, 24, 27, 0.22);
   cursor: pointer;
   transition: transform 0.15s ease, background-color 0.15s ease;
 }
@@ -552,7 +967,7 @@ input[type="range"].nova-slider::-webkit-slider-thumb {
 
 input[type="range"].nova-slider::-webkit-slider-thumb:hover {
   transform: scale(1.12);
-  background: #92400e;
+  background: var(--lt-accent-hover);
 }
 
 .dark input[type="range"].nova-slider::-webkit-slider-thumb:hover {
@@ -563,8 +978,8 @@ input[type="range"].nova-slider::-moz-range-thumb {
   width: 18px;
   height: 18px;
   border-radius: 9999px;
-  background: #b45309;
-  border: 2.5px solid #f8f4ea;
+  background: var(--lt-accent);
+  border: 2.5px solid var(--lt-surface);
   cursor: pointer;
 }
 
@@ -598,7 +1013,7 @@ input[type="range"].nova-slider::-moz-range-thumb {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(120, 116, 108, 0.28);
+  background: var(--lt-scroll-thumb);
   border-radius: 9999px;
 }
 

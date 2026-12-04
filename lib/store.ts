@@ -114,7 +114,7 @@ const listeners = new Set<() => void>();
 function applyDomTheme(theme: ThemeMode, designTheme: DesignThemeId) {
   if (typeof document === "undefined") return;
   const root = document.documentElement;
-  const effectiveDark = designTheme !== "default" ? true : theme === "dark";
+  const effectiveDark = theme === "dark";
   root.classList.toggle("dark", effectiveDark);
   root.style.colorScheme = effectiveDark ? "dark" : "light";
   if (designTheme !== "default") {
@@ -132,17 +132,13 @@ function parse(raw: string | null): AppState {
 
   if (!raw) {
     if (typeof window !== "undefined") {
-      if (savedDesignTheme !== "default") {
-        return {
-          ...DEFAULT_STATE,
-          theme: "dark",
-          designTheme: savedDesignTheme,
-        };
-      }
       const savedTheme = window.localStorage.getItem(THEME_KEY);
-      if (savedTheme === "dark" || savedTheme === "light") {
-        return { ...DEFAULT_STATE, theme: savedTheme, designTheme: "default" };
-      }
+      const resolvedTheme: ThemeMode = savedTheme === "dark" ? "dark" : "light";
+      return {
+        ...DEFAULT_STATE,
+        theme: resolvedTheme,
+        designTheme: savedDesignTheme,
+      };
     }
     return DEFAULT_STATE;
   }
@@ -151,12 +147,7 @@ function parse(raw: string | null): AppState {
     const designTheme = normalizeDesignTheme(
       p.designTheme !== undefined ? p.designTheme : savedDesignTheme
     );
-    const theme: ThemeMode =
-      designTheme !== "default"
-        ? "dark"
-        : p.theme === "dark"
-          ? "dark"
-          : "light";
+    const theme: ThemeMode = p.theme === "dark" ? "dark" : "light";
     const lang: Lang = "uz";
     const authUser =
       p.authUser &&
@@ -451,28 +442,27 @@ export function useAppState() {
 
 export const actions = {
   setTheme(theme: ThemeMode) {
-    update((s) => {
-      // In any of the 10 custom design themes, Light/Dark switching is disabled (dark-only).
-      if (s.designTheme !== "default") return s;
-      return { ...s, theme };
-    }, false);
+    update((s) => ({ ...s, theme }), false);
   },
   toggleTheme() {
-    update((s) => {
-      // In any of the 10 custom design themes, Light/Dark toggle does not switch modes.
-      if (s.designTheme !== "default") return s;
-      return { ...s, theme: s.theme === "dark" ? "light" : "dark" };
-    }, false);
+    update(
+      (s) => ({ ...s, theme: s.theme === "dark" ? "light" : "dark" }),
+      false
+    );
   },
-  setDesignTheme(designTheme: DesignThemeId) {
+  setDesignTheme(designTheme: DesignThemeId, mode?: ThemeMode) {
     const normalized = normalizeDesignTheme(designTheme);
-    update((s) => {
-      if (normalized === "default") {
-        return { ...s, designTheme: "default" };
-      }
-      // Every custom design theme strictly runs in Dark mode.
-      return { ...s, designTheme: normalized, theme: "dark" };
-    }, false);
+    update(
+      (s) => ({
+        ...s,
+        designTheme: normalized,
+        theme: mode ?? s.theme,
+      }),
+      false
+    );
+  },
+  returnToDefaultMode(mode: ThemeMode = "light") {
+    update((s) => ({ ...s, designTheme: "default", theme: mode }), false);
   },
   returnToMainLight() {
     update((s) => ({ ...s, designTheme: "default", theme: "light" }), false);

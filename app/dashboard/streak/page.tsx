@@ -222,17 +222,17 @@ function DailyStreakContent() {
   return (
     <div className="relative z-10 space-y-8 pb-16">
       {/* 1. Executive Header & Greeting */}
-      <div className="rounded-2xl border border-[#DCD2BC]/90 bg-gradient-to-br from-white via-slate-50/80 to-zinc-50/40 p-6 shadow-sm dark:border-slate-800/80 dark:bg-gradient-to-br dark:from-[var(--dt-shell)] dark:via-[#0D1B2E] dark:to-[#0A1525] dark:shadow-xl sm:p-8">
+      <div className="rounded-2xl border border-[var(--lt-border-card)]/90 bg-gradient-to-br from-white via-slate-50/80 to-zinc-50/40 p-6 shadow-sm dark:border-slate-800/80 dark:bg-gradient-to-br dark:from-[var(--dt-shell)] dark:via-[#0D1B2E] dark:to-[#0A1525] dark:shadow-xl sm:p-8">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
           <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 rounded-md border border-[#DCD2BC] bg-[#EFE8D8] dark:bg-[var(--dt-well)] px-3 py-1 tabular-nums text-xs font-semibold text-[#1E1A14] dark:border-[var(--dt-border-card)] dark:text-[var(--dt-text)]">
+            <div className="inline-flex items-center gap-2 rounded-md border border-[var(--lt-border-card)] bg-[var(--lt-canvas)] dark:bg-[var(--dt-well)] px-3 py-1 tabular-nums text-xs font-semibold text-[var(--lt-text)] dark:border-[var(--dt-border-card)] dark:text-[var(--dt-text)]">
               <ShieldCheck className="h-3.5 w-3.5" />
               <span>30-KUNLIK INTENSIV PROTOKOL</span>
             </div>
-            <h1 className="text-2xl font-extrabold tracking-tight text-[#1E1A14] dark:text-white sm:text-3xl lg:text-4xl">
+            <h1 className="text-2xl font-extrabold tracking-tight text-[var(--lt-text)] dark:text-white sm:text-3xl lg:text-4xl">
               Welcome, {candidateName}
             </h1>
-            <p className="max-w-2xl text-sm leading-relaxed text-[#4A4235] dark:text-[var(--dt-text-2)] sm:text-base">
+            <p className="max-w-2xl text-sm leading-relaxed text-[var(--lt-text-2)] dark:text-[var(--dt-text-2)] sm:text-base">
               CDI imtihoniga to&apos;liq tayyorgarlik grafigi. Har bir kunlik
               rejim Listening, Reading va Writing modullari bo&apos;yicha
               bosqichma-bosqich tahlil qilinadi.
@@ -240,13 +240,13 @@ function DailyStreakContent() {
           </div>
 
           {/* Quick countdown clock */}
-          <div className="flex shrink-0 items-center gap-3 rounded-xl border border-[#DCD2BC] bg-[#F8F4EA]/80 px-4 py-3 shadow-2xs dark:border-slate-800 dark:bg-[var(--dt-surface)]/80">
-            <Clock className="h-5 w-5 text-[#B45309] dark:text-[var(--dt-accent-text)]" />
+          <div className="flex shrink-0 items-center gap-3 rounded-xl border border-[var(--lt-border-card)] bg-[var(--lt-surface)]/80 px-4 py-3 shadow-2xs dark:border-slate-800 dark:bg-[var(--dt-surface)]/80">
+            <Clock className="h-5 w-5 text-[var(--lt-accent-text)] dark:text-[var(--dt-accent-text)]" />
             <div>
-              <div className="tabular-nums text-[10px] font-semibold uppercase tracking-wider text-[#786D5B] dark:text-[var(--dt-muted)]">
+              <div className="tabular-nums text-[10px] font-semibold uppercase tracking-wider text-[var(--lt-muted)] dark:text-[var(--dt-muted)]">
                 KUNLIK RESETGACHA
               </div>
-              <div className="tabular-nums text-base font-bold tracking-tight text-[#1E1A14] dark:text-white">
+              <div className="tabular-nums text-base font-bold tracking-tight text-[var(--lt-text)] dark:text-white">
                 {formatClock(secsLeft)}
               </div>
             </div>
@@ -255,28 +255,28 @@ function DailyStreakContent() {
 
         {/* 2. Executive 4-KPI Grid */}
         <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="rounded-xl border border-[#DCD2BC] bg-[#F8F4EA]/70 p-4 transition-all hover:border-zinc-400 dark:border-slate-800/80 dark:bg-[#0E1A22]">
-            <div className="flex items-center justify-between text-xs font-medium text-[#786D5B] dark:text-[var(--dt-muted)]">
+          <div className="rounded-xl border border-[var(--lt-border-card)] bg-[var(--lt-surface)]/70 p-4 transition-all hover:border-zinc-400 dark:border-slate-800/80 dark:bg-[#0E1A22]">
+            <div className="flex items-center justify-between text-xs font-medium text-[var(--lt-muted)] dark:text-[var(--dt-muted)]">
               <span>Faol Uzluksizlik</span>
               <Flame
                 className={cn(
                   "h-4 w-4",
                   streak.activeToday
-                    ? "text-[#B45309] dark:text-[var(--dt-accent-text)]"
+                    ? "text-[var(--lt-accent-text)] dark:text-[var(--dt-accent-text)]"
                     : "text-slate-400 dark:text-[var(--dt-text-2)]"
                 )}
               />
             </div>
             <div className="mt-2 flex items-baseline gap-1.5">
-              <span className="tabular-nums text-2xl font-extrabold text-[#1E1A14] dark:text-white">
+              <span className="tabular-nums text-2xl font-extrabold text-[var(--lt-text)] dark:text-white">
                 {streak.current}
               </span>
-              <span className="text-xs text-[#786D5B] dark:text-[var(--dt-muted)]">
+              <span className="text-xs text-[var(--lt-muted)] dark:text-[var(--dt-muted)]">
                 kun ketma-ket
               </span>
             </div>
-            <div className="mt-2 flex items-center gap-1.5 tabular-nums text-[11px] text-[#1E1A14] dark:text-[var(--dt-text)]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#B45309] text-white dark:bg-[var(--dt-accent)] dark:text-[var(--dt-accent-fg)]" />
+            <div className="mt-2 flex items-center gap-1.5 tabular-nums text-[11px] text-[var(--lt-text)] dark:text-[var(--dt-text)]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[var(--lt-accent)] text-white dark:bg-[var(--dt-accent)] dark:text-[var(--dt-accent-fg)]" />
               <span>
                 {streak.activeToday
                   ? "Bugungi norma bajarildi"
@@ -285,62 +285,62 @@ function DailyStreakContent() {
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#DCD2BC] bg-[#F8F4EA]/70 p-4 transition-all hover:border-zinc-400 dark:border-slate-800/80 dark:bg-[#0E1A22]">
-            <div className="flex items-center justify-between text-xs font-medium text-[#786D5B] dark:text-[var(--dt-muted)]">
+          <div className="rounded-xl border border-[var(--lt-border-card)] bg-[var(--lt-surface)]/70 p-4 transition-all hover:border-zinc-400 dark:border-slate-800/80 dark:bg-[#0E1A22]">
+            <div className="flex items-center justify-between text-xs font-medium text-[var(--lt-muted)] dark:text-[var(--dt-muted)]">
               <span>Shaxsiy Rekord</span>
-              <Trophy className="h-4 w-4 text-[#B45309] dark:text-[var(--dt-accent-text)]" />
+              <Trophy className="h-4 w-4 text-[var(--lt-accent-text)] dark:text-[var(--dt-accent-text)]" />
             </div>
             <div className="mt-2 flex items-baseline gap-1.5">
-              <span className="tabular-nums text-2xl font-extrabold text-[#1E1A14] dark:text-white">
+              <span className="tabular-nums text-2xl font-extrabold text-[var(--lt-text)] dark:text-white">
                 {streak.best}
               </span>
-              <span className="text-xs text-[#786D5B] dark:text-[var(--dt-muted)]">
+              <span className="text-xs text-[var(--lt-muted)] dark:text-[var(--dt-muted)]">
                 kun eng yuqori
               </span>
             </div>
-            <div className="mt-2 text-[11px] text-[#786D5B] dark:text-[var(--dt-muted)]">
+            <div className="mt-2 text-[11px] text-[var(--lt-muted)] dark:text-[var(--dt-muted)]">
               Uzluksiz intizom ko&apos;rsatkichi
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#DCD2BC] bg-[#F8F4EA]/70 p-4 transition-all hover:border-zinc-400 dark:border-slate-800/80 dark:bg-[#0E1A22]">
-            <div className="flex items-center justify-between text-xs font-medium text-[#786D5B] dark:text-[var(--dt-muted)]">
+          <div className="rounded-xl border border-[var(--lt-border-card)] bg-[var(--lt-surface)]/70 p-4 transition-all hover:border-zinc-400 dark:border-slate-800/80 dark:bg-[#0E1A22]">
+            <div className="flex items-center justify-between text-xs font-medium text-[var(--lt-muted)] dark:text-[var(--dt-muted)]">
               <span>Roadmap Grafigi</span>
-              <Calendar className="h-4 w-4 text-[#B45309] dark:text-[var(--dt-accent-text)]" />
+              <Calendar className="h-4 w-4 text-[var(--lt-accent-text)] dark:text-[var(--dt-accent-text)]" />
             </div>
             <div className="mt-2 flex items-baseline gap-1.5">
-              <span className="tabular-nums text-2xl font-extrabold text-[#1E1A14] dark:text-white">
+              <span className="tabular-nums text-2xl font-extrabold text-[var(--lt-text)] dark:text-white">
                 {completedDaysCount}{" "}
                 <span className="text-base font-normal text-slate-400">
                   / 30
                 </span>
               </span>
-              <span className="text-xs text-[#786D5B] dark:text-[var(--dt-muted)]">
+              <span className="text-xs text-[var(--lt-muted)] dark:text-[var(--dt-muted)]">
                 kun
               </span>
             </div>
             <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
               <div
-                className="h-full rounded-full bg-[#B45309] text-white dark:bg-[var(--dt-accent)] dark:text-[var(--dt-accent-fg)] transition-all duration-500"
+                className="h-full rounded-full bg-[var(--lt-accent)] text-white dark:bg-[var(--dt-accent)] dark:text-[var(--dt-accent-fg)] transition-all duration-500"
                 style={{ width: `${roadmapCompletionPct}%` }}
               />
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#DCD2BC] bg-[#F8F4EA]/70 p-4 transition-all hover:border-zinc-400 dark:border-slate-800/80 dark:bg-[#0E1A22]">
-            <div className="flex items-center justify-between text-xs font-medium text-[#786D5B] dark:text-[var(--dt-muted)]">
+          <div className="rounded-xl border border-[var(--lt-border-card)] bg-[var(--lt-surface)]/70 p-4 transition-all hover:border-zinc-400 dark:border-slate-800/80 dark:bg-[#0E1A22]">
+            <div className="flex items-center justify-between text-xs font-medium text-[var(--lt-muted)] dark:text-[var(--dt-muted)]">
               <span>Bugungi Savollar</span>
-              <Activity className="h-4 w-4 text-[#B45309] dark:text-[var(--dt-accent-text)]" />
+              <Activity className="h-4 w-4 text-[var(--lt-accent-text)] dark:text-[var(--dt-accent-text)]" />
             </div>
             <div className="mt-2 flex items-baseline gap-1.5">
-              <span className="tabular-nums text-2xl font-extrabold text-[#1E1A14] dark:text-white">
+              <span className="tabular-nums text-2xl font-extrabold text-[var(--lt-text)] dark:text-white">
                 {streak.todayCount}
               </span>
-              <span className="text-xs text-[#786D5B] dark:text-[var(--dt-muted)]">
+              <span className="text-xs text-[var(--lt-muted)] dark:text-[var(--dt-muted)]">
                 / {state.profile.dailyGoal} ta maqsad
               </span>
             </div>
-            <div className="mt-2 text-[11px] text-[#786D5B] dark:text-[var(--dt-muted)]">
+            <div className="mt-2 text-[11px] text-[var(--lt-muted)] dark:text-[var(--dt-muted)]">
               {streak.todayCount >= state.profile.dailyGoal
                 ? "Kunlik kvota 100% bajarildi"
                 : `${Math.max(0, state.profile.dailyGoal - streak.todayCount)} ta savol qoldi`}
@@ -353,23 +353,23 @@ function DailyStreakContent() {
       <div className="space-y-4">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="text-lg font-bold tracking-tight text-[#1E1A14] dark:text-white sm:text-xl">
+            <h2 className="text-lg font-bold tracking-tight text-[var(--lt-text)] dark:text-white sm:text-xl">
               30-Kunlik O&apos;quv Tarmog&apos;i (Roadmap Matrix)
             </h2>
-            <p className="text-xs text-[#786D5B] dark:text-[var(--dt-muted)]">
+            <p className="text-xs text-[var(--lt-muted)] dark:text-[var(--dt-muted)]">
               Istalgan kun kartochkasini bosib, o&apos;sha kundagi Reading,
               Listening va Writing bo&apos;yicha batafsil hisobotni ko&apos;ring.
             </p>
           </div>
 
           {/* Legend indicators */}
-          <div className="flex flex-wrap items-center gap-3 text-xs text-[#4A4235] dark:text-[var(--dt-muted)]">
+          <div className="flex flex-wrap items-center gap-3 text-xs text-[var(--lt-text-2)] dark:text-[var(--dt-muted)]">
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-sm bg-[#B45309] text-white dark:bg-[var(--dt-accent)] dark:text-[var(--dt-accent-fg)]" />
+              <span className="h-2.5 w-2.5 rounded-sm bg-[var(--lt-accent)] text-white dark:bg-[var(--dt-accent)] dark:text-[var(--dt-accent-fg)]" />
               <span>Yakunlangan</span>
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-sm border border-[#DCD2BC] bg-[#EFE8D8] dark:bg-[var(--dt-well)]" />
+              <span className="h-2.5 w-2.5 rounded-sm border border-[var(--lt-border-card)] bg-[var(--lt-canvas)] dark:bg-[var(--dt-well)]" />
               <span>Bugun faol</span>
             </span>
             <span className="inline-flex items-center gap-1.5">
@@ -392,26 +392,26 @@ function DailyStreakContent() {
                 onClick={() => setSelectedDay(item)}
                 className={cn(
                   "group relative flex flex-col justify-between rounded-xl p-3.5 text-left transition-all duration-200 cursor-pointer select-none",
-                  "hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#B45309]/15 dark:focus:ring-[var(--dt-accent-ring)]",
+                  "hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-[var(--lt-accent-ring)] dark:focus:ring-[var(--dt-accent-ring)]",
                   // Card status surfaces
                   isToday
-                    ? "border-2 border-[#DCD2BC] bg-gradient-to-br from-zinc-100/70 to-white text-[#1E1A14] shadow-md shadow-zinc-950/5 dark:border-[var(--dt-border-card)] dark:bg-gradient-to-br dark:from-[#0E2824] dark:to-[#0B171D] dark:text-white"
+                    ? "border-2 border-[var(--lt-border-card)] bg-gradient-to-br from-zinc-100/70 to-white text-[var(--lt-text)] shadow-md shadow-zinc-950/5 dark:border-[var(--dt-border-card)] dark:bg-gradient-to-br dark:from-[#0E2824] dark:to-[#0B171D] dark:text-white"
                     : isCompleted
-                      ? "border border-[#DCD2BC] bg-[#F3EDE0] text-[#1E1A14] dark:border-[var(--dt-border-card)] dark:bg-[#0C1D1F] dark:text-[var(--dt-text)]"
-                      : "border border-[#DCD2BC]/90 bg-[#F8F4EA] text-[#1E1A14] dark:border-slate-800/90 dark:bg-[#0B131E] dark:text-[var(--dt-text-2)]"
+                      ? "border border-[var(--lt-border-card)] bg-[var(--lt-well)] text-[var(--lt-text)] dark:border-[var(--dt-border-card)] dark:bg-[#0C1D1F] dark:text-[var(--dt-text)]"
+                      : "border border-[var(--lt-border-card)]/90 bg-[var(--lt-surface)] text-[var(--lt-text)] dark:border-slate-800/90 dark:bg-[#0B131E] dark:text-[var(--dt-text-2)]"
                 )}
               >
                 {/* Top: Day Number + Status Badge */}
                 <div className="flex items-center justify-between">
-                  <span className="tabular-nums text-xs font-bold tracking-wider text-[#1E1A14] dark:text-white">
+                  <span className="tabular-nums text-xs font-bold tracking-wider text-[var(--lt-text)] dark:text-white">
                     DAY {item.dayNumber.toString().padStart(2, "0")}
                   </span>
                   {isCompleted ? (
-                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#B45309] text-white dark:bg-[var(--dt-accent)] dark:text-[var(--dt-accent-fg)] text-white shadow-xs">
+                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[var(--lt-accent)] text-white dark:bg-[var(--dt-accent)] dark:text-[var(--dt-accent-fg)] text-white shadow-xs">
                       <Check className="h-3 w-3 stroke-[3]" />
                     </span>
                   ) : isToday ? (
-                    <span className="flex h-2.5 w-2.5 rounded-full bg-[#B45309] text-white dark:bg-[var(--dt-accent)] dark:text-[var(--dt-accent-fg)] animate-pulse ring-4 ring-zinc-300 dark:ring-zinc-700" />
+                    <span className="flex h-2.5 w-2.5 rounded-full bg-[var(--lt-accent)] text-white dark:bg-[var(--dt-accent)] dark:text-[var(--dt-accent-fg)] animate-pulse ring-4 ring-zinc-300 dark:ring-zinc-700" />
                   ) : (
                     <span className="tabular-nums text-[10px] text-slate-400 dark:text-[var(--dt-text-2)]">
                       —
@@ -421,11 +421,11 @@ function DailyStreakContent() {
 
                 {/* Middle: Date */}
                 <div className="my-2.5">
-                  <div className="text-xs font-medium text-[#786D5B] dark:text-[var(--dt-muted)]">
+                  <div className="text-xs font-medium text-[var(--lt-muted)] dark:text-[var(--dt-muted)]">
                     {item.dayOfMonth}-{item.monthName}
                   </div>
                   {item.questionsCount > 0 ? (
-                    <div className="mt-0.5 tabular-nums text-[11px] font-semibold text-[#1E1A14] dark:text-[var(--dt-text)]">
+                    <div className="mt-0.5 tabular-nums text-[11px] font-semibold text-[var(--lt-text)] dark:text-[var(--dt-text)]">
                       {item.questionsCount} ta savol
                     </div>
                   ) : (
@@ -436,7 +436,7 @@ function DailyStreakContent() {
                 </div>
 
                 {/* Bottom: 3-Module Check Indicators (Reading, Listening, Writing) */}
-                <div className="flex items-center gap-1.5 pt-2 border-t border-[#DCD2BC]/70 dark:border-slate-800/80">
+                <div className="flex items-center gap-1.5 pt-2 border-t border-[var(--lt-border-card)]/70 dark:border-slate-800/80">
                   <span
                     title={
                       item.readingDone
@@ -446,8 +446,8 @@ function DailyStreakContent() {
                     className={cn(
                       "flex h-5 w-5 items-center justify-center rounded tabular-nums text-[10px] font-bold transition-colors",
                       item.readingDone
-                        ? "bg-[#B45309] text-white dark:bg-[var(--dt-accent)] dark:text-[var(--dt-accent-fg)] text-white shadow-xs dark:bg-[#B45309] text-white dark:bg-[var(--dt-accent)] dark:text-[var(--dt-accent-fg)]"
-                        : "bg-[#EFE8D8] text-slate-400 dark:bg-slate-800/70 dark:text-[var(--dt-text-2)]"
+                        ? "bg-[var(--lt-accent)] text-white dark:bg-[var(--dt-accent)] dark:text-[var(--dt-accent-fg)] text-white shadow-xs dark:bg-[var(--dt-accent)] text-white dark:bg-[var(--dt-accent)] dark:text-[var(--dt-accent-fg)]"
+                        : "bg-[var(--lt-canvas)] text-slate-400 dark:bg-slate-800/70 dark:text-[var(--dt-text-2)]"
                     )}
                   >
                     R
@@ -461,8 +461,8 @@ function DailyStreakContent() {
                     className={cn(
                       "flex h-5 w-5 items-center justify-center rounded tabular-nums text-[10px] font-bold transition-colors",
                       item.listeningDone
-                        ? "bg-[#B45309] text-white dark:bg-[var(--dt-accent)] dark:text-[var(--dt-accent-fg)] text-white shadow-xs dark:bg-[#B45309] text-white dark:bg-[var(--dt-accent)] dark:text-[var(--dt-accent-fg)]"
-                        : "bg-[#EFE8D8] text-slate-400 dark:bg-slate-800/70 dark:text-[var(--dt-text-2)]"
+                        ? "bg-[var(--lt-accent)] text-white dark:bg-[var(--dt-accent)] dark:text-[var(--dt-accent-fg)] text-white shadow-xs dark:bg-[var(--dt-accent)] text-white dark:bg-[var(--dt-accent)] dark:text-[var(--dt-accent-fg)]"
+                        : "bg-[var(--lt-canvas)] text-slate-400 dark:bg-slate-800/70 dark:text-[var(--dt-text-2)]"
                     )}
                   >
                     L
@@ -476,8 +476,8 @@ function DailyStreakContent() {
                     className={cn(
                       "flex h-5 w-5 items-center justify-center rounded tabular-nums text-[10px] font-bold transition-colors",
                       item.writingDone
-                        ? "bg-[#B45309] text-white dark:bg-[var(--dt-accent)] dark:text-[var(--dt-accent-fg)] text-white shadow-xs dark:bg-[#B45309] text-white dark:bg-[var(--dt-accent)] dark:text-[var(--dt-accent-fg)]"
-                        : "bg-[#EFE8D8] text-slate-400 dark:bg-slate-800/70 dark:text-[var(--dt-text-2)]"
+                        ? "bg-[var(--lt-accent)] text-white dark:bg-[var(--dt-accent)] dark:text-[var(--dt-accent-fg)] text-white shadow-xs dark:bg-[var(--dt-accent)] text-white dark:bg-[var(--dt-accent)] dark:text-[var(--dt-accent-fg)]"
+                        : "bg-[var(--lt-canvas)] text-slate-400 dark:bg-slate-800/70 dark:text-[var(--dt-text-2)]"
                     )}
                   >
                     W
@@ -512,12 +512,12 @@ function DailyStreakContent() {
               animate={{ opacity: 1, filter: "blur(0px)" }}
               exit={{ opacity: 0, filter: "blur(6px)" }}
               transition={{ duration: 0.18, ease: "easeOut" }}
-              className="relative z-10 w-full max-w-lg overflow-hidden rounded-2xl border border-[#DCD2BC] bg-[#F8F4EA] p-6 shadow-2xl dark:border-slate-800 dark:bg-[#0B131E] dark:text-[var(--dt-text)] sm:p-7"
+              className="relative z-10 w-full max-w-lg overflow-hidden rounded-2xl border border-[var(--lt-border-card)] bg-[var(--lt-surface)] p-6 shadow-2xl dark:border-slate-800 dark:bg-[#0B131E] dark:text-[var(--dt-text)] sm:p-7"
             >
               {/* Header: Title + Close Button */}
               <div className="flex items-start justify-between border-b border-slate-100 pb-4 dark:border-slate-800/90">
                 <div className="space-y-1">
-                  <div className="inline-flex items-center gap-1.5 tabular-nums text-xs font-semibold text-[#1E1A14] dark:text-[var(--dt-text)]">
+                  <div className="inline-flex items-center gap-1.5 tabular-nums text-xs font-semibold text-[var(--lt-text)] dark:text-[var(--dt-text)]">
                     <ShieldCheck className="h-3.5 w-3.5" />
                     <span>
                       KUNLIK PROTOKOL #
@@ -526,7 +526,7 @@ function DailyStreakContent() {
                   </div>
                   <h3
                     id="day-modal-title"
-                    className="text-xl font-bold tracking-tight text-[#1E1A14] dark:text-white"
+                    className="text-xl font-bold tracking-tight text-[var(--lt-text)] dark:text-white"
                   >
                     Day {selectedDay.dayNumber.toString().padStart(2, "0")} —{" "}
                     {selectedDay.formattedDate}
@@ -536,7 +536,7 @@ function DailyStreakContent() {
                 <button
                   type="button"
                   onClick={() => setSelectedDay(null)}
-                  className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-[#EFE8D8] hover:text-[#4A4235] dark:hover:bg-slate-800 dark:hover:text-slate-200 cursor-pointer"
+                  className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-[var(--lt-canvas)] hover:text-[var(--lt-text-2)] dark:hover:bg-slate-800 dark:hover:text-slate-200 cursor-pointer"
                   aria-label="Yopish"
                 >
                   <X className="h-4 w-4" />
@@ -544,12 +544,12 @@ function DailyStreakContent() {
               </div>
 
               {/* Status Overview Banner */}
-              <div className="mt-4 flex items-center justify-between rounded-xl border border-[#DCD2BC] bg-[#F3EDE0] p-3.5 dark:border-slate-800 dark:bg-[#0E1A22]">
+              <div className="mt-4 flex items-center justify-between rounded-xl border border-[var(--lt-border-card)] bg-[var(--lt-well)] p-3.5 dark:border-slate-800 dark:bg-[#0E1A22]">
                 <div>
-                  <span className="text-xs text-[#786D5B] dark:text-[var(--dt-muted)]">
+                  <span className="text-xs text-[var(--lt-muted)] dark:text-[var(--dt-muted)]">
                     Umumiy holat
                   </span>
-                  <div className="font-semibold text-[#1E1A14] dark:text-white">
+                  <div className="font-semibold text-[var(--lt-text)] dark:text-white">
                     {selectedDay.status === "completed"
                       ? "To'liq yakunlangan"
                       : selectedDay.isToday
@@ -564,10 +564,10 @@ function DailyStreakContent() {
                   className={cn(
                     "rounded-md px-2.5 py-1 tabular-nums text-xs font-semibold border",
                     selectedDay.status === "completed"
-                      ? "border-[#DCD2BC] bg-[#EFE8D8] dark:bg-[var(--dt-well)] text-[#1E1A14] dark:text-[var(--dt-text)]"
+                      ? "border-[var(--lt-border-card)] bg-[var(--lt-canvas)] dark:bg-[var(--dt-well)] text-[var(--lt-text)] dark:text-[var(--dt-text)]"
                       : selectedDay.isToday
                         ? "border-sky-500/30 bg-sky-500/10 text-sky-700 dark:text-sky-300"
-                        : "border-slate-300 bg-slate-200/60 text-[#4A4235] dark:border-slate-700 dark:bg-slate-800 dark:text-[var(--dt-muted)]"
+                        : "border-slate-300 bg-slate-200/60 text-[var(--lt-text-2)] dark:border-slate-700 dark:bg-slate-800 dark:text-[var(--dt-muted)]"
                   )}
                 >
                   {selectedDay.status === "completed"
@@ -582,7 +582,7 @@ function DailyStreakContent() {
 
               {/* 3 Modular Tasks Checklist (Reading, Listening, Writing) */}
               <div className="mt-5 space-y-3">
-                <h4 className="text-xs font-semibold uppercase tracking-wider text-[#786D5B] dark:text-[var(--dt-muted)]">
+                <h4 className="text-xs font-semibold uppercase tracking-wider text-[var(--lt-muted)] dark:text-[var(--dt-muted)]">
                   Modullar kesimida tahlil
                 </h4>
 
@@ -591,8 +591,8 @@ function DailyStreakContent() {
                   className={cn(
                     "flex items-center justify-between rounded-xl border p-3.5 transition-all",
                     selectedDay.readingDone
-                      ? "border-[#DCD2BC] bg-[#F3EDE0] dark:border-[var(--dt-border-card)] dark:bg-[#0C1D1F]"
-                      : "border-[#DCD2BC] bg-[#F3EDE0]/60 dark:border-slate-800/80 dark:bg-[#0B131E]"
+                      ? "border-[var(--lt-border-card)] bg-[var(--lt-well)] dark:border-[var(--dt-border-card)] dark:bg-[#0C1D1F]"
+                      : "border-[var(--lt-border-card)] bg-[var(--lt-well)]/60 dark:border-slate-800/80 dark:bg-[#0B131E]"
                   )}
                 >
                   <div className="flex items-center gap-3">
@@ -600,17 +600,17 @@ function DailyStreakContent() {
                       className={cn(
                         "flex h-9 w-9 items-center justify-center rounded-lg border",
                         selectedDay.readingDone
-                          ? "border-[#DCD2BC] bg-[#EFE8D8] dark:bg-[var(--dt-well)] text-[#B45309] dark:text-[var(--dt-accent-text)]"
+                          ? "border-[var(--lt-border-card)] bg-[var(--lt-canvas)] dark:bg-[var(--dt-well)] text-[var(--lt-accent-text)] dark:text-[var(--dt-accent-text)]"
                           : "border-slate-300 bg-slate-200/50 text-slate-400 dark:border-slate-700 dark:bg-slate-800 dark:text-[var(--dt-muted)]"
                       )}
                     >
                       <BookOpen className="h-4 w-4" />
                     </span>
                     <div>
-                      <div className="text-sm font-bold text-[#1E1A14] dark:text-white">
+                      <div className="text-sm font-bold text-[var(--lt-text)] dark:text-white">
                         Academic Reading
                       </div>
-                      <div className="text-xs text-[#786D5B] dark:text-[var(--dt-muted)]">
+                      <div className="text-xs text-[var(--lt-muted)] dark:text-[var(--dt-muted)]">
                         {selectedDay.readingDone
                           ? `40 ta savol tahlil qilindi ${selectedDay.readingBand ? `• Band ${selectedDay.readingBand.toFixed(1)}` : ""}`
                           : "Topshiriq hali topshirilmagan"}
@@ -619,7 +619,7 @@ function DailyStreakContent() {
                   </div>
 
                   {selectedDay.readingDone ? (
-                    <span className="flex items-center gap-1.5 tabular-nums text-xs font-semibold text-[#1E1A14] dark:text-[var(--dt-text)]">
+                    <span className="flex items-center gap-1.5 tabular-nums text-xs font-semibold text-[var(--lt-text)] dark:text-[var(--dt-text)]">
                       <CheckCircle2 className="h-4 w-4" />
                       <span>Bajarildi</span>
                     </span>
@@ -636,8 +636,8 @@ function DailyStreakContent() {
                   className={cn(
                     "flex items-center justify-between rounded-xl border p-3.5 transition-all",
                     selectedDay.listeningDone
-                      ? "border-[#DCD2BC] bg-[#F3EDE0] dark:border-[var(--dt-border-card)] dark:bg-[#0C1D1F]"
-                      : "border-[#DCD2BC] bg-[#F3EDE0]/60 dark:border-slate-800/80 dark:bg-[#0B131E]"
+                      ? "border-[var(--lt-border-card)] bg-[var(--lt-well)] dark:border-[var(--dt-border-card)] dark:bg-[#0C1D1F]"
+                      : "border-[var(--lt-border-card)] bg-[var(--lt-well)]/60 dark:border-slate-800/80 dark:bg-[#0B131E]"
                   )}
                 >
                   <div className="flex items-center gap-3">
@@ -645,17 +645,17 @@ function DailyStreakContent() {
                       className={cn(
                         "flex h-9 w-9 items-center justify-center rounded-lg border",
                         selectedDay.listeningDone
-                          ? "border-[#DCD2BC] bg-[#EFE8D8] dark:bg-[var(--dt-well)] text-[#B45309] dark:text-[var(--dt-accent-text)]"
+                          ? "border-[var(--lt-border-card)] bg-[var(--lt-canvas)] dark:bg-[var(--dt-well)] text-[var(--lt-accent-text)] dark:text-[var(--dt-accent-text)]"
                           : "border-slate-300 bg-slate-200/50 text-slate-400 dark:border-slate-700 dark:bg-slate-800 dark:text-[var(--dt-muted)]"
                       )}
                     >
                       <Headphones className="h-4 w-4" />
                     </span>
                     <div>
-                      <div className="text-sm font-bold text-[#1E1A14] dark:text-white">
+                      <div className="text-sm font-bold text-[var(--lt-text)] dark:text-white">
                         Listening Simulation
                       </div>
-                      <div className="text-xs text-[#786D5B] dark:text-[var(--dt-muted)]">
+                      <div className="text-xs text-[var(--lt-muted)] dark:text-[var(--dt-muted)]">
                         {selectedDay.listeningDone
                           ? `40 ta savol tahlil qilindi ${selectedDay.listeningBand ? `• Band ${selectedDay.listeningBand.toFixed(1)}` : ""}`
                           : "Topshiriq hali topshirilmagan"}
@@ -664,7 +664,7 @@ function DailyStreakContent() {
                   </div>
 
                   {selectedDay.listeningDone ? (
-                    <span className="flex items-center gap-1.5 tabular-nums text-xs font-semibold text-[#1E1A14] dark:text-[var(--dt-text)]">
+                    <span className="flex items-center gap-1.5 tabular-nums text-xs font-semibold text-[var(--lt-text)] dark:text-[var(--dt-text)]">
                       <CheckCircle2 className="h-4 w-4" />
                       <span>Bajarildi</span>
                     </span>
@@ -681,8 +681,8 @@ function DailyStreakContent() {
                   className={cn(
                     "flex items-center justify-between rounded-xl border p-3.5 transition-all",
                     selectedDay.writingDone
-                      ? "border-[#DCD2BC] bg-[#F3EDE0] dark:border-[var(--dt-border-card)] dark:bg-[#0C1D1F]"
-                      : "border-[#DCD2BC] bg-[#F3EDE0]/60 dark:border-slate-800/80 dark:bg-[#0B131E]"
+                      ? "border-[var(--lt-border-card)] bg-[var(--lt-well)] dark:border-[var(--dt-border-card)] dark:bg-[#0C1D1F]"
+                      : "border-[var(--lt-border-card)] bg-[var(--lt-well)]/60 dark:border-slate-800/80 dark:bg-[#0B131E]"
                   )}
                 >
                   <div className="flex items-center gap-3">
@@ -690,17 +690,17 @@ function DailyStreakContent() {
                       className={cn(
                         "flex h-9 w-9 items-center justify-center rounded-lg border",
                         selectedDay.writingDone
-                          ? "border-[#DCD2BC] bg-[#EFE8D8] dark:bg-[var(--dt-well)] text-[#B45309] dark:text-[var(--dt-accent-text)]"
+                          ? "border-[var(--lt-border-card)] bg-[var(--lt-canvas)] dark:bg-[var(--dt-well)] text-[var(--lt-accent-text)] dark:text-[var(--dt-accent-text)]"
                           : "border-slate-300 bg-slate-200/50 text-slate-400 dark:border-slate-700 dark:bg-slate-800 dark:text-[var(--dt-muted)]"
                       )}
                     >
                       <PenTool className="h-4 w-4" />
                     </span>
                     <div>
-                      <div className="text-sm font-bold text-[#1E1A14] dark:text-white">
+                      <div className="text-sm font-bold text-[var(--lt-text)] dark:text-white">
                         Writing (Task 1 & 2)
                       </div>
-                      <div className="text-xs text-[#786D5B] dark:text-[var(--dt-muted)]">
+                      <div className="text-xs text-[var(--lt-muted)] dark:text-[var(--dt-muted)]">
                         {selectedDay.writingDone
                           ? `Hisobot va Esse tahlil qilindi ${selectedDay.writingBand ? `• Band ${selectedDay.writingBand.toFixed(1)}` : ""}`
                           : "Topshiriq hali topshirilmagan"}
@@ -709,7 +709,7 @@ function DailyStreakContent() {
                   </div>
 
                   {selectedDay.writingDone ? (
-                    <span className="flex items-center gap-1.5 tabular-nums text-xs font-semibold text-[#1E1A14] dark:text-[var(--dt-text)]">
+                    <span className="flex items-center gap-1.5 tabular-nums text-xs font-semibold text-[var(--lt-text)] dark:text-[var(--dt-text)]">
                       <CheckCircle2 className="h-4 w-4" />
                       <span>Bajarildi</span>
                     </span>
@@ -723,20 +723,20 @@ function DailyStreakContent() {
               </div>
 
               {/* Day Metrics Quick Bar */}
-              <div className="mt-5 grid grid-cols-2 gap-3 rounded-xl border border-[#DCD2BC] bg-[#F3EDE0]/50 p-3.5 dark:border-slate-800 dark:bg-[#0E1A22]/50 text-center">
+              <div className="mt-5 grid grid-cols-2 gap-3 rounded-xl border border-[var(--lt-border-card)] bg-[var(--lt-well)]/50 p-3.5 dark:border-slate-800 dark:bg-[#0E1A22]/50 text-center">
                 <div>
-                  <div className="text-[11px] text-[#786D5B] dark:text-[var(--dt-muted)]">
+                  <div className="text-[11px] text-[var(--lt-muted)] dark:text-[var(--dt-muted)]">
                     Savollar hajmi
                   </div>
-                  <div className="mt-0.5 tabular-nums text-base font-bold text-[#1E1A14] dark:text-white">
+                  <div className="mt-0.5 tabular-nums text-base font-bold text-[var(--lt-text)] dark:text-white">
                     {selectedDay.questionsCount} ta
                   </div>
                 </div>
                 <div>
-                  <div className="text-[11px] text-[#786D5B] dark:text-[var(--dt-muted)]">
+                  <div className="text-[11px] text-[var(--lt-muted)] dark:text-[var(--dt-muted)]">
                     Sarflangan vaqt
                   </div>
-                  <div className="mt-0.5 tabular-nums text-base font-bold text-[#1E1A14] dark:text-white">
+                  <div className="mt-0.5 tabular-nums text-base font-bold text-[var(--lt-text)] dark:text-white">
                     {selectedDay.timeSpentMinutes > 0
                       ? `${selectedDay.timeSpentMinutes} daq`
                       : "—"}
@@ -749,7 +749,7 @@ function DailyStreakContent() {
                 <button
                   type="button"
                   onClick={() => setSelectedDay(null)}
-                  className="rounded-xl border border-[#DCD2BC] bg-[#F8F4EA] px-4 py-2.5 text-xs font-medium text-[#4A4235] hover:bg-[#F3EDE0] transition-colors dark:border-slate-700 dark:bg-slate-800 dark:text-[var(--dt-text-2)] dark:hover:bg-slate-750 cursor-pointer"
+                  className="rounded-xl border border-[var(--lt-border-card)] bg-[var(--lt-surface)] px-4 py-2.5 text-xs font-medium text-[var(--lt-text-2)] hover:bg-[var(--lt-well)] transition-colors dark:border-slate-700 dark:bg-slate-800 dark:text-[var(--dt-text-2)] dark:hover:bg-slate-750 cursor-pointer"
                 >
                   Yopish
                 </button>
@@ -759,7 +759,7 @@ function DailyStreakContent() {
                     href="/dashboard/listening"
                     prefetch={true}
                     onClick={() => setSelectedDay(null)}
-                    className="inline-flex items-center gap-2 rounded-xl bg-[#B45309] text-white dark:bg-[var(--dt-accent)] dark:text-[var(--dt-accent-fg)] px-5 py-2.5 text-xs font-semibold text-white shadow-sm hover:bg-[#92400E] dark:hover:bg-[var(--dt-accent-hover)] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-2 rounded-xl bg-[var(--lt-accent)] text-white dark:bg-[var(--dt-accent)] dark:text-[var(--dt-accent-fg)] px-5 py-2.5 text-xs font-semibold text-white shadow-sm hover:bg-[var(--lt-accent-hover)] dark:hover:bg-[var(--dt-accent-hover)] transition-colors cursor-pointer"
                   >
                     <span>Topshiriqni boshlash</span>
                     <ArrowRight className="h-3.5 w-3.5" />

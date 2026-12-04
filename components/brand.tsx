@@ -38,48 +38,62 @@ export function BrandLogo({
             "pointer-events-none flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border",
             onDark
               ? "border-[#243B5A] bg-[#13233A]"
-              : "border-[#D4C9B0] bg-[#F8F4EA] shadow-xs dark:border-[var(--dt-border-card)] dark:bg-[var(--dt-surface)]"
+              : "border-[var(--lt-border-shell)] bg-[var(--lt-surface)] shadow-xs dark:border-[var(--dt-border-card)] dark:bg-[var(--dt-surface)]"
           )}
         >
-          <span className="font-sans text-[13px] font-extrabold tracking-tighter text-[#DC2626] dark:text-[#E11D48] leading-none">
+          <span className="font-sans text-[13px] font-extrabold tracking-tighter text-[#1D4ED8] dark:text-[#3B82F6] leading-none">
             IN
           </span>
         </span>
       ) : (
-        <span className="pointer-events-none inline-flex items-baseline gap-1.5">
-          {/* Brand IELTS Red (NO ™) + Espresso (#1E1A14) Light / Crisp White (#F8FAFC) Dark */}
-          <span
-            className={cn(
-              "font-sans font-extrabold tracking-[-0.04em] leading-none",
-              onDark
-                ? "text-[#E11D48]"
-                : "text-[#DC2626] dark:text-[#E11D48]",
-              wordSize
-            )}
-          >
-            IELTS
+        <span className="pointer-events-none inline-flex items-center gap-2">
+          {/* Crisp Royal Blue Nova Emblem + Blue IELTS Wordmark */}
+          <span className="pointer-events-none inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-gradient-to-br from-[#3B82F6] via-[#2563EB] to-[#1D4ED8] shadow-xs ring-1 ring-white/20">
+            <svg
+              viewBox="0 0 24 24"
+              className="h-3.5 w-3.5 text-white"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path d="M5.5 18.5V5.5H8.8L15.2 13.7V5.5H18.5V18.5H15.3L8.8 10.1V18.5H5.5Z" />
+            </svg>
           </span>
-          <span
-            className={cn(
-              "font-sans font-semibold tracking-[-0.02em] leading-none",
-              wordSize,
-              onDark ? "text-[#F8FAFC]" : "text-[#1E1A14] dark:text-[var(--dt-text)]"
-            )}
-          >
-            Nova
-          </span>
-          {subtitle && (
+          <span className="pointer-events-none inline-flex items-baseline gap-1.5">
             <span
               className={cn(
-                "ml-1 text-[11px] font-medium",
+                "font-sans font-extrabold tracking-[-0.04em] leading-none",
                 onDark
-                  ? "text-[#8BA0BD]"
-                  : "text-[#786D5B] dark:text-[var(--dt-muted)]"
+                  ? "text-[#3B82F6]"
+                  : "text-[#1D4ED8] dark:text-[#3B82F6]",
+                wordSize
               )}
             >
-              {subtitle}
+              IELTS
             </span>
-          )}
+            <span
+              className={cn(
+                "font-sans font-semibold tracking-[-0.02em] leading-none",
+                wordSize,
+                onDark
+                  ? "text-[#F8FAFC]"
+                  : "text-[var(--lt-text)] dark:text-[var(--dt-text)]"
+              )}
+            >
+              Nova
+            </span>
+            {subtitle && (
+              <span
+                className={cn(
+                  "ml-1 text-[11px] font-medium",
+                  onDark
+                    ? "text-[#8BA0BD]"
+                    : "text-[var(--lt-muted)] dark:text-[var(--dt-muted)]"
+                )}
+              >
+                {subtitle}
+              </span>
+            )}
+          </span>
         </span>
       )}
     </span>

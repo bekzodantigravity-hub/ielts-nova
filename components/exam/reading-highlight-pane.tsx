@@ -3,7 +3,12 @@
 import { Highlighter, MessageSquarePlus, Trash2, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ReadingParagraph } from "@/lib/exam-types";
-import type { ExamTheme } from "./question-highlight-area";
+import {
+  type ExamTheme,
+  getHighlightStyle,
+  HIGHLIGHT_COLORS,
+  type HighlightColor,
+} from "./question-highlight-area";
 
 export interface PassageHighlight {
   id: string;
@@ -12,6 +17,7 @@ export interface PassageHighlight {
   start: number;
   end: number;
   text: string;
+  color?: HighlightColor;
   note?: string;
 }
 
@@ -58,10 +64,9 @@ export function ReadingHighlightPane({
   const [menu, setMenu] = useState<SelectionMenuState | null>(null);
   const [activeNoteId, setActiveNoteId] = useState<string | null>(null);
   const [noteDraft, setNoteDraft] = useState("");
+  const [selectedColor, setSelectedColor] = useState<HighlightColor>("yellow");
 
   const isDark = theme === "dark";
-  const highlightBg = isDark ? "#f97316" : "#fbbf24";
-  const highlightFg = isDark ? "#ffffff" : "#111827";
 
   const passageHighlights = highlights.filter(
     (h) => h.passage === passageNumber
@@ -128,7 +133,7 @@ export function ReadingHighlightPane({
     setMenu({
       x: Math.max(
         16,
-        Math.min(window.innerWidth - 220, rect.left + rect.width / 2 - 90)
+        Math.min(window.innerWidth - 290, rect.left + rect.width / 2 - 135)
       ),
       y: Math.max(16, rect.top - 48),
       paragraphIndex,
@@ -138,8 +143,12 @@ export function ReadingHighlightPane({
     });
   }, []);
 
-  const addHighlight = (withNote: boolean) => {
+  const addHighlight = (
+    withNote: boolean,
+    color: HighlightColor = selectedColor
+  ) => {
     if (!menu) return;
+    setSelectedColor(color);
     const id = `hl_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
     const filtered = highlights.filter(
       (h) =>
@@ -157,6 +166,7 @@ export function ReadingHighlightPane({
       start: menu.start,
       end: menu.end,
       text: menu.text,
+      color,
       note: withNote ? "" : undefined,
     };
     onChangeHighlights([...filtered, created]);
@@ -166,6 +176,13 @@ export function ReadingHighlightPane({
       setActiveNoteId(id);
       setNoteDraft("");
     }
+  };
+
+  const updateHighlightColor = (id: string, color: HighlightColor) => {
+    setSelectedColor(color);
+    onChangeHighlights(
+      highlights.map((h) => (h.id === id ? { ...h, color } : h))
+    );
   };
 
   const removeHighlight = (id: string) => {
@@ -200,19 +217,21 @@ export function ReadingHighlightPane({
         nodes.push(text.slice(cursor, s));
       }
       if (e > s) {
+        const { bg, fg } = getHighlightStyle(h.color, theme);
         nodes.push(
           <mark
             key={h.id}
             data-testid={`reading-highlight-${h.id}`}
+            data-hl-color={h.color || "yellow"}
             onClick={(ev) => {
               ev.stopPropagation();
               setActiveNoteId(h.id);
               setNoteDraft(h.note || "");
             }}
-            style={{ backgroundColor: highlightBg, color: highlightFg }}
+            style={{ backgroundColor: bg, color: fg }}
             className="cursor-pointer rounded-xs px-0.5 py-0 font-medium"
             title={
-              h.note ? `Eslatma: ${h.note}` : "Eslatma qo'shish yoki o'chirish"
+              h.note ? `Eslatma: ${h.note}` : "Eslatma qo'shish, rang o'zgartirish yoki o'chirish"
             }
           >
             {text.slice(s, e)}
@@ -367,7 +386,7 @@ export function ReadingHighlightPane({
         )}
       </div>
 
-      {/* Floating Highlight / Note Selection Toolbar */}
+      {/* Floating 4-Color Highlight / Note Selection Toolbar */}
       {menu && (
         <div
           data-testid="reading-highlight-toolbar"
@@ -379,18 +398,34 @@ export function ReadingHighlightPane({
               : "border-[#d1d5db] bg-white text-[#111827]"
           }`}
         >
+          <div className="flex items-center gap-1 px-1">
+            {HIGHLIGHT_COLORS.map((c) => (
+              <button
+                key={c.id}
+                type="button"
+                data-testid={`highlight-${c.id}-btn`}
+                onClick={() => addHighlight(false, c.id)}
+                title={`${c.label} highlight`}
+                aria-label={`${c.label} highlight`}
+                className={`h-5 w-5 cursor-pointer rounded-full border transition-transform hover:scale-110 ${
+                  selectedColor === c.id
+                    ? "ring-2 ring-blue-500 ring-offset-1 border-black/30"
+                    : "border-black/25"
+                }`}
+                style={{ backgroundColor: c.swatch }}
+              />
+            ))}
+          </div>
+          <div
+            className={`h-4 w-px ${isDark ? "bg-[#2c4a75]" : "bg-[#e5e7eb]"}`}
+          />
           <button
             type="button"
-            data-testid="highlight-yellow-btn"
-            onClick={() => addHighlight(false)}
-            className={`inline-flex cursor-pointer items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-semibold ${
+            onClick={() => addHighlight(false, selectedColor)}
+            className={`inline-flex cursor-pointer items-center gap-1 rounded-md px-2 py-1.5 text-xs font-semibold ${
               isDark ? "hover:bg-[#1a335a]" : "hover:bg-[#f3f4f6]"
             }`}
           >
-            <span
-              className="inline-block h-3 w-3 rounded-xs border border-black/20"
-              style={{ backgroundColor: highlightBg }}
-            />
             <Highlighter className="h-3.5 w-3.5" />
             <span>Highlight</span>
           </button>
@@ -400,7 +435,7 @@ export function ReadingHighlightPane({
           <button
             type="button"
             data-testid="highlight-note-btn"
-            onClick={() => addHighlight(true)}
+            onClick={() => addHighlight(true, selectedColor)}
             className={`inline-flex cursor-pointer items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-semibold ${
               isDark ? "hover:bg-[#1a335a]" : "hover:bg-[#f3f4f6]"
             }`}
@@ -444,6 +479,30 @@ export function ReadingHighlightPane({
             >
               &ldquo;{activeHighlight.text.slice(0, 140)}&rdquo;
             </p>
+            <div className="mt-3 flex items-center gap-2">
+              <span className="text-xs font-semibold opacity-75">Rang:</span>
+              {HIGHLIGHT_COLORS.map((c) => (
+                <button
+                  key={c.id}
+                  type="button"
+                  onClick={() => updateHighlightColor(activeHighlight.id, c.id)}
+                  title={c.label}
+                  className={`inline-flex cursor-pointer items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-semibold ${
+                    (activeHighlight.color || "yellow") === c.id
+                      ? "border-blue-500 ring-1 ring-blue-500"
+                      : isDark
+                        ? "border-[#2c4a75] opacity-75 hover:opacity-100"
+                        : "border-zinc-300 opacity-80 hover:opacity-100"
+                  }`}
+                >
+                  <span
+                    className="h-2.5 w-2.5 rounded-full"
+                    style={{ backgroundColor: c.swatch }}
+                  />
+                  <span>{c.label}</span>
+                </button>
+              ))}
+            </div>
             <textarea
               rows={3}
               value={noteDraft}

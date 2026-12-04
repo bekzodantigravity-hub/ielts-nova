@@ -140,10 +140,10 @@ export default function DashboardHomePage() {
       <StaggerItem>
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h1 className="text-2xl font-semibold tracking-[-0.025em] text-[#1E1A14] sm:text-[28px] dark:text-[var(--dt-text)]">
+            <h1 className="text-2xl font-semibold tracking-[-0.025em] text-[var(--lt-text)] sm:text-[28px] dark:text-[var(--dt-text)]">
               Xush kelibsiz, {firstName}
             </h1>
-            <p className="mt-1 text-sm text-[#786D5B] dark:text-[var(--dt-muted)]">
+            <p className="mt-1 text-sm text-[var(--lt-muted)] dark:text-[var(--dt-muted)]">
               {todayFormatted}
             </p>
           </div>
@@ -163,7 +163,7 @@ export default function DashboardHomePage() {
               prefetch={true}
               className={cn(btnOutline, "px-4 py-2 text-xs sm:text-sm")}
             >
-              <BookOpen className="h-4 w-4 text-[#B45309] dark:text-[var(--dt-accent-hover)] pointer-events-none" />
+              <BookOpen className="h-4 w-4 text-[var(--lt-accent-text)] dark:text-[var(--dt-accent-hover)] pointer-events-none" />
               <span className="pointer-events-none">
                 Mock Testlar ({catalogTotal})
               </span>
@@ -176,8 +176,8 @@ export default function DashboardHomePage() {
           FLEXIBLE SINGLE-ROW STATUS STRIP
           ===================================================================== */}
       <StaggerItem>
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 rounded-xl border border-[#DCD2BC] bg-[#F8F4EA] px-4 py-3 text-xs shadow-[0_2px_8px_rgba(68,52,26,0.05)] dark:border-[var(--dt-border-card)] dark:bg-[var(--dt-surface)] dark:shadow-none">
-          <div className="inline-flex items-center gap-2 text-[#4A4235] dark:text-[var(--dt-text-2)]">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 rounded-xl border border-[var(--lt-border-card)] bg-[var(--lt-surface)] px-4 py-3 text-xs shadow-[0_2px_8px_rgba(68,52,26,0.05)] dark:border-[var(--dt-border-card)] dark:bg-[var(--dt-surface)] dark:shadow-none">
+          <div className="inline-flex items-center gap-2 text-[var(--lt-text-2)] dark:text-[var(--dt-text-2)]">
             <span className="h-2 w-2 rounded-full bg-emerald-600 dark:bg-emerald-400" />
             <span>Joriy Band</span>
             <span className="font-semibold tabular-nums text-emerald-800 dark:text-emerald-400">
@@ -185,32 +185,32 @@ export default function DashboardHomePage() {
             </span>
           </div>
 
-          <span className="hidden h-3.5 w-px bg-[#DCD2BC] sm:inline-block dark:bg-[var(--dt-border-card)]" />
+          <span className="hidden h-3.5 w-px bg-[var(--lt-border-card)] sm:inline-block dark:bg-[var(--dt-border-card)]" />
 
-          <div className="inline-flex items-center gap-2 text-[#4A4235] dark:text-[var(--dt-text-2)]">
-            <span className="h-2 w-2 rounded-full bg-[#B45309] dark:bg-[var(--dt-accent-hover)]" />
+          <div className="inline-flex items-center gap-2 text-[var(--lt-text-2)] dark:text-[var(--dt-text-2)]">
+            <span className="h-2 w-2 rounded-full bg-[var(--lt-accent)] dark:bg-[var(--dt-accent-hover)]" />
             <span>Maqsad Band</span>
-            <span className="font-semibold tabular-nums text-[#B45309] dark:text-[var(--dt-accent-text)]">
+            <span className="font-semibold tabular-nums text-[var(--lt-accent-text)] dark:text-[var(--dt-accent-text)]">
               {state.profile.targetBand.toFixed(1)}
             </span>
           </div>
 
-          <span className="hidden h-3.5 w-px bg-[#DCD2BC] sm:inline-block dark:bg-[var(--dt-border-card)]" />
+          <span className="hidden h-3.5 w-px bg-[var(--lt-border-card)] sm:inline-block dark:bg-[var(--dt-border-card)]" />
 
-          <div className="inline-flex items-center gap-2 text-[#4A4235] dark:text-[var(--dt-text-2)]">
+          <div className="inline-flex items-center gap-2 text-[var(--lt-text-2)] dark:text-[var(--dt-text-2)]">
             <span className="h-2 w-2 rounded-full bg-[#786D5B] dark:bg-sky-400" />
             <span>Topshirilgan testlar</span>
-            <span className="font-semibold tabular-nums text-[#1E1A14] dark:text-[var(--dt-text)]">
+            <span className="font-semibold tabular-nums text-[var(--lt-text)] dark:text-[var(--dt-text)]">
               <AnimatedNumber value={state.attempts.length} />
             </span>
           </div>
 
-          <span className="hidden h-3.5 w-px bg-[#DCD2BC] sm:inline-block dark:bg-[var(--dt-border-card)]" />
+          <span className="hidden h-3.5 w-px bg-[var(--lt-border-card)] sm:inline-block dark:bg-[var(--dt-border-card)]" />
 
-          <div className="inline-flex items-center gap-1.5 text-[#4A4235] dark:text-[var(--dt-text-2)]">
-            <Flame className="h-3.5 w-3.5 text-[#B45309] dark:text-amber-400" />
+          <div className="inline-flex items-center gap-1.5 text-[var(--lt-text-2)] dark:text-[var(--dt-text-2)]">
+            <Flame className="h-3.5 w-3.5 text-[var(--lt-accent-text)] dark:text-amber-400" />
             <span>Kunlik streak</span>
-            <span className="font-semibold tabular-nums text-[#92400E] dark:text-amber-400">
+            <span className="font-semibold tabular-nums text-[var(--lt-accent-soft-text)] dark:text-amber-400">
               {streak.current} {navT.days}
             </span>
           </div>
@@ -224,23 +224,23 @@ export default function DashboardHomePage() {
         <Card hoverLift className="flex flex-col justify-between p-5 sm:p-6">
           <div>
             <div className="flex items-start justify-between gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#B45309]/12 text-[#B45309] dark:bg-[var(--dt-accent-tint)] dark:text-[var(--dt-accent-text)]">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--lt-accent-tint)] text-[var(--lt-accent-text)] dark:bg-[var(--dt-accent-tint)] dark:text-[var(--dt-accent-text)]">
                 <Layers className="h-5 w-5" />
               </span>
               <Badge tone="blue" mono>
                 80 savol · 100 daq
               </Badge>
             </div>
-            <h2 className="mt-4 text-base font-semibold tracking-tight text-[#1E1A14] dark:text-[var(--dt-text)]">
+            <h2 className="mt-4 text-base font-semibold tracking-tight text-[var(--lt-text)] dark:text-[var(--dt-text)]">
               To&apos;liq Full Mock Imtihoni
             </h2>
-            <p className="mt-1.5 text-sm leading-relaxed text-[#4A4235] dark:text-[var(--dt-text-2)]">
+            <p className="mt-1.5 text-sm leading-relaxed text-[var(--lt-text-2)] dark:text-[var(--dt-text-2)]">
               Listening (40 savol) va Academic Reading (40 savol) ketma-ket
               rasmiy Cambridge CDI tartibida, taymer va avtomatik Band bilan.
             </p>
           </div>
 
-          <div className="mt-5 pt-4 border-t border-[#DCD2BC]/80 dark:border-[var(--dt-border-card)]">
+          <div className="mt-5 pt-4 border-t border-[var(--lt-border-card)]/80 dark:border-[var(--dt-border-card)]">
             <Link
               href="/dashboard/full-mock"
               prefetch={true}
@@ -257,23 +257,23 @@ export default function DashboardHomePage() {
         <Card hoverLift className="flex flex-col justify-between p-5 sm:p-6">
           <div>
             <div className="flex items-start justify-between gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EFE8D8] text-[#4A4235] dark:bg-[var(--dt-elevated)] dark:text-[var(--dt-accent-soft-text)]">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--lt-canvas)] text-[var(--lt-text-2)] dark:bg-[var(--dt-elevated)] dark:text-[var(--dt-accent-soft-text)]">
                 <BookOpen className="h-5 w-5" />
               </span>
               <Badge tone="neutral" mono>
                 {catalogTotal} ta mock
               </Badge>
             </div>
-            <h2 className="mt-4 text-base font-semibold tracking-tight text-[#1E1A14] dark:text-[var(--dt-text)]">
+            <h2 className="mt-4 text-base font-semibold tracking-tight text-[var(--lt-text)] dark:text-[var(--dt-text)]">
               Mock Testlar Katalogi
             </h2>
-            <p className="mt-1.5 text-sm leading-relaxed text-[#4A4235] dark:text-[var(--dt-text-2)]">
+            <p className="mt-1.5 text-sm leading-relaxed text-[var(--lt-text-2)] dark:text-[var(--dt-text-2)]">
               {listeningTotal} ta Listening va {readingTotal} ta Academic
               Reading alohida mashg&apos;ulot rejimi. Istalgan testdan boshlang.
             </p>
           </div>
 
-          <div className="mt-5 pt-4 border-t border-[#DCD2BC]/80 dark:border-[var(--dt-border-card)]">
+          <div className="mt-5 pt-4 border-t border-[var(--lt-border-card)]/80 dark:border-[var(--dt-border-card)]">
             <Link
               href="/dashboard/practice"
               prefetch={true}
@@ -295,14 +295,14 @@ export default function DashboardHomePage() {
         <Card hoverLift className="flex flex-col justify-between p-5">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="flex items-center gap-3">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#B45309]/12 text-[#B45309] dark:bg-amber-500/15 dark:text-amber-400">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--lt-accent-tint)] text-[var(--lt-accent-text)] dark:bg-amber-500/15 dark:text-amber-400">
                 <Calendar className="h-4 w-4" />
               </span>
               <div>
-                <h3 className="text-sm font-semibold text-[#1E1A14] dark:text-[var(--dt-text)]">
+                <h3 className="text-sm font-semibold text-[var(--lt-text)] dark:text-[var(--dt-text)]">
                   {t.countdownTitle}
                 </h3>
-                <p className="text-xs text-[#786D5B] dark:text-[var(--dt-muted)]">
+                <p className="text-xs text-[var(--lt-muted)] dark:text-[var(--dt-muted)]">
                   {daysRemaining === null
                     ? "Imtihon sanangizni belgilang"
                     : daysRemaining > 0
@@ -317,7 +317,7 @@ export default function DashboardHomePage() {
             <button
               type="button"
               onClick={() => setEditingDate((v) => !v)}
-              className="rounded-lg border border-[#CFC3A9] bg-[#F3EDE0] px-3 py-1.5 text-xs font-medium text-[#4A4235] transition-colors hover:border-[#B45309]/50 hover:bg-[#EAE1CE] hover:text-[#1E1A14] dark:border-[var(--dt-border-well)] dark:bg-[var(--dt-well)] dark:text-[var(--dt-text-2)] dark:hover:border-[var(--dt-accent-hover)] dark:hover:bg-[var(--dt-elevated)] dark:hover:text-[var(--dt-text)] cursor-pointer"
+              className="rounded-lg border border-[var(--lt-border-well)] bg-[var(--lt-well)] px-3 py-1.5 text-xs font-medium text-[var(--lt-text-2)] transition-colors hover:border-[var(--lt-accent)]/60 hover:bg-[var(--lt-elevated-soft)] hover:text-[var(--lt-text)] dark:border-[var(--dt-border-well)] dark:bg-[var(--dt-well)] dark:text-[var(--dt-text-2)] dark:hover:border-[var(--dt-accent-hover)] dark:hover:bg-[var(--dt-elevated)] dark:hover:text-[var(--dt-text)] cursor-pointer"
             >
               {editingDate
                 ? "Yopish"
@@ -343,7 +343,7 @@ export default function DashboardHomePage() {
                       actions.setProfile({ examDate: e.target.value || null });
                       setEditingDate(false);
                     }}
-                    className="w-full rounded-lg border border-[#CFC3A9] bg-[#F3EDE0] px-3 py-2 text-xs font-medium text-[#1E1A14] outline-none focus:border-[#B45309] dark:border-[var(--dt-border-well)] dark:bg-[var(--dt-well)] dark:text-[var(--dt-text)] dark:focus:border-[var(--dt-accent-hover)]"
+                    className="w-full rounded-lg border border-[var(--lt-border-well)] bg-[var(--lt-well)] px-3 py-2 text-xs font-medium text-[var(--lt-text)] outline-none focus:border-[var(--lt-accent)] dark:border-[var(--dt-border-well)] dark:bg-[var(--dt-well)] dark:text-[var(--dt-text)] dark:focus:border-[var(--dt-accent-hover)]"
                   />
                 </div>
               </motion.div>
@@ -353,14 +353,14 @@ export default function DashboardHomePage() {
 
         <Card hoverLift className="flex flex-col justify-between p-5">
           <div className="flex items-center gap-3">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#B45309]/12 text-[#B45309] dark:bg-[var(--dt-accent-tint)] dark:text-[var(--dt-accent-text)]">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--lt-accent-tint)] text-[var(--lt-accent-text)] dark:bg-[var(--dt-accent-tint)] dark:text-[var(--dt-accent-text)]">
               <Target className="h-4 w-4" />
             </span>
             <div>
-              <h3 className="text-sm font-semibold text-[#1E1A14] dark:text-[var(--dt-text)]">
+              <h3 className="text-sm font-semibold text-[var(--lt-text)] dark:text-[var(--dt-text)]">
                 {t.targetBand} sozlamasi
               </h3>
-              <p className="text-xs text-[#786D5B] dark:text-[var(--dt-muted)]">
+              <p className="text-xs text-[var(--lt-muted)] dark:text-[var(--dt-muted)]">
                 {estBand !== null
                   ? `Hozirgi daraja: ${estBand.toFixed(1)} / ${state.profile.targetBand.toFixed(1)}`
                   : "Maqsadli ballni tanlang"}
@@ -385,15 +385,15 @@ export default function DashboardHomePage() {
                   className={cn(
                     "relative rounded-lg px-2.5 py-1 text-xs font-medium tabular-nums transition-colors cursor-pointer",
                     active
-                      ? "text-[#FDFBF7] dark:text-[var(--dt-accent-fg)]"
-                      : "border border-[#CFC3A9] bg-[#F3EDE0] text-[#4A4235] hover:border-[#B45309]/50 hover:text-[#1E1A14] dark:border-[var(--dt-border-well)] dark:bg-[var(--dt-well)] dark:text-[var(--dt-muted)] dark:hover:border-[var(--dt-accent-hover)] dark:hover:text-[var(--dt-text)]"
+                      ? "text-[var(--lt-accent-fg)] dark:text-[var(--dt-accent-fg)]"
+                      : "border border-[var(--lt-border-well)] bg-[var(--lt-well)] text-[var(--lt-text-2)] hover:border-[var(--lt-accent)]/60 hover:text-[var(--lt-text)] dark:border-[var(--dt-border-well)] dark:bg-[var(--dt-well)] dark:text-[var(--dt-muted)] dark:hover:border-[var(--dt-accent-hover)] dark:hover:text-[var(--dt-text)]"
                   )}
                 >
                   {active && (
                     <motion.span
                       layoutId="home-target-band-pill"
                       transition={SPRING_SNAPPY}
-                      className="pointer-events-none absolute inset-0 rounded-lg bg-[#B45309] dark:bg-[var(--dt-accent)]"
+                      className="pointer-events-none absolute inset-0 rounded-lg bg-[var(--lt-accent)] dark:bg-[var(--dt-accent)]"
                     />
                   )}
                   <span className="relative z-10">{b.toFixed(1)}</span>
@@ -411,19 +411,19 @@ export default function DashboardHomePage() {
         <Link
           href="/dashboard/results"
           prefetch={true}
-          className="group relative z-20 flex flex-col justify-between rounded-xl border border-[#DCD2BC] bg-[#F8F4EA] p-5 shadow-[0_2px_8px_rgba(68,52,26,0.05)] transition-all hover:border-[#C5B79A] hover:shadow-[0_4px_14px_rgba(68,52,26,0.09)] dark:border-[var(--dt-border-card)] dark:bg-[var(--dt-surface)] dark:shadow-none dark:hover:border-[var(--dt-border-hover)] dark:hover:bg-[var(--dt-surface-hover)]"
+          className="group relative z-20 flex flex-col justify-between rounded-xl border border-[var(--lt-border-card)] bg-[var(--lt-surface)] p-5 shadow-[0_2px_8px_rgba(68,52,26,0.05)] transition-all hover:border-[var(--lt-border-hover)] hover:shadow-[0_4px_14px_rgba(68,52,26,0.09)] dark:border-[var(--dt-border-card)] dark:bg-[var(--dt-surface)] dark:shadow-none dark:hover:border-[var(--dt-border-hover)] dark:hover:bg-[var(--dt-surface-hover)]"
         >
           <div className="pointer-events-none flex items-center justify-between">
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#B45309]/12 text-[#B45309] dark:bg-[var(--dt-accent-tint)] dark:text-[var(--dt-accent-text)]">
+            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--lt-accent-tint)] text-[var(--lt-accent-text)] dark:bg-[var(--dt-accent-tint)] dark:text-[var(--dt-accent-text)]">
               <BarChart3 className="h-4 w-4" />
             </span>
-            <ArrowRight className="h-4 w-4 text-[#786D5B] transition-transform group-hover:translate-x-0.5 group-hover:text-[#B45309] dark:text-[var(--dt-muted)] dark:group-hover:text-[var(--dt-accent-text)]" />
+            <ArrowRight className="h-4 w-4 text-[var(--lt-muted)] transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--lt-accent)] dark:text-[var(--dt-muted)] dark:group-hover:text-[var(--dt-accent-text)]" />
           </div>
           <div className="pointer-events-none mt-4">
-            <h3 className="text-sm font-semibold text-[#1E1A14] dark:text-[var(--dt-text)]">
+            <h3 className="text-sm font-semibold text-[var(--lt-text)] dark:text-[var(--dt-text)]">
               Natijalar va Xatolar Tahlili
             </h3>
-            <p className="mt-1 text-xs leading-relaxed text-[#4A4235] dark:text-[var(--dt-text-2)]">
+            <p className="mt-1 text-xs leading-relaxed text-[var(--lt-text-2)] dark:text-[var(--dt-text-2)]">
               Har bir savol bo&apos;yicha tushuntirish va Band dinamikasi.
             </p>
           </div>
@@ -432,7 +432,7 @@ export default function DashboardHomePage() {
         <Link
           href="/writing"
           prefetch={true}
-          className="group relative z-20 flex flex-col justify-between rounded-xl border border-[#DCD2BC] bg-[#F8F4EA] p-5 shadow-[0_2px_8px_rgba(68,52,26,0.05)] transition-all hover:border-[#C5B79A] hover:shadow-[0_4px_14px_rgba(68,52,26,0.09)] dark:border-[var(--dt-border-card)] dark:bg-[var(--dt-surface)] dark:shadow-none dark:hover:border-[var(--dt-border-hover)] dark:hover:bg-[var(--dt-surface-hover)]"
+          className="group relative z-20 flex flex-col justify-between rounded-xl border border-[var(--lt-border-card)] bg-[var(--lt-surface)] p-5 shadow-[0_2px_8px_rgba(68,52,26,0.05)] transition-all hover:border-[var(--lt-border-hover)] hover:shadow-[0_4px_14px_rgba(68,52,26,0.09)] dark:border-[var(--dt-border-card)] dark:bg-[var(--dt-surface)] dark:shadow-none dark:hover:border-[var(--dt-border-hover)] dark:hover:bg-[var(--dt-surface-hover)]"
         >
           <div className="pointer-events-none flex items-center justify-between">
             <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-700/10 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400">
@@ -441,10 +441,10 @@ export default function DashboardHomePage() {
             <Badge tone="emerald">Faol</Badge>
           </div>
           <div className="pointer-events-none mt-4">
-            <h3 className="text-sm font-semibold text-[#1E1A14] dark:text-[var(--dt-text)]">
+            <h3 className="text-sm font-semibold text-[var(--lt-text)] dark:text-[var(--dt-text)]">
               {navT.writing} · AI Baholash
             </h3>
-            <p className="mt-1 text-xs leading-relaxed text-[#4A4235] dark:text-[var(--dt-text-2)]">
+            <p className="mt-1 text-xs leading-relaxed text-[var(--lt-text-2)] dark:text-[var(--dt-text-2)]">
               {WRITING_TESTS.length} ta to&apos;plam · Split-screen · Task 1 &amp; 2.
             </p>
           </div>
@@ -452,16 +452,16 @@ export default function DashboardHomePage() {
 
         <Card className="flex flex-col justify-between p-5 opacity-80">
           <div className="flex items-center justify-between">
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#EFE8D8] text-[#786D5B] dark:bg-[var(--dt-well)] dark:text-[var(--dt-muted)]">
+            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--lt-canvas)] text-[var(--lt-muted)] dark:bg-[var(--dt-well)] dark:text-[var(--dt-muted)]">
               <Mic className="h-4 w-4" />
             </span>
             <Badge tone="neutral">{navT.soon}</Badge>
           </div>
           <div className="mt-4">
-            <h3 className="text-sm font-semibold text-[#1E1A14] dark:text-[var(--dt-text)]">
+            <h3 className="text-sm font-semibold text-[var(--lt-text)] dark:text-[var(--dt-text)]">
               {navT.speaking}
             </h3>
-            <p className="mt-1 text-xs leading-relaxed text-[#4A4235] dark:text-[var(--dt-text-2)]">
+            <p className="mt-1 text-xs leading-relaxed text-[var(--lt-text-2)] dark:text-[var(--dt-text-2)]">
               {t.speakingDesc}
             </p>
           </div>
@@ -473,14 +473,14 @@ export default function DashboardHomePage() {
           ===================================================================== */}
       <StaggerItem className="space-y-3">
         <div className="flex items-center justify-between">
-          <h2 className="text-sm font-semibold text-[#1E1A14] dark:text-[var(--dt-text)]">
+          <h2 className="text-sm font-semibold text-[var(--lt-text)] dark:text-[var(--dt-text)]">
             {t.recentHeading}
           </h2>
           {state.attempts.length > 0 && (
             <Link
               href="/dashboard/results"
               prefetch={true}
-              className="inline-flex items-center gap-1 text-xs font-medium text-[#B45309] hover:text-[#92400E] dark:text-[var(--dt-accent-text)] dark:hover:text-[#93C5FD]"
+              className="inline-flex items-center gap-1 text-xs font-medium text-[var(--lt-accent-text)] hover:text-[var(--lt-accent-hover)] dark:text-[var(--dt-accent-text)] dark:hover:text-[#93C5FD]"
             >
               <span>{DICT[state.lang].nav.results}</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -489,7 +489,7 @@ export default function DashboardHomePage() {
         </div>
 
         {state.attempts.length === 0 ? (
-          <Card className="p-5 text-sm text-[#4A4235] dark:text-[var(--dt-text-2)]">
+          <Card className="p-5 text-sm text-[var(--lt-text-2)] dark:text-[var(--dt-text-2)]">
             {t.noAttempts}
           </Card>
         ) : (
@@ -512,10 +512,10 @@ export default function DashboardHomePage() {
               return (
                 <div
                   key={att.id}
-                  className="flex flex-wrap items-center justify-between gap-4 px-5 py-3.5 text-sm transition-colors hover:bg-[#F3EDE0]/80 dark:hover:bg-[var(--dt-elevated)]/50"
+                  className="flex flex-wrap items-center justify-between gap-4 px-5 py-3.5 text-sm transition-colors hover:bg-[var(--lt-well)]/80 dark:hover:bg-[var(--dt-elevated)]/50"
                 >
                   <div className="flex items-center gap-3">
-                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#B45309]/12 text-[#B45309] dark:bg-[var(--dt-accent-tint)] dark:text-[var(--dt-accent-text)]">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--lt-accent-tint)] text-[var(--lt-accent-text)] dark:bg-[var(--dt-accent-tint)] dark:text-[var(--dt-accent-text)]">
                       {att.skill === "listening" ? (
                         <Headphones className="h-4 w-4" />
                       ) : (
@@ -523,17 +523,17 @@ export default function DashboardHomePage() {
                       )}
                     </span>
                     <div>
-                      <div className="text-sm font-medium text-[#1E1A14] dark:text-[var(--dt-text)]">
+                      <div className="text-sm font-medium text-[var(--lt-text)] dark:text-[var(--dt-text)]">
                         {meta?.titleEn ?? att.testId}
                       </div>
-                      <div className="text-xs tabular-nums text-[#786D5B] dark:text-[var(--dt-muted)]">
+                      <div className="text-xs tabular-nums text-[var(--lt-muted)] dark:text-[var(--dt-muted)]">
                         {dt} · {formatDuration(att.timeSpentSec)}
                       </div>
                     </div>
                   </div>
 
                   <div className="flex items-center gap-3">
-                    <span className="text-xs font-medium tabular-nums text-[#786D5B] dark:text-[var(--dt-muted)]">
+                    <span className="text-xs font-medium tabular-nums text-[var(--lt-muted)] dark:text-[var(--dt-muted)]">
                       {att.rawScore} / {att.total}
                     </span>
                     <Badge tone="blue" mono>

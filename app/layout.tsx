@@ -17,11 +17,11 @@ export const metadata: Metadata = {
     "Professional Computer-Delivered IELTS Listening, Reading & Writing Mock Examination Platform.",
   icons: {
     icon: [
-      { url: "/icon.png", type: "image/png" },
-      { url: "/logo-mark.png", type: "image/png" },
+      { url: "/icon.png?v=3", type: "image/png" },
+      { url: "/logo-mark.png?v=3", type: "image/png" },
     ],
-    shortcut: "/icon.png",
-    apple: "/logo-mark.png",
+    shortcut: "/icon.png?v=3",
+    apple: "/apple-icon.png?v=3",
   },
 };
 
@@ -51,7 +51,7 @@ const themeInitScript = `
       "monochrome-noir": 1
     };
     var isCustom = Boolean(dt && validCustom[dt]);
-    var isDark = isCustom || t === "dark";
+    var isDark = t === "dark";
     document.documentElement.classList.toggle("dark", isDark);
     document.documentElement.style.colorScheme = isDark ? "dark" : "light";
     if (isCustom) {
@@ -73,7 +73,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="min-h-screen bg-[#E6DEC8] font-sans text-[#1E1A14] antialiased selection:bg-[#B45309]/15 dark:bg-[var(--dt-shell)] dark:text-[var(--dt-text)]">
+      <body className="min-h-screen bg-[var(--lt-shell)] font-sans text-[var(--lt-text)] antialiased dark:bg-[var(--dt-shell)] dark:text-[var(--dt-text)]">
         <SplashScreen />
         {children}
       </body>

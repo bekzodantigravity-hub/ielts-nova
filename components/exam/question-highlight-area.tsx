@@ -4,6 +4,65 @@ import { Highlighter, Trash2 } from "lucide-react";
 import { type ReactNode, useCallback, useRef, useState } from "react";
 
 export type ExamTheme = "light" | "dark";
+export type HighlightColor = "yellow" | "green" | "orange" | "red";
+
+export const HIGHLIGHT_COLORS: Array<{
+  id: HighlightColor;
+  label: string;
+  swatch: string;
+  lightBg: string;
+  lightFg: string;
+  darkBg: string;
+  darkFg: string;
+}> = [
+  {
+    id: "yellow",
+    label: "Sariq",
+    swatch: "#facc15",
+    lightBg: "#fde047",
+    lightFg: "#111827",
+    darkBg: "#eab308",
+    darkFg: "#111827",
+  },
+  {
+    id: "green",
+    label: "Yashil",
+    swatch: "#4ade80",
+    lightBg: "#86efac",
+    lightFg: "#052e16",
+    darkBg: "#22c55e",
+    darkFg: "#052e16",
+  },
+  {
+    id: "orange",
+    label: "Olovrang",
+    swatch: "#fb923c",
+    lightBg: "#fdba74",
+    lightFg: "#431407",
+    darkBg: "#f97316",
+    darkFg: "#ffffff",
+  },
+  {
+    id: "red",
+    label: "Qizil",
+    swatch: "#f87171",
+    lightBg: "#fca5a5",
+    lightFg: "#450a0a",
+    darkBg: "#ef4444",
+    darkFg: "#ffffff",
+  },
+];
+
+export function getHighlightStyle(
+  color: HighlightColor | undefined,
+  theme: ExamTheme
+): { bg: string; fg: string } {
+  const entry =
+    HIGHLIGHT_COLORS.find((c) => c.id === color) || HIGHLIGHT_COLORS[0];
+  return theme === "dark"
+    ? { bg: entry.darkBg, fg: entry.darkFg }
+    : { bg: entry.lightBg, fg: entry.lightFg };
+}
 
 interface QuestionHighlightAreaProps {
   theme: ExamTheme;
@@ -24,6 +83,7 @@ export function QuestionHighlightArea({
 }: QuestionHighlightAreaProps) {
   const rootRef = useRef<HTMLDivElement>(null);
   const [floating, setFloating] = useState<FloatingPos | null>(null);
+  const [activeColor, setActiveColor] = useState<HighlightColor>("yellow");
 
   const checkSelection = useCallback(() => {
     const sel = window.getSelection();
@@ -42,7 +102,6 @@ export function QuestionHighlightArea({
       setFloating(null);
       return;
     }
-    // Don't pop toolbar when selecting text inside an input/textarea
     const ancestorEl =
       range.commonAncestorContainer.nodeType === Node.ELEMENT_NODE
         ? (range.commonAncestorContainer as HTMLElement)
@@ -58,20 +117,26 @@ export function QuestionHighlightArea({
       return;
     }
     setFloating({
-      x: Math.max(12, Math.min(window.innerWidth - 150, rect.left + rect.width / 2 - 60)),
-      y: Math.max(12, rect.top - 44),
+      x: Math.max(
+        12,
+        Math.min(window.innerWidth - 260, rect.left + rect.width / 2 - 120)
+      ),
+      y: Math.max(12, rect.top - 46),
       range: range.cloneRange(),
     });
   }, []);
 
-  const applyHighlight = () => {
+  const applyHighlight = (color: HighlightColor = activeColor) => {
     if (!floating) return;
+    setActiveColor(color);
     const range = floating.range;
+    const { bg, fg } = getHighlightStyle(color, theme);
     try {
       const mark = document.createElement("mark");
       mark.setAttribute("data-cdi-qhl", "1");
-      mark.style.backgroundColor = theme === "dark" ? "#f97316" : "#fbbf24";
-      mark.style.color = theme === "dark" ? "#ffffff" : "#111827";
+      mark.setAttribute("data-hl-color", color);
+      mark.style.backgroundColor = bg;
+      mark.style.color = fg;
       mark.style.borderRadius = "2px";
       mark.style.padding = "0 2px";
       mark.style.cursor = "pointer";
@@ -133,23 +198,41 @@ export function QuestionHighlightArea({
               : "border-zinc-300 bg-white text-zinc-900"
           }`}
         >
+          <div className="flex items-center gap-1 px-1">
+            {HIGHLIGHT_COLORS.map((c) => (
+              <button
+                key={c.id}
+                type="button"
+                data-testid={`q-hl-${c.id}`}
+                onClick={() => applyHighlight(c.id)}
+                title={`${c.label} highlight`}
+                aria-label={`${c.label} highlight`}
+                className={`h-5 w-5 cursor-pointer rounded-full border transition-transform hover:scale-110 ${
+                  activeColor === c.id
+                    ? "ring-2 ring-blue-500 ring-offset-1 border-black/30"
+                    : "border-black/25"
+                }`}
+                style={{ backgroundColor: c.swatch }}
+              />
+            ))}
+          </div>
+
+          <div
+            className={`h-4 w-px ${theme === "dark" ? "bg-[#2c4a75]" : "bg-zinc-200"}`}
+          />
+
           <button
             type="button"
             data-testid="question-highlight-btn"
-            onClick={applyHighlight}
-            className={`inline-flex cursor-pointer items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-semibold ${
+            onClick={() => applyHighlight(activeColor)}
+            className={`inline-flex cursor-pointer items-center gap-1 rounded-md px-2 py-1 text-xs font-semibold ${
               theme === "dark" ? "hover:bg-[#1a335a]" : "hover:bg-zinc-100"
             }`}
           >
-            <span
-              className="inline-block h-3 w-3 rounded-xs border border-black/20"
-              style={{
-                backgroundColor: theme === "dark" ? "#f97316" : "#fbbf24",
-              }}
-            />
             <Highlighter className="h-3.5 w-3.5" />
             <span>Highlight</span>
           </button>
+
           <button
             type="button"
             onClick={clearAllInArea}

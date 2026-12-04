@@ -3,6 +3,7 @@
 import { notFound, useParams, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { CustomCdiPracticeRunner } from "@/components/practice/custom-cdi-runner";
+import { enhanceIframeHighlighter } from "@/lib/iframe-highlight-enhancer";
 import {
   actions,
   type ClientAuthUser,
@@ -177,6 +178,15 @@ export default function FullscreenTestRunnerPage() {
         src={test.htmlPath}
         title={`${test.testNumber} · ${skillLabel}`}
         allow="fullscreen; autoplay"
+        onLoad={() => {
+          const frame = iframeRef.current;
+          enhanceIframeHighlighter(frame);
+          const win = frame?.contentWindow;
+          if (win) {
+            win.postMessage({ type: "IELTS_NOVA_SET_THEME", theme: state.theme }, "*");
+            win.postMessage({ type: "IELTS_NOVA_SET_LANG", lang: state.lang }, "*");
+          }
+        }}
         className="min-h-0 w-full flex-1 border-0"
       />
     </div>
