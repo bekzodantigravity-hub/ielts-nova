@@ -285,7 +285,7 @@ export function AuthScreen({ mode }: AuthScreenProps) {
                 className={cn(
                   "rounded-lg py-2 text-center text-xs font-semibold transition-colors",
                   !isRegister
-                    ? "bg-[#B45309] text-white dark:bg-[#2563EB] dark:text-white text-white shadow-sm"
+                    ? "bg-[#B45309] text-white dark:bg-[var(--dt-accent)] dark:text-[var(--dt-accent-fg)] text-white shadow-sm"
                     : "text-slate-400 hover:text-slate-200"
                 )}
               >
@@ -297,7 +297,7 @@ export function AuthScreen({ mode }: AuthScreenProps) {
                 className={cn(
                   "rounded-lg py-2 text-center text-xs font-semibold transition-colors",
                   isRegister
-                    ? "bg-[#B45309] text-white dark:bg-[#2563EB] dark:text-white text-white shadow-sm"
+                    ? "bg-[#B45309] text-white dark:bg-[var(--dt-accent)] dark:text-[var(--dt-accent-fg)] text-white shadow-sm"
                     : "text-slate-400 hover:text-slate-200"
                 )}
               >
@@ -320,7 +320,7 @@ export function AuthScreen({ mode }: AuthScreenProps) {
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
                         placeholder="Masalan, Sardor Alimov"
-                        className="w-full rounded-xl border border-slate-800 bg-slate-900/90 py-2.5 pr-4 pl-10 text-sm text-white placeholder:text-[#786D5B] focus:border-[#B45309] dark:focus:border-[#2563EB] focus:ring-2 focus:ring-[#B45309]/15 dark:focus:ring-blue-500/20 focus:outline-none"
+                        className="w-full rounded-xl border border-slate-800 bg-slate-900/90 py-2.5 pr-4 pl-10 text-sm text-white placeholder:text-[#786D5B] focus:border-[#B45309] dark:focus:border-[var(--dt-accent)] focus:ring-2 focus:ring-[#B45309]/15 dark:focus:ring-[var(--dt-accent-ring)] focus:outline-none"
                       />
                     </div>
                   </div>
@@ -337,7 +337,7 @@ export function AuthScreen({ mode }: AuthScreenProps) {
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="+998 90 123 45 67"
-                        className="w-full rounded-xl border border-slate-800 bg-slate-900/90 py-2.5 pr-4 pl-10 tabular-nums text-sm text-white placeholder:text-[#786D5B] focus:border-[#B45309] dark:focus:border-[#2563EB] focus:ring-2 focus:ring-[#B45309]/15 dark:focus:ring-blue-500/20 focus:outline-none"
+                        className="w-full rounded-xl border border-slate-800 bg-slate-900/90 py-2.5 pr-4 pl-10 tabular-nums text-sm text-white placeholder:text-[#786D5B] focus:border-[#B45309] dark:focus:border-[var(--dt-accent)] focus:ring-2 focus:ring-[#B45309]/15 dark:focus:ring-[var(--dt-accent-ring)] focus:outline-none"
                       />
                     </div>
                   </div>
@@ -356,7 +356,7 @@ export function AuthScreen({ mode }: AuthScreenProps) {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="namuna@gmail.com"
-                    className="w-full rounded-xl border border-slate-800 bg-slate-900/90 py-2.5 pr-4 pl-10 text-sm text-white placeholder:text-[#786D5B] focus:border-[#B45309] dark:focus:border-[#2563EB] focus:ring-2 focus:ring-[#B45309]/15 dark:focus:ring-blue-500/20 focus:outline-none"
+                    className="w-full rounded-xl border border-slate-800 bg-slate-900/90 py-2.5 pr-4 pl-10 text-sm text-white placeholder:text-[#786D5B] focus:border-[#B45309] dark:focus:border-[var(--dt-accent)] focus:ring-2 focus:ring-[#B45309]/15 dark:focus:ring-[var(--dt-accent-ring)] focus:outline-none"
                   />
                 </div>
               </div>
@@ -374,7 +374,7 @@ export function AuthScreen({ mode }: AuthScreenProps) {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Kamida 6 ta belgi"
-                    className="w-full rounded-xl border border-slate-800 bg-slate-900/90 py-2.5 pr-10 pl-10 text-sm text-white placeholder:text-[#786D5B] focus:border-[#B45309] dark:focus:border-[#2563EB] focus:ring-2 focus:ring-[#B45309]/15 dark:focus:ring-blue-500/20 focus:outline-none"
+                    className="w-full rounded-xl border border-slate-800 bg-slate-900/90 py-2.5 pr-10 pl-10 text-sm text-white placeholder:text-[#786D5B] focus:border-[#B45309] dark:focus:border-[var(--dt-accent)] focus:ring-2 focus:ring-[#B45309]/15 dark:focus:ring-[var(--dt-accent-ring)] focus:outline-none"
                   />
                   <button
                     type="button"
@@ -405,7 +405,7 @@ export function AuthScreen({ mode }: AuthScreenProps) {
                         className={cn(
                           "rounded-lg border py-1.5 tabular-nums text-xs font-bold transition-colors cursor-pointer",
                           targetBand === band
-                            ? "border-[#DCD2BC] bg-[#EFE8D8] dark:bg-[#091322] text-zinc-200"
+                            ? "border-[#DCD2BC] bg-[#EFE8D8] dark:bg-[var(--dt-well)] text-zinc-200"
                             : "border-slate-800 bg-slate-900/80 text-slate-400 hover:border-slate-700"
                         )}
                       >
@@ -426,7 +426,7 @@ export function AuthScreen({ mode }: AuthScreenProps) {
               <button
                 type="submit"
                 disabled={loading}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#B45309] text-white dark:bg-[#2563EB] dark:text-white px-4 py-3 text-sm font-bold text-white shadow-lg shadow-zinc-950/5 transition-colors hover:bg-[#92400E] dark:hover:bg-[#3B82F6] disabled:opacity-60 cursor-pointer"
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#B45309] text-white dark:bg-[var(--dt-accent)] dark:text-[var(--dt-accent-fg)] px-4 py-3 text-sm font-bold text-white shadow-lg shadow-zinc-950/5 transition-colors hover:bg-[#92400E] dark:hover:bg-[var(--dt-accent-hover)] disabled:opacity-60 cursor-pointer"
               >
                 <span>
                   {loading

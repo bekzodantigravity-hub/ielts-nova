@@ -195,7 +195,7 @@ function ResultsAnalyticsContent() {
             <div className="flex flex-wrap items-center gap-3">
               <label
                 htmlFor="attemptSelect"
-                className="text-xs font-semibold uppercase tracking-wider text-[#786D5B] dark:text-[#8BA0BD]"
+                className="text-xs font-semibold uppercase tracking-wider text-[#786D5B] dark:text-[var(--dt-muted)]"
               >
                 {t.selectAttempt}
               </label>
@@ -203,7 +203,7 @@ function ResultsAnalyticsContent() {
                 id="attemptSelect"
                 value={activeAttempt.id}
                 onChange={(e) => setSelectedAttemptId(e.target.value)}
-                className="rounded-lg border border-[#DCD2BC] bg-[#F8F4EA] px-3 py-2 text-xs font-semibold text-[#1E1A14] outline-none focus:border-[#B45309] dark:focus:border-[#2563EB] dark:border-[#243B5A] dark:bg-[#13233A] dark:text-[#F8FAFC]"
+                className="rounded-lg border border-[#DCD2BC] bg-[#F8F4EA] px-3 py-2 text-xs font-semibold text-[#1E1A14] outline-none focus:border-[#B45309] dark:focus:border-[var(--dt-accent)] dark:border-[var(--dt-border-card)] dark:bg-[var(--dt-surface)] dark:text-[var(--dt-text)]"
               >
                 {state.attempts.map((att) => {
                   const m = TEST_BY_ID[att.testId];
@@ -233,7 +233,7 @@ function ResultsAnalyticsContent() {
               <Badge tone="emerald" mono className="px-2.5 py-1 text-xs">
                 Band {activeAttempt.band.toFixed(1)}
               </Badge>
-              <span className="tabular-nums text-xs text-[#786D5B] dark:text-[#8BA0BD]">
+              <span className="tabular-nums text-xs text-[#786D5B] dark:text-[var(--dt-muted)]">
                 {formatDuration(activeAttempt.timeSpentSec)}
               </span>
             </div>
@@ -254,17 +254,17 @@ function ResultsAnalyticsContent() {
                 return (
                   <div
                     key={sec.index}
-                    className="rounded-xl border border-[#DCD2BC] bg-[#F3EDE0] p-3.5 dark:border-[#243B5A] dark:bg-[#13233A]"
+                    className="rounded-xl border border-[#DCD2BC] bg-[#F3EDE0] p-3.5 dark:border-[var(--dt-border-card)] dark:bg-[var(--dt-surface)]"
                   >
                     <div className="flex items-center justify-between text-xs">
-                      <span className="font-semibold text-zinc-800 dark:text-[#CBD5E1]">
+                      <span className="font-semibold text-zinc-800 dark:text-[var(--dt-text-2)]">
                         {secLabel}
                       </span>
-                      <span className="tabular-nums font-bold text-[#B45309] dark:text-blue-400">
+                      <span className="tabular-nums font-bold text-[#B45309] dark:text-[var(--dt-accent-text)]">
                         {sc} / {tot}
                       </span>
                     </div>
-                    <div className="mt-0.5 truncate text-[11px] text-[#786D5B] dark:text-[#8BA0BD]">
+                    <div className="mt-0.5 truncate text-[11px] text-[#786D5B] dark:text-[var(--dt-muted)]">
                       {sec.title}
                     </div>
                     <ProgressBar value={sc} max={tot} className="mt-2 h-1.5" />
@@ -317,7 +317,7 @@ function ResultsAnalyticsContent() {
                             className={cn(
                               "flex h-8 w-10 shrink-0 items-center justify-center rounded-md border tabular-nums text-xs font-bold",
                               item.isCorrect
-                                ? "border-[#DCD2BC] bg-[#EFE8D8] dark:bg-[#091322] text-[#1E1A14] dark:border-[#243B5A] dark:bg-[#091322] dark:text-[#F8FAFC]"
+                                ? "border-[#DCD2BC] bg-[#EFE8D8] dark:bg-[var(--dt-well)] text-[#1E1A14] dark:border-[var(--dt-border-card)] dark:bg-[var(--dt-well)] dark:text-[var(--dt-text)]"
                                 : "border-red-500/30 bg-red-500/10 text-red-700 dark:border-red-500/30 dark:bg-red-500/15 dark:text-red-400"
                             )}
                           >
@@ -326,15 +326,15 @@ function ResultsAnalyticsContent() {
 
                           <div>
                             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
-                              <span className="text-[#786D5B] dark:text-[#8BA0BD]">
+                              <span className="text-[#786D5B] dark:text-[var(--dt-muted)]">
                                 {t.yourAnswer}:{" "}
                                 <strong
                                   className={cn(
                                     "tabular-nums",
                                     empty
-                                      ? "italic text-slate-400 dark:text-[#F8FAFC]0"
+                                      ? "italic text-slate-400 dark:text-[var(--dt-muted)]"
                                       : item.isCorrect
-                                        ? "text-[#1E1A14] dark:text-[#F8FAFC]"
+                                        ? "text-[#1E1A14] dark:text-[var(--dt-text)]"
                                         : "text-red-600 dark:text-red-400"
                                   )}
                                 >
@@ -343,9 +343,9 @@ function ResultsAnalyticsContent() {
                               </span>
 
                               {!item.isCorrect && (
-                                <span className="text-[#786D5B] dark:text-[#8BA0BD]">
+                                <span className="text-[#786D5B] dark:text-[var(--dt-muted)]">
                                   {t.correctAnswer}:{" "}
-                                  <strong className="tabular-nums text-[#1E1A14] dark:text-[#F8FAFC]">
+                                  <strong className="tabular-nums text-[#1E1A14] dark:text-[var(--dt-text)]">
                                     {item.correctAnswer}
                                   </strong>
                                 </span>
@@ -360,8 +360,8 @@ function ResultsAnalyticsContent() {
                             </div>
 
                             {item.note && (
-                              <p className="mt-1 text-xs text-[#786D5B] dark:text-[#8BA0BD]">
-                                <span className="font-semibold text-[#B45309] dark:text-blue-400">
+                              <p className="mt-1 text-xs text-[#786D5B] dark:text-[var(--dt-muted)]">
+                                <span className="font-semibold text-[#B45309] dark:text-[var(--dt-accent-text)]">
                                   {t.noteLabel}
                                 </span>{" "}
                                 {item.note}
@@ -379,8 +379,8 @@ function ResultsAnalyticsContent() {
                             className={cn(
                               "flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-bold transition-all cursor-pointer",
                               isExpanded
-                                ? "bg-[#B45309] text-white dark:bg-[#2563EB] dark:text-white text-white shadow-xs"
-                                : "border border-[#DCD2BC] bg-[#F3EDE0] text-[#1E1A14] hover:bg-[#EFE8D8] dark:border-[#243B5A] dark:bg-[#091322] dark:text-[#CBD5E1]"
+                                ? "bg-[#B45309] text-white dark:bg-[var(--dt-accent)] dark:text-[var(--dt-accent-fg)] text-white shadow-xs"
+                                : "border border-[#DCD2BC] bg-[#F3EDE0] text-[#1E1A14] hover:bg-[#EFE8D8] dark:border-[var(--dt-border-card)] dark:bg-[var(--dt-well)] dark:text-[var(--dt-text-2)]"
                             )}
                           >
                             <Lightbulb className="h-3.5 w-3.5" />
@@ -405,7 +405,7 @@ function ResultsAnalyticsContent() {
                           </button>
 
                           {item.isCorrect ? (
-                            <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#EFE8D8] dark:bg-[#091322] text-[#B45309] dark:text-blue-400">
+                            <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#EFE8D8] dark:bg-[var(--dt-well)] text-[#B45309] dark:text-[var(--dt-accent-text)]">
                               <Check className="h-4 w-4" />
                             </span>
                           ) : (
@@ -424,13 +424,13 @@ function ResultsAnalyticsContent() {
                             animate={{ opacity: 1, height: "auto" }}
                             exit={{ opacity: 0, height: 0 }}
                             transition={{ duration: 0.22 }}
-                            className="overflow-hidden border-t border-[#DCD2BC]/70 bg-[#EFE8D8] dark:bg-[#091322] p-4 dark:border-[#243B5A] dark:bg-[#091322] sm:p-5"
+                            className="overflow-hidden border-t border-[#DCD2BC]/70 bg-[#EFE8D8] dark:bg-[var(--dt-well)] p-4 dark:border-[var(--dt-border-card)] dark:bg-[var(--dt-well)] sm:p-5"
                           >
                             <div className="space-y-3">
                               {/* Evidence Quote */}
-                              <div className="rounded-xl border border-[#DCD2BC] bg-[#F8F4EA]/80 p-3 text-xs dark:border-[#243B5A] dark:bg-[#13233A]">
-                                <div className="flex items-center gap-1.5 font-bold text-[#1E1A14] dark:text-[#CBD5E1]">
-                                  <Sparkles className="h-3.5 w-3.5 text-[#B45309] dark:text-blue-400" />
+                              <div className="rounded-xl border border-[#DCD2BC] bg-[#F8F4EA]/80 p-3 text-xs dark:border-[var(--dt-border-card)] dark:bg-[var(--dt-surface)]">
+                                <div className="flex items-center gap-1.5 font-bold text-[#1E1A14] dark:text-[var(--dt-text-2)]">
+                                  <Sparkles className="h-3.5 w-3.5 text-[#B45309] dark:text-[var(--dt-accent-text)]" />
                                   <span>
                                     {lang === "uz"
                                       ? "Matndan / Audio transkriptdan dalil:"
@@ -439,14 +439,14 @@ function ResultsAnalyticsContent() {
                                         : "Contextual Evidence Quote:"}
                                   </span>
                                 </div>
-                                <p className="mt-1 font-serif italic text-[#4A4235] dark:text-[#CBD5E1]">
+                                <p className="mt-1 font-serif italic text-[#4A4235] dark:text-[var(--dt-text-2)]">
                                   {exp.evidence}
                                 </p>
                               </div>
 
                               {/* Why this answer is correct */}
-                              <div className="rounded-xl border border-[#DCD2BC] bg-[#F8F4EA]/70 p-3 text-xs dark:border-[#243B5A] dark:bg-[#13233A]">
-                                <div className="font-bold text-[#1E1A14] dark:text-[#F8FAFC]">
+                              <div className="rounded-xl border border-[#DCD2BC] bg-[#F8F4EA]/70 p-3 text-xs dark:border-[var(--dt-border-card)] dark:bg-[var(--dt-surface)]">
+                                <div className="font-bold text-[#1E1A14] dark:text-[var(--dt-text)]">
                                   💡{" "}
                                   {lang === "uz"
                                     ? "Nima uchun bu javob to'g'ri?"
@@ -454,7 +454,7 @@ function ResultsAnalyticsContent() {
                                       ? "Почему этот ответ правильный?"
                                       : "Why is this answer correct?"}
                                 </div>
-                                <p className="mt-1 leading-relaxed text-[#4A4235] dark:text-[#8BA0BD]">
+                                <p className="mt-1 leading-relaxed text-[#4A4235] dark:text-[var(--dt-muted)]">
                                   {lang === "uz"
                                     ? exp.whyCorrectUz
                                     : lang === "ru"
@@ -483,8 +483,8 @@ function ResultsAnalyticsContent() {
                               </div>
 
                               {/* Strategy Tip */}
-                              <div className="rounded-xl border border-[#DCD2BC] bg-[#F3EDE0] p-3 text-xs dark:border-[#243B5A] dark:bg-[#13233A]">
-                                <div className="font-bold text-[#1E1A14] dark:text-[#CBD5E1]">
+                              <div className="rounded-xl border border-[#DCD2BC] bg-[#F3EDE0] p-3 text-xs dark:border-[var(--dt-border-card)] dark:bg-[var(--dt-surface)]">
+                                <div className="font-bold text-[#1E1A14] dark:text-[var(--dt-text-2)]">
                                   🎯{" "}
                                   {lang === "uz"
                                     ? "IELTS imtihon ko'nikmasi:"
@@ -492,7 +492,7 @@ function ResultsAnalyticsContent() {
                                       ? "Стратегический совет IELTS:"
                                       : "Exam Strategy Tip:"}
                                 </div>
-                                <p className="mt-1 text-[#4A4235] dark:text-[#8BA0BD]">
+                                <p className="mt-1 text-[#4A4235] dark:text-[var(--dt-muted)]">
                                   {lang === "uz"
                                     ? exp.skillTipUz
                                     : lang === "ru"
@@ -502,8 +502,8 @@ function ResultsAnalyticsContent() {
                               </div>
 
                               {/* Interactive Re-attempt Box */}
-                              <div className="rounded-xl border border-[#DCD2BC] bg-[#EFE8D8] dark:bg-[#091322] p-3.5 dark:border-[#243B5A] dark:bg-[#091322]">
-                                <div className="flex items-center gap-2 text-xs font-bold text-[#1E1A14] dark:text-[#CBD5E1]">
+                              <div className="rounded-xl border border-[#DCD2BC] bg-[#EFE8D8] dark:bg-[var(--dt-well)] p-3.5 dark:border-[var(--dt-border-card)] dark:bg-[var(--dt-well)]">
+                                <div className="flex items-center gap-2 text-xs font-bold text-[#1E1A14] dark:text-[var(--dt-text-2)]">
                                   <RotateCcw className="h-3.5 w-3.5" />
                                   <span>
                                     {lang === "uz"
@@ -513,7 +513,7 @@ function ResultsAnalyticsContent() {
                                         : "Interactive Retry: Reinforce Learning"}
                                   </span>
                                 </div>
-                                <p className="mt-0.5 text-[11px] text-[#1E1A14] dark:text-[#CBD5E1]">
+                                <p className="mt-0.5 text-[11px] text-[#1E1A14] dark:text-[var(--dt-text-2)]">
                                   {lang === "uz"
                                     ? "Tushuntirishni o'qib, to'g'ri javobni yozing va o'zingizni tekshiring:"
                                     : lang === "ru"
@@ -538,7 +538,7 @@ function ResultsAnalyticsContent() {
                                           ? "Введите правильный ответ..."
                                           : "Type your answer..."
                                     }
-                                    className="flex-1 rounded-lg border border-zinc-300 bg-[#F8F4EA] px-3 py-1.5 text-xs font-bold text-[#1E1A14] focus:border-[#B45309] dark:focus:border-[#2563EB] focus:outline-none dark:border-[#243B5A] dark:bg-[#13233A] dark:text-[#F8FAFC]"
+                                    className="flex-1 rounded-lg border border-zinc-300 bg-[#F8F4EA] px-3 py-1.5 text-xs font-bold text-[#1E1A14] focus:border-[#B45309] dark:focus:border-[var(--dt-accent)] focus:outline-none dark:border-[var(--dt-border-card)] dark:bg-[var(--dt-surface)] dark:text-[var(--dt-text)]"
                                   />
                                   <button
                                     type="button"
@@ -548,7 +548,7 @@ function ResultsAnalyticsContent() {
                                         item.correctAnswer
                                       )
                                     }
-                                    className="btn-sheen shrink-0 rounded-lg bg-[#B45309] text-white dark:bg-[#2563EB] dark:text-white px-3.5 py-1.5 text-xs font-bold text-white shadow-xs hover:bg-[#92400E] dark:hover:bg-[#3B82F6] cursor-pointer"
+                                    className="btn-sheen shrink-0 rounded-lg bg-[#B45309] text-white dark:bg-[var(--dt-accent)] dark:text-[var(--dt-accent-fg)] px-3.5 py-1.5 text-xs font-bold text-white shadow-xs hover:bg-[#92400E] dark:hover:bg-[var(--dt-accent-hover)] cursor-pointer"
                                   >
                                     {lang === "uz"
                                       ? "Tekshirish"
@@ -567,13 +567,13 @@ function ResultsAnalyticsContent() {
                                       className={cn(
                                         "mt-2 flex items-center gap-1.5 rounded-lg p-2 text-xs font-bold",
                                         retryFeedback[item.q]
-                                          ? "bg-[#EFE8D8] dark:bg-[#091322] text-[#1E1A14] dark:text-[#CBD5E1]"
+                                          ? "bg-[#EFE8D8] dark:bg-[var(--dt-well)] text-[#1E1A14] dark:text-[var(--dt-text-2)]"
                                           : "bg-red-500/20 text-red-900 dark:text-red-200"
                                       )}
                                     >
                                       {retryFeedback[item.q] ? (
                                         <>
-                                          <Check className="h-4 w-4 text-[#B45309] dark:text-blue-400" />
+                                          <Check className="h-4 w-4 text-[#B45309] dark:text-[var(--dt-accent-text)]" />
                                           <span>
                                             {lang === "uz"
                                               ? "Barakalla! Endi to'g'ri topdingiz. Tushuntirishni to'liq o'zlashtirdingiz!"

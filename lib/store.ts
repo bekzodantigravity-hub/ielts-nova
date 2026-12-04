@@ -1,6 +1,10 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import {
+  type DesignThemeId,
+  normalizeDesignTheme,
+} from "./design-themes";
 import type { Lang } from "./i18n";
 import type { ActiveSkill, TestId } from "./tests-registry";
 import { addDays, dateKey, parseKey, roundBand } from "./utils";
@@ -72,6 +76,7 @@ export interface ClientAuthUser {
 
 export interface AppState {
   theme: ThemeMode;
+  designTheme: DesignThemeId;
   lang: Lang;
   authUser: ClientAuthUser | null;
   profile: Profile;
@@ -82,9 +87,11 @@ export interface AppState {
 
 export const STORAGE_KEY = "ielts-nova:v2";
 export const THEME_KEY = "ielts-nova:theme";
+export const DESIGN_THEME_KEY = "ielts-nova:design-theme";
 
 export const DEFAULT_STATE: AppState = {
   theme: "light",
+  designTheme: "default",
   lang: "uz",
   authUser: null,
   profile: {
@@ -104,25 +111,52 @@ let loaded = false;
 let lastRaw: string | null = null;
 const listeners = new Set<() => void>();
 
-function applyDomTheme(theme: ThemeMode) {
+function applyDomTheme(theme: ThemeMode, designTheme: DesignThemeId) {
   if (typeof document === "undefined") return;
-  document.documentElement.classList.toggle("dark", theme === "dark");
-  document.documentElement.style.colorScheme = theme;
+  const root = document.documentElement;
+  const effectiveDark = designTheme !== "default" ? true : theme === "dark";
+  root.classList.toggle("dark", effectiveDark);
+  root.style.colorScheme = effectiveDark ? "dark" : "light";
+  if (designTheme !== "default") {
+    root.setAttribute("data-design-theme", designTheme);
+  } else {
+    root.removeAttribute("data-design-theme");
+  }
 }
 
 function parse(raw: string | null): AppState {
+  const savedDesignTheme: DesignThemeId =
+    typeof window !== "undefined"
+      ? normalizeDesignTheme(window.localStorage.getItem(DESIGN_THEME_KEY))
+      : "default";
+
   if (!raw) {
     if (typeof window !== "undefined") {
+      if (savedDesignTheme !== "default") {
+        return {
+          ...DEFAULT_STATE,
+          theme: "dark",
+          designTheme: savedDesignTheme,
+        };
+      }
       const savedTheme = window.localStorage.getItem(THEME_KEY);
       if (savedTheme === "dark" || savedTheme === "light") {
-        return { ...DEFAULT_STATE, theme: savedTheme };
+        return { ...DEFAULT_STATE, theme: savedTheme, designTheme: "default" };
       }
     }
     return DEFAULT_STATE;
   }
   try {
     const p = JSON.parse(raw) as Partial<AppState>;
-    const theme: ThemeMode = p.theme === "dark" ? "dark" : "light";
+    const designTheme = normalizeDesignTheme(
+      p.designTheme !== undefined ? p.designTheme : savedDesignTheme
+    );
+    const theme: ThemeMode =
+      designTheme !== "default"
+        ? "dark"
+        : p.theme === "dark"
+          ? "dark"
+          : "light";
     const lang: Lang = "uz";
     const authUser =
       p.authUser &&
@@ -136,6 +170,7 @@ function parse(raw: string | null): AppState {
       ...DEFAULT_STATE,
       ...p,
       theme,
+      designTheme,
       lang,
       authUser,
       profile: { ...DEFAULT_STATE.profile, ...(p.profile ?? {}) },
@@ -264,6 +299,7 @@ function persist(
       lastRaw = raw;
       window.localStorage.setItem(STORAGE_KEY, raw);
       window.localStorage.setItem(THEME_KEY, state.theme);
+      window.localStorage.setItem(DESIGN_THEME_KEY, state.designTheme);
       if (state.authUser?.email) {
         const emailKey = state.authUser.email.toLowerCase().trim();
         window.localStorage.setItem(`ielts-nova:account:${emailKey}`, raw);
@@ -271,7 +307,7 @@ function persist(
     } catch {
       /* ignore quota errors */
     }
-    applyDomTheme(state.theme);
+    applyDomTheme(state.theme, state.designTheme);
     if (syncOptions !== false) {
       scheduleServerSync(
         state,
@@ -287,13 +323,18 @@ function load() {
   loaded = true;
   lastRaw = window.localStorage.getItem(STORAGE_KEY);
   state = parse(lastRaw);
-  applyDomTheme(state.theme);
+  applyDomTheme(state.theme, state.designTheme);
 
   window.addEventListener("storage", (e) => {
-    if (e.key === STORAGE_KEY || e.key === null) {
+    if (
+      e.key === STORAGE_KEY ||
+      e.key === DESIGN_THEME_KEY ||
+      e.key === THEME_KEY ||
+      e.key === null
+    ) {
       lastRaw = window.localStorage.getItem(STORAGE_KEY);
       state = parse(lastRaw);
-      applyDomTheme(state.theme);
+      applyDomTheme(state.theme, state.designTheme);
       emit();
     }
   });
@@ -307,7 +348,7 @@ export function reloadFromStorage() {
   if (raw === lastRaw) return;
   lastRaw = raw;
   state = parse(raw);
-  applyDomTheme(state.theme);
+  applyDomTheme(state.theme, state.designTheme);
   emit();
 }
 
@@ -410,10 +451,34 @@ export function useAppState() {
 
 export const actions = {
   setTheme(theme: ThemeMode) {
-    update((s) => ({ ...s, theme }), false);
+    update((s) => {
+      // In any of the 10 custom design themes, Light/Dark switching is disabled (dark-only).
+      if (s.designTheme !== "default") return s;
+      return { ...s, theme };
+    }, false);
   },
   toggleTheme() {
-    update((s) => ({ ...s, theme: s.theme === "dark" ? "light" : "dark" }), false);
+    update((s) => {
+      // In any of the 10 custom design themes, Light/Dark toggle does not switch modes.
+      if (s.designTheme !== "default") return s;
+      return { ...s, theme: s.theme === "dark" ? "light" : "dark" };
+    }, false);
+  },
+  setDesignTheme(designTheme: DesignThemeId) {
+    const normalized = normalizeDesignTheme(designTheme);
+    update((s) => {
+      if (normalized === "default") {
+        return { ...s, designTheme: "default" };
+      }
+      // Every custom design theme strictly runs in Dark mode.
+      return { ...s, designTheme: normalized, theme: "dark" };
+    }, false);
+  },
+  returnToMainLight() {
+    update((s) => ({ ...s, designTheme: "default", theme: "light" }), false);
+  },
+  returnToDefaultDark() {
+    update((s) => ({ ...s, designTheme: "default", theme: "dark" }), false);
   },
   setLang(_lang?: Lang) {
     update((s) => ({ ...s, lang: "uz" }), false);
@@ -617,6 +682,7 @@ export const actions = {
       (s) => ({
         ...DEFAULT_STATE,
         theme: s.theme,
+        designTheme: s.designTheme,
         lang: s.lang,
         authUser: s.authUser,
         profile: s.authUser

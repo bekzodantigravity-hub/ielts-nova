@@ -6,13 +6,13 @@ import { type ReactNode, useId } from "react";
 import { cn } from "@/lib/utils";
 import { AnimatedNumber, SPRING_SNAPPY, SpotlightSurface } from "./motion";
 
-// Primary CTA: Warm Amber/Ochre (#B45309 -> #92400E Light) | Royal Blue (#2563EB -> #3B82F6 Dark)
+// Primary CTA: Warm Amber/Ochre (Light) | Dynamic Designer Accent (Dark + 10 Themes)
 export const btnPrimary =
-  "btn-sheen relative z-20 inline-flex items-center justify-center gap-2 rounded-xl bg-[#B45309] px-4 py-2.5 text-sm font-semibold text-[#FDFBF7] shadow-xs shadow-[#44341A]/15 transition-all duration-150 hover:bg-[#92400E] disabled:pointer-events-none disabled:opacity-45 dark:bg-[#2563EB] dark:text-[#F8FAFC] dark:shadow-blue-950/30 dark:hover:bg-[#3B82F6] cursor-pointer select-none";
+  "btn-sheen nova-btn-primary relative z-20 inline-flex items-center justify-center gap-2 rounded-xl bg-[#B45309] px-4 py-2.5 text-sm font-semibold text-[#FDFBF7] shadow-xs shadow-[#44341A]/15 transition-all duration-150 hover:bg-[#92400E] disabled:pointer-events-none disabled:opacity-45 dark:bg-[var(--dt-accent)] dark:text-[var(--dt-accent-fg)] dark:hover:bg-[var(--dt-accent-hover)] cursor-pointer select-none";
 
 // Soft Elevated Action Button (inside cards)
 export const btnSoft =
-  "relative z-20 inline-flex items-center justify-center gap-2 rounded-xl border border-[#CFC3A9] bg-[#F3EDE0] px-4 py-2.5 text-sm font-medium text-[#1E1A14] transition-colors duration-150 hover:border-[#B45309]/40 hover:bg-[#EAE1CE] hover:text-[#92400E] disabled:pointer-events-none disabled:opacity-45 dark:border-[#2A4263] dark:bg-[#091322] dark:text-[#F8FAFC] dark:hover:border-[#3B82F6]/60 dark:hover:bg-[#1A2E4C] cursor-pointer select-none";
+  "relative z-20 inline-flex items-center justify-center gap-2 rounded-xl border border-[#CFC3A9] bg-[#F3EDE0] px-4 py-2.5 text-sm font-medium text-[#1E1A14] transition-colors duration-150 hover:border-[#B45309]/40 hover:bg-[#EAE1CE] hover:text-[#92400E] disabled:pointer-events-none disabled:opacity-45 dark:border-[var(--dt-border-well)] dark:bg-[var(--dt-well)] dark:text-[var(--dt-text)] dark:hover:border-[var(--dt-accent-hover)] dark:hover:bg-[var(--dt-elevated)] cursor-pointer select-none";
 
 export const btnWhite = btnPrimary;
 export const btnCrimson = btnPrimary;
@@ -20,10 +20,10 @@ export const btnContrast = btnPrimary;
 
 // Secondary Outline CTA
 export const btnOutline =
-  "relative z-20 inline-flex items-center justify-center gap-2 rounded-xl border border-[#CFC3A9] bg-[#F8F4EA] px-4 py-2.5 text-sm font-medium text-[#4A4235] shadow-2xs transition-colors duration-150 hover:border-[#B8AA8E] hover:bg-[#F3EDE0] hover:text-[#1E1A14] disabled:pointer-events-none disabled:opacity-45 dark:border-[#243B5A] dark:bg-[#13233A] dark:text-[#CBD5E1] dark:hover:border-[#3B5B87] dark:hover:bg-[#1A2E4C] dark:hover:text-[#F8FAFC] cursor-pointer select-none";
+  "relative z-20 inline-flex items-center justify-center gap-2 rounded-xl border border-[#CFC3A9] bg-[#F8F4EA] px-4 py-2.5 text-sm font-medium text-[#4A4235] shadow-2xs transition-colors duration-150 hover:border-[#B8AA8E] hover:bg-[#F3EDE0] hover:text-[#1E1A14] disabled:pointer-events-none disabled:opacity-45 dark:border-[var(--dt-border-card)] dark:bg-[var(--dt-surface)] dark:text-[var(--dt-text-2)] dark:hover:border-[var(--dt-border-hover)] dark:hover:bg-[var(--dt-elevated)] dark:hover:text-[var(--dt-text)] cursor-pointer select-none";
 
 export const btnGhost =
-  "relative z-20 inline-flex items-center justify-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-[#4A4235] transition-colors duration-150 hover:bg-[#E6DEC8]/70 hover:text-[#1E1A14] dark:text-[#8BA0BD] dark:hover:bg-[#1A2E4C] dark:hover:text-[#F8FAFC] cursor-pointer select-none";
+  "relative z-20 inline-flex items-center justify-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-[#4A4235] transition-colors duration-150 hover:bg-[#E6DEC8]/70 hover:text-[#1E1A14] dark:text-[var(--dt-muted)] dark:hover:bg-[var(--dt-elevated)] dark:hover:text-[var(--dt-text)] cursor-pointer select-none";
 
 export function Card({
   children,
@@ -54,15 +54,15 @@ export function Badge({
 }) {
   const tones = {
     neutral:
-      "border-[#DCD2BC] bg-[#EFE8D8] text-[#4A4235] dark:border-[#243B5A] dark:bg-[#0D1B2E] dark:text-[#CBD5E1]",
+      "border-[#DCD2BC] bg-[#EFE8D8] text-[#4A4235] dark:border-[var(--dt-border-card)] dark:bg-[var(--dt-canvas)] dark:text-[var(--dt-text-2)]",
     blue:
-      "border-[#D9A760]/50 bg-[#B45309]/10 text-[#92400E] dark:border-[#3B82F6]/35 dark:bg-[#3B82F6]/15 dark:text-[#93C5FD]",
+      "border-[#D9A760]/50 bg-[#B45309]/10 text-[#92400E] dark:border-[var(--dt-accent-border)] dark:bg-[var(--dt-accent-tint)] dark:text-[var(--dt-accent-soft-text)]",
     emerald:
       "border-emerald-700/20 bg-emerald-700/10 text-emerald-800 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300",
     crimson:
-      "border-[#D9A760]/50 bg-[#B45309]/10 text-[#92400E] dark:border-[#3B82F6]/35 dark:bg-[#3B82F6]/15 dark:text-[#93C5FD]",
+      "border-[#D9A760]/50 bg-[#B45309]/10 text-[#92400E] dark:border-[var(--dt-accent-border)] dark:bg-[var(--dt-accent-tint)] dark:text-[var(--dt-accent-soft-text)]",
     dark:
-      "border-[#29231B] bg-[#29231B] text-[#FDFBF7] dark:border-[#2E4A73] dark:bg-[#1A2E4C] dark:text-[#F8FAFC]",
+      "border-[#29231B] bg-[#29231B] text-[#FDFBF7] dark:border-[var(--dt-border-hover)] dark:bg-[var(--dt-elevated)] dark:text-[var(--dt-text)]",
     danger:
       "border-rose-700/25 bg-rose-700/10 text-rose-800 dark:border-rose-500/30 dark:bg-rose-500/15 dark:text-rose-300",
     sky:
@@ -102,16 +102,16 @@ export function PageHeader({
     >
       <div className="space-y-1">
         {eyebrow && (
-          <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#B45309] dark:text-[#3B82F6]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#B45309] dark:bg-[#3B82F6]" />
+          <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#B45309] dark:text-[var(--dt-accent-hover)]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#B45309] dark:bg-[var(--dt-accent-hover)]" />
             {eyebrow}
           </div>
         )}
-        <h1 className="text-2xl font-semibold tracking-[-0.025em] text-[#1E1A14] sm:text-[26px] dark:text-[#F8FAFC]">
+        <h1 className="text-2xl font-semibold tracking-[-0.025em] text-[#1E1A14] sm:text-[26px] dark:text-[var(--dt-text)]">
           {title}
         </h1>
         {subtitle && (
-          <p className="max-w-3xl text-sm leading-relaxed text-[#4A4235] dark:text-[#CBD5E1]">
+          <p className="max-w-3xl text-sm leading-relaxed text-[#4A4235] dark:text-[var(--dt-text-2)]">
             {subtitle}
           </p>
         )}
@@ -134,7 +134,7 @@ export function ProgressBar({
   return (
     <div
       className={cn(
-        "relative h-1.5 w-full overflow-hidden rounded-full bg-[#DCD2BC] dark:bg-[#1B2E48]",
+        "relative h-1.5 w-full overflow-hidden rounded-full bg-[#DCD2BC] dark:bg-[var(--dt-border-shell)]",
         className
       )}
     >
@@ -142,7 +142,7 @@ export function ProgressBar({
         initial={{ width: 0 }}
         animate={{ width: `${pct}%` }}
         transition={{ type: "spring", stiffness: 120, damping: 22 }}
-        className="relative h-full overflow-hidden rounded-full bg-[#B45309] dark:bg-[#3B82F6]"
+        className="relative h-full overflow-hidden rounded-full bg-[#B45309] dark:bg-[var(--dt-accent-hover)]"
       />
     </div>
   );
@@ -164,25 +164,25 @@ export function StatCard({
   return (
     <Card hoverLift className="group p-5">
       <div className="flex items-start justify-between gap-3">
-        <span className="text-xs font-medium text-[#786D5B] dark:text-[#8BA0BD]">
+        <span className="text-xs font-medium text-[#786D5B] dark:text-[var(--dt-muted)]">
           {label}
         </span>
         <span
           className={cn(
             "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors duration-150",
             accent
-              ? "bg-[#B45309]/12 text-[#B45309] dark:bg-[#3B82F6]/15 dark:text-[#60A5FA]"
-              : "bg-[#EFE8D8] text-[#4A4235] dark:bg-[#091322] dark:text-[#8BA0BD]"
+              ? "bg-[#B45309]/12 text-[#B45309] dark:bg-[var(--dt-accent-tint)] dark:text-[var(--dt-accent-text)]"
+              : "bg-[#EFE8D8] text-[#4A4235] dark:bg-[var(--dt-well)] dark:text-[var(--dt-muted)]"
           )}
         >
           <Icon className="h-4 w-4" />
         </span>
       </div>
-      <div className="mt-3 text-2xl font-semibold tracking-tight tabular-nums text-[#1E1A14] dark:text-[#F8FAFC]">
+      <div className="mt-3 text-2xl font-semibold tracking-tight tabular-nums text-[#1E1A14] dark:text-[var(--dt-text)]">
         {typeof value === "number" ? <AnimatedNumber value={value} /> : value}
       </div>
       {hint && (
-        <div className="mt-1.5 text-xs text-[#786D5B] dark:text-[#8BA0BD]">{hint}</div>
+        <div className="mt-1.5 text-xs text-[#786D5B] dark:text-[var(--dt-muted)]">{hint}</div>
       )}
     </Card>
   );
@@ -199,7 +199,7 @@ export function TabBar<T extends string>({
 }) {
   const uid = useId();
   return (
-    <div className="inline-flex flex-wrap items-center gap-1 rounded-xl border border-[#DCD2BC] bg-[#F8F4EA] p-1 shadow-2xs dark:border-[#243B5A] dark:bg-[#13233A] dark:shadow-none">
+    <div className="inline-flex flex-wrap items-center gap-1 rounded-xl border border-[#DCD2BC] bg-[#F8F4EA] p-1 shadow-2xs dark:border-[var(--dt-border-card)] dark:bg-[var(--dt-surface)] dark:shadow-none">
       {tabs.map((tab) => {
         const isActive = tab.id === active;
         return (
@@ -210,15 +210,15 @@ export function TabBar<T extends string>({
             className={cn(
               "relative inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors duration-150 cursor-pointer",
               isActive
-                ? "text-[#FDFBF7] dark:text-[#F8FAFC]"
-                : "text-[#4A4235] hover:text-[#1E1A14] dark:text-[#8BA0BD] dark:hover:text-[#F8FAFC]"
+                ? "text-[#FDFBF7] dark:text-[var(--dt-accent-fg)]"
+                : "text-[#4A4235] hover:text-[#1E1A14] dark:text-[var(--dt-muted)] dark:hover:text-[var(--dt-text)]"
             )}
           >
             {isActive && (
               <motion.span
                 layoutId={`tab-pill-${uid}`}
                 transition={SPRING_SNAPPY}
-                className="pointer-events-none absolute inset-0 rounded-lg bg-[#B45309] dark:bg-[#2563EB]"
+                className="pointer-events-none absolute inset-0 rounded-lg bg-[#B45309] dark:bg-[var(--dt-accent)]"
               />
             )}
             <span className="relative z-10">{tab.label}</span>
@@ -227,8 +227,8 @@ export function TabBar<T extends string>({
                 className={cn(
                   "relative z-10 rounded-md px-1.5 py-0.5 text-[11px] font-medium tabular-nums",
                   isActive
-                    ? "bg-white/20 text-[#FDFBF7]"
-                    : "bg-[#EFE8D8] text-[#4A4235] dark:bg-[#091322] dark:text-[#CBD5E1]"
+                    ? "bg-white/20 text-[#FDFBF7] dark:bg-black/15 dark:text-[var(--dt-accent-fg)]"
+                    : "bg-[#EFE8D8] text-[#4A4235] dark:bg-[var(--dt-well)] dark:text-[var(--dt-text-2)]"
                 )}
               >
                 {tab.count}
@@ -259,13 +259,13 @@ export function EmptyState({
       transition={SPRING_SNAPPY}
     >
       <Card className="flex flex-col items-center justify-center px-6 py-14 text-center">
-        <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#B45309]/12 text-[#B45309] dark:bg-[#3B82F6]/15 dark:text-[#60A5FA]">
+        <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#B45309]/12 text-[#B45309] dark:bg-[var(--dt-accent-tint)] dark:text-[var(--dt-accent-text)]">
           <Icon className="h-5 w-5" />
         </div>
-        <h3 className="mt-4 text-base font-semibold text-[#1E1A14] dark:text-[#F8FAFC]">
+        <h3 className="mt-4 text-base font-semibold text-[#1E1A14] dark:text-[var(--dt-text)]">
           {title}
         </h3>
-        <p className="mt-1.5 max-w-md text-sm leading-relaxed text-[#4A4235] dark:text-[#CBD5E1]">
+        <p className="mt-1.5 max-w-md text-sm leading-relaxed text-[#4A4235] dark:text-[var(--dt-text-2)]">
           {description}
         </p>
         {action && <div className="mt-5">{action}</div>}

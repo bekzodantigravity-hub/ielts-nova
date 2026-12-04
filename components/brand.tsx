@@ -38,7 +38,7 @@ export function BrandLogo({
             "pointer-events-none flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border",
             onDark
               ? "border-[#243B5A] bg-[#13233A]"
-              : "border-[#D4C9B0] bg-[#F8F4EA] shadow-xs dark:border-[#243B5A] dark:bg-[#13233A]"
+              : "border-[#D4C9B0] bg-[#F8F4EA] shadow-xs dark:border-[var(--dt-border-card)] dark:bg-[var(--dt-surface)]"
           )}
         >
           <span className="font-sans text-[13px] font-extrabold tracking-tighter text-[#DC2626] dark:text-[#E11D48] leading-none">
@@ -63,7 +63,7 @@ export function BrandLogo({
             className={cn(
               "font-sans font-semibold tracking-[-0.02em] leading-none",
               wordSize,
-              onDark ? "text-[#F8FAFC]" : "text-[#1E1A14] dark:text-[#F8FAFC]"
+              onDark ? "text-[#F8FAFC]" : "text-[#1E1A14] dark:text-[var(--dt-text)]"
             )}
           >
             Nova
@@ -74,7 +74,7 @@ export function BrandLogo({
                 "ml-1 text-[11px] font-medium",
                 onDark
                   ? "text-[#8BA0BD]"
-                  : "text-[#786D5B] dark:text-[#8BA0BD]"
+                  : "text-[#786D5B] dark:text-[var(--dt-muted)]"
               )}
             >
               {subtitle}

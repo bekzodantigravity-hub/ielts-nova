@@ -47,14 +47,14 @@ export function TestCard({
       hoverLift
       className="group flex h-full flex-col justify-between overflow-hidden"
     >
-      <div className="border-b border-[#DCD2BC]/75 px-5 pt-4 pb-4 dark:border-[#243B5A]">
+      <div className="border-b border-[#DCD2BC]/75 px-5 pt-4 pb-4 dark:border-[var(--dt-border-card)]">
         <div className="flex items-center justify-between gap-2">
           <span
             className={cn(
               "inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 text-[11px] font-medium",
               isListening
-                ? "bg-[#B45309]/12 text-[#92400E] dark:bg-[#3B82F6]/15 dark:text-[#93C5FD]"
-                : "bg-[#EFE8D8] text-[#4A4235] dark:bg-[#1A2E4C] dark:text-[#CBD5E1]"
+                ? "bg-[#B45309]/12 text-[#92400E] dark:bg-[var(--dt-accent-tint)] dark:text-[var(--dt-accent-soft-text)]"
+                : "bg-[#EFE8D8] text-[#4A4235] dark:bg-[var(--dt-elevated)] dark:text-[var(--dt-text-2)]"
             )}
           >
             <Icon className="h-3 w-3" />
@@ -72,7 +72,7 @@ export function TestCard({
               {t.inProgress}
             </span>
           ) : (
-            <span className="text-[11px] text-[#786D5B] dark:text-[#8BA0BD]">
+            <span className="text-[11px] text-[#786D5B] dark:text-[var(--dt-muted)]">
               {t.notStarted}
             </span>
           )}
@@ -80,30 +80,30 @@ export function TestCard({
 
         <h3
           title={test.testNumber}
-          className="mt-2.5 truncate text-[15px] font-semibold tracking-tight text-[#1E1A14] dark:text-[#F8FAFC]"
+          className="mt-2.5 truncate text-[15px] font-semibold tracking-tight text-[#1E1A14] dark:text-[var(--dt-text)]"
         >
           {test.testNumber}
         </h3>
 
-        <div className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#786D5B] dark:text-[#8BA0BD]">
+        <div className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#786D5B] dark:text-[var(--dt-muted)]">
           <span className="inline-flex items-center gap-1">
-            <Clock className="h-3.5 w-3.5 text-[#786D5B] dark:text-[#8BA0BD]" />
-            <span className="font-medium tabular-nums text-[#4A4235] dark:text-[#CBD5E1]">
+            <Clock className="h-3.5 w-3.5 text-[#786D5B] dark:text-[var(--dt-muted)]" />
+            <span className="font-medium tabular-nums text-[#4A4235] dark:text-[var(--dt-text-2)]">
               {test.durationMinutes}
             </span>{" "}
             {t.minutes}
           </span>
-          <span className="text-[#CFC3A9] dark:text-[#2A4263]">·</span>
+          <span className="text-[#CFC3A9] dark:text-[var(--dt-border-well)]">·</span>
           <span className="inline-flex items-center gap-1">
-            <Layers className="h-3.5 w-3.5 text-[#786D5B] dark:text-[#8BA0BD]" />
-            <span className="font-medium tabular-nums text-[#4A4235] dark:text-[#CBD5E1]">
+            <Layers className="h-3.5 w-3.5 text-[#786D5B] dark:text-[var(--dt-muted)]" />
+            <span className="font-medium tabular-nums text-[#4A4235] dark:text-[var(--dt-text-2)]">
               {test.sectionsCount}
             </span>{" "}
             {isListening ? t.parts : t.passages}
           </span>
-          <span className="text-[#CFC3A9] dark:text-[#2A4263]">·</span>
+          <span className="text-[#CFC3A9] dark:text-[var(--dt-border-well)]">·</span>
           <span>
-            <span className="font-medium tabular-nums text-[#4A4235] dark:text-[#CBD5E1]">
+            <span className="font-medium tabular-nums text-[#4A4235] dark:text-[var(--dt-text-2)]">
               {test.questionsCount}
             </span>{" "}
             {t.questions}
@@ -112,14 +112,14 @@ export function TestCard({
       </div>
 
       <div className="flex flex-1 flex-col justify-between p-4 sm:p-5">
-        <div className="mb-4 rounded-lg border border-[#CFC3A9] bg-[#F3EDE0] px-3.5 py-2.5 dark:border-[#2A4263] dark:bg-[#091322]">
+        <div className="mb-4 rounded-lg border border-[#CFC3A9] bg-[#F3EDE0] px-3.5 py-2.5 dark:border-[var(--dt-border-well)] dark:bg-[var(--dt-well)]">
           {summary.status === "in_progress" && summary.prog ? (
             <div>
               <div className="mb-1.5 flex items-center justify-between text-xs">
-                <span className="text-[#786D5B] dark:text-[#8BA0BD]">
+                <span className="text-[#786D5B] dark:text-[var(--dt-muted)]">
                   {t.inProgress}
                 </span>
-                <span className="font-semibold tabular-nums text-[#B45309] dark:text-[#60A5FA]">
+                <span className="font-semibold tabular-nums text-[#B45309] dark:text-[var(--dt-accent-text)]">
                   {summary.prog.answered} / {summary.prog.total}
                 </span>
               </div>
@@ -128,36 +128,36 @@ export function TestCard({
           ) : summary.latest ? (
             <div className="grid grid-cols-3 gap-2 text-center">
               <div>
-                <div className="text-[11px] text-[#786D5B] dark:text-[#8BA0BD]">
+                <div className="text-[11px] text-[#786D5B] dark:text-[var(--dt-muted)]">
                   {t.bestBand}
                 </div>
-                <div className="mt-0.5 text-sm font-semibold tabular-nums text-[#B45309] dark:text-[#60A5FA]">
+                <div className="mt-0.5 text-sm font-semibold tabular-nums text-[#B45309] dark:text-[var(--dt-accent-text)]">
                   {summary.bestBand?.toFixed(1)}
                 </div>
               </div>
-              <div className="border-x border-[#CFC3A9] dark:border-[#2A4263]">
-                <div className="text-[11px] text-[#786D5B] dark:text-[#8BA0BD]">
+              <div className="border-x border-[#CFC3A9] dark:border-[var(--dt-border-well)]">
+                <div className="text-[11px] text-[#786D5B] dark:text-[var(--dt-muted)]">
                   {t.lastScore}
                 </div>
-                <div className="mt-0.5 text-sm font-semibold tabular-nums text-[#1E1A14] dark:text-[#F8FAFC]">
+                <div className="mt-0.5 text-sm font-semibold tabular-nums text-[#1E1A14] dark:text-[var(--dt-text)]">
                   {summary.latest.rawScore}/40
                 </div>
               </div>
               <div>
-                <div className="text-[11px] text-[#786D5B] dark:text-[#8BA0BD]">
+                <div className="text-[11px] text-[#786D5B] dark:text-[var(--dt-muted)]">
                   {t.attempts}
                 </div>
-                <div className="mt-0.5 text-sm font-semibold tabular-nums text-[#1E1A14] dark:text-[#F8FAFC]">
+                <div className="mt-0.5 text-sm font-semibold tabular-nums text-[#1E1A14] dark:text-[var(--dt-text)]">
                   {summary.attempts.length}
                 </div>
               </div>
             </div>
           ) : (
             <div className="flex items-center justify-between text-xs">
-              <span className="text-[#786D5B] dark:text-[#8BA0BD]">
+              <span className="text-[#786D5B] dark:text-[var(--dt-muted)]">
                 {t.lastScore}
               </span>
-              <span className="font-medium tabular-nums text-[#4A4235] dark:text-[#CBD5E1]">
+              <span className="font-medium tabular-nums text-[#4A4235] dark:text-[var(--dt-text-2)]">
                 — / 40
               </span>
             </div>
@@ -183,7 +183,7 @@ export function TestCard({
             className={cn(btnOutline, "relative z-20 px-3 py-2 text-xs")}
           >
             <span className="pointer-events-none">{t.details}</span>
-            <ArrowUpRight className="pointer-events-none h-3.5 w-3.5 text-[#786D5B] dark:text-[#8BA0BD]" />
+            <ArrowUpRight className="pointer-events-none h-3.5 w-3.5 text-[#786D5B] dark:text-[var(--dt-muted)]" />
           </Link>
         </div>
       </div>

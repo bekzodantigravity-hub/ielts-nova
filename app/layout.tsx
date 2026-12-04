@@ -28,17 +28,37 @@ export const metadata: Metadata = {
 const themeInitScript = `
 (function() {
   try {
+    var dt = localStorage.getItem("ielts-nova:design-theme");
     var t = localStorage.getItem("ielts-nova:theme");
-    if (!t) {
+    if (!t || !dt) {
       var raw = localStorage.getItem("ielts-nova:v2");
       if (raw) {
         var parsed = JSON.parse(raw);
-        if (parsed && parsed.theme) t = parsed.theme;
+        if (!t && parsed && parsed.theme) t = parsed.theme;
+        if (!dt && parsed && parsed.designTheme) dt = parsed.designTheme;
       }
     }
-    var isDark = t === "dark";
+    var validCustom = {
+      "obsidian-gold": 1,
+      "emerald-atelier": 1,
+      "amethyst-studio": 1,
+      "crimson-carbon": 1,
+      "cyber-cyan": 1,
+      "sunset-copper": 1,
+      "nordic-slate": 1,
+      "rose-velvet": 1,
+      "matrix-lime": 1,
+      "monochrome-noir": 1
+    };
+    var isCustom = Boolean(dt && validCustom[dt]);
+    var isDark = isCustom || t === "dark";
     document.documentElement.classList.toggle("dark", isDark);
     document.documentElement.style.colorScheme = isDark ? "dark" : "light";
+    if (isCustom) {
+      document.documentElement.setAttribute("data-design-theme", dt);
+    } else {
+      document.documentElement.removeAttribute("data-design-theme");
+    }
   } catch (e) {}
 })();
 `;
@@ -53,7 +73,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="min-h-screen bg-[#E6DEC8] font-sans text-[#1E1A14] antialiased selection:bg-[#B45309]/15 dark:bg-[#0A1525] dark:text-[#F8FAFC] dark:selection:bg-[#3B82F6]/25">
+      <body className="min-h-screen bg-[#E6DEC8] font-sans text-[#1E1A14] antialiased selection:bg-[#B45309]/15 dark:bg-[var(--dt-shell)] dark:text-[var(--dt-text)]">
         <SplashScreen />
         {children}
       </body>

@@ -113,12 +113,12 @@ export function ModuleOverview({
     <StaggerContainer className="space-y-6">
       {/* Test Selector Strip */}
       <StaggerItem>
-        <div className="flex flex-col gap-3 rounded-2xl border border-[#DCD2BC] bg-[#F8F4EA] p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)] dark:border-[#243B5A] dark:bg-[#0D1B2E]">
+        <div className="flex flex-col gap-3 rounded-2xl border border-[#DCD2BC] bg-[#F8F4EA] p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)] dark:border-[var(--dt-border-card)] dark:bg-[var(--dt-canvas)]">
           <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-xs">
-            <span className="font-semibold text-[#4A4235] dark:text-[#CBD5E1]">
+            <span className="font-semibold text-[#4A4235] dark:text-[var(--dt-text-2)]">
               {activeSkill === "listening" ? "Listening" : "Reading"} ({skillTests.length} ta test)
             </span>
-            <span className="font-semibold text-[#B45309] dark:text-blue-400">
+            <span className="font-semibold text-[#B45309] dark:text-[var(--dt-accent-text)]">
               {test.testNumber}
             </span>
           </div>
@@ -135,8 +135,8 @@ export function ModuleOverview({
                   className={cn(
                     "flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer",
                     isSelected
-                      ? "bg-[#B45309] text-white dark:bg-[#2563EB] dark:text-white text-white shadow-xs shadow-black/10"
-                      : "border border-[#DCD2BC] bg-[#F3EDE0]/70 text-[#4A4235] hover:border-[#D4D0C8] hover:bg-[#E6DEC8]/40 hover:text-[#1E1A14] dark:border-[#243B5A] dark:bg-[#13233A] dark:text-[#CBD5E1] dark:hover:border-[#44423C]"
+                      ? "bg-[#B45309] text-white dark:bg-[var(--dt-accent)] dark:text-[var(--dt-accent-fg)] text-white shadow-xs shadow-black/10"
+                      : "border border-[#DCD2BC] bg-[#F3EDE0]/70 text-[#4A4235] hover:border-[#D4D0C8] hover:bg-[#E6DEC8]/40 hover:text-[#1E1A14] dark:border-[var(--dt-border-card)] dark:bg-[var(--dt-surface)] dark:text-[var(--dt-text-2)] dark:hover:border-[#44423C]"
                   )}
                 >
                   <span
@@ -145,7 +145,7 @@ export function ModuleOverview({
                       stSummary.status === "completed"
                         ? isSelected
                           ? "bg-[#F8F4EA]"
-                          : "bg-[#B45309] text-white dark:bg-[#2563EB] dark:text-white"
+                          : "bg-[#B45309] text-white dark:bg-[var(--dt-accent)] dark:text-[var(--dt-accent-fg)]"
                         : stSummary.status === "in_progress"
                           ? "bg-amber-400"
                           : isSelected
@@ -180,42 +180,42 @@ export function ModuleOverview({
       {/* Top Spec Strip */}
       <StaggerItem className="grid grid-cols-2 gap-4 sm:grid-cols-4">
         <Card hoverLift className="p-5">
-          <div className="flex items-center gap-2 text-xs font-medium text-[#786D5B] dark:text-[#8BA0BD]">
-            <Clock className="h-4 w-4 text-[#B45309] dark:text-blue-400" />
+          <div className="flex items-center gap-2 text-xs font-medium text-[#786D5B] dark:text-[var(--dt-muted)]">
+            <Clock className="h-4 w-4 text-[#B45309] dark:text-[var(--dt-accent-text)]" />
             <span>{tc.minutes}</span>
           </div>
-          <div className="mt-2 text-2xl font-bold tabular-nums text-[#1E1A14] dark:text-[#F8FAFC]">
+          <div className="mt-2 text-2xl font-bold tabular-nums text-[#1E1A14] dark:text-[var(--dt-text)]">
             <AnimatedNumber value={test.durationMinutes} />
             {test.extraCheckMinutes ? ` + ${test.extraCheckMinutes}` : ""}
           </div>
         </Card>
 
         <Card hoverLift className="p-5">
-          <div className="flex items-center gap-2 text-xs font-medium text-[#786D5B] dark:text-[#8BA0BD]">
-            <Layers className="h-4 w-4 text-[#B45309] dark:text-blue-400" />
+          <div className="flex items-center gap-2 text-xs font-medium text-[#786D5B] dark:text-[var(--dt-muted)]">
+            <Layers className="h-4 w-4 text-[#B45309] dark:text-[var(--dt-accent-text)]" />
             <span>{test.skill === "listening" ? tc.parts : tc.passages}</span>
           </div>
-          <div className="mt-2 text-2xl font-bold tabular-nums text-[#1E1A14] dark:text-[#F8FAFC]">
+          <div className="mt-2 text-2xl font-bold tabular-nums text-[#1E1A14] dark:text-[var(--dt-text)]">
             <AnimatedNumber value={test.sectionsCount} />
           </div>
         </Card>
 
         <Card hoverLift className="p-5">
-          <div className="flex items-center gap-2 text-xs font-medium text-[#786D5B] dark:text-[#8BA0BD]">
-            <Icon className="h-4 w-4 text-[#B45309] dark:text-blue-400" />
+          <div className="flex items-center gap-2 text-xs font-medium text-[#786D5B] dark:text-[var(--dt-muted)]">
+            <Icon className="h-4 w-4 text-[#B45309] dark:text-[var(--dt-accent-text)]" />
             <span>{tc.questions}</span>
           </div>
-          <div className="mt-2 text-2xl font-bold tabular-nums text-[#1E1A14] dark:text-[#F8FAFC]">
+          <div className="mt-2 text-2xl font-bold tabular-nums text-[#1E1A14] dark:text-[var(--dt-text)]">
             <AnimatedNumber value={test.questionsCount} />
           </div>
         </Card>
 
         <Card hoverLift className="p-5">
-          <div className="flex items-center gap-2 text-xs font-medium text-[#786D5B] dark:text-[#8BA0BD]">
-            <Award className="h-4 w-4 text-[#B45309] dark:text-blue-400" />
+          <div className="flex items-center gap-2 text-xs font-medium text-[#786D5B] dark:text-[var(--dt-muted)]">
+            <Award className="h-4 w-4 text-[#B45309] dark:text-[var(--dt-accent-text)]" />
             <span>{tc.bestBand}</span>
           </div>
-          <div className="mt-2 text-2xl font-bold tabular-nums text-[#B45309] dark:text-blue-400">
+          <div className="mt-2 text-2xl font-bold tabular-nums text-[#B45309] dark:text-[var(--dt-accent-text)]">
             {summary.bestBand !== null ? (
               <AnimatedNumber value={summary.bestBand} decimals={1} />
             ) : (
@@ -229,8 +229,8 @@ export function ModuleOverview({
       <StaggerItem className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div className="space-y-5 lg:col-span-2">
           <Card className="overflow-hidden">
-            <div className="border-b border-slate-100 px-6 py-4 dark:border-[#1E324D]">
-              <h2 className="text-base font-semibold text-[#1E1A14] dark:text-[#F8FAFC]">
+            <div className="border-b border-slate-100 px-6 py-4 dark:border-[var(--dt-border-canvas)]">
+              <h2 className="text-base font-semibold text-[#1E1A14] dark:text-[var(--dt-text)]">
                 {t.overview}
               </h2>
             </div>
@@ -259,7 +259,7 @@ export function ModuleOverview({
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2.5">
                         <Badge tone="blue">{label}</Badge>
-                        <h3 className="text-sm font-semibold text-[#1E1A14] dark:text-[#F8FAFC]">
+                        <h3 className="text-sm font-semibold text-[#1E1A14] dark:text-[var(--dt-text)]">
                           {sec.title}
                         </h3>
                       </div>
@@ -268,17 +268,17 @@ export function ModuleOverview({
                       </Badge>
                     </div>
 
-                    <p className="mt-2 text-xs leading-relaxed text-[#786D5B] dark:text-[#8BA0BD]">
+                    <p className="mt-2 text-xs leading-relaxed text-[#786D5B] dark:text-[var(--dt-muted)]">
                       {qTypes}
                     </p>
 
                     {latestSecScore !== undefined && (
                       <div className="mt-3">
                         <div className="mb-1.5 flex items-center justify-between text-xs">
-                          <span className="text-[#786D5B] dark:text-[#8BA0BD]">
+                          <span className="text-[#786D5B] dark:text-[var(--dt-muted)]">
                             {tc.lastScore}
                           </span>
-                          <span className="font-semibold tabular-nums text-[#B45309] dark:text-blue-400">
+                          <span className="font-semibold tabular-nums text-[#B45309] dark:text-[var(--dt-accent-text)]">
                             {latestSecScore} / {latestSecTotal}
                           </span>
                         </div>
@@ -297,14 +297,14 @@ export function ModuleOverview({
 
           {/* Attempt History */}
           <Card className="overflow-hidden">
-            <div className="flex items-center justify-between border-b border-slate-100 px-6 py-4 dark:border-[#1E324D]">
-              <h2 className="text-base font-semibold text-[#1E1A14] dark:text-[#F8FAFC]">
+            <div className="flex items-center justify-between border-b border-slate-100 px-6 py-4 dark:border-[var(--dt-border-canvas)]">
+              <h2 className="text-base font-semibold text-[#1E1A14] dark:text-[var(--dt-text)]">
                 {t.yourHistory}
               </h2>
               {summary.attempts.length > 0 && (
                 <Link
                   href="/dashboard/results"
-                  className="text-xs font-semibold text-[#B45309] hover:text-[#1E1A14] dark:text-[#60A5FA]"
+                  className="text-xs font-semibold text-[#B45309] hover:text-[#1E1A14] dark:text-[var(--dt-accent-text)]"
                 >
                   {DICT[lang].nav.results} &rarr;
                 </Link>
@@ -312,7 +312,7 @@ export function ModuleOverview({
             </div>
 
             {summary.attempts.length === 0 ? (
-              <div className="p-6 text-sm text-[#786D5B] dark:text-[#8BA0BD]">
+              <div className="p-6 text-sm text-[#786D5B] dark:text-[var(--dt-muted)]">
                 {t.noHistory}
               </div>
             ) : (
@@ -334,19 +334,19 @@ export function ModuleOverview({
                       className="flex flex-wrap items-center justify-between gap-3 px-6 py-4 text-sm"
                     >
                       <div className="flex items-center gap-3">
-                        <CheckCircle2 className="h-4 w-4 text-[#B45309] dark:text-blue-400" />
+                        <CheckCircle2 className="h-4 w-4 text-[#B45309] dark:text-[var(--dt-accent-text)]" />
                         <div>
-                          <div className="text-xs font-semibold text-[#1E1A14] dark:text-[#F8FAFC]">
+                          <div className="text-xs font-semibold text-[#1E1A14] dark:text-[var(--dt-text)]">
                             {dt}
                           </div>
-                          <div className="text-xs tabular-nums text-[#786D5B] dark:text-[#8BA0BD]">
+                          <div className="text-xs tabular-nums text-[#786D5B] dark:text-[var(--dt-muted)]">
                             {t.timeTaken}: {formatDuration(att.timeSpentSec)}
                           </div>
                         </div>
                       </div>
 
                       <div className="flex items-center gap-3">
-                        <span className="text-xs font-medium tabular-nums text-[#4A4235] dark:text-[#CBD5E1]">
+                        <span className="text-xs font-medium tabular-nums text-[#4A4235] dark:text-[var(--dt-text-2)]">
                           {att.rawScore} / 40
                         </span>
                         <Badge tone="blue" mono>
@@ -364,15 +364,15 @@ export function ModuleOverview({
         {/* Official Band Conversion Table */}
         <div>
           <Card className="overflow-hidden">
-            <div className="border-b border-slate-100 px-6 py-4 dark:border-[#1E324D]">
-              <h2 className="text-base font-semibold text-[#1E1A14] dark:text-[#F8FAFC]">
+            <div className="border-b border-slate-100 px-6 py-4 dark:border-[var(--dt-border-canvas)]">
+              <h2 className="text-base font-semibold text-[#1E1A14] dark:text-[var(--dt-text)]">
                 {t.bandTable}
               </h2>
             </div>
 
             <table className="w-full text-left text-sm">
               <thead>
-                <tr className="border-b border-slate-100 bg-[#F3EDE0]/70 text-xs text-[#786D5B] dark:border-[#1E324D] dark:bg-[#13233A] dark:text-[#8BA0BD]">
+                <tr className="border-b border-slate-100 bg-[#F3EDE0]/70 text-xs text-[#786D5B] dark:border-[var(--dt-border-canvas)] dark:bg-[var(--dt-surface)] dark:text-[var(--dt-muted)]">
                   <th className="px-6 py-3 font-medium">{t.rawScore}</th>
                   <th className="px-6 py-3 text-right font-medium">
                     {t.bandScore}
@@ -383,12 +383,12 @@ export function ModuleOverview({
                 {bandTable.map((row) => (
                   <tr
                     key={row.band}
-                    className="transition-colors hover:bg-[#F3EDE0] dark:hover:bg-[#1A2E4C]"
+                    className="transition-colors hover:bg-[#F3EDE0] dark:hover:bg-[var(--dt-elevated)]"
                   >
-                    <td className="px-6 py-2.5 text-[#4A4235] dark:text-[#CBD5E1]">
+                    <td className="px-6 py-2.5 text-[#4A4235] dark:text-[var(--dt-text-2)]">
                       {row.raw} / 40
                     </td>
-                    <td className="px-6 py-2.5 text-right font-bold text-[#B45309] dark:text-blue-400">
+                    <td className="px-6 py-2.5 text-right font-bold text-[#B45309] dark:text-[var(--dt-accent-text)]">
                       {row.band}
                     </td>
                   </tr>
@@ -396,7 +396,7 @@ export function ModuleOverview({
               </tbody>
             </table>
 
-            <div className="border-t border-slate-100 p-4 dark:border-[#1E324D]">
+            <div className="border-t border-slate-100 p-4 dark:border-[var(--dt-border-canvas)]">
               <Link
                 href="/dashboard/practice"
                 className={cn(btnOutline, "relative z-20 cursor-pointer w-full text-xs")}

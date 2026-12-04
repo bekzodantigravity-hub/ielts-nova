@@ -7,6 +7,387 @@
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, monospace;
 }
 
+/* ============================================================================
+   DEFAULT DARK THEME TOKENS (MIDNIGHT NAVY) + 10 BESPOKE CREATIVE DARK THEMES
+   Light Mode (Warm Sand) remains untouched unless a custom Dark design is active.
+   ============================================================================ */
+:root {
+  --dt-shell: #0a1525;
+  --dt-well: #091322;
+  --dt-canvas: #0d1b2e;
+  --dt-surface: #13233a;
+  --dt-surface-hover: #172a45;
+  --dt-elevated: #1a2e4c;
+  --dt-border-shell: #1b2e48;
+  --dt-border-canvas: #1e324d;
+  --dt-border-card: #243b5a;
+  --dt-border-well: #2a4263;
+  --dt-border-hover: #34547e;
+  --dt-text: #f8fafc;
+  --dt-text-2: #cbd5e1;
+  --dt-muted: #8ba0bd;
+  --dt-accent: #2563eb;
+  --dt-accent-hover: #3b82f6;
+  --dt-accent-fg: #ffffff;
+  --dt-accent-text: #60a5fa;
+  --dt-accent-soft-text: #93c5fd;
+  --dt-accent-tint: rgba(59, 130, 246, 0.15);
+  --dt-accent-tint-sm: rgba(59, 130, 246, 0.10);
+  --dt-accent-border: rgba(59, 130, 246, 0.35);
+  --dt-accent-ring: rgba(59, 130, 246, 0.24);
+  --dt-selection: rgba(59, 130, 246, 0.28);
+  --dt-spot: rgba(245, 244, 240, 0.035);
+  --dt-canvas-art: none;
+  --dt-canvas-art-size: auto;
+  --dt-card-shadow: none;
+  --dt-card-hover-shadow: none;
+  --dt-btn-shadow: 0 2px 10px rgba(37, 99, 235, 0.28);
+  --dt-scroll-thumb: rgba(139, 160, 189, 0.26);
+}
+
+/* 1. OBSIDIAN GOLD — Luxury Matte Onyx & Brushed Champagne Gold */
+html.dark[data-design-theme="obsidian-gold"] {
+  --dt-shell: #09090b;
+  --dt-well: #0c0b0e;
+  --dt-canvas: #0f0e11;
+  --dt-surface: #161519;
+  --dt-surface-hover: #1d1b20;
+  --dt-elevated: #23201b;
+  --dt-border-shell: #201e24;
+  --dt-border-canvas: #27242a;
+  --dt-border-card: #2c2822;
+  --dt-border-well: #342f26;
+  --dt-border-hover: #635027;
+  --dt-text: #faf7f0;
+  --dt-text-2: #d6cfc2;
+  --dt-muted: #9a907e;
+  --dt-accent: #d4a138;
+  --dt-accent-hover: #eab949;
+  --dt-accent-fg: #0e0c07;
+  --dt-accent-text: #efc35c;
+  --dt-accent-soft-text: #f6d98c;
+  --dt-accent-tint: rgba(212, 161, 56, 0.14);
+  --dt-accent-tint-sm: rgba(212, 161, 56, 0.09);
+  --dt-accent-border: rgba(212, 161, 56, 0.36);
+  --dt-accent-ring: rgba(212, 161, 56, 0.25);
+  --dt-selection: rgba(212, 161, 56, 0.28);
+  --dt-spot: rgba(234, 185, 73, 0.075);
+  --dt-canvas-art: radial-gradient(ellipse 75% 45% at 88% 0%, rgba(212, 161, 56, 0.11), transparent 68%), radial-gradient(ellipse 50% 35% at 10% 100%, rgba(161, 98, 7, 0.07), transparent 65%);
+  --dt-card-shadow: inset 0 1px 0 rgba(250, 232, 184, 0.06), 0 4px 18px rgba(0, 0, 0, 0.28);
+  --dt-card-hover-shadow: inset 0 1px 0 rgba(234, 185, 73, 0.16), 0 8px 24px rgba(212, 161, 56, 0.09);
+  --dt-btn-shadow: 0 4px 16px rgba(212, 161, 56, 0.25);
+  --dt-scroll-thumb: rgba(212, 161, 56, 0.28);
+}
+
+/* 2. EMERALD ATELIER — Deep Forest Velvet & Luminous Jade */
+html.dark[data-design-theme="emerald-atelier"] {
+  --dt-shell: #06110e;
+  --dt-well: #071410;
+  --dt-canvas: #091914;
+  --dt-surface: #0f251f;
+  --dt-surface-hover: #143028;
+  --dt-elevated: #17382f;
+  --dt-border-shell: #132d25;
+  --dt-border-canvas: #18382e;
+  --dt-border-card: #1e4539;
+  --dt-border-well: #235042;
+  --dt-border-hover: #2f6e5b;
+  --dt-text: #ecfdf5;
+  --dt-text-2: #bde0d2;
+  --dt-muted: #7aa897;
+  --dt-accent: #10b981;
+  --dt-accent-hover: #34d399;
+  --dt-accent-fg: #031a12;
+  --dt-accent-text: #34d399;
+  --dt-accent-soft-text: #6ee7b7;
+  --dt-accent-tint: rgba(16, 185, 129, 0.15);
+  --dt-accent-tint-sm: rgba(16, 185, 129, 0.09);
+  --dt-accent-border: rgba(52, 211, 153, 0.35);
+  --dt-accent-ring: rgba(16, 185, 129, 0.26);
+  --dt-selection: rgba(16, 185, 129, 0.28);
+  --dt-spot: rgba(52, 211, 153, 0.07);
+  --dt-canvas-art: radial-gradient(ellipse 70% 45% at 15% 0%, rgba(16, 185, 129, 0.12), transparent 68%), radial-gradient(ellipse 50% 40% at 92% 95%, rgba(6, 95, 70, 0.14), transparent 65%);
+  --dt-card-shadow: inset 0 1px 0 rgba(167, 243, 208, 0.06), 0 4px 18px rgba(0, 0, 0, 0.25);
+  --dt-card-hover-shadow: inset 0 1px 0 rgba(52, 211, 153, 0.16), 0 8px 24px rgba(16, 185, 129, 0.10);
+  --dt-btn-shadow: 0 4px 16px rgba(16, 185, 129, 0.26);
+  --dt-scroll-thumb: rgba(52, 211, 153, 0.26);
+}
+
+/* 3. AMETHYST STUDIO — Linear-Grade Deep Twilight Violet */
+html.dark[data-design-theme="amethyst-studio"] {
+  --dt-shell: #0b0914;
+  --dt-well: #0d0a18;
+  --dt-canvas: #110d1f;
+  --dt-surface: #18132b;
+  --dt-surface-hover: #201a38;
+  --dt-elevated: #261f42;
+  --dt-border-shell: #211a38;
+  --dt-border-canvas: #282045;
+  --dt-border-card: #322857;
+  --dt-border-well: #3b2f66;
+  --dt-border-hover: #5b489c;
+  --dt-text: #f5f3ff;
+  --dt-text-2: #d3cbeb;
+  --dt-muted: #988db8;
+  --dt-accent: #8b5cf6;
+  --dt-accent-hover: #a78bfa;
+  --dt-accent-fg: #ffffff;
+  --dt-accent-text: #a78bfa;
+  --dt-accent-soft-text: #c4b5fd;
+  --dt-accent-tint: rgba(139, 92, 246, 0.16);
+  --dt-accent-tint-sm: rgba(139, 92, 246, 0.10);
+  --dt-accent-border: rgba(167, 139, 250, 0.36);
+  --dt-accent-ring: rgba(139, 92, 246, 0.28);
+  --dt-selection: rgba(139, 92, 246, 0.30);
+  --dt-spot: rgba(167, 139, 250, 0.08);
+  --dt-canvas-art: radial-gradient(ellipse 80% 42% at 50% -6%, rgba(139, 92, 246, 0.16), transparent 68%), radial-gradient(ellipse 45% 35% at 95% 90%, rgba(99, 102, 241, 0.10), transparent 65%);
+  --dt-card-shadow: inset 0 1px 0 rgba(221, 214, 254, 0.07), 0 4px 18px rgba(4, 2, 12, 0.32);
+  --dt-card-hover-shadow: inset 0 1px 0 rgba(167, 139, 250, 0.18), 0 8px 26px rgba(139, 92, 246, 0.12);
+  --dt-btn-shadow: 0 4px 18px rgba(139, 92, 246, 0.32);
+  --dt-scroll-thumb: rgba(167, 139, 250, 0.28);
+}
+
+/* 4. CRIMSON CARBON — Precision Matte Carbon & IELTS Ruby Accent */
+html.dark[data-design-theme="crimson-carbon"] {
+  --dt-shell: #0a0809;
+  --dt-well: #0d090b;
+  --dt-canvas: #110c0e;
+  --dt-surface: #1a1215;
+  --dt-surface-hover: #22171b;
+  --dt-elevated: #2b1b21;
+  --dt-border-shell: #24181c;
+  --dt-border-canvas: #2d1e23;
+  --dt-border-card: #3b262d;
+  --dt-border-well: #452c35;
+  --dt-border-hover: #703546;
+  --dt-text: #fff1f2;
+  --dt-text-2: #dec7cc;
+  --dt-muted: #a6858d;
+  --dt-accent: #e11d48;
+  --dt-accent-hover: #f43f5e;
+  --dt-accent-fg: #ffffff;
+  --dt-accent-text: #fb7185;
+  --dt-accent-soft-text: #fda4af;
+  --dt-accent-tint: rgba(225, 29, 72, 0.16);
+  --dt-accent-tint-sm: rgba(225, 29, 72, 0.10);
+  --dt-accent-border: rgba(244, 63, 94, 0.36);
+  --dt-accent-ring: rgba(225, 29, 72, 0.28);
+  --dt-selection: rgba(225, 29, 72, 0.30);
+  --dt-spot: rgba(251, 113, 133, 0.075);
+  --dt-canvas-art: radial-gradient(ellipse 72% 40% at 80% 0%, rgba(225, 29, 72, 0.13), transparent 68%), radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  --dt-canvas-art-size: 100% 100%, 24px 24px;
+  --dt-card-shadow: inset 0 1px 0 rgba(255, 228, 230, 0.06), 0 4px 18px rgba(0, 0, 0, 0.32);
+  --dt-card-hover-shadow: inset 0 1px 0 rgba(244, 63, 94, 0.16), 0 8px 24px rgba(225, 29, 72, 0.11);
+  --dt-btn-shadow: 0 4px 18px rgba(225, 29, 72, 0.32);
+  --dt-scroll-thumb: rgba(244, 63, 94, 0.28);
+}
+
+/* 5. CYBER CYAN — Arctic Deep Tech & Futuristic Electric Cyan */
+html.dark[data-design-theme="cyber-cyan"] {
+  --dt-shell: #050d12;
+  --dt-well: #061017;
+  --dt-canvas: #08151e;
+  --dt-surface: #0e202d;
+  --dt-surface-hover: #132a3a;
+  --dt-elevated: #163347;
+  --dt-border-shell: #112736;
+  --dt-border-canvas: #163245;
+  --dt-border-card: #1d4157;
+  --dt-border-well: #234d66;
+  --dt-border-hover: #2c6b8f;
+  --dt-text: #ecfeff;
+  --dt-text-2: #bde0ea;
+  --dt-muted: #78a3b5;
+  --dt-accent: #06b6d4;
+  --dt-accent-hover: #22d3ee;
+  --dt-accent-fg: #03171c;
+  --dt-accent-text: #22d3ee;
+  --dt-accent-soft-text: #67e8f9;
+  --dt-accent-tint: rgba(6, 182, 212, 0.15);
+  --dt-accent-tint-sm: rgba(6, 182, 212, 0.10);
+  --dt-accent-border: rgba(34, 211, 238, 0.36);
+  --dt-accent-ring: rgba(6, 182, 212, 0.28);
+  --dt-selection: rgba(6, 182, 212, 0.30);
+  --dt-spot: rgba(34, 211, 238, 0.08);
+  --dt-canvas-art: radial-gradient(ellipse 75% 42% at 50% 0%, rgba(6, 182, 212, 0.13), transparent 65%), linear-gradient(to right, rgba(34, 211, 238, 0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(34, 211, 238, 0.03) 1px, transparent 1px);
+  --dt-canvas-art-size: 100% 100%, 36px 36px, 36px 36px;
+  --dt-card-shadow: inset 0 1px 0 rgba(165, 243, 252, 0.07), 0 4px 18px rgba(0, 0, 0, 0.30);
+  --dt-card-hover-shadow: inset 0 1px 0 rgba(34, 211, 238, 0.20), 0 8px 24px rgba(6, 182, 212, 0.12);
+  --dt-btn-shadow: 0 4px 18px rgba(6, 182, 212, 0.28);
+  --dt-scroll-thumb: rgba(34, 211, 238, 0.28);
+}
+
+/* 6. SUNSET COPPER — Warm Roasted Espresso & Dusk Terracotta */
+html.dark[data-design-theme="sunset-copper"] {
+  --dt-shell: #110b08;
+  --dt-well: #140d09;
+  --dt-canvas: #19110d;
+  --dt-surface: #241812;
+  --dt-surface-hover: #2d1f17;
+  --dt-elevated: #36241b;
+  --dt-border-shell: #2c1e17;
+  --dt-border-canvas: #36241c;
+  --dt-border-card: #472f24;
+  --dt-border-well: #54382b;
+  --dt-border-hover: #825039;
+  --dt-text: #fff7ed;
+  --dt-text-2: #e3cec0;
+  --dt-muted: #b0917e;
+  --dt-accent: #ea580c;
+  --dt-accent-hover: #f97316;
+  --dt-accent-fg: #ffffff;
+  --dt-accent-text: #fb923c;
+  --dt-accent-soft-text: #fdba74;
+  --dt-accent-tint: rgba(234, 88, 12, 0.16);
+  --dt-accent-tint-sm: rgba(234, 88, 12, 0.10);
+  --dt-accent-border: rgba(249, 115, 22, 0.38);
+  --dt-accent-ring: rgba(234, 88, 12, 0.28);
+  --dt-selection: rgba(234, 88, 12, 0.30);
+  --dt-spot: rgba(251, 146, 60, 0.08);
+  --dt-canvas-art: radial-gradient(ellipse 75% 48% at 20% 0%, rgba(234, 88, 12, 0.14), transparent 68%), radial-gradient(ellipse 55% 40% at 90% 95%, rgba(180, 83, 9, 0.10), transparent 65%);
+  --dt-card-shadow: inset 0 1px 0 rgba(255, 237, 213, 0.06), 0 4px 18px rgba(10, 4, 0, 0.30);
+  --dt-card-hover-shadow: inset 0 1px 0 rgba(251, 146, 60, 0.18), 0 8px 24px rgba(234, 88, 12, 0.12);
+  --dt-btn-shadow: 0 4px 18px rgba(234, 88, 12, 0.30);
+  --dt-scroll-thumb: rgba(249, 115, 22, 0.28);
+}
+
+/* 7. NORDIC SLATE — Calm Scandinavian Mist & Glacial Sky */
+html.dark[data-design-theme="nordic-slate"] {
+  --dt-shell: #0e1117;
+  --dt-well: #10141c;
+  --dt-canvas: #141922;
+  --dt-surface: #1c2330;
+  --dt-surface-hover: #222b3b;
+  --dt-elevated: #273245;
+  --dt-border-shell: #212938;
+  --dt-border-canvas: #283244;
+  --dt-border-card: #323f54;
+  --dt-border-well: #3a4961;
+  --dt-border-hover: #53688a;
+  --dt-text: #f1f5f9;
+  --dt-text-2: #cbd5e1;
+  --dt-muted: #91a2b8;
+  --dt-accent: #38bdf8;
+  --dt-accent-hover: #7dd3fc;
+  --dt-accent-fg: #071a26;
+  --dt-accent-text: #7dd3fc;
+  --dt-accent-soft-text: #bae6fd;
+  --dt-accent-tint: rgba(56, 189, 248, 0.14);
+  --dt-accent-tint-sm: rgba(56, 189, 248, 0.09);
+  --dt-accent-border: rgba(125, 211, 252, 0.32);
+  --dt-accent-ring: rgba(56, 189, 248, 0.25);
+  --dt-selection: rgba(56, 189, 248, 0.28);
+  --dt-spot: rgba(186, 230, 253, 0.06);
+  --dt-canvas-art: radial-gradient(ellipse 80% 42% at 65% -5%, rgba(56, 189, 248, 0.10), transparent 68%);
+  --dt-card-shadow: inset 0 1px 0 rgba(241, 245, 249, 0.06), 0 3px 14px rgba(2, 6, 14, 0.24);
+  --dt-card-hover-shadow: inset 0 1px 0 rgba(125, 211, 252, 0.15), 0 6px 20px rgba(56, 189, 248, 0.08);
+  --dt-btn-shadow: 0 4px 16px rgba(56, 189, 248, 0.24);
+  --dt-scroll-thumb: rgba(125, 211, 252, 0.25);
+}
+
+/* 8. ROSE VELVET — Editorial Dark Plum & Rose Titanium */
+html.dark[data-design-theme="rose-velvet"] {
+  --dt-shell: #120a10;
+  --dt-well: #150b13;
+  --dt-canvas: #1a0f18;
+  --dt-surface: #251622;
+  --dt-surface-hover: #2f1c2b;
+  --dt-elevated: #382133;
+  --dt-border-shell: #2d1a29;
+  --dt-border-canvas: #382032;
+  --dt-border-card: #4a2a43;
+  --dt-border-well: #57324f;
+  --dt-border-hover: #854977;
+  --dt-text: #fdf2f8;
+  --dt-text-2: #e3c8da;
+  --dt-muted: #b089a3;
+  --dt-accent: #ec4899;
+  --dt-accent-hover: #f472b6;
+  --dt-accent-fg: #ffffff;
+  --dt-accent-text: #f472b6;
+  --dt-accent-soft-text: #f9a8d4;
+  --dt-accent-tint: rgba(236, 72, 153, 0.16);
+  --dt-accent-tint-sm: rgba(236, 72, 153, 0.10);
+  --dt-accent-border: rgba(244, 114, 182, 0.36);
+  --dt-accent-ring: rgba(236, 72, 153, 0.28);
+  --dt-selection: rgba(236, 72, 153, 0.30);
+  --dt-spot: rgba(244, 114, 182, 0.08);
+  --dt-canvas-art: radial-gradient(ellipse 75% 45% at 85% 0%, rgba(236, 72, 153, 0.14), transparent 68%), radial-gradient(ellipse 50% 38% at 10% 95%, rgba(168, 85, 247, 0.09), transparent 65%);
+  --dt-card-shadow: inset 0 1px 0 rgba(252, 231, 243, 0.06), 0 4px 18px rgba(10, 2, 8, 0.30);
+  --dt-card-hover-shadow: inset 0 1px 0 rgba(244, 114, 182, 0.18), 0 8px 24px rgba(236, 72, 153, 0.12);
+  --dt-btn-shadow: 0 4px 18px rgba(236, 72, 153, 0.30);
+  --dt-scroll-thumb: rgba(244, 114, 182, 0.28);
+}
+
+/* 9. MATRIX LIME — Performance Graphite & Electric Volt Lime */
+html.dark[data-design-theme="matrix-lime"] {
+  --dt-shell: #090b09;
+  --dt-well: #0b0e0a;
+  --dt-canvas: #0f130e;
+  --dt-surface: #161c15;
+  --dt-surface-hover: #1d251c;
+  --dt-elevated: #232d21;
+  --dt-border-shell: #1d251c;
+  --dt-border-canvas: #242e22;
+  --dt-border-card: #2f3d2c;
+  --dt-border-well: #374734;
+  --dt-border-hover: #587542;
+  --dt-text: #f7fee7;
+  --dt-text-2: #d2dec7;
+  --dt-muted: #8fa385;
+  --dt-accent: #84cc16;
+  --dt-accent-hover: #a3e635;
+  --dt-accent-fg: #0b1203;
+  --dt-accent-text: #a3e635;
+  --dt-accent-soft-text: #bef264;
+  --dt-accent-tint: rgba(132, 204, 22, 0.15);
+  --dt-accent-tint-sm: rgba(132, 204, 22, 0.09);
+  --dt-accent-border: rgba(163, 230, 53, 0.36);
+  --dt-accent-ring: rgba(132, 204, 22, 0.26);
+  --dt-selection: rgba(132, 204, 22, 0.28);
+  --dt-spot: rgba(163, 230, 53, 0.075);
+  --dt-canvas-art: radial-gradient(ellipse 72% 42% at 25% 0%, rgba(132, 204, 22, 0.11), transparent 68%), radial-gradient(rgba(163, 230, 53, 0.05) 1px, transparent 1px);
+  --dt-canvas-art-size: 100% 100%, 26px 26px;
+  --dt-card-shadow: inset 0 1px 0 rgba(236, 252, 203, 0.06), 0 4px 18px rgba(0, 0, 0, 0.30);
+  --dt-card-hover-shadow: inset 0 1px 0 rgba(163, 230, 53, 0.18), 0 8px 24px rgba(132, 204, 22, 0.10);
+  --dt-btn-shadow: 0 4px 16px rgba(132, 204, 22, 0.25);
+  --dt-scroll-thumb: rgba(163, 230, 53, 0.28);
+}
+
+/* 10. MONOCHROME NOIR — Pure Swiss Black & White Editorial Stillness */
+html.dark[data-design-theme="monochrome-noir"] {
+  --dt-shell: #050505;
+  --dt-well: #080808;
+  --dt-canvas: #0b0b0b;
+  --dt-surface: #141414;
+  --dt-surface-hover: #1b1b1b;
+  --dt-elevated: #222222;
+  --dt-border-shell: #1c1c1c;
+  --dt-border-canvas: #242424;
+  --dt-border-card: #2d2d2d;
+  --dt-border-well: #363636;
+  --dt-border-hover: #5a5a5a;
+  --dt-text: #fafafa;
+  --dt-text-2: #d4d4d8;
+  --dt-muted: #94949c;
+  --dt-accent: #fafafa;
+  --dt-accent-hover: #e4e4e7;
+  --dt-accent-fg: #09090b;
+  --dt-accent-text: #f4f4f5;
+  --dt-accent-soft-text: #e4e4e7;
+  --dt-accent-tint: rgba(255, 255, 255, 0.11);
+  --dt-accent-tint-sm: rgba(255, 255, 255, 0.07);
+  --dt-accent-border: rgba(255, 255, 255, 0.26);
+  --dt-accent-ring: rgba(255, 255, 255, 0.22);
+  --dt-selection: rgba(255, 255, 255, 0.22);
+  --dt-spot: rgba(255, 255, 255, 0.065);
+  --dt-canvas-art: radial-gradient(ellipse 75% 38% at 50% -8%, rgba(255, 255, 255, 0.07), transparent 65%);
+  --dt-card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 4px 18px rgba(0, 0, 0, 0.36);
+  --dt-card-hover-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 8px 24px rgba(0, 0, 0, 0.45);
+  --dt-btn-shadow: 0 4px 16px rgba(255, 255, 255, 0.12);
+  --dt-scroll-thumb: rgba(255, 255, 255, 0.22);
+}
+
 @layer base {
   html {
     font-family: var(--font-sans);
@@ -17,7 +398,12 @@
   }
 
   body {
-    @apply bg-[#E6DEC8] text-[#1E1A14] dark:bg-[#0A1525] dark:text-[#F8FAFC] transition-colors duration-200;
+    @apply bg-[#E6DEC8] text-[#1E1A14] transition-colors duration-200;
+  }
+
+  .dark body {
+    background-color: var(--dt-shell);
+    color: var(--dt-text);
   }
 
   ::selection {
@@ -26,8 +412,25 @@
   }
 
   .dark ::selection {
-    background-color: rgba(59, 130, 246, 0.28);
+    background-color: var(--dt-selection);
   }
+}
+
+.dark .nova-canvas {
+  background-image: var(--dt-canvas-art);
+  background-size: var(--dt-canvas-art-size);
+}
+
+.dark .nova-card-depth {
+  box-shadow: var(--dt-card-shadow);
+}
+
+.dark .nova-card-depth-hover:hover {
+  box-shadow: var(--dt-card-hover-shadow);
+}
+
+.dark .nova-btn-primary {
+  box-shadow: var(--dt-btn-shadow);
 }
 
 .bg-grid-pattern {
@@ -79,7 +482,7 @@
 .dark .nova-spotlight::before {
   background: radial-gradient(
     380px circle at var(--spot-x, 50%) var(--spot-y, 50%),
-    rgba(245, 244, 240, 0.035),
+    var(--dt-spot),
     transparent 65%
   );
 }
@@ -105,7 +508,7 @@
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(255, 255, 255, 0.12),
+    rgba(255, 255, 255, 0.14),
     transparent
   );
   transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1);
@@ -126,7 +529,7 @@ input[type="range"].nova-slider {
 }
 
 .dark input[type="range"].nova-slider {
-  background: #243b5a;
+  background: var(--dt-border-card);
 }
 
 input[type="range"].nova-slider::-webkit-slider-thumb {
@@ -143,8 +546,8 @@ input[type="range"].nova-slider::-webkit-slider-thumb {
 }
 
 .dark input[type="range"].nova-slider::-webkit-slider-thumb {
-  background: #3b82f6;
-  border-color: #13233a;
+  background: var(--dt-accent);
+  border-color: var(--dt-surface);
 }
 
 input[type="range"].nova-slider::-webkit-slider-thumb:hover {
@@ -153,7 +556,7 @@ input[type="range"].nova-slider::-webkit-slider-thumb:hover {
 }
 
 .dark input[type="range"].nova-slider::-webkit-slider-thumb:hover {
-  background: #60a5fa;
+  background: var(--dt-accent-hover);
 }
 
 input[type="range"].nova-slider::-moz-range-thumb {
@@ -166,8 +569,8 @@ input[type="range"].nova-slider::-moz-range-thumb {
 }
 
 .dark input[type="range"].nova-slider::-moz-range-thumb {
-  background: #3b82f6;
-  border-color: #13233a;
+  background: var(--dt-accent);
+  border-color: var(--dt-surface);
 }
 
 @keyframes fadeUp {
@@ -197,6 +600,10 @@ input[type="range"].nova-slider::-moz-range-thumb {
 ::-webkit-scrollbar-thumb {
   background: rgba(120, 116, 108, 0.28);
   border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: var(--dt-scroll-thumb);
 }
 
 ::-webkit-scrollbar-thumb:hover {
