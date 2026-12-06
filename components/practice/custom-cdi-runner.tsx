@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { BandRevealModal } from "@/components/exam/exam-orbit-overlays";
 import { ListeningStage } from "@/components/exam/listening-stage";
 import type { ExamTheme } from "@/components/exam/question-highlight-area";
 import type { PassageHighlight } from "@/components/exam/reading-highlight-pane";
@@ -22,7 +23,7 @@ import type {
   SectionGradeReport,
 } from "@/lib/exam-types";
 import { getArchivedPracticeTests } from "@/lib/practice-local-store";
-import { actions } from "@/lib/store";
+import { actions, useAppState } from "@/lib/store";
 import type { TestId } from "@/lib/tests-registry";
 
 interface CustomCdiPracticeRunnerProps {
@@ -42,10 +43,13 @@ export function CustomCdiPracticeRunner({
   candidateName,
 }: CustomCdiPracticeRunnerProps) {
   const router = useRouter();
+  const appState = useAppState();
   const [test, setTest] = useState<CustomPracticeTest | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [theme, setTheme] = useState<ExamTheme>("light");
+  const [theme, setTheme] = useState<ExamTheme>(() =>
+    appState.theme === "dark" ? "dark" : "light"
+  );
 
   // Candidate progress
   const [answers, setAnswers] = useState<Record<string, string>>({});
@@ -59,6 +63,7 @@ export function CustomCdiPracticeRunner({
   const [audioStarted, setAudioStarted] = useState(false);
 
   const [report, setReport] = useState<SectionGradeReport | null>(null);
+  const [showBandReveal, setShowBandReveal] = useState(false);
   const startedAtRef = useRef(Date.now());
 
   useEffect(() => {
@@ -100,6 +105,7 @@ export function CustomCdiPracticeRunner({
     if (!test || report) return;
     const graded = gradeExamSection(test.skill, test.answerKey, answers);
     setReport(graded);
+    setShowBandReveal(true);
 
     const timeSpentSec = Math.max(
       10,
@@ -181,6 +187,7 @@ export function CustomCdiPracticeRunner({
     setAnswers({});
     setHighlights([]);
     setReport(null);
+    setShowBandReveal(false);
     setTransferSecondsLeft(null);
     setAudioPartIndex(0);
     setAudioCurrentTime(0);
@@ -326,6 +333,19 @@ export function CustomCdiPracticeRunner({
             </div>
           </div>
         </div>
+
+        <BandRevealModal
+          open={showBandReveal}
+          theme={theme}
+          data={{
+            overallBand: report.band,
+            singleSkill: test.skill,
+            singleRaw: report.rawScore,
+            singleTotal: report.total,
+            testTitle: test.title,
+          }}
+          onClose={() => setShowBandReveal(false)}
+        />
       </div>
     );
   }

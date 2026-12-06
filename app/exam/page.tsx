@@ -13,6 +13,10 @@ import {
   Users,
 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  ExamStartOrbitOverlay,
+  ModuleTransitionOverlay,
+} from "@/components/exam/exam-orbit-overlays";
 import { ListeningStage } from "@/components/exam/listening-stage";
 import type { ExamTheme } from "@/components/exam/question-highlight-area";
 import type { PassageHighlight } from "@/components/exam/reading-highlight-pane";
@@ -131,6 +135,10 @@ export default function ClosedCdiExamPage() {
   } | null>(null);
   const submittedOnceRef = useRef(false);
 
+  // Orbiting micro-animation overlay states
+  const [startOrbitName, setStartOrbitName] = useState<string | null>(null);
+  const [showReadingTransition, setShowReadingTransition] = useState(false);
+
   const isActiveExam =
     stage === "listening" || stage === "reading" || stage === "writing";
 
@@ -140,6 +148,8 @@ export default function ClosedCdiExamPage() {
       const savedTheme = window.localStorage.getItem(EXAM_THEME_STORAGE_KEY);
       if (savedTheme === "dark" || savedTheme === "light") {
         setExamTheme(savedTheme);
+      } else if (document.documentElement.classList.contains("dark")) {
+        setExamTheme("dark");
       }
     } catch {}
     try {
@@ -374,12 +384,20 @@ export default function ClosedCdiExamPage() {
     tabSwitchCount,
   ]);
 
+  const triggerReadingTransition = useCallback(() => {
+    setTransferSecondsLeft(null);
+    setShowReadingTransition(true);
+  }, []);
+
   // 5. Timers (Listening 2:00 transfer, Reading 60:00, Writing 20:00)
   useEffect(() => {
-    if (stage === "listening" && transferSecondsLeft !== null) {
+    if (
+      stage === "listening" &&
+      transferSecondsLeft !== null &&
+      !showReadingTransition
+    ) {
       if (transferSecondsLeft <= 0) {
-        setTransferSecondsLeft(null);
-        setStage("reading");
+        triggerReadingTransition();
         return;
       }
       const id = setTimeout(
@@ -389,7 +407,7 @@ export default function ClosedCdiExamPage() {
       return () => clearTimeout(id);
     }
 
-    if (stage === "reading") {
+    if (stage === "reading" && !showReadingTransition) {
       if (readingSecondsLeft <= 0) {
         setStage("writing");
         return;
@@ -411,6 +429,8 @@ export default function ClosedCdiExamPage() {
     transferSecondsLeft,
     readingSecondsLeft,
     writingSecondsLeft,
+    showReadingTransition,
+    triggerReadingTransition,
     submitFinalExam,
   ]);
 
@@ -557,8 +577,8 @@ export default function ClosedCdiExamPage() {
       setTabWarningVisible(false);
       setExamPassword("");
 
-      // ALWAYS enter Waiting Lobby first — NEVER auto-start without Proctor's explicit Start click!
-      setStage("lobby");
+      // Play 1.3s orbiting entry verification animation before entering Waiting Lobby
+      setStartOrbitName(cleanName);
     } catch (err) {
       setEntryError(
         err instanceof Error ? err.message : "Imtihonga kirishda xatolik."
@@ -709,6 +729,17 @@ export default function ClosedCdiExamPage() {
             IDP / British Council CDI Standard · Listening → Reading → Writing
           </p>
         </div>
+
+        <ExamStartOrbitOverlay
+          open={Boolean(startOrbitName)}
+          candidateName={startOrbitName || fullName}
+          theme={examTheme}
+          subtitle="Nomzod ma'lumotlari tasdiqlanmoqda..."
+          onComplete={() => {
+            setStartOrbitName(null);
+            setStage("lobby");
+          }}
+        />
       </div>
     );
   }
@@ -1114,10 +1145,7 @@ export default function ClosedCdiExamPage() {
             setAudioStarted(started);
           }}
           onStartTransferTimer={() => setTransferSecondsLeft(120)}
-          onFinishListening={() => {
-            setTransferSecondsLeft(null);
-            setStage("reading");
-          }}
+          onFinishListening={triggerReadingTransition}
         />
       )}
 
@@ -1164,6 +1192,17 @@ export default function ClosedCdiExamPage() {
           onSubmitExam={() => void submitFinalExam()}
         />
       )}
+
+      <ModuleTransitionOverlay
+        open={showReadingTransition}
+        theme={examTheme}
+        fromLabel="Listening yakunlandi"
+        toLabel="Academic Reading tayyorlanmoqda"
+        onComplete={() => {
+          setShowReadingTransition(false);
+          setStage("reading");
+        }}
+      />
     </div>
   );
 }

@@ -1,9 +1,16 @@
 "use client";
 
 import { notFound, useParams, useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  type BandRevealData,
+  BandRevealModal,
+  ExamStartOrbitOverlay,
+  ModuleTransitionOverlay,
+} from "@/components/exam/exam-orbit-overlays";
 import { CustomCdiPracticeRunner } from "@/components/practice/custom-cdi-runner";
 import { enhanceIframeHighlighter } from "@/lib/iframe-highlight-enhancer";
+import { attachIframeOrbitBridge } from "@/lib/iframe-orbit-bridge";
 import {
   actions,
   type ClientAuthUser,
@@ -19,10 +26,26 @@ export default function FullscreenTestRunnerPage() {
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
   const [authorized, setAuthorized] = useState(false);
 
+  // Orbiting micro-animation overlay states
+  const [startOrbit, setStartOrbit] = useState<{
+    candidateName: string;
+    requestId?: string;
+    action?: string;
+  } | null>(null);
+  const [moduleTransition, setModuleTransition] = useState<{
+    fromLabel?: string;
+    toLabel?: string;
+    requestId?: string;
+    action?: string;
+  } | null>(null);
+  const [bandReveal, setBandReveal] = useState<BandRevealData | null>(null);
+
   const rawTestId = String(params.testId || "");
   const isCustomTest = rawTestId.startsWith("custom-");
   const testId = rawTestId as TestId;
   const test = isCustomTest ? undefined : TEST_BY_ID[testId];
+  const candidateDisplayName =
+    state.authUser?.name || state.profile.name || "IELTS Candidate";
 
   useEffect(() => {
     let active = true;
@@ -99,8 +122,56 @@ export default function FullscreenTestRunnerPage() {
           partTotals: [40, 40],
           questions: questionsList,
         });
+
+        setBandReveal({
+          overallBand: Number(p.overallBand) || 7.0,
+          listeningBand:
+            p.listeningBand != null ? Number(p.listeningBand) : null,
+          listeningRaw:
+            p.listeningScore != null ? Number(p.listeningScore) : null,
+          readingBand: p.readingBand != null ? Number(p.readingBand) : null,
+          readingRaw: p.readingScore != null ? Number(p.readingScore) : null,
+          testTitle: test?.titleEn || "IELTS CDI Full Mock",
+        });
       } else if (data.type === "IELTS_NOVA_ATTEMPT" && data.attempt) {
         actions.recordAttempt(data.attempt);
+        setBandReveal({
+          overallBand: Number(data.attempt.band) || 0,
+          singleSkill: data.attempt.skill,
+          singleRaw: Number(data.attempt.rawScore) || 0,
+          singleTotal: Number(data.attempt.total) || 40,
+          testTitle: test
+            ? `${test.testNumber} · ${
+                test.skill === "listening"
+                  ? "Listening"
+                  : test.skill === "reading"
+                    ? "Reading"
+                    : "Full Mock"
+              }`
+            : undefined,
+        });
+      } else if (data.type === "IELTS_NOVA_ORBIT_START") {
+        setStartOrbit({
+          candidateName:
+            String(data.candidateName || "").trim() || candidateDisplayName,
+          requestId:
+            typeof data.requestId === "string" ? data.requestId : undefined,
+          action: typeof data.action === "string" ? data.action : undefined,
+        });
+      } else if (data.type === "IELTS_NOVA_ORBIT_TRANSITION") {
+        setModuleTransition({
+          fromLabel:
+            typeof data.fromLabel === "string"
+              ? data.fromLabel
+              : "Listening yakunlandi",
+          toLabel:
+            typeof data.toLabel === "string"
+              ? data.toLabel
+              : "Academic Reading tayyorlanmoqda",
+          requestId:
+            typeof data.requestId === "string" ? data.requestId : undefined,
+          action: typeof data.action === "string" ? data.action : undefined,
+        });
       } else if (
         data.type === "IELTS_NOVA_THEME" &&
         (data.theme === "dark" || data.theme === "light")
@@ -114,7 +185,39 @@ export default function FullscreenTestRunnerPage() {
 
     window.addEventListener("message", handleMessage);
     return () => window.removeEventListener("message", handleMessage);
-  }, [router, testId]);
+  }, [router, testId, test, candidateDisplayName]);
+
+  const handleStartOrbitComplete = useCallback(() => {
+    const current = startOrbit;
+    setStartOrbit(null);
+    const win = iframeRef.current?.contentWindow;
+    if (win && current) {
+      win.postMessage(
+        {
+          type: "IELTS_NOVA_ORBIT_START_DONE",
+          requestId: current.requestId,
+          action: current.action,
+        },
+        "*"
+      );
+    }
+  }, [startOrbit]);
+
+  const handleModuleTransitionComplete = useCallback(() => {
+    const current = moduleTransition;
+    setModuleTransition(null);
+    const win = iframeRef.current?.contentWindow;
+    if (win && current) {
+      win.postMessage(
+        {
+          type: "IELTS_NOVA_ORBIT_TRANSITION_DONE",
+          requestId: current.requestId,
+          action: current.action,
+        },
+        "*"
+      );
+    }
+  }, [moduleTransition]);
 
   useEffect(() => {
     const win = iframeRef.current?.contentWindow;
@@ -181,13 +284,42 @@ export default function FullscreenTestRunnerPage() {
         onLoad={() => {
           const frame = iframeRef.current;
           enhanceIframeHighlighter(frame);
+          attachIframeOrbitBridge(frame, candidateDisplayName);
           const win = frame?.contentWindow;
           if (win) {
             win.postMessage({ type: "IELTS_NOVA_SET_THEME", theme: state.theme }, "*");
             win.postMessage({ type: "IELTS_NOVA_SET_LANG", lang: state.lang }, "*");
+            win.postMessage(
+              { type: "IELTS_NOVA_SET_CANDIDATE", name: candidateDisplayName },
+              "*"
+            );
           }
         }}
         className="min-h-0 w-full flex-1 border-0"
+      />
+
+      <ExamStartOrbitOverlay
+        open={Boolean(startOrbit)}
+        candidateName={startOrbit?.candidateName || candidateDisplayName}
+        theme={state.theme}
+        onComplete={handleStartOrbitComplete}
+      />
+
+      <ModuleTransitionOverlay
+        open={Boolean(moduleTransition)}
+        theme={state.theme}
+        fromLabel={moduleTransition?.fromLabel || "Listening yakunlandi"}
+        toLabel={
+          moduleTransition?.toLabel || "Academic Reading tayyorlanmoqda"
+        }
+        onComplete={handleModuleTransitionComplete}
+      />
+
+      <BandRevealModal
+        open={Boolean(bandReveal)}
+        theme={state.theme}
+        data={bandReveal}
+        onClose={() => setBandReveal(null)}
       />
     </div>
   );

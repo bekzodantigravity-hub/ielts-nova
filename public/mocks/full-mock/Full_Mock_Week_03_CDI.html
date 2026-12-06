@@ -362,6 +362,7 @@
       <span>&larr;</span><span>Kabinetga qaytish</span>
     </button>
     <button class="finishbtn" id="finishL" style="display:none;">Finish Listening</button>
+    <button class="finishbtn" id="finishR" style="display:none;">Finish Reading</button>
     <button class="ticon" title="Connection"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12" y2="20"/></svg></button>
     <button class="ticon" title="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></button>
     <button class="ticon" id="btn-menu" title="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
@@ -373,6 +374,13 @@
   <div class="home-inner">
     <h1>Your test</h1>
     <p class="lead">Listening first, then Reading. Take the Listening at the pace of the recording, then start the Reading — that section is timed.</p>
+
+    <div class="card" style="padding:14px 20px;margin-bottom:16px;flex-wrap:wrap;">
+      <div class="ct" style="min-width:200px;">
+        <label for="fmCandidateName" style="display:block;font-weight:700;font-size:13.5px;margin-bottom:6px;">Ism va Familiyangiz</label>
+        <input type="text" id="fmCandidateName" placeholder="Masalan: Sardor Alimov" autocomplete="name" maxlength="80" style="width:100%;padding:9px 12px;border:1px solid var(--field-border);border-radius:6px;font-family:inherit;font-size:14px;background:var(--field);color:var(--text);" />
+      </div>
+    </div>
 
     <div class="card" id="cardL">
       <div class="ct">
@@ -1214,6 +1222,66 @@ function enterTest(){ $('home').classList.remove('on'); main.classList.add('on')
 function leaveTest(){ main.classList.remove('on'); navarrows.classList.remove('on'); footer.classList.remove('on');
   $('home').classList.add('on'); TIMER.hide(); sec=null; $('notesPanel').classList.remove('open'); }
 
+let novaPendingStartCb=null, novaPendingStartTimer=null, novaPendingStartReqId=null;
+let novaPendingTransCb=null, novaPendingTransTimer=null, novaPendingTransReqId=null;
+
+function getFmCandidateName(){
+  const inp=$('fmCandidateName');
+  const val=(inp&&inp.value||'').trim();
+  return val || (document.querySelector('.cand .cid')?.textContent||'').trim() || 'IELTS candidate';
+}
+if($('fmCandidateName')){
+  $('fmCandidateName').addEventListener('input',e=>{
+    const v=String(e.target.value||'').trim();
+    const cid=document.querySelector('.cand .cid');
+    if(cid) cid.textContent=v||'IELTS candidate';
+  });
+}
+function runPendingStart(){
+  if(novaPendingStartTimer){ clearTimeout(novaPendingStartTimer); novaPendingStartTimer=null; }
+  const cb=novaPendingStartCb; novaPendingStartCb=null; novaPendingStartReqId=null;
+  if(typeof cb==='function') cb();
+}
+function runPendingTrans(){
+  if(novaPendingTransTimer){ clearTimeout(novaPendingTransTimer); novaPendingTransTimer=null; }
+  const cb=novaPendingTransCb; novaPendingTransCb=null; novaPendingTransReqId=null;
+  if(typeof cb==='function') cb();
+}
+function requestParentOrbitStart(cb){
+  if(!(window.parent && window.parent!==window)){ cb(); return; }
+  const reqId='fm_start_'+Date.now();
+  novaPendingStartCb=cb; novaPendingStartReqId=reqId;
+  try{
+    window.parent.postMessage({ type:'IELTS_NOVA_ORBIT_START', candidateName:getFmCandidateName(), action:'beginListening', requestId:reqId },'*');
+  }catch(e){ runPendingStart(); return; }
+  novaPendingStartTimer=setTimeout(runPendingStart,2200);
+}
+function requestParentOrbitTransition(cb){
+  if(!(window.parent && window.parent!==window)){ cb(); return; }
+  const reqId='fm_trans_'+Date.now();
+  novaPendingTransCb=cb; novaPendingTransReqId=reqId;
+  try{
+    window.parent.postMessage({ type:'IELTS_NOVA_ORBIT_TRANSITION', fromLabel:'Listening yakunlandi', toLabel:'Academic Reading tayyorlanmoqda', action:'beginReading', requestId:reqId },'*');
+  }catch(e){ runPendingTrans(); return; }
+  novaPendingTransTimer=setTimeout(runPendingTrans,2200);
+}
+window.addEventListener('message',ev=>{
+  const d=ev.data; if(!d||typeof d!=='object') return;
+  if(d.type==='IELTS_NOVA_SET_CANDIDATE' && typeof d.name==='string' && d.name.trim()){
+    const inp=$('fmCandidateName');
+    if(inp && !inp.value.trim()) inp.value=d.name.trim();
+    const cid=document.querySelector('.cand .cid');
+    if(cid) cid.textContent=d.name.trim();
+  } else if(d.type==='IELTS_NOVA_SET_THEME'){
+    document.body.classList.remove('theme-wb','theme-yb');
+    if(d.theme==='dark') document.body.classList.add('theme-wb');
+  } else if(d.type==='IELTS_NOVA_ORBIT_START_DONE'){
+    if(!novaPendingStartReqId || !d.requestId || d.requestId===novaPendingStartReqId) runPendingStart();
+  } else if(d.type==='IELTS_NOVA_ORBIT_TRANSITION_DONE'){
+    if(!novaPendingTransReqId || !d.requestId || d.requestId===novaPendingTransReqId) runPendingTrans();
+  }
+});
+
 $('startL').addEventListener('click',()=>{
   modalBox.dataset.locked='1';
   openModal(`<h2>Before you start the Listening section</h2>
@@ -1226,11 +1294,11 @@ $('startL').addEventListener('click',()=>{
     </ul>
     <div class="m-actions"><button id="mCancel">Back</button><button id="mStart" class="primary">Start Listening</button></div>`);
   $('mCancel').addEventListener('click',()=>{ delete modalBox.dataset.locked; closeModal(); });
-  $('mStart').addEventListener('click',()=>{ delete modalBox.dataset.locked; closeModal(); beginListening(); });
+  $('mStart').addEventListener('click',()=>{ delete modalBox.dataset.locked; closeModal(); requestParentOrbitStart(beginListening); });
 });
 function beginListening(){
   sec='L'; curPart=1; activeQ=1; $('subLine').textContent='Listening section';
-  enterTest(); renderPart(1); TIMER.hide(); $('finishL').style.display='';
+  enterTest(); renderPart(1); TIMER.hide(); $('finishL').style.display=''; $('finishR').style.display='none';
 }
 $('finishL').addEventListener('click',()=>{
   if(sec!=='L') return;
@@ -1248,8 +1316,9 @@ function endListening(){
   $('startR').disabled=false; $('cardR').classList.remove('locked');
   openModal(`<h2>Listening section complete</h2>
     <p class="mtxt" style="text-align:center;">Your answers have been saved. When you are ready, start the Reading section — you will have exactly <b>60 minutes</b>.</p>
-    <div class="m-actions"><button id="mOk" class="primary">OK</button></div>`);
+    <div class="m-actions"><button id="mOk">Later</button><button id="mGoReading" class="primary">Academic Reading boshlash &rarr;</button></div>`);
   $('mOk').addEventListener('click',closeModal);
+  $('mGoReading').addEventListener('click',()=>{ closeModal(); requestParentOrbitTransition(beginReading); });
 }
 
 $('startR').addEventListener('click',()=>{
@@ -1263,14 +1332,24 @@ $('startR').addEventListener('click',()=>{
     </ul>
     <div class="m-actions"><button id="mCancel2">Back</button><button id="mStart2" class="primary">Start Reading</button></div>`);
   $('mCancel2').addEventListener('click',()=>{ delete modalBox.dataset.locked; closeModal(); });
-  $('mStart2').addEventListener('click',()=>{ delete modalBox.dataset.locked; closeModal(); beginReading(); });
+  $('mStart2').addEventListener('click',()=>{ delete modalBox.dataset.locked; closeModal(); requestParentOrbitTransition(beginReading); });
 });
 function beginReading(){
   sec='R'; curPart=1; activeQ=1; $('subLine').textContent='Reading section';
-  enterTest(); renderPart(1); TIMER.start(60*60,endReading);
+  enterTest(); renderPart(1); TIMER.start(60*60,endReading); $('finishL').style.display='none'; $('finishR').style.display='';
 }
+$('finishR').addEventListener('click',()=>{
+  if(sec!=='R') return;
+  let blank=0; for(let n=1;n<=40;n++){ const v=answers['R'+n]; if(v===undefined||String(v).trim()==='') blank++; }
+  modalBox.dataset.locked='1';
+  openModal(`<h2>Finish the Reading section &amp; Submit?</h2>
+    <p class="mtxt" style="text-align:center;">${blank?`You have left <b>${blank}</b> question${blank>1?'s':''} unanswered.`:'All 40 questions have been answered.'}<br>Your Full Mock Band score will be calculated immediately.</p>
+    <div class="m-actions"><button id="mNoR">Go back</button><button id="mYesR" class="primary">Submit Full Mock</button></div>`);
+  $('mNoR').addEventListener('click',()=>{ delete modalBox.dataset.locked; closeModal(); });
+  $('mYesR').addEventListener('click',()=>{ delete modalBox.dataset.locked; closeModal(); endReading(); });
+});
 function endReading(){
-  TIMER.stop(); done.R=true;
+  TIMER.stop(); $('finishR').style.display='none'; done.R=true;
   main.classList.remove('on'); navarrows.classList.remove('on'); footer.classList.remove('on');
   $('home').classList.add('on'); TIMER.hide(); sec=null; $('notesPanel').classList.remove('open');
   $('rDone').style.display=''; $('startR').disabled=true; $('startR').textContent='Completed'; $('cardR').classList.add('locked');
