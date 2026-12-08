@@ -30,6 +30,7 @@ import {
 } from "@/lib/tests-registry";
 import { cn, formatDuration } from "@/lib/utils";
 import { AnimatedNumber, StaggerContainer, StaggerItem } from "./motion";
+import { TestShareBar } from "./test-share-bar";
 import {
   Badge,
   btnOutline,
@@ -166,14 +167,21 @@ export function ModuleOverview({
         title={`${test.testNumber} — ${activeSkill === "listening" ? "Listening" : "Reading"}`}
         subtitle={`${test.questionsCount} ${tc.questions} · ${test.sectionsCount} ${test.skill === "listening" ? tc.parts : tc.passages} · ${test.durationMinutes} ${tc.minutes}`}
         actions={
-          <Link href={test.routePath} className={cn(btnPrimary, "relative z-20 cursor-pointer")}>
-            {summary.status === "completed" ? (
-              <RotateCcw className="pointer-events-none h-4 w-4" />
-            ) : (
-              <Play className="pointer-events-none h-4 w-4 fill-current" />
-            )}
-            <span className="pointer-events-none">{primaryCta}</span>
-          </Link>
+          <div className="flex flex-wrap items-center gap-2">
+            <TestShareBar
+              testUrl={test.routePath}
+              title={`${test.testNumber} — ${activeSkill === "listening" ? "Listening" : "Reading"}`}
+              compact
+            />
+            <Link href={test.routePath} className={cn(btnPrimary, "relative z-20 cursor-pointer")}>
+              {summary.status === "completed" ? (
+                <RotateCcw className="pointer-events-none h-4 w-4" />
+              ) : (
+                <Play className="pointer-events-none h-4 w-4 fill-current" />
+              )}
+              <span className="pointer-events-none">{primaryCta}</span>
+            </Link>
+          </div>
         }
       />
 

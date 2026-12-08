@@ -1422,6 +1422,12 @@ function showResults(){
       </div>
     </div>
     <div style="margin:20px 0 12px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+      <button type="button" id="fmCopyLinkBtn" style="background:var(--surface-alt,#f3f4f6);color:var(--text);border:1px solid var(--border);padding:10px 16px;border-radius:10px;font-weight:bold;cursor:pointer;">
+        <span>Linkni nusxalash</span>
+      </button>
+      <a id="fmTelegramShareBtn" target="_blank" rel="noopener noreferrer" href="#" style="background:#229ED9;color:#fff;border:none;padding:10px 16px;border-radius:10px;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;">
+        <span>Telegramda jo'natish</span>
+      </a>
       <button type="button" onclick="if(window.parent&&window.parent!==window){window.parent.location.href='/dashboard/results';}else{window.location.href='/dashboard/results';}" style="background:#059669;color:#fff;border:none;padding:10px 18px;border-radius:10px;font-weight:bold;cursor:pointer;display:inline-flex;align-items:center;gap:6px;">
         <span>💡 Xatolar Tahlili va Tushuntirishlar &rarr;</span>
       </button>
@@ -1437,6 +1443,16 @@ function showResults(){
     </details>
     <div class="m-actions"><button id="mBack" class="primary">Yopish</button></div>`);
   CONFETTI.fire();
+  const shareUrl=(window.parent&&window.parent!==window?window.parent.location.href:window.location.href)||'https://ielts-nova-omega.vercel.app/test/full-mock-1';
+  const tgText=`IELTS Nova'da Full Mock imtihonini yakunladim! Natijam: Overall Band ${overallBand.toFixed(1)} 🎯\nSiz ham ushbu imtihonni yechib ko'ring:`;
+  const tgBtn=$('fmTelegramShareBtn');
+  if(tgBtn) tgBtn.href=`https://t.me/share/url?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(tgText)}`;
+  const cpBtn=$('fmCopyLinkBtn');
+  if(cpBtn) cpBtn.addEventListener('click',async()=>{
+    try{ await navigator.clipboard.writeText(shareUrl); }catch(e){ const ta=document.createElement('textarea'); ta.value=shareUrl; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(_){} document.body.removeChild(ta); }
+    cpBtn.textContent='Nusxalandi ✓';
+    setTimeout(()=>{ cpBtn.textContent='Linkni nusxalash'; },2000);
+  });
   $('mBack').addEventListener('click',()=>{ closeModal(); CONFETTI.stop(); });
 }
 

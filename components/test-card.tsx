@@ -15,6 +15,7 @@ import { DICT, type Lang } from "@/lib/i18n";
 import { type AppState, testSummary } from "@/lib/store";
 import type { OfficialTest } from "@/lib/tests-registry";
 import { cn } from "@/lib/utils";
+import { TestShareBar } from "./test-share-bar";
 import { btnOutline, btnPrimary, Card, ProgressBar } from "./ui";
 
 export function TestCard({
@@ -185,6 +186,12 @@ export function TestCard({
             <span className="pointer-events-none">{t.details}</span>
             <ArrowUpRight className="pointer-events-none h-3.5 w-3.5 text-[var(--lt-muted)] dark:text-[var(--dt-muted)]" />
           </Link>
+          <TestShareBar
+            testUrl={test.routePath}
+            title={`${test.testNumber} · ${skillLabel}`}
+            iconOnly
+            className="relative z-20 shrink-0"
+          />
         </div>
       </div>
     </Card>

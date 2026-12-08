@@ -11,6 +11,7 @@ import {
 import { CustomCdiPracticeRunner } from "@/components/practice/custom-cdi-runner";
 import { enhanceIframeHighlighter } from "@/lib/iframe-highlight-enhancer";
 import { attachIframeOrbitBridge } from "@/lib/iframe-orbit-bridge";
+import { enhanceIframeShareButtons } from "@/lib/iframe-share-enhancer";
 import {
   actions,
   type ClientAuthUser,
@@ -285,6 +286,7 @@ export default function FullscreenTestRunnerPage() {
           const frame = iframeRef.current;
           enhanceIframeHighlighter(frame);
           attachIframeOrbitBridge(frame, candidateDisplayName);
+          enhanceIframeShareButtons(frame, `${test.testNumber} · ${skillLabel}`);
           const win = frame?.contentWindow;
           if (win) {
             win.postMessage({ type: "IELTS_NOVA_SET_THEME", theme: state.theme }, "*");
@@ -319,6 +321,7 @@ export default function FullscreenTestRunnerPage() {
         open={Boolean(bandReveal)}
         theme={state.theme}
         data={bandReveal}
+        shareUrl={`/test/${test.id}`}
         onClose={() => setBandReveal(null)}
       />
     </div>

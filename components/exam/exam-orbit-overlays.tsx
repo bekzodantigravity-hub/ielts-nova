@@ -5,12 +5,19 @@ import {
   Award,
   BookOpen,
   Check,
+  Copy,
   Headphones,
   LockOpen,
+  Send,
   Sparkles,
   X,
 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  buildAbsoluteTestUrl,
+  buildTelegramShareUrl,
+  copyTextSafely,
+} from "@/components/test-share-bar";
 
 export type OrbitOverlayTheme = "light" | "dark";
 
@@ -573,6 +580,7 @@ interface BandRevealModalProps {
   open: boolean;
   theme: OrbitOverlayTheme;
   data: BandRevealData | null;
+  shareUrl?: string;
   onClose: () => void;
 }
 
@@ -580,9 +588,25 @@ export function BandRevealModal({
   open,
   theme,
   data,
+  shareUrl,
   onClose,
 }: BandRevealModalProps) {
   const [phase, setPhase] = useState<"orbit" | "merge" | "reveal">("orbit");
+  const [copiedLink, setCopiedLink] = useState(false);
+
+  const absoluteShareUrl = useMemo(
+    () => buildAbsoluteTestUrl(shareUrl || ""),
+    [shareUrl]
+  );
+  const telegramShareUrl = useMemo(
+    () =>
+      buildTelegramShareUrl(
+        absoluteShareUrl,
+        data?.testTitle || "IELTS Nova Test",
+        data?.overallBand
+      ),
+    [absoluteShareUrl, data?.testTitle, data?.overallBand]
+  );
 
   useEffect(() => {
     if (!open || !data) {
@@ -983,6 +1007,49 @@ export function BandRevealModal({
                 >
                   <span>Natijalar va javoblar tahlilini ko&apos;rish</span>
                 </button>
+
+                {/* Share Test Link & Result on Telegram */}
+                <div className="mt-2.5 grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    data-testid="band-reveal-copy-link-btn"
+                    onClick={async () => {
+                      const ok = await copyTextSafely(absoluteShareUrl);
+                      if (ok) {
+                        setCopiedLink(true);
+                        window.setTimeout(() => setCopiedLink(false), 2000);
+                      }
+                    }}
+                    style={{
+                      backgroundColor: p.innerBg,
+                      borderColor: copiedLink ? "#10b981" : p.innerBorder,
+                      color: copiedLink ? "#10b981" : p.textPrimary,
+                    }}
+                    className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-bold transition hover:opacity-90"
+                  >
+                    {copiedLink ? (
+                      <>
+                        <Check className="h-3.5 w-3.5" />
+                        <span>Nusxalandi ✓</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3.5 w-3.5" />
+                        <span>Linkni nusxalash</span>
+                      </>
+                    )}
+                  </button>
+                  <a
+                    href={telegramShareUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-testid="band-reveal-telegram-btn"
+                    className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[#229ED9] px-3 py-2 text-xs font-bold text-white transition hover:bg-[#1b8ec4]"
+                  >
+                    <Send className="h-3.5 w-3.5" />
+                    <span>Telegramda jo&apos;natish</span>
+                  </a>
+                </div>
               </motion.div>
             )}
           </AnimatePresence>

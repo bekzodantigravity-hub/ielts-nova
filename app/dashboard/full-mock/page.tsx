@@ -16,6 +16,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import FullMockLoading from "./loading";
 import { StaggerContainer, StaggerItem } from "@/components/motion";
+import { TestShareBar } from "@/components/test-share-bar";
 import { Badge, btnOutline, btnPrimary, Card, PageHeader } from "@/components/ui";
 import { useAppState } from "@/lib/store";
 import { cn } from "@/lib/utils";
@@ -113,6 +114,12 @@ function FullMockContent() {
                   </span>
                 </Link>
               )}
+
+              <TestShareBar
+                testUrl="/test/full-mock-1"
+                title="IELTS Nova — Official Cambridge CDI Full Mock (80 savol)"
+                compact
+              />
             </div>
           </div>
         </div>

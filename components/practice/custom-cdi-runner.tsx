@@ -17,6 +17,7 @@ import { ListeningStage } from "@/components/exam/listening-stage";
 import type { ExamTheme } from "@/components/exam/question-highlight-area";
 import type { PassageHighlight } from "@/components/exam/reading-highlight-pane";
 import { ReadingStage } from "@/components/exam/reading-stage";
+import { TestShareBar } from "@/components/test-share-bar";
 import { gradeExamSection } from "@/lib/exam-grading";
 import type {
   CustomPracticeTest,
@@ -280,6 +281,13 @@ export function CustomCdiPracticeRunner({
             </div>
           </div>
 
+          <TestShareBar
+            testUrl={`/test/${test.id}`}
+            title={test.title}
+            bandScore={report.band}
+            className="border-zinc-800 bg-[#111113]"
+          />
+
           <div className="overflow-hidden rounded-xl border border-zinc-800 bg-[#111113]">
             <div className="border-b border-zinc-800 bg-[#18181b] px-4 py-3 font-mono text-xs font-bold uppercase text-zinc-300">
               1–{report.total} Javoblar tahlili
@@ -337,6 +345,7 @@ export function CustomCdiPracticeRunner({
         <BandRevealModal
           open={showBandReveal}
           theme={theme}
+          shareUrl={`/test/${test.id}`}
           data={{
             overallBand: report.band,
             singleSkill: test.skill,
