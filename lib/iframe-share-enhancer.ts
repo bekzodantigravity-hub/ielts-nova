@@ -1,6 +1,11 @@
 "use client";
 
 import { buildTelegramShareUrl, copyTextSafely } from "@/components/test-share-bar";
+import {
+  downloadAudioAsMp4,
+  downloadQuestionsPdfFromIframe,
+  getIframeAudioUrl,
+} from "@/lib/iframe-download-enhancer";
 
 const SHARE_CSS = `
 .nova-share-bar {
@@ -74,6 +79,7 @@ const SHARE_CSS = `
 `;
 
 function createShareBarElement(
+  win: Window | null,
   doc: Document,
   shareUrl: string,
   testTitle: string,
@@ -131,6 +137,41 @@ function createShareBarElement(
   actions.appendChild(copyBtn);
   actions.appendChild(tgLink);
 
+  // Questions PDF button (all Reading & Listening tests)
+  const pdfBtn = doc.createElement("button");
+  pdfBtn.type = "button";
+  pdfBtn.className = "nova-share-btn";
+  pdfBtn.setAttribute("data-testid", "iframe-download-questions-pdf-btn");
+  pdfBtn.textContent = "Savollar PDF";
+  pdfBtn.addEventListener("click", () => {
+    pdfBtn.textContent = "Tayyorlanmoqda...";
+    const ok = downloadQuestionsPdfFromIframe(win, doc, testTitle);
+    pdfBtn.textContent = ok ? "PDF yuklandi ✓" : "Savollar PDF";
+    window.setTimeout(() => {
+      pdfBtn.textContent = "Savollar PDF";
+    }, 2200);
+  });
+  actions.appendChild(pdfBtn);
+
+  // Audio (MP4) download button (Listening tests)
+  const audioUrl = getIframeAudioUrl(win, doc);
+  if (audioUrl) {
+    const audioBtn = doc.createElement("button");
+    audioBtn.type = "button";
+    audioBtn.className = "nova-share-btn";
+    audioBtn.setAttribute("data-testid", "iframe-download-audio-mp4-btn");
+    audioBtn.textContent = "Audio (MP4)";
+    audioBtn.addEventListener("click", async () => {
+      audioBtn.textContent = "Yuklanmoqda...";
+      await downloadAudioAsMp4(audioUrl, testTitle);
+      audioBtn.textContent = "MP4 yuklandi ✓";
+      window.setTimeout(() => {
+        audioBtn.textContent = "Audio (MP4)";
+      }, 2200);
+    });
+    actions.appendChild(audioBtn);
+  }
+
   bar.appendChild(meta);
   bar.appendChild(actions);
 
@@ -150,6 +191,7 @@ export function enhanceIframeShareButtons(
   if (!iframe) return;
   try {
     const doc = iframe.contentDocument;
+    const win = iframe.contentWindow;
     if (!doc || !doc.head) return;
 
     const shareUrl =
@@ -168,7 +210,7 @@ export function enhanceIframeShareButtons(
     const landingCard = doc.querySelector<HTMLElement>("#screen-landing .card");
     if (landingCard && !landingCard.querySelector('[data-nova-share-bar="1"]')) {
       const infoGrid = landingCard.querySelector(".info-grid");
-      const bar = createShareBarElement(doc, shareUrl, testTitle);
+      const bar = createShareBarElement(win, doc, shareUrl, testTitle);
       if (infoGrid) {
         landingCard.insertBefore(bar, infoGrid);
       } else {
@@ -182,7 +224,7 @@ export function enhanceIframeShareButtons(
       fullMockHome &&
       !fullMockHome.querySelector('[data-nova-share-bar="1"]')
     ) {
-      const bar = createShareBarElement(doc, shareUrl, testTitle);
+      const bar = createShareBarElement(win, doc, shareUrl, testTitle);
       fullMockHome.appendChild(bar);
     }
 
@@ -199,6 +241,7 @@ export function enhanceIframeShareButtons(
             resultsContent.querySelector(".band-card .band")?.textContent || "";
           const parsedBand = parseFloat(bandText);
           const bar = createShareBarElement(
+            win,
             doc,
             shareUrl,
             testTitle,
