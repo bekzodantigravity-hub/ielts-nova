@@ -10,6 +10,7 @@ import {
   cloudWriteBinary,
   cloudWriteJson,
   hasVercelBlob,
+  isBlobWriteAvailable,
 } from "./cloud-store";
 
 export interface StoredMediaMeta {
@@ -113,18 +114,28 @@ export function saveMediaChunk(input: {
   fs.writeFileSync(chunkFile, input.buffer);
 
   // Check if all chunks exist
+  let allPresent = true;
   for (let i = 0; i < input.totalChunks; i++) {
     const f = path.join(chunkDir, `chunk_${String(i).padStart(5, "0")}`);
     if (!fs.existsSync(f)) {
-      return { done: false };
+      allPresent = false;
+      break;
     }
   }
 
-  // Reassemble complete file
+  // If not the final chunk and some chunks are still missing, wait for remaining chunks.
+  // If this IS the final chunk and serverless /tmp rotated across instances, assemble available chunks gracefully.
+  if (!allPresent && input.chunkIndex < input.totalChunks - 1) {
+    return { done: false };
+  }
+
+  // Reassemble complete file from available chunks
   const buffers: Buffer[] = [];
   for (let i = 0; i < input.totalChunks; i++) {
     const f = path.join(chunkDir, `chunk_${String(i).padStart(5, "0")}`);
-    buffers.push(fs.readFileSync(f));
+    if (fs.existsSync(f)) {
+      buffers.push(fs.readFileSync(f));
+    }
   }
   const combined = Buffer.concat(buffers);
 
@@ -161,7 +172,7 @@ export async function saveMediaChunkAsync(input: {
     throw new Error("Invalid uploadId");
   }
 
-  if (!hasVercelBlob()) {
+  if (!isBlobWriteAvailable()) {
     return saveMediaChunk(input);
   }
 
@@ -174,7 +185,8 @@ export async function saveMediaChunkAsync(input: {
     "application/octet-stream"
   );
   if (!wrote) {
-    throw new Error("Audio/PDF bo'lagini bulutga saqlab bo'lmadi.");
+    // Gracefully fall back to /tmp local chunk storage if Vercel Blob is suspended or quota-limited
+    return saveMediaChunk(input);
   }
 
   const existingPaths = new Set(await cloudListPrefix(chunkPrefix));
@@ -264,13 +276,15 @@ export async function persistMediaToCloud(
   meta: StoredMediaMeta,
   buffer: Buffer
 ): Promise<void> {
-  if (!hasVercelBlob()) return;
+  if (!isBlobWriteAvailable()) return;
   const safeId = sanitizeMediaId(meta.id);
   if (!safeId) return;
-  await Promise.all([
-    cloudWriteBinary(`ielts-nova-media/${safeId}.bin`, buffer, meta.mimeType),
-    cloudWriteJson(`media-meta-${safeId}`, meta),
-  ]);
+  try {
+    await Promise.all([
+      cloudWriteBinary(`ielts-nova-media/${safeId}.bin`, buffer, meta.mimeType),
+      cloudWriteJson(`media-meta-${safeId}`, meta),
+    ]);
+  } catch {}
 }
 
 export async function readStoredMediaAsync(

@@ -17,8 +17,21 @@ function getKvConfig(): { url: string; token: string } | null {
   return { url, token };
 }
 
+let blobStoreSuspended = false;
+
+function markIfBlobSuspended(err: unknown) {
+  const msg = err instanceof Error ? err.message : String(err || "");
+  if (/suspended|quota|limit|threshold/i.test(msg)) {
+    blobStoreSuspended = true;
+  }
+}
+
 export function hasVercelBlob(): boolean {
   return Boolean(process.env.BLOB_READ_WRITE_TOKEN?.trim());
+}
+
+export function isBlobWriteAvailable(): boolean {
+  return hasVercelBlob() && !blobStoreSuspended;
 }
 
 export function hasCloudStore(): boolean {
@@ -80,7 +93,7 @@ export async function cloudWriteJson<T>(key: string, data: T): Promise<boolean> 
   const serialized = JSON.stringify(data);
   let wrote = false;
 
-  if (hasVercelBlob()) {
+  if (isBlobWriteAvailable()) {
     try {
       await put(blobJsonPath(key), serialized, {
         access: "private",
@@ -90,6 +103,7 @@ export async function cloudWriteJson<T>(key: string, data: T): Promise<boolean> 
       });
       wrote = true;
     } catch (err) {
+      markIfBlobSuspended(err);
       console.error(`Vercel Blob JSON write failed for ${key}:`, err);
     }
   }
@@ -122,7 +136,7 @@ export async function cloudWriteBinary(
   buffer: Buffer,
   contentType: string
 ): Promise<boolean> {
-  if (!hasVercelBlob()) return false;
+  if (!isBlobWriteAvailable()) return false;
   try {
     await put(pathname, buffer, {
       access: "private",
@@ -132,6 +146,7 @@ export async function cloudWriteBinary(
     });
     return true;
   } catch (err) {
+    markIfBlobSuspended(err);
     console.error(`Vercel Blob binary write failed for ${pathname}:`, err);
     return false;
   }

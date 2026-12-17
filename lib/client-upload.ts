@@ -10,8 +10,8 @@ export interface UploadedMediaResult {
   size: number;
 }
 
-// Keep chunks safely below Vercel's 4.5 MB serverless body limit (3 MB raw)
-const CHUNK_SIZE_BYTES = 3 * 1024 * 1024;
+// Keep chunks safely below Vercel's 4.5 MB serverless body limit (4 MB raw)
+const CHUNK_SIZE_BYTES = 4 * 1024 * 1024;
 
 export async function uploadAdminMediaFile(
   file: File,

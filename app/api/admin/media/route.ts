@@ -85,9 +85,10 @@ export async function POST(req: NextRequest) {
     });
   } catch (err) {
     console.error("Admin media upload error:", err);
-    return NextResponse.json(
-      { error: "Faylni saqlashda xatolik yuz berdi." },
-      { status: 500 }
-    );
+    const msg =
+      err instanceof Error && err.message
+        ? err.message
+        : "Faylni saqlashda xatolik yuz berdi.";
+    return NextResponse.json({ error: msg }, { status: 500 });
   }
 }
